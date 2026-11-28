@@ -52,7 +52,7 @@ while True:
                                for a in (v.get("valoratributo") or []))
             var.append({"nombre": nom or "(única)", "atributo": attrs, "stock": 99 if v.get("s_ilimitado") else int(v.get("s_cantidad") or 0),
                         "sku_web": v.get("s_sku") or ""})
-        tienda[p["p_link"].strip("/").lower()] = {"nombre": p.get("p_nombre"), "var": var}
+        tienda[p["p_link"].rstrip("/").rsplit("/", 1)[-1].lower()] = {"nombre": p.get("p_nombre"), "var": var}
     if len(lote) < 12:
         break
     pag += 1
@@ -67,7 +67,7 @@ for arch in ("datos/jya_fichas.json", "datos/jya_fichas_1611.json"):
     if os.path.exists(arch):
         for f in json.load(open(arch, encoding="utf-8")):
             if f.get("web"):
-                k = re.sub(r"^https?://[^/]+/", "", f["web"]).strip("/").lower()
+                k = f["web"].rstrip("/").rsplit("/", 1)[-1].lower()   # igual que jya_sync: último tramo de la dirección
                 fichas[f["sku"].split("#")[0].upper()] = k
 
 # ---------------- Mercado Libre: publicaciones J&A
@@ -126,4 +126,8 @@ ws.freeze_panes = "A2"
 ws.auto_filter.ref = ws.dimensions
 os.makedirs("salida", exist_ok=True)
 wb.save("salida/jya_variantes.xlsx")
+json.dump({"tienda": tienda, "fichas": fichas, "categorias": cat_var,
+           "pubs": {k: [{c: it.get(c) for c in ("id", "title", "status", "category_id", "sold_quantity", "available_quantity")}
+                        | {"variaciones": len(it.get("variations") or [])} for it in v] for k, v in pubs.items()}},
+          open("salida/jya_variantes_datos.json", "w", encoding="utf-8"), ensure_ascii=False)
 log(f"Resumen: {resumen} | categorías revisadas: {len(cat_var)}")
