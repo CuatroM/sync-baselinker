@@ -3,7 +3,7 @@ TORREON: sincroniza STOCK y PRECIO de BaseLinker con la web de TORREON (Tiendanu
 
 Stock (regla del usuario):
   - la web muestra cantidad N > 0 -> N (es el stock real, aunque se haya vendido)
-  - la web dice disponible pero sin cantidad y en BaseLinker está en 0 -> 1
+  - la web dice disponible pero sin cantidad -> 0
   - la web dice "Sin stock" (o el producto ya no existe) y en BaseLinker hay stock -> 0
 Precio: precio de la web − 30 % (redondeado), si difiere del de BaseLinker.
 Inventario: config.yaml sección torreon (inventory_id; price_group_id o el grupo por defecto del inventario).
@@ -69,16 +69,15 @@ for sku, w in leidos.items():
     pid, p = indice[cod]
     st = int((p.get("stock") or {}).get(deposito) or 0)
     n = int(w.get("stock_web") or 0) if w.get("disponible") else 0
-    if w.get("disponible") and w.get("stock_web") is None:   # disponible sin número: 1 si está en 0
-        if st <= 0:
-            c_stock[pid] = {deposito: 1}
-            reporte.append([sku + SUFIJO, pid, "stock", st, 1, "disponible en la web (sin cantidad)"])
-    elif n > 0 and st != n:   # la web informa la cantidad: es el stock real, aunque se haya vendido
+    if w.get("disponible") and w.get("stock_web") is None:   # disponible sin número: no se informa stock
+        n = 0
+    if n > 0 and st != n:   # la web informa la cantidad: es el stock real, aunque se haya vendido
         c_stock[pid] = {deposito: n}
         reporte.append([sku + SUFIJO, pid, "stock", st, n, f"web con {n} en stock"])
     elif n == 0 and st > 0:
         c_stock[pid] = {deposito: 0}
-        reporte.append([sku + SUFIJO, pid, "stock", st, 0, "sin stock en la web" if not w.get("error") else "ya no está en la web"])
+        reporte.append([sku + SUFIJO, pid, "stock", st, 0, "ya no está en la web" if w.get("error") else
+                        "sin stock en la web" if not w.get("disponible") else "disponible sin cantidad en la web"])
     if w.get("precio_web"):
         nuevo = round(w["precio_web"] * (1 - DESCUENTO))
         actual = float((p.get("prices") or {}).get(grupo) or 0)

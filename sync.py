@@ -154,6 +154,7 @@ def leer_lista(contenido, cfg):
                     for k, v in (reglas.get("stock_texto") or {}).items()}
     stock_max = reglas.get("stock_maximo")
     stock_min_publicar = int(reglas.get("stock_minimo_publicar", 0) or 0)
+    stock_reserva = int(reglas.get("stock_reserva", 0) or 0)
 
     lista = {}
     for _, fila in df.iterrows():
@@ -177,6 +178,7 @@ def leer_lista(contenido, cfg):
                 stock = max(0, int(stock))
                 if stock < stock_min_publicar:
                     stock = 0
+                stock = max(0, stock - stock_reserva)   # FEMA: se informan las unidades por encima de la reserva
                 if stock_max is not None:
                     stock = min(stock, int(stock_max))
                 item["stock"] = stock
