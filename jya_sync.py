@@ -3,7 +3,8 @@ Sincroniza precio y stock de J&A Distribuidora (tienda Empretienda jyadistribuid
 
 1. Lee la página pública de cada producto (la dirección está en datos/jya_fichas.json, campo "web").
    La página trae el stock y el precio de cada variante (variable "stock" del HTML).
-   - stock = suma de las variantes (ilimitado -> STOCK_ILIMITADO)
+   - stock = suma de las variantes que tienen 2 o más unidades (una variante con 0 o 1 cuenta como 0;
+     así no se vende un color/modelo que ya no hay). Ilimitado -> STOCK_ILIMITADO
    - precio = el que muestra la web sin IVA (si hay oferta activa, el de oferta)
    - producto que ya no existe en la web (404) -> stock 0 (BaseLinker lo pasa a ML, que pausa la publicación)
    - productos nuevos de la web (no están en las fichas): solo se informan, se agregan a mano
@@ -31,6 +32,7 @@ BASE = Path(__file__).parent
 dry = (os.environ.get("DRY_RUN") or "0").strip() == "1"
 modo = (os.environ.get("STOCK_MODO") or "real").strip().lower()
 STOCK_ILIMITADO = 99
+STOCK_MINIMO_VARIANTE = int(os.environ.get("STOCK_MINIMO_VARIANTE") or 2)   # J&A: variante con menos de 2 -> 0
 MAX_FALLAS = 0.10          # si falla más del 10 % de las páginas, no se escribe nada
 SUFIJO = "#JYA"
 
@@ -92,8 +94,9 @@ def leer(f):
 
 
 def stock_y_precio(var, precio_web=None):
+    # cada variante (color/modelo) con menos de STOCK_MINIMO_VARIANTE unidades cuenta como 0
     st = STOCK_ILIMITADO if any(v.get("s_ilimitado") for v in var) else \
-        sum(max(int(v.get("s_cantidad") or 0), 0) for v in var)
+        sum(c for c in (max(int(v.get("s_cantidad") or 0), 0) for v in var) if c >= STOCK_MINIMO_VARIANTE)
     if not precio_web:
         p = [float(v["s_precio_oferta"]) if v.get("s_oferta") and float(v.get("s_precio_oferta") or 0) > 0
              else float(v["s_precio"]) for v in var if v.get("s_precio")]

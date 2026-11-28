@@ -1,10 +1,10 @@
 """
 TORREON: sincroniza STOCK y PRECIO de BaseLinker con la web de TORREON (Tiendanube).
 
-Stock (pedido por el usuario: con stock se suman 5 unidades para que BaseLinker no pause):
-  - la web muestra stock N > 0 y en BaseLinker está en 0 o menos  -> N + 5
+Stock (regla del usuario):
+  - la web muestra cantidad N > 0 -> N (es el stock real, aunque se haya vendido)
+  - la web dice disponible pero sin cantidad y en BaseLinker está en 0 -> 1
   - la web dice "Sin stock" (o el producto ya no existe) y en BaseLinker hay stock -> 0
-  - en cualquier otro caso no se cambia (se respeta lo que se descuenta con las ventas)
 Precio: precio de la web − 30 % (redondeado), si difiere del de BaseLinker.
 Inventario: config.yaml sección torreon (inventory_id; price_group_id o el grupo por defecto del inventario).
 Productos: datos/torreon_fichas.json (campo "web"). Si falla más del 10 % de las páginas no escribe nada.
@@ -69,11 +69,13 @@ for sku, w in leidos.items():
     pid, p = indice[cod]
     st = int((p.get("stock") or {}).get(deposito) or 0)
     n = int(w.get("stock_web") or 0) if w.get("disponible") else 0
-    if w.get("disponible") and w.get("stock_web") is None:
-        n = 5   # disponible sin número en la web
-    if n > 0 and st <= 0:
-        c_stock[pid] = {deposito: n + EXTRA_STOCK}
-        reporte.append([sku + SUFIJO, pid, "stock", st, n + EXTRA_STOCK, f"web con {n} en stock"])
+    if w.get("disponible") and w.get("stock_web") is None:   # disponible sin número: 1 si está en 0
+        if st <= 0:
+            c_stock[pid] = {deposito: 1}
+            reporte.append([sku + SUFIJO, pid, "stock", st, 1, "disponible en la web (sin cantidad)"])
+    elif n > 0 and st != n:   # la web informa la cantidad: es el stock real, aunque se haya vendido
+        c_stock[pid] = {deposito: n}
+        reporte.append([sku + SUFIJO, pid, "stock", st, n, f"web con {n} en stock"])
     elif n == 0 and st > 0:
         c_stock[pid] = {deposito: 0}
         reporte.append([sku + SUFIJO, pid, "stock", st, 0, "sin stock en la web" if not w.get("error") else "ya no está en la web"])

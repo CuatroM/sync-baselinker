@@ -43,7 +43,7 @@ columnas:
 reglas:
   multiplicador_precio: 1.25    # precio mayorista del Excel + 25 % (= precio informado por FEMA con IVA)
   decimales_precio: 2
-  stock_minimo_publicar: 0      # si el stock es menor a esto, se publica 0
+  stock_minimo_publicar: 5      # FEMA: menos de 5 unidades se informa 0 a BaseLinker (pedido del usuario)
   stock_maximo: null            # tope de stock a informar (null = sin tope)
   minimo_productos_lista: 10    # si la lista trae menos, se aborta (protección)
   stock_texto:                  # por si el proveedor informa stock con texto

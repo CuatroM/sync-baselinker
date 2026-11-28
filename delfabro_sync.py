@@ -4,7 +4,7 @@ es el de la lista PDF y no se toca).
 
 Regla (pedida por el usuario):
   - la web dice "Sin existencias" (o el producto ya no existe) y en BaseLinker hay stock  -> 0
-  - la web dice disponible y en BaseLinker está en 0                                     -> 10
+  - la web dice disponible y en BaseLinker está en 0                                     -> 1
   - en cualquier otro caso no se cambia (así se respeta lo que se va descontando con las ventas)
 BaseLinker pasa el stock a Mercado Libre, que pausa o reactiva la publicación.
 
@@ -30,7 +30,7 @@ from sync import LOTE, BaseLinker, log, normalizar_codigo
 
 BASE = Path(__file__).parent
 dry = (os.environ.get("DRY_RUN") or "0").strip() == "1"
-STOCK_DISPONIBLE = int(os.environ.get("STOCK_DISPONIBLE") or 10)
+STOCK_DISPONIBLE = int(os.environ.get("STOCK_DISPONIBLE") or 1)   # disponible en la web y en 0 -> 1
 MAX_FALLAS = 0.10
 SUFIJO = "#DELFABRO"
 
