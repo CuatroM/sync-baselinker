@@ -95,7 +95,18 @@ class ML:
                                            "seller_custom_field,attributes,variations,shipping"):
         """Detalle de publicaciones, de a 20 por pedido."""
         for i in range(0, len(ids), 20):
-            for x in self.get("/items", ids=",".join(ids[i:i + 20]), attributes=atributos):
+            lote = None
+            for intento in range(4):   # ML a veces responde 403 pasajero: espera y reintenta; si sigue, saltea el tramo
+                try:
+                    lote = self.get("/items", ids=",".join(ids[i:i + 20]), attributes=atributos)
+                    break
+                except Exception as e:
+                    log(f"   aviso: ML rechazó un tramo de publicaciones ({e.__class__.__name__}); reintento {intento + 1}/3")
+                    time.sleep(60 * (intento + 1))
+            if lote is None:
+                log(f"   se saltean {len(ids[i:i + 20])} publicaciones que ML no devolvió")
+                continue
+            for x in lote:
                 if x.get("code") == 200:
                     yield x["body"]
 
