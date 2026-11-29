@@ -28,7 +28,7 @@ from sync import BaseLinker, normalizar_codigo
 DRY = (os.environ.get("DRY_RUN") or "1").strip() != "0"
 _sk = (os.environ.get("SKUS") or "").strip()
 if _sk.startswith("@"):   # @archivo -> datos/archivo.json (lista de códigos)
-    SKUS = [str(x).upper() for x in json.load(open(f"datos/{_sk[1:]}.json", encoding="utf-8"))]
+    SKUS = [str(x).upper() for x in json.load(open(f"datos/{_sk.lstrip('@').strip()}.json", encoding="utf-8"))]
 else:
     SKUS = [s.strip().upper() for s in _sk.split(",") if s.strip()]
 SIN_BL = (os.environ.get("SIN_BL") or "0").strip() == "1"   # 1 = solo Mercado Libre (BaseLinker después)
