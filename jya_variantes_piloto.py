@@ -85,6 +85,8 @@ ids = []
 for cod in SKUS:
     d = ml.get(f"/users/{ml.user_id}/items/search", seller_sku=f"{cod}#JYA")
     ids += d.get("results") or []
+ATR_ITEM = ("id,title,status,price,category_id,pictures,variations,family_name,available_quantity,sold_quantity,"
+            "seller_custom_field,attributes,listing_type_id,condition,currency_id,buying_mode,shipping,sale_terms,user_product_id")
 items = {x["id"]: x for x in ml.publicaciones(list(dict.fromkeys(ids)),
                                               atributos="id,title,status,price,category_id,pictures,variations,family_name,"
                                                         "available_quantity,sold_quantity,seller_custom_field,attributes,"
@@ -152,49 +154,65 @@ for cod in SKUS:
             v["bl_id"] = r.get("product_id")
             log(f"   BaseLinker: variante {v['sku']} -> {r.get('status')} id {r.get('product_id')} {r.get('error_message') or ''}")
     # 2) Mercado Libre: una publicación por color dentro de la misma familia
-    for it in [x for x in items.values() if (sku_de(x) or "").upper().split("#")[0] == cod]:
-        at = atributo_variacion(it["category_id"]) or "COLOR"
-        fam = it.get("family_name")
-        orden = sorted(var, key=lambda v: -v["stock"])
-        principal, resto = orden[0], [v for v in orden[1:] if v["stock"] > 0]
-        log(f"   ML {it['id']} ({it['status']}, familia {fam!r}): queda para {principal['nombre']} ({principal['stock']}); "
-            f"publicaciones nuevas: " + (", ".join(f"{v['nombre']} ({v['stock']})" for v in resto) or "ninguna") +
-            (f" | sin stock, se crean después: {', '.join(v['nombre'] for v in orden[1:] if v['stock'] == 0)}"
-             if any(v["stock"] == 0 for v in orden[1:]) else ""))
-        attrs_base = [{"id": a_["id"], "value_id": a_.get("value_id"), "value_name": a_.get("value_name")}
-                      for a_ in it.get("attributes") or []
-                      if a_["id"] not in (at, "SELLER_SKU", "GTIN", "ITEM_CONDITION") and (a_.get("value_id") or a_.get("value_name"))]
-        if DRY:
-            continue
+    def buscar(sku):
+        d = ml.get(f"/users/{ml.user_id}/items/search", seller_sku=sku)
+        ids_ = [i for i in d.get("results") or [] if i not in items]
+        for x in ml.publicaciones(ids_, atributos=ATR_ITEM):
+            items[x["id"]] = x
+        return [items[i] for i in d.get("results") or [] if i in items]
+
+    base = [x for x in items.values() if (sku_de(x) or "").upper() == f"{cod}#JYA"]
+    hechos = {}
+    for v in var:
+        for x in buscar(v["sku"]):
+            hechos.setdefault(v["nombre"], x)
+    if not base and not hechos:
+        log("   no hay publicación en ML para este código")
+        continue
+    modelo = (base or list(hechos.values()))[0]
+    at = atributo_variacion(modelo["category_id"]) or "COLOR"
+    fam = modelo.get("family_name")
+    orden = sorted(var, key=lambda v: -v["stock"])
+    if base and not DRY:
+        principal = next(v for v in orden if v["nombre"] not in hechos)
+        it = base[0]
         r = ml.pedir("PUT", f"/items/{it['id']}", reintentos=2, json={
             "attributes": [{"id": at, "value_name": principal["nombre"]}, {"id": "SELLER_SKU", "value_name": principal["sku"]}],
             "available_quantity": max(principal["stock"], 0)})
         log(f"   ML {it['id']} -> {principal['nombre']}: {r.status_code} {'OK' if r.status_code == 200 else r.text[:300]}")
-        if r.status_code != 200:
-            continue
-        desc = ml.pedir("GET", f"/items/{it['id']}/description", reintentos=2)
-        texto = desc.json().get("plain_text", "") if desc.status_code == 200 else ""
-        for v in resto:
-            cuerpo = {"family_name": fam, "category_id": it["category_id"], "price": it["price"],
-                      "currency_id": it.get("currency_id", "ARS"), "available_quantity": v["stock"],
-                      "buying_mode": it.get("buying_mode", "buy_it_now"), "listing_type_id": it["listing_type_id"],
-                      "condition": it.get("condition", "new"),
-                      "pictures": fotos_ok(it),
-                      "attributes": attrs_base + [{"id": at, "value_name": v["nombre"]},
-                                                  {"id": "SELLER_SKU", "value_name": v["sku"]}],
-                      "sale_terms": [{"id": t["id"], "value_name": t.get("value_name")} for t in it.get("sale_terms") or []
-                                     if t.get("value_name")],
-                      "shipping": {k: (it.get("shipping") or {}).get(k) for k in ("mode", "local_pick_up", "free_shipping")
-                                   if (it.get("shipping") or {}).get(k) is not None}}
-            if not fam:
-                cuerpo["title"] = f"{it['title']} {v['nombre']}"[:60]
-            r = ml.pedir("POST", "/items", reintentos=1, json=cuerpo)
-            if r.status_code in (200, 201):
-                nuevo = r.json()["id"]
-                if texto:
-                    ml.pedir("POST", f"/items/{nuevo}/description", reintentos=1, json={"plain_text": texto})
-                log(f"   ML nueva {nuevo} ({v['nombre']}, stock {v['stock']}): OK | familia {r.json().get('family_name')!r} "
-                    f"| user_product {r.json().get('user_product_id')}")
-            else:
-                log(f"   ML nueva ({v['nombre']}): {r.status_code} {r.text[:400]}")
+        if r.status_code == 200:
+            hechos[principal["nombre"]] = it
+    elif base:
+        log(f"   ML {base[0]['id']}: quedaría para {next(v for v in orden if v['nombre'] not in hechos)['nombre']}")
+    faltan = [v for v in orden if v["nombre"] not in hechos and v["stock"] > 0 and not (base and DRY and v is orden[0])]
+    log(f"   ML familia {fam!r} | ya publicados: " + (", ".join(f"{k} ({x['id']})" for k, x in hechos.items()) or "ninguno") +
+        " | a crear: " + (", ".join(f"{v['nombre']} ({v['stock']})" for v in faltan) or "ninguno") +
+        " | sin stock: " + (", ".join(v["nombre"] for v in orden if v["nombre"] not in hechos and v["stock"] == 0) or "ninguno"))
+    if DRY or not faltan:
+        continue
+    attrs_base = [{"id": a_["id"], "value_id": a_.get("value_id"), "value_name": a_.get("value_name")}
+                  for a_ in modelo.get("attributes") or []
+                  if a_["id"] not in (at, "SELLER_SKU", "GTIN", "ITEM_CONDITION") and (a_.get("value_id") or a_.get("value_name"))]
+    desc = ml.pedir("GET", f"/items/{modelo['id']}/description", reintentos=2)
+    texto = desc.json().get("plain_text", "") if desc.status_code == 200 else ""
+    for v in faltan:
+        cuerpo = {"family_name": fam, "category_id": modelo["category_id"], "price": modelo["price"],
+                  "currency_id": modelo.get("currency_id", "ARS"), "available_quantity": v["stock"],
+                  "buying_mode": modelo.get("buying_mode", "buy_it_now"), "listing_type_id": modelo["listing_type_id"],
+                  "condition": modelo.get("condition", "new"), "pictures": fotos_ok(modelo),
+                  "attributes": attrs_base + [{"id": at, "value_name": v["nombre"]}, {"id": "SELLER_SKU", "value_name": v["sku"]}],
+                  "sale_terms": [{"id": t["id"], "value_name": t.get("value_name")} for t in modelo.get("sale_terms") or []
+                                 if t.get("value_name")],
+                  "shipping": {k: (modelo.get("shipping") or {}).get(k) for k in ("mode", "local_pick_up", "free_shipping")
+                               if (modelo.get("shipping") or {}).get(k) is not None}}
+        if not fam:
+            cuerpo["title"] = f"{modelo['title']} {v['nombre']}"[:60]
+        r = ml.pedir("POST", "/items", reintentos=1, json=cuerpo)
+        if r.status_code in (200, 201):
+            nuevo = r.json()["id"]
+            if texto:
+                ml.pedir("POST", f"/items/{nuevo}/description", reintentos=1, json={"plain_text": texto})
+            log(f"   ML nueva {nuevo} ({v['nombre']}, stock {v['stock']}): OK | familia {r.json().get('family_name')!r}")
+        else:
+            log(f"   ML nueva ({v['nombre']}): {r.status_code} {r.text[:400]}")
 log("Listo.")
