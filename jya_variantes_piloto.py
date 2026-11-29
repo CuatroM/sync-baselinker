@@ -188,6 +188,10 @@ for cod in SKUS[:LIMITE or None]:
         log(f"   {modelo['id']} está en revisión de ML: se saltea")
         RESULTADOS.append([cod, modelo["id"], "", "", "EN REVISIÓN", "se saltea"])
         continue
+    if base and not hechos and max(v["stock"] for v in var) == 0:
+        log(f"   ningún color tiene stock (2 o más): se deja como está hasta que haya")
+        RESULTADOS.append([cod, modelo["id"], "", 0, "SIN STOCK", "se pasa cuando algún color tenga stock"])
+        continue
     fam_txt = sin_acentos(modelo.get("family_name") or "").lower()
     otro_color = [v["nombre"] for v in var if re.search(rf"\b{re.escape(sin_acentos(v['nombre']).lower())}\b", fam_txt)]
     if otro_color and len(var) > 1:
