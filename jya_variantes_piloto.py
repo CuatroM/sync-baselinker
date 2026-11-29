@@ -222,7 +222,7 @@ for cod in SKUS[:LIMITE or None]:
         continue
     attrs_base = [{"id": a_["id"], "value_id": a_.get("value_id"), "value_name": a_.get("value_name")}
                   for a_ in modelo.get("attributes") or []
-                  if a_["id"] not in (at, "SELLER_SKU", "GTIN", "ITEM_CONDITION") and (a_.get("value_id") or a_.get("value_name"))]
+                  if a_["id"] not in (at, "SELLER_SKU", "ITEM_CONDITION") and (a_.get("value_id") or a_.get("value_name"))]
     desc = ml.pedir("GET", f"/items/{modelo['id']}/description", reintentos=2)
     texto = desc.json().get("plain_text", "") if desc.status_code == 200 else ""
     for v in faltan:
@@ -237,7 +237,13 @@ for cod in SKUS[:LIMITE or None]:
                                if (modelo.get("shipping") or {}).get(k) is not None}}
         if not fam:
             cuerpo["title"] = f"{modelo['title']} {v['nombre']}"[:60]
-        r = ml.pedir("POST", "/items", reintentos=1, json=cuerpo)
+        r = None
+        for intento in range(4):
+            r = ml.pedir("POST", "/items", reintentos=1, json=cuerpo)
+            if r.status_code == 409:   # "Conflict. Try again later": ML todavía procesa la anterior
+                time.sleep(15 * (intento + 1))
+                continue
+            break
         if r.status_code in (200, 201):
             nuevo = r.json()["id"]
             if texto:
