@@ -4,8 +4,12 @@ Por cada código:
   1. Lee las variantes en la web de J&A (nombre y stock de cada una).
   2. BaseLinker: crea una variante por color dentro del producto CÓDIGO#JYA, con SKU CÓDIGO-COLOR#JYA,
      el mismo precio y su stock (regla: variante con menos de 2 unidades -> 0).
-  3. Mercado Libre: agrega a la publicación las variaciones por COLOR (o el atributo de variación que acepte
-     la categoría), con las mismas fotos en todas, el mismo precio y el stock de cada color.
+  3. Mercado Libre (modelo nuevo de ML, "family_name"): las publicaciones con family_name no aceptan variaciones
+     adentro; cada color es una publicación propia de la MISMA FAMILIA, y ML las muestra juntas con el selector
+     de color en una sola página. Entonces:
+       - la publicación actual queda para el color con más stock (COLOR + SKU de esa variante + su stock)
+       - por cada otro color CON stock se crea una publicación hermana (misma familia, categoría, precio, fotos,
+         ficha y descripción; cambia COLOR, SKU y stock). Los colores en 0 se crean cuando tengan stock.
 DRY_RUN=1 (por defecto): no cambia nada, muestra lo que haría.
 """
 import json
@@ -82,8 +86,10 @@ for cod in SKUS:
     d = ml.get(f"/users/{ml.user_id}/items/search", seller_sku=f"{cod}#JYA")
     ids += d.get("results") or []
 items = {x["id"]: x for x in ml.publicaciones(list(dict.fromkeys(ids)),
-                                              atributos="id,title,status,price,category_id,pictures,variations,"
-                                                        "available_quantity,sold_quantity,seller_custom_field,attributes")}
+                                              atributos="id,title,status,price,category_id,pictures,variations,family_name,"
+                                                        "available_quantity,sold_quantity,seller_custom_field,attributes,"
+                                                        "listing_type_id,condition,currency_id,buying_mode,shipping,"
+                                                        "sale_terms,user_product_id")}
 cat_attr = {}
 
 
@@ -123,31 +129,50 @@ for cod in SKUS:
             r = bl.llamar("addInventoryProduct", cuerpo)
             v["bl_id"] = r.get("product_id")
             log(f"   BaseLinker: variante {v['sku']} -> {r.get('status')} id {r.get('product_id')} {r.get('error_message') or ''}")
-    # 2) Mercado Libre: variaciones
+    # 2) Mercado Libre: una publicación por color dentro de la misma familia
     for it in [x for x in items.values() if (sku_de(x) or "").upper().split("#")[0] == cod]:
-        if it.get("variations"):
-            log(f"   {it['id']} ya tiene variaciones: no se toca")
-            continue
-        at = atributo_variacion(it["category_id"])
-        if not at:
-            log(f"   {it['id']}: la categoría {it['category_id']} no acepta variantes por color/modelo: se saltea")
-            continue
-        fotos = [x["id"] for x in it.get("pictures") or []]
-        variaciones = [{"attribute_combinations": [{"id": at, "value_name": v["nombre"]}],
-                        "price": it["price"], "available_quantity": v["stock"], "picture_ids": fotos,
-                        "attributes": [{"id": "SELLER_SKU", "value_name": v["sku"]}]} for v in var]
+        at = atributo_variacion(it["category_id"]) or "COLOR"
+        fam = it.get("family_name")
+        orden = sorted(var, key=lambda v: -v["stock"])
+        principal, resto = orden[0], [v for v in orden[1:] if v["stock"] > 0]
+        log(f"   ML {it['id']} ({it['status']}, familia {fam!r}): queda para {principal['nombre']} ({principal['stock']}); "
+            f"publicaciones nuevas: " + (", ".join(f"{v['nombre']} ({v['stock']})" for v in resto) or "ninguna") +
+            (f" | sin stock, se crean después: {', '.join(v['nombre'] for v in orden[1:] if v['stock'] == 0)}"
+             if any(v["stock"] == 0 for v in orden[1:]) else ""))
+        attrs_base = [{"id": a_["id"], "value_id": a_.get("value_id"), "value_name": a_.get("value_name")}
+                      for a_ in it.get("attributes") or []
+                      if a_["id"] not in (at, "SELLER_SKU", "GTIN", "ITEM_CONDITION") and (a_.get("value_id") or a_.get("value_name"))]
         if DRY:
-            log(f"   ML {it['id']} ({it['status']}, {it.get('sold_quantity') or 0} ventas): agregaría {len(variaciones)} variantes "
-                f"por {at}: " + ", ".join(f"{v['nombre']}={v['stock']}" for v in var))
             continue
-        r = ml.pedir("PUT", f"/items/{it['id']}", reintentos=2, json={"variations": variaciones})
-        if r.status_code != 200 and "quantity" in r.text:   # ML no acepta variantes en 0 al crearlas: se agregan solo las con stock
-            con = [x for x in variaciones if x["available_quantity"] > 0]
-            log(f"   ML no aceptó variantes en 0 ({r.status_code}); reintento con las {len(con)} que tienen stock")
-            r = ml.pedir("PUT", f"/items/{it['id']}", reintentos=2, json={"variations": con})
-        log(f"   ML {it['id']}: {r.status_code} {'OK' if r.status_code == 200 else r.text[:400]}")
-        if r.status_code == 200:
-            for x in r.json().get("variations") or []:
-                log(f"      variación {x.get('id')}: {x.get('attribute_combinations', [{}])[0].get('value_name')} "
-                    f"stock {x.get('available_quantity')}")
+        r = ml.pedir("PUT", f"/items/{it['id']}", reintentos=2, json={
+            "attributes": [{"id": at, "value_name": principal["nombre"]}, {"id": "SELLER_SKU", "value_name": principal["sku"]}],
+            "available_quantity": max(principal["stock"], 0)})
+        log(f"   ML {it['id']} -> {principal['nombre']}: {r.status_code} {'OK' if r.status_code == 200 else r.text[:300]}")
+        if r.status_code != 200:
+            continue
+        desc = ml.pedir("GET", f"/items/{it['id']}/description", reintentos=2)
+        texto = desc.json().get("plain_text", "") if desc.status_code == 200 else ""
+        for v in resto:
+            cuerpo = {"family_name": fam, "category_id": it["category_id"], "price": it["price"],
+                      "currency_id": it.get("currency_id", "ARS"), "available_quantity": v["stock"],
+                      "buying_mode": it.get("buying_mode", "buy_it_now"), "listing_type_id": it["listing_type_id"],
+                      "condition": it.get("condition", "new"),
+                      "pictures": [{"id": x["id"]} for x in it.get("pictures") or []],
+                      "attributes": attrs_base + [{"id": at, "value_name": v["nombre"]},
+                                                  {"id": "SELLER_SKU", "value_name": v["sku"]}],
+                      "sale_terms": [{"id": t["id"], "value_name": t.get("value_name")} for t in it.get("sale_terms") or []
+                                     if t.get("value_name")],
+                      "shipping": {k: (it.get("shipping") or {}).get(k) for k in ("mode", "local_pick_up", "free_shipping")
+                                   if (it.get("shipping") or {}).get(k) is not None}}
+            if not fam:
+                cuerpo["title"] = f"{it['title']} {v['nombre']}"[:60]
+            r = ml.pedir("POST", "/items", reintentos=1, json=cuerpo)
+            if r.status_code in (200, 201):
+                nuevo = r.json()["id"]
+                if texto:
+                    ml.pedir("POST", f"/items/{nuevo}/description", reintentos=1, json={"plain_text": texto})
+                log(f"   ML nueva {nuevo} ({v['nombre']}, stock {v['stock']}): OK | familia {r.json().get('family_name')!r} "
+                    f"| user_product {r.json().get('user_product_id')}")
+            else:
+                log(f"   ML nueva ({v['nombre']}): {r.status_code} {r.text[:400]}")
 log("Listo.")
