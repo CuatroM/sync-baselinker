@@ -32,6 +32,7 @@ if _sk.startswith("@"):   # @archivo -> datos/archivo.json (lista de códigos)
 else:
     SKUS = [s.strip().upper() for s in _sk.split(",") if s.strip()]
 SIN_BL = (os.environ.get("SIN_BL") or "0").strip() == "1"   # 1 = solo Mercado Libre (BaseLinker después)
+SOLO_BL = (os.environ.get("SOLO_BL") or "0").strip() == "1"  # 1 = solo BaseLinker (Mercado Libre ya hecho)
 LIMITE = int(os.environ.get("LIMITE") or 0)
 RESULTADOS = []
 MINIMO = 2
@@ -167,6 +168,9 @@ for cod in SKUS[:LIMITE or None]:
             r = bl.llamar("addInventoryProduct", cuerpo)
             v["bl_id"] = r.get("product_id")
             log(f"   BaseLinker: variante {v['sku']} -> {r.get('status')} id {r.get('product_id')} {r.get('error_message') or ''}")
+    if SOLO_BL:
+        RESULTADOS.append([cod, "", ", ".join(v["nombre"] for v in var), sum(v["stock"] for v in var), "BASELINKER", ""])
+        continue
     # 2) Mercado Libre: una publicación por color dentro de la misma familia
     def buscar(sku):
         d = ml.get(f"/users/{ml.user_id}/items/search", seller_sku=sku)

@@ -12,6 +12,9 @@ on:
       sin_bl:
         description: "1 = solo Mercado Libre (BaseLinker después) · 0 = también crear las variantes en BaseLinker"
         default: "1"
+      solo_bl:
+        description: "1 = solo crear las variantes en BaseLinker (Mercado Libre ya hecho)"
+        default: "0"
       limite:
         description: "Opcional: máximo de códigos a procesar (vacío = todos)"
         default: ""
@@ -42,6 +45,7 @@ jobs:
           SKUS: ${{ github.event.inputs.skus }}
           DRY_RUN: ${{ github.event.inputs.dry_run }}
           SIN_BL: ${{ github.event.inputs.sin_bl }}
+          SOLO_BL: ${{ github.event.inputs.solo_bl }}
           LIMITE: ${{ github.event.inputs.limite }}
           BL_TOKEN: ${{ secrets.BL_TOKEN }}
           ML_CLIENT_ID: ${{ secrets.ML_CLIENT_ID }}

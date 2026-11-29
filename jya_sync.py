@@ -17,6 +17,7 @@ import csv
 import json
 import os
 import re
+import unicodedata
 import sys
 import time
 from collections import Counter
@@ -101,7 +102,18 @@ def stock_y_precio(var, precio_web=None):
         p = [float(v["s_precio_oferta"]) if v.get("s_oferta") and float(v.get("s_precio_oferta") or 0) > 0
              else float(v["s_precio"]) for v in var if v.get("s_precio")]
         precio_web = min(p) if p else None
-    return {"stock": st, "precio": precio_web}
+    porvar = {}
+    for v in var:
+        nom = " / ".join(str((a.get("valor") or {}).get("vat_valor") or "").strip().title()
+                         for a in (v.get("valoratributo") or [])) or "Único"
+        c = STOCK_ILIMITADO if v.get("s_ilimitado") else max(int(v.get("s_cantidad") or 0), 0)
+        porvar[nom] = c if c >= STOCK_MINIMO_VARIANTE else 0
+    return {"stock": st, "precio": precio_web, "var": porvar}
+
+
+def codigo_color(nombre):   # igual que jya_variantes_piloto: "Gris Claro" -> GRISCLARO
+    s_ = "".join(c for c in unicodedata.normalize("NFD", nombre) if unicodedata.category(c) != "Mn")
+    return re.sub(r"[^A-Z0-9]+", "", s_.upper())[:16]
 
 
 # 1) listado completo de la tienda (el mismo que usa la web al apretar "ver más": 12 productos por página)
@@ -152,7 +164,7 @@ web_datos = {}
 for k, v in leidos.items():
     if isinstance(v, dict):
         st = v["stock"] if modo == "real" else (1 if v["stock"] > 0 else 0)
-        web_datos[normalizar_codigo(k)] = {"stock": st, "precio": v["precio"]}
+        web_datos[normalizar_codigo(k)] = {"stock": st, "precio": v["precio"], "var": v.get("var") or {}}
     elif v == "no existe":
         web_datos[normalizar_codigo(k)] = {"stock": 0, "precio": None}
 
@@ -175,7 +187,37 @@ for pid, p in catalogo.items():
     if c:
         indice[c] = (pid, p)
 
+# productos que ya tienen variantes por color en BaseLinker: el stock va a cada variante, no al padre
+con_var = {}
+padres = [indice[c][0] for c in web_datos if c in indice]
+for i in range(0, len(padres), 500):
+    dd = bl.llamar("getInventoryProductsData", {"inventory_id": inv, "products": [int(x) for x in padres[i:i + 500]]}).get("products", {}) if padres else {}
+    for ppid, pdat in dd.items():
+        vs = pdat.get("variants") or {}
+        if vs:
+            con_var[str(ppid)] = {normalizar_codigo(vv.get("sku")): (vid, vv) for vid, vv in vs.items()}
+log(f"Productos con variantes en BaseLinker: {len(con_var)}")
+
 cambios_stock, cambios_precio, reporte, sin_vincular = {}, {}, [], []
+var_sin_bl = []
+for cod, d in web_datos.items():
+    if cod in indice and str(indice[cod][0]) in con_var:
+        pid = str(indice[cod][0])
+        for nom, st in (d.get("var") or {}).items():
+            vsku = normalizar_codigo(f"{cod}-{codigo_color(nom)}{SUFIJO}")
+            if vsku not in con_var[pid]:
+                var_sin_bl.append(vsku)
+                continue
+            vid, vv = con_var[pid][vsku]
+            st_v = (vv.get("stock") or {}).get(deposito)
+            if st_v is None or int(st_v) != st:
+                cambios_stock[vid] = {deposito: st}
+                reporte.append([vsku, vid, "stock (variante)", st_v, st])
+        if d["precio"]:
+            for vsku, (vid, vv) in con_var[pid].items():
+                pr_v = (vv.get("prices") or {}).get(grupo)
+                if pr_v is None or abs(float(pr_v) - d["precio"]) >= 0.01:
+                    cambios_precio[vid] = {grupo: d["precio"]}
 for cod, d in web_datos.items():
     if cod not in indice:
         sin_vincular.append(cod)
@@ -183,12 +225,15 @@ for cod, d in web_datos.items():
     pid, p = indice[cod]
     st_bl = (p.get("stock") or {}).get(deposito)
     pr_bl = (p.get("prices") or {}).get(grupo)
-    if st_bl is None or int(st_bl) != d["stock"]:
+    if str(pid) in con_var:   # con variantes: el stock va a cada color (arriba); acá solo el precio
+        pass
+    elif st_bl is None or int(st_bl) != d["stock"]:
         cambios_stock[pid] = {deposito: d["stock"]}
         reporte.append([cod + SUFIJO, pid, "stock", st_bl, d["stock"]])
     if d["precio"] and (pr_bl is None or abs(float(pr_bl) - d["precio"]) >= 0.01):
         cambios_precio[pid] = {grupo: d["precio"]}
         reporte.append([cod + SUFIJO, pid, "precio", pr_bl, d["precio"]])
+log(f"Variantes de la web que no están en BaseLinker: {len(var_sin_bl)}")
 log(f"Cambios: {len(cambios_stock)} de stock, {len(cambios_precio)} de precio | "
     f"productos de la web que no están en BaseLinker: {len(sin_vincular)}")
 
