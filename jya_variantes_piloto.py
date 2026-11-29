@@ -33,6 +33,8 @@ else:
     SKUS = [s.strip().upper() for s in _sk.split(",") if s.strip()]
 SIN_BL = (os.environ.get("SIN_BL") or "0").strip() == "1"   # 1 = solo Mercado Libre (BaseLinker después)
 SOLO_BL = (os.environ.get("SOLO_BL") or "0").strip() == "1"  # 1 = solo BaseLinker (Mercado Libre ya hecho)
+if SOLO_BL:
+    SIN_BL = False
 LIMITE = int(os.environ.get("LIMITE") or 0)
 RESULTADOS = []
 MINIMO = 2
@@ -41,7 +43,7 @@ b = cfg["jya"]
 inv, grupo = int(b["inventory_id"]), str(b["price_group_id"])
 ml = ML(os.environ.get("ML_CODIGO"))
 bl = BaseLinker(os.environ["BL_TOKEN"])
-log(f"Variantes J&A: {len(SKUS)} códigos | {'SIMULACIÓN' if DRY else 'REAL'}{' | solo Mercado Libre' if SIN_BL else ''}")
+log(f"Variantes J&A: {len(SKUS)} códigos | {'SIMULACIÓN' if DRY else 'REAL'}{' | solo Mercado Libre' if SIN_BL else ''}{' | solo BaseLinker' if SOLO_BL else ''}")
 
 
 def sin_acentos(s):

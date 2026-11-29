@@ -8,13 +8,13 @@ on:
         required: true
       skus:
         description: "Códigos J&A separados por coma, o @jya_variantes_lote (los 430)"
-        default: "@jya_variantes_lote"
+        default: "@jya_variantes_bl"
       sin_bl:
         description: "1 = solo Mercado Libre (BaseLinker después) · 0 = también crear las variantes en BaseLinker"
-        default: "1"
+        default: "0"
       solo_bl:
         description: "1 = solo crear las variantes en BaseLinker (Mercado Libre ya hecho)"
-        default: "0"
+        default: "1"
       limite:
         description: "Opcional: máximo de códigos a procesar (vacío = todos)"
         default: ""
