@@ -1,48 +1,7 @@
-[2026-11-28 16:48:51] 71 productos TORREON | REAL
-[2026-11-28 16:49:42] Web: 40 con stock, 31 sin stock, 0 con error
-[2026-11-28 16:49:43] Inventario 66973 'INVENTARIO COMPLETO TORREON 2026 MATIAS' | grupo de precio: 65271
-[2026-11-28 16:49:44] Catálogo BaseLinker: 71 productos
-[2026-11-28 16:49:44] 71 productos en BaseLinker | depósito: bl_75994
-[2026-11-28 16:49:44] Cambios: 40 de stock, 0 de precio | no están en BaseLinker: 0
-[2026-11-28 16:49:44]   ACEITE-1L#TORREON stock: 6 -> 1 (web con 1 en stock)
-[2026-11-28 16:49:44]   LN20/80#TORREON stock: 6 -> 1 (web con 1 en stock)
-[2026-11-28 16:49:44]   LN20/60#TORREON stock: 6 -> 1 (web con 1 en stock)
-[2026-11-28 16:49:44]   LN115#TORREON stock: 8 -> 3 (web con 3 en stock)
-[2026-11-28 16:49:44]   DC22L#TORREON stock: 6 -> 1 (web con 1 en stock)
-[2026-11-28 16:49:44]   DCA22L#TORREON stock: 6 -> 1 (web con 1 en stock)
-[2026-11-28 16:49:44]   PMR100#TORREON stock: 8 -> 3 (web con 3 en stock)
-[2026-11-28 16:49:44]   PMA22#TORREON stock: 8 -> 3 (web con 3 en stock)
-[2026-11-28 16:49:44]   PM22#TORREON stock: 8 -> 3 (web con 3 en stock)
-[2026-11-28 16:49:44]   PM22L#TORREON stock: 6 -> 1 (web con 1 en stock)
-[2026-11-28 16:49:44]   TP13#TORREON stock: 6 -> 1 (web con 1 en stock)
-[2026-11-28 16:49:44]   TP16#TORREON stock: 6 -> 1 (web con 1 en stock)
-[2026-11-28 16:49:44]   LL2000#TORREON stock: 7 -> 2 (web con 2 en stock)
-[2026-11-28 16:49:44]   IP20#TORREON stock: 7 -> 2 (web con 2 en stock)
-[2026-11-28 16:49:44]   PMA22L#TORREON stock: 6 -> 1 (web con 1 en stock)
-[2026-11-28 16:49:44]   LL3600#TORREON stock: 6 -> 1 (web con 1 en stock)
-[2026-11-28 16:49:44]   SA7103K1#TORREON stock: 8 -> 3 (web con 3 en stock)
-[2026-11-28 16:49:44]   FD7285#TORREON stock: 8 -> 3 (web con 3 en stock)
-[2026-11-28 16:49:44]   FD2600#TORREON stock: 10 -> 5 (web con 5 en stock)
-[2026-11-28 16:49:44]   FD020C#TORREON stock: 10 -> 5 (web con 5 en stock)
-[2026-11-28 16:49:44]   SA3305#TORREON stock: 6 -> 1 (web con 1 en stock)
-[2026-11-28 16:49:44]   SA6203#TORREON stock: 8 -> 3 (web con 3 en stock)
-[2026-11-28 16:49:44]   SA6210#TORREON stock: 8 -> 3 (web con 3 en stock)
-[2026-11-28 16:49:44]   SA6208#TORREON stock: 8 -> 3 (web con 3 en stock)
-[2026-11-28 16:49:44]   SB1#TORREON stock: 8 -> 3 (web con 3 en stock)
-[2026-11-28 16:49:44]   SB2#TORREON stock: 8 -> 3 (web con 3 en stock)
-[2026-11-28 16:49:44]   SB3#TORREON stock: 8 -> 3 (web con 3 en stock)
-[2026-11-28 16:49:44]   MANG-6.5X8#TORREON stock: 10 -> 5 (web con 5 en stock)
-[2026-11-28 16:49:44]   MANG-6.5X12#TORREON stock: 10 -> 5 (web con 5 en stock)
-[2026-11-28 16:49:44]   MANG-8X6#TORREON stock: 10 -> 5 (web con 5 en stock)
-[2026-11-28 16:49:44]   MANG-8X8#TORREON stock: 10 -> 5 (web con 5 en stock)
-[2026-11-28 16:49:44]   MANG-8X12#TORREON stock: 10 -> 5 (web con 5 en stock)
-[2026-11-28 16:49:44]   MANG-11X6#TORREON stock: 10 -> 5 (web con 5 en stock)
-[2026-11-28 16:49:44]   SA5022#TORREON stock: 8 -> 3 (web con 3 en stock)
-[2026-11-28 16:49:44]   EP3150-6#TORREON stock: 7 -> 2 (web con 2 en stock)
-[2026-11-28 16:49:44]   FRL-VTB#TORREON stock: 8 -> 3 (web con 3 en stock)
-[2026-11-28 16:49:44]   SETUBO12C#TORREON stock: 8 -> 3 (web con 3 en stock)
-[2026-11-28 16:49:44]   SETUBO1#TORREON stock: 8 -> 3 (web con 3 en stock)
-[2026-11-28 16:49:44]   SETUBO12L#TORREON stock: 6 -> 1 (web con 1 en stock)
-[2026-11-28 16:49:44]   FD3401#TORREON stock: 8 -> 3 (web con 3 en stock)
-[2026-11-28 16:49:47] updateInventoryProductsStock: 40 actualizados
-[2026-11-28 16:49:47] Listo.
+[2026-11-29 01:13:36] 71 productos TORREON | REAL
+[2026-11-29 01:14:27] Web: 40 con stock, 31 sin stock, 0 con error
+[2026-11-29 01:14:27] Inventario 66973 'INVENTARIO COMPLETO TORREON 2026 MATIAS' | grupo de precio: 65271
+[2026-11-29 01:14:28] Catálogo BaseLinker: 71 productos
+[2026-11-29 01:14:28] 71 productos en BaseLinker | depósito: bl_75994
+[2026-11-29 01:14:28] Cambios: 0 de stock, 0 de precio | no están en BaseLinker: 0
+[2026-11-29 01:14:28] Listo.
