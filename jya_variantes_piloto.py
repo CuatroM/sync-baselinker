@@ -93,6 +93,16 @@ items = {x["id"]: x for x in ml.publicaciones(list(dict.fromkeys(ids)),
 cat_attr = {}
 
 
+def fotos_ok(it):
+    """Fotos de la publicación que cumplen el mínimo de ML (500 px de un lado y 250 del otro)."""
+    out = []
+    for x in it.get("pictures") or []:
+        m = re.match(r"(\d+)x(\d+)", x.get("max_size") or x.get("size") or "")
+        if m and max(int(m[1]), int(m[2])) >= 500 and min(int(m[1]), int(m[2])) >= 250:
+            out.append({"id": x["id"]})
+    return out or [{"id": x["id"]} for x in it.get("pictures") or []]
+
+
 def atributo_variacion(cid):
     if cid not in cat_attr:
         at = ml.get(f"/categories/{cid}/attributes")
@@ -114,10 +124,22 @@ for cod in SKUS:
         continue
     pid, p = padre
     precio = float((p.get("prices") or {}).get(grupo) or 0)
+    det = bl.llamar("getInventoryProductsData", {"inventory_id": inv, "products": [int(pid)]}).get("products", {})
+    existentes = {}
+    for vid, vv in ((det.get(str(pid)) or {}).get("variants") or {}).items():
+        existentes.setdefault(normalizar_codigo(vv.get("sku")), []).append(int(vid))
+    # variantes repetidas (mismo SKU): se deja la primera y se borran las demás
+    for vsku, vids in existentes.items():
+        for dup in sorted(vids)[1:]:
+            if DRY:
+                log(f"   BaseLinker: borraría la variante repetida {vsku} id {dup}")
+            else:
+                r = bl.llamar("deleteInventoryProduct", {"product_id": dup})
+                log(f"   BaseLinker: variante repetida {vsku} id {dup} borrada -> {r.get('status')}")
     # 1) BaseLinker: variantes
     for v in var:
         v["sku"] = f"{cod}-{codigo_color(v['nombre'])}#JYA"
-        ya = por_sku.get(normalizar_codigo(v["sku"]))
+        ya = [min(existentes[normalizar_codigo(v["sku"])])] if normalizar_codigo(v["sku"]) in existentes else None
         cuerpo = {"inventory_id": inv, "parent_id": int(pid), "sku": v["sku"],
                   "prices": {grupo: precio}, "stock": {deposito: v["stock"]},
                   "text_fields": {"name": f"{v['nombre']}"}}
@@ -157,7 +179,7 @@ for cod in SKUS:
                       "currency_id": it.get("currency_id", "ARS"), "available_quantity": v["stock"],
                       "buying_mode": it.get("buying_mode", "buy_it_now"), "listing_type_id": it["listing_type_id"],
                       "condition": it.get("condition", "new"),
-                      "pictures": [{"id": x["id"]} for x in it.get("pictures") or []],
+                      "pictures": fotos_ok(it),
                       "attributes": attrs_base + [{"id": at, "value_name": v["nombre"]},
                                                   {"id": "SELLER_SKU", "value_name": v["sku"]}],
                       "sale_terms": [{"id": t["id"], "value_name": t.get("value_name")} for t in it.get("sale_terms") or []
