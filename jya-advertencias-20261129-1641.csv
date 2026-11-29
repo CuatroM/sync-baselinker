@@ -1,0 +1,4 @@
+﻿product_id;metodo;mensaje
+108494464;updateInventoryProductsStock;Error while saving product 108494464: El stock del producto principal se determina automáticamente en función del stock de sus variantes. No puede fijarse explícitamente.
+108494516;updateInventoryProductsStock;Error while saving product 108494516: El stock del producto principal se determina automáticamente en función del stock de sus variantes. No puede fijarse explícitamente.
+108494665;updateInventoryProductsStock;Error while saving product 108494665: El stock del producto principal se determina automáticamente en función del stock de sus variantes. No puede fijarse explícitamente.

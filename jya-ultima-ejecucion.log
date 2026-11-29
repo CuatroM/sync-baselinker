@@ -1,10 +1,10 @@
-[2026-11-29 03:54:32] 1692 productos J&A con página en la tienda | REAL | stock: real
-[2026-11-29 03:57:16] Listado de la tienda: 1508 productos en 126 páginas (164 s)
-[2026-11-29 03:57:16] En el listado: 1241 | no aparecen, se revisa su página: 451
-[2026-11-29 04:07:02] ok: 1241 | ya no existen: 451 | con error: 0
-[2026-11-29 04:07:02] Productos nuevos en la web (no publicados): 267
-[2026-11-29 04:07:03] Catálogo BaseLinker: 1873 productos
-[2026-11-29 04:07:03] Depósito de stock: bl_75994 (encontrados: {'bl_75994': 1873})
-[2026-11-29 04:07:03] Cambios: 42 de stock, 0 de precio | productos de la web que no están en BaseLinker: 0
-[2026-11-29 04:07:07] updateInventoryProductsStock: 42 actualizados
-[2026-11-29 04:07:07] Listo.
+[2026-11-29 16:28:25] 1692 productos J&A con página en la tienda | REAL | stock: real
+[2026-11-29 16:31:09] Listado de la tienda: 1508 productos en 126 páginas (164 s)
+[2026-11-29 16:31:09] En el listado: 1241 | no aparecen, se revisa su página: 451
+[2026-11-29 16:40:55] ok: 1241 | ya no existen: 451 | con error: 0
+[2026-11-29 16:40:55] Productos nuevos en la web (no publicados): 267
+[2026-11-29 16:40:56] Catálogo BaseLinker: 1873 productos
+[2026-11-29 16:40:56] Depósito de stock: bl_75994 (encontrados: {'bl_75994': 1873})
+[2026-11-29 16:40:56] Cambios: 24 de stock, 0 de precio | productos de la web que no están en BaseLinker: 0
+[2026-11-29 16:41:02] updateInventoryProductsStock: 21 actualizados
+[2026-11-29 16:41:02] Listo.
