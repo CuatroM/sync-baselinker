@@ -4,7 +4,7 @@ es el de la lista PDF y no se toca).
 
 Regla (pedida por el usuario):
   - la web dice "Sin existencias" (o el producto ya no existe) y en BaseLinker hay stock  -> 0
-  - la web dice disponible y en BaseLinker está en 0                                     -> 1
+  - la web dice disponible                                                               -> 1 (siempre)
   - en cualquier otro caso no se cambia (así se respeta lo que se va descontando con las ventas)
 BaseLinker pasa el stock a Mercado Libre, que pausa o reactiva la publicación.
 
@@ -30,7 +30,7 @@ from sync import LOTE, BaseLinker, log, normalizar_codigo
 
 BASE = Path(__file__).parent
 dry = (os.environ.get("DRY_RUN") or "0").strip() == "1"
-STOCK_DISPONIBLE = int(os.environ.get("STOCK_DISPONIBLE") or 1)   # disponible en la web y en 0 -> 1
+STOCK_DISPONIBLE = int(os.environ.get("STOCK_DISPONIBLE") or 1)   # disponible en la web -> 1
 MAX_FALLAS = 0.10
 SUFIJO = "#DELFABRO"
 
@@ -116,9 +116,10 @@ for sku, v in leidos.items():
         continue
     pid, p = indice[cod]
     st = int((p.get("stock") or {}).get(deposito) or 0)
-    if v is True and st <= 0:
+    if v is True and st != STOCK_DISPONIBLE:   # disponible en la web -> siempre 1 (la web no informa cantidad)
         cambios[pid] = {deposito: STOCK_DISPONIBLE}
-        reporte.append([sku + SUFIJO, pid, st, STOCK_DISPONIBLE, "volvió a estar disponible en la web"])
+        reporte.append([sku + SUFIJO, pid, st, STOCK_DISPONIBLE,
+                        "volvió a estar disponible en la web" if st <= 0 else "disponible en la web: se deja en 1"])
     elif v is not True and st > 0:
         cambios[pid] = {deposito: 0}
         reporte.append([sku + SUFIJO, pid, st, 0, "sin existencias en la web" if v is False else "ya no está en la web"])
