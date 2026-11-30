@@ -116,10 +116,29 @@ def leer(url):
             "descripcion": desc[:5000], "marca": (ld.get("brand") or {}).get("name", "") if isinstance(ld.get("brand"), dict) else ""}
 
 
+def buscar(codigos):
+    """Busca cada código en el buscador de la tienda, con y sin espacio (XP5200 / XP 5200)."""
+    urls = []
+    for c in codigos:
+        variantes = {c, re.sub(r"^([A-Z]+)(\d)", r"\1 \2", c), c.replace(" ", "")}
+        for q in variantes:
+            s = BeautifulSoup(get(f"{BASE}/search/{requests.utils.quote(q)}") or get(f"{BASE}/search?q={requests.utils.quote(q)}"),
+                              "html.parser")
+            enc = [BASE + a["href"].split("?")[0] if a["href"].startswith("/") else a["href"].split("?")[0]
+                   for a in s.select("a[href]") if a.find_parent(class_=re.compile(r"product", re.I)) is not None]
+            enc = [u for u in enc if u.startswith(BASE + "/") and "/" not in u[len(BASE) + 1:]]
+            log(f"buscar {q!r}: {len(set(enc))} resultados")
+            urls += enc
+            time.sleep(0.5)
+    return list(dict.fromkeys(urls))
+
+
 def main():
     os.makedirs("salida", exist_ok=True)
     res = []
-    for i, u in enumerate(urls_productos(), 1):
+    cods = [c.strip().upper() for c in (os.environ.get("BUSCAR") or "").replace(",", " ").split() if c.strip()]
+    lista = buscar(cods) if cods else urls_productos()
+    for i, u in enumerate(lista, 1):
         p = leer(u)
         res.append(p)
         log(f"{i:3} {p.get('sku') or '-':14} | {str(p.get('nombre'))[:60]:60} | ${p.get('precio_web')} | {len(p.get('fotos') or [])} fotos")
