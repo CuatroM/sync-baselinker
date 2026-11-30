@@ -149,7 +149,8 @@ ADV_CAT = [   # ADV3: búsqueda guiada para Mercado Libre (o categoría fija / "
     (r"^Amoladora Recta Neum", "amoladora recta neumatica"),
     (r"^Lijadora Roto", "lijadora roto orbital"),
     (r"^Sierra Caladora", "sierra caladora"),
-    (r"^Minitorno", "minitorno"),
+    (r"^Minitorno", "arbol:MLA407134:Minitorno|Mototorno"),   # ML sugiere "Amoladoras de Banco": se busca en el árbol de Herramientas
+    (r"^Minitorno", "minitorno multiherramienta"),
     (r"^Rotomartillo", "rotomartillo"),
     (r"^Sierra Circular", "sierra circular"),
     (r"^Pistola De Calor", "pistola de calor"),
@@ -508,6 +509,9 @@ def color_de(f, t):
     return "Blanco"
 if TOR and os.path.exists("datos/torreon_extra.json"):   # datos que exige ML (tipo de amoladora, de lijadora…)
     for _k, _v in json.load(open("datos/torreon_extra.json", encoding="utf-8")).items():
+        EXTRA.setdefault(_k, {}).update(_v)
+if ADV and os.path.exists("datos/adv3_extra.json"):   # datos obligatorios que ML pide en algunas categorías
+    for _k, _v in json.load(open("datos/adv3_extra.json", encoding="utf-8")).items():
         EXTRA.setdefault(_k, {}).update(_v)
 if JYA and os.path.exists("datos/jya_extra.json"):   # datos que exige ML y no están en la tienda (p. ej. Equipo en gorras)
     for _k, _v in json.load(open("datos/jya_extra.json", encoding="utf-8")).items():
