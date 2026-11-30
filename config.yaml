@@ -84,3 +84,7 @@ planilla_egresos:
 torreon:
   inventory_id: 66973        # INVENTARIO COMPLETO TORREON 2026 MATIAS
   # price_group_id: vacío = el grupo de precio por defecto del inventario
+
+adv3:
+  inventory_id: 67093        # INVENTARIO COMPLETO ADV3 2026 MATIAS
+  # price_group_id: vacío = el grupo de precio por defecto del inventario

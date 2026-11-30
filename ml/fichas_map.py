@@ -419,7 +419,7 @@ def descripcion_extrapower(f):
 
 
 def descripcion(f):
-    if f.get("proveedor") in ("EXTRAPOWER", "JYA", "DELFABRO"):
+    if f.get("proveedor") in ("EXTRAPOWER", "JYA", "DELFABRO", "TORREON", "ADV3"):
         return descripcion_extrapower(f)
     uso, rubros = USOS.get(f["familia"], ("", ""))
     if not uso:
