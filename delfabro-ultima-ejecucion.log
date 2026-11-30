@@ -1,52 +1,52 @@
-[2026-11-30 01:21:37] 218 productos DELFABRO con página en la web | SIMULACIÓN
-[2026-11-30 01:22:21]   50/218 páginas leídas
-[2026-11-30 01:23:04]   100/218 páginas leídas
-[2026-11-30 01:23:47]   150/218 páginas leídas
-[2026-11-30 01:24:30]   200/218 páginas leídas
-[2026-11-30 01:24:46] Web: {'sin existencias': 70, 'disponible': 148}
-[2026-11-30 01:24:46] Inventario: 66518 'INVENTARIO COMPLETO DELFABRO 2026 MATIAS' | depósito por defecto: bl_75994
-[2026-11-30 01:24:47] Catálogo BaseLinker: 218 productos
-[2026-11-30 01:24:47] 218 productos en BaseLinker | depósito de stock: bl_75994 (encontrados: {'bl_75994': 218})
-[2026-11-30 01:24:47] Cambios de stock: 148 (a 0: 0, a 1: 148) | no están en BaseLinker: 0
-[2026-11-30 01:24:47]   T02006#DELFABRO: 10 -> 1 (disponible en la web: se deja en 1)
-[2026-11-30 01:24:47]   T02112#DELFABRO: 10 -> 1 (disponible en la web: se deja en 1)
-[2026-11-30 01:24:47]   T02020#DELFABRO: 10 -> 1 (disponible en la web: se deja en 1)
-[2026-11-30 01:24:47]   SPB02#DELFABRO: 10 -> 1 (disponible en la web: se deja en 1)
-[2026-11-30 01:24:47]   SPB04#DELFABRO: 10 -> 1 (disponible en la web: se deja en 1)
-[2026-11-30 01:24:47]   SPB06#DELFABRO: 10 -> 1 (disponible en la web: se deja en 1)
-[2026-11-30 01:24:47]   SPB12#DELFABRO: 10 -> 1 (disponible en la web: se deja en 1)
-[2026-11-30 01:24:47]   SPB20#DELFABRO: 10 -> 1 (disponible en la web: se deja en 1)
-[2026-11-30 01:24:47]   T20100#DELFABRO: 10 -> 1 (disponible en la web: se deja en 1)
-[2026-11-30 01:24:47]   T20200#DELFABRO: 10 -> 1 (disponible en la web: se deja en 1)
-[2026-11-30 01:24:47]   SPBMONTA4#DELFABRO: 10 -> 1 (disponible en la web: se deja en 1)
-[2026-11-30 01:24:47]   SPBMONTA7#DELFABRO: 10 -> 1 (disponible en la web: se deja en 1)
-[2026-11-30 01:24:47]   SP11201#DELFABRO: 10 -> 1 (disponible en la web: se deja en 1)
-[2026-11-30 01:24:47]   SP11102#DELFABRO: 10 -> 1 (disponible en la web: se deja en 1)
-[2026-11-30 01:24:47]   T22022#DELFABRO: 10 -> 1 (disponible en la web: se deja en 1)
-[2026-11-30 01:24:47]   T22035#DELFABRO: 10 -> 1 (disponible en la web: se deja en 1)
-[2026-11-30 01:24:47]   T22050#DELFABRO: 10 -> 1 (disponible en la web: se deja en 1)
-[2026-11-30 01:24:47]   T08102#DELFABRO: 10 -> 1 (disponible en la web: se deja en 1)
-[2026-11-30 01:24:47]   T08103#DELFABRO: 10 -> 1 (disponible en la web: se deja en 1)
-[2026-11-30 01:24:47]   T08105#DELFABRO: 10 -> 1 (disponible en la web: se deja en 1)
-[2026-11-30 01:24:47]   SP36100#DELFABRO: 10 -> 1 (disponible en la web: se deja en 1)
-[2026-11-30 01:24:47]   T32003#DELFABRO: 10 -> 1 (disponible en la web: se deja en 1)
-[2026-11-30 01:24:47]   T32005#DELFABRO: 10 -> 1 (disponible en la web: se deja en 1)
-[2026-11-30 01:24:47]   T32010#DELFABRO: 10 -> 1 (disponible en la web: se deja en 1)
-[2026-11-30 01:24:47]   T32020#DELFABRO: 10 -> 1 (disponible en la web: se deja en 1)
-[2026-11-30 01:24:47]   SP16101#DELFABRO: 10 -> 1 (disponible en la web: se deja en 1)
-[2026-11-30 01:24:47]   SP16201#DELFABRO: 10 -> 1 (disponible en la web: se deja en 1)
-[2026-11-30 01:24:47]   TB04001#DELFABRO: 10 -> 1 (disponible en la web: se deja en 1)
-[2026-11-30 01:24:47]   TB04002#DELFABRO: 10 -> 1 (disponible en la web: se deja en 1)
-[2026-11-30 01:24:47]   T61001#DELFABRO: 10 -> 1 (disponible en la web: se deja en 1)
-[2026-11-30 01:24:47]   T61004#DELFABRO: 10 -> 1 (disponible en la web: se deja en 1)
-[2026-11-30 01:24:47]   T08612#DELFABRO: 10 -> 1 (disponible en la web: se deja en 1)
-[2026-11-30 01:24:47]   SP08102#DELFABRO: 10 -> 1 (disponible en la web: se deja en 1)
-[2026-11-30 01:24:47]   T60302#DELFABRO: 10 -> 1 (disponible en la web: se deja en 1)
-[2026-11-30 01:24:47]   T60102#DELFABRO: 10 -> 1 (disponible en la web: se deja en 1)
-[2026-11-30 01:24:47]   T60201#DELFABRO: 10 -> 1 (disponible en la web: se deja en 1)
-[2026-11-30 01:24:47]   T62002W#DELFABRO: 10 -> 1 (disponible en la web: se deja en 1)
-[2026-11-30 01:24:47]   SP01201#DELFABRO: 10 -> 1 (disponible en la web: se deja en 1)
-[2026-11-30 01:24:47]   T62103#DELFABRO: 10 -> 1 (disponible en la web: se deja en 1)
-[2026-11-30 01:24:47]   T62202S#DELFABRO: 10 -> 1 (disponible en la web: se deja en 1)
-[2026-11-30 01:24:47] SIMULACIÓN: no se escribió nada en BaseLinker
-[2026-11-30 01:24:47] Listo.
+[2026-11-30 01:47:48] 218 productos DELFABRO con página en la web | REAL
+[2026-11-30 01:48:24]   50/218 páginas leídas
+[2026-11-30 01:49:01]   100/218 páginas leídas
+[2026-11-30 01:49:38]   150/218 páginas leídas
+[2026-11-30 01:50:14]   200/218 páginas leídas
+[2026-11-30 01:50:27] Web: {'sin existencias': 70, 'disponible': 148}
+[2026-11-30 01:50:27] Inventario: 66518 'INVENTARIO COMPLETO DELFABRO 2026 MATIAS' | depósito por defecto: bl_75994
+[2026-11-30 01:50:28] Catálogo BaseLinker: 218 productos
+[2026-11-30 01:50:28] 218 productos en BaseLinker | depósito de stock: bl_75994 (encontrados: {'bl_75994': 218})
+[2026-11-30 01:50:28] Cambios de stock: 148 (a 0: 0, a 1: 148) | no están en BaseLinker: 0
+[2026-11-30 01:50:28]   T02006#DELFABRO: 10 -> 1 (disponible en la web: se deja en 1)
+[2026-11-30 01:50:28]   T02112#DELFABRO: 10 -> 1 (disponible en la web: se deja en 1)
+[2026-11-30 01:50:28]   T02020#DELFABRO: 10 -> 1 (disponible en la web: se deja en 1)
+[2026-11-30 01:50:28]   SPB02#DELFABRO: 10 -> 1 (disponible en la web: se deja en 1)
+[2026-11-30 01:50:28]   SPB04#DELFABRO: 10 -> 1 (disponible en la web: se deja en 1)
+[2026-11-30 01:50:28]   SPB06#DELFABRO: 10 -> 1 (disponible en la web: se deja en 1)
+[2026-11-30 01:50:28]   SPB12#DELFABRO: 10 -> 1 (disponible en la web: se deja en 1)
+[2026-11-30 01:50:28]   SPB20#DELFABRO: 10 -> 1 (disponible en la web: se deja en 1)
+[2026-11-30 01:50:28]   T20100#DELFABRO: 10 -> 1 (disponible en la web: se deja en 1)
+[2026-11-30 01:50:28]   T20200#DELFABRO: 10 -> 1 (disponible en la web: se deja en 1)
+[2026-11-30 01:50:28]   SPBMONTA4#DELFABRO: 10 -> 1 (disponible en la web: se deja en 1)
+[2026-11-30 01:50:28]   SPBMONTA7#DELFABRO: 10 -> 1 (disponible en la web: se deja en 1)
+[2026-11-30 01:50:28]   SP11201#DELFABRO: 10 -> 1 (disponible en la web: se deja en 1)
+[2026-11-30 01:50:28]   SP11102#DELFABRO: 10 -> 1 (disponible en la web: se deja en 1)
+[2026-11-30 01:50:28]   T22022#DELFABRO: 10 -> 1 (disponible en la web: se deja en 1)
+[2026-11-30 01:50:28]   T22035#DELFABRO: 10 -> 1 (disponible en la web: se deja en 1)
+[2026-11-30 01:50:28]   T22050#DELFABRO: 10 -> 1 (disponible en la web: se deja en 1)
+[2026-11-30 01:50:28]   T08102#DELFABRO: 10 -> 1 (disponible en la web: se deja en 1)
+[2026-11-30 01:50:28]   T08103#DELFABRO: 10 -> 1 (disponible en la web: se deja en 1)
+[2026-11-30 01:50:28]   T08105#DELFABRO: 10 -> 1 (disponible en la web: se deja en 1)
+[2026-11-30 01:50:28]   SP36100#DELFABRO: 10 -> 1 (disponible en la web: se deja en 1)
+[2026-11-30 01:50:28]   T32003#DELFABRO: 10 -> 1 (disponible en la web: se deja en 1)
+[2026-11-30 01:50:28]   T32005#DELFABRO: 10 -> 1 (disponible en la web: se deja en 1)
+[2026-11-30 01:50:28]   T32010#DELFABRO: 10 -> 1 (disponible en la web: se deja en 1)
+[2026-11-30 01:50:28]   T32020#DELFABRO: 10 -> 1 (disponible en la web: se deja en 1)
+[2026-11-30 01:50:28]   SP16101#DELFABRO: 10 -> 1 (disponible en la web: se deja en 1)
+[2026-11-30 01:50:28]   SP16201#DELFABRO: 10 -> 1 (disponible en la web: se deja en 1)
+[2026-11-30 01:50:28]   TB04001#DELFABRO: 10 -> 1 (disponible en la web: se deja en 1)
+[2026-11-30 01:50:28]   TB04002#DELFABRO: 10 -> 1 (disponible en la web: se deja en 1)
+[2026-11-30 01:50:28]   T61001#DELFABRO: 10 -> 1 (disponible en la web: se deja en 1)
+[2026-11-30 01:50:28]   T61004#DELFABRO: 10 -> 1 (disponible en la web: se deja en 1)
+[2026-11-30 01:50:28]   T08612#DELFABRO: 10 -> 1 (disponible en la web: se deja en 1)
+[2026-11-30 01:50:28]   SP08102#DELFABRO: 10 -> 1 (disponible en la web: se deja en 1)
+[2026-11-30 01:50:28]   T60302#DELFABRO: 10 -> 1 (disponible en la web: se deja en 1)
+[2026-11-30 01:50:28]   T60102#DELFABRO: 10 -> 1 (disponible en la web: se deja en 1)
+[2026-11-30 01:50:28]   T60201#DELFABRO: 10 -> 1 (disponible en la web: se deja en 1)
+[2026-11-30 01:50:28]   T62002W#DELFABRO: 10 -> 1 (disponible en la web: se deja en 1)
+[2026-11-30 01:50:28]   SP01201#DELFABRO: 10 -> 1 (disponible en la web: se deja en 1)
+[2026-11-30 01:50:28]   T62103#DELFABRO: 10 -> 1 (disponible en la web: se deja en 1)
+[2026-11-30 01:50:28]   T62202S#DELFABRO: 10 -> 1 (disponible en la web: se deja en 1)
+[2026-11-30 01:50:36] updateInventoryProductsStock: 148 actualizados
+[2026-11-30 01:50:36] Listo.
