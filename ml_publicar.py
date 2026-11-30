@@ -143,7 +143,7 @@ ADV_CAT = [   # ADV3: búsqueda guiada para Mercado Libre (o categoría fija / "
     (r"^Bomba De Agua Perif", "bomba de agua periferica"),
     (r"^Bomba De Agua Centr", "bomba de agua centrifuga"),
     (r"^Hidrolavadora", "hidrolavadora electrica"),
-    (r"^Llave Impacto Inal", "llave de impacto inalambrica"),
+    (r"^Llave De Impacto Inal", "llave de impacto inalambrica"),
     (r"^Taladro Percutor", "taladro percutor"),
     (r"^Amoladora Angular", "amoladora angular"),
     (r"^Amoladora Recta Neum", "amoladora recta neumatica"),
@@ -155,14 +155,14 @@ ADV_CAT = [   # ADV3: búsqueda guiada para Mercado Libre (o categoría fija / "
     (r"^Pistola De Calor", "pistola de calor"),
     (r"^Pistola Pulverizadora", "pistola pulverizadora neumatica"),
     (r"^Pistola Arenadora", "arenadora neumatica"),
-    (r"^Pistola De Pintar", "soplete pistola de pintar"),
+    (r"^Pistola Para Pintar", "soplete pistola de pintar"),
     (r"^Remachadora", "remachadora manual"),
     (r"^Engrapadora", "engrapadora manual"),
-    (r"^Set Llaves (Torx|Allen)", "juego llaves allen"),
-    (r"^Set \d+ Llaves Combinadas", "juego llaves combinadas"),
+    (r"^Juego Llaves (Torx|Allen)", "juego llaves allen"),
+    (r"^Juego \d+ Llaves Combinadas", "juego llaves combinadas"),
     (r"^Candado", "candado"),
     (r"^Disco Diamantado", "disco diamantado"),
-    (r"^Tubo Boquilla Magn", "tubo magnetico para atornillador"),
+    (r"^Tubo Magn", "tubo magnetico para atornillador"),
 ]
 RAICES_OK = {"Herramientas", "Construcción", "Accesorios para Vehículos", "Industrias y Oficinas"}
 if ADV:  # ADV3: desmalezadoras, bombas, hidrolavadoras y candados pueden ir en Hogar y Jardín
