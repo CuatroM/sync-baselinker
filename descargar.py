@@ -8,7 +8,10 @@ urls = (os.environ.get("URLS") or "").split()
 if os.environ.get("LISTA"):
     urls += open(os.environ["LISTA"], encoding="utf-8").read().split()
 for u in urls:
-    n = unquote(u.split("?")[0].rsplit("/", 1)[-1]).replace(" ", "_")
+    n = None
+    if "|" in u:   # "url|nombre": guardar con ese nombre (para direcciones que terminan igual)
+        u, n = u.split("|", 1)
+    n = n or unquote(u.split("?")[0].rsplit("/", 1)[-1]).replace(" ", "_")
     for intento in range(4):
         try:
             r = requests.get(u, timeout=180, headers={"User-Agent": "Mozilla/5.0"})
