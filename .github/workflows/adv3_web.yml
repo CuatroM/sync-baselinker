@@ -6,6 +6,9 @@ on:
       buscar:
         description: "Opcional: códigos a buscar en el buscador de la tienda (separados por espacio). Vacío = todo el catálogo"
         default: ""
+      lista:
+        description: "Opcional: archivo con direcciones de productos a leer (por ejemplo datos/urls_adv3_productos.txt)"
+        default: ""
 
 permissions:
   contents: write
@@ -23,7 +26,7 @@ jobs:
       - name: Leer
         run: |
           set -o pipefail
-          BUSCAR="${{ github.event.inputs.buscar }}" python adv3_web.py 2>&1 | tee resultado.txt
+          BUSCAR="${{ github.event.inputs.buscar }}" LISTA="${{ github.event.inputs.lista }}" python adv3_web.py 2>&1 | tee resultado.txt
       - name: Guardar resultado en la rama "diagnostico"
         if: always()
         run: |

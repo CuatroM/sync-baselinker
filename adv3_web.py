@@ -93,15 +93,22 @@ def leer(url):
         precio = float(of.get("price"))
     except (TypeError, ValueError):
         precio = None
+    # fotos: solo las de la galería del producto (no las de productos relacionados, logos, cabecera o pie)
     fotos = []
     imgs = ld.get("image") or []
     for u in ([imgs] if isinstance(imgs, str) else imgs):
         fotos.append(foto_grande(u))
-    for u in re.findall(r'(?:https?:)?//cdnx\.jumpseller\.com/adv31/image/\d+/[^"\'\s<>]+', h):
+    MALO = re.compile(r"related|relacionad|similar|upsell|cross|recommend|footer|header|logo|navbar|menu|brand", re.I)
+    for tag in s.find_all(["img", "a", "source"]):
+        u = tag.get("data-src") or tag.get("src") or tag.get("href") or (tag.get("srcset") or "").split(" ")[0]
+        if not u or "cdnx.jumpseller.com/adv31/image/" not in u:
+            continue
+        anc = " ".join(" ".join(a_.get("class") or []) + " " + (a_.get("id") or "") for a_ in tag.parents if a_.name)
+        if MALO.search(anc):
+            continue
         f = foto_grande(u)
         if f not in fotos:
             fotos.append(f)
-    # una sola URL por id de imagen
     vistos, unicas = set(), []
     for f in fotos:
         m = re.search(r"/image/(\d+)", f)
@@ -113,7 +120,7 @@ def leer(url):
     desc = d.get_text("\n", strip=True) if d else (ld.get("description") or "")
     return {"url": url, "nombre": nombre, "sku": sku, "precio_web": precio,
             "disponible": "InStock" in str(of.get("availability", "")), "fotos": unicas[:15],
-            "descripcion": desc[:5000], "marca": (ld.get("brand") or {}).get("name", "") if isinstance(ld.get("brand"), dict) else ""}
+            "descripcion": desc[:5000], "fotos_ld": len([imgs] if isinstance(imgs, str) else imgs), "marca": (ld.get("brand") or {}).get("name", "") if isinstance(ld.get("brand"), dict) else ""}
 
 
 def buscar(codigos):
@@ -137,7 +144,10 @@ def main():
     os.makedirs("salida", exist_ok=True)
     res = []
     cods = [c.strip().upper() for c in (os.environ.get("BUSCAR") or "").replace(",", " ").split() if c.strip()]
-    lista = buscar(cods) if cods else urls_productos()
+    solo = [u.strip() for u in (os.environ.get("URLS") or "").split() if u.strip()]
+    if os.environ.get("LISTA"):
+        solo += open(os.environ["LISTA"], encoding="utf-8").read().split()
+    lista = solo or (buscar(cods) if cods else urls_productos())
     for i, u in enumerate(lista, 1):
         p = leer(u)
         res.append(p)
