@@ -44,6 +44,11 @@ for sku in skus:
     ids = []
     for est in ("active", "paused"):
         ids += ml.get(f"/users/{ml.user_id}/items/search", seller_sku=sku + SUFIJO, status=est).get("results") or []
+    if not ids:   # respaldo: el registro de publicaciones creadas (por si ML no la encuentra por SKU)
+        _pub = f"datos/{PROV.lower()}_publicadas.json"
+        if os.path.exists(_pub):
+            _m = json.load(open(_pub, encoding="utf-8")).get(sku + SUFIJO) or json.load(open(_pub, encoding="utf-8")).get(sku)
+            ids = [_m] if _m else []
     if not ids:
         res.append([sku, "", "SIN PUBLICACIÓN"])
     for iid in ids:
