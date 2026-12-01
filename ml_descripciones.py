@@ -10,17 +10,28 @@ import sys
 from ml.cliente import ML, log, sku_de
 from ml import fichas_map as fm
 
-SUFIJO = "#FEMA"
+PROV = (os.environ.get("PROVEEDOR") or "FEMA").upper()   # FEMA (por defecto), TORREON o ADV3
+SUFIJO = "#" + PROV
+ARCH = {"FEMA": "datos/fichas_fema.json", "TORREON": "datos/torreon_fichas.json", "ADV3": "datos/adv3_fichas.json"}[PROV]
 dry = os.environ.get("DRY_RUN", "1") == "1"
-skus = [s.strip() for s in os.environ["SKUS"].split(",") if s.strip()]
-F = {f["sku"]: f for f in json.load(open("datos/fichas_fema.json", encoding="utf-8"))}
+_s = (os.environ.get("SKUS") or "").strip()
+if _s.lstrip("@").endswith(("_todos", "_publicadas")) or _s.startswith("@"):   # @torreon_todos, @adv3_todos
+    _d = json.load(open(f"datos/{_s.lstrip('@')}.json", encoding="utf-8"))
+    skus = [x.split("#")[0] for x in (_d if isinstance(_d, list) else _d.keys())]
+else:
+    skus = [s.strip().split("#")[0] for s in _s.split(",") if s.strip()]
+F = {f["sku"]: f for f in json.load(open(ARCH, encoding="utf-8"))}
 
 
 def texto_ml(t):
+    for a, b in (("⁻¹", "-1"), ("⁻", "-"), ("¹", "1"), ("²", "2"), ("³", "3"), ("−", "-"), ("…", "..."),
+                 ("\u200b", ""), ("\xa0", " ")):
+        t = t.replace(a, b)
     for a, b in (("≤", "hasta "), ("≥", "desde "), ("±", "+/-"), ("’", "'"), ("“", '"'), ("”", '"'),
                  ("–", "-"), ("—", "-"), ("×", "x")):
         t = t.replace(a, b)
-    return t
+    # ML solo acepta texto plano: se descarta cualquier símbolo raro (emojis, flechas, etc.)
+    return "".join(c for c in t if c in "\n\t•" or (" " <= c <= "~") or ("\xa1" <= c <= "\xff"))
 
 
 ml = ML(os.environ.get("ML_CODIGO"))

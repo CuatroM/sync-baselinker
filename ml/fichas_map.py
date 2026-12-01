@@ -401,6 +401,8 @@ def descripcion_extrapower(f):
     for k, v in f["specs"].items():
         if k == "Marca" and not original:
             continue
+        if k.lower().startswith("garant") and f.get("proveedor") in ("TORREON", "ADV3"):
+            continue   # la garantía de la publicación es la de abajo (6 meses): no mostrar otra distinta
         lineas.append(f"• {k}: {fmt_valor(v)}")
     for n in f.get("notas") or []:
         lineas += [f"• {n}"] if f.get("proveedor") == "DELFABRO" else ["", n]

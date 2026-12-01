@@ -7,8 +7,11 @@ on:
         description: "Código TG-... (o la dirección completa) de una autorización recién hecha"
         required: true
       skus:
-        description: "SKU (sin #FEMA), separados por coma: se actualizan todas sus publicaciones"
+        description: "SKU (sin sufijo) separados por coma, o @torreon_todos / @adv3_todos: se actualizan todas sus publicaciones"
         default: "69351050,69351065,69351110,69503874,69504110,69350850,69503222,69503750,69310440,69310640,69310650,69310350,69310557,69310450,69310555,69310370,69310480"
+      proveedor:
+        description: "FEMA, TORREON o ADV3 (con TORREON/ADV3 se puede poner @torreon_todos o @adv3_todos en SKU)"
+        default: "FEMA"
       dry_run:
         description: "1 = simular, 0 = aplicar"
         default: "0"
@@ -35,6 +38,7 @@ jobs:
           ML_CODIGO: ${{ github.event.inputs.codigo }}
           SKUS: ${{ github.event.inputs.skus }}
           DRY_RUN: ${{ github.event.inputs.dry_run }}
+          PROVEEDOR: ${{ github.event.inputs.proveedor }}
           ML_CLIENT_ID: ${{ secrets.ML_CLIENT_ID }}
           ML_CLIENT_SECRET: ${{ secrets.ML_CLIENT_SECRET }}
         run: |
