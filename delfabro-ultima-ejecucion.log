@@ -1,11 +1,27 @@
-[2026-11-30 20:32:52] 218 productos DELFABRO con página en la web | REAL
-[2026-11-30 20:36:06]   50/218 páginas leídas
-[2026-11-30 20:39:44]   100/218 páginas leídas
-[2026-11-30 20:43:21]   150/218 páginas leídas
-[2026-11-30 20:47:06]   200/218 páginas leídas
-[2026-11-30 20:48:30] Web: {'sin existencias': 70, 'disponible': 148}
-[2026-11-30 20:48:30] Inventario: 66518 'INVENTARIO COMPLETO DELFABRO 2026 MATIAS' | depósito por defecto: bl_75994
-[2026-11-30 20:48:31] Catálogo BaseLinker: 218 productos
-[2026-11-30 20:48:31] 218 productos en BaseLinker | depósito de stock: bl_75994 (encontrados: {'bl_75994': 218})
-[2026-11-30 20:48:31] Cambios de stock: 0 (a 0: 0, a 1: 0) | no están en BaseLinker: 0
-[2026-11-30 20:48:31] Listo.
+[2026-12-01 12:22:55] 218 productos DELFABRO con página en la web | REAL
+[2026-12-01 12:26:40]   50/218 páginas leídas
+[2026-12-01 12:30:39]   100/218 páginas leídas
+[2026-12-01 12:34:12]   150/218 páginas leídas
+[2026-12-01 12:37:55]   200/218 páginas leídas
+[2026-12-01 12:39:24] Web: {'sin existencias': 59, 'disponible': 159}
+[2026-12-01 12:39:24] Inventario: 66518 'INVENTARIO COMPLETO DELFABRO 2026 MATIAS' | depósito por defecto: bl_75994
+[2026-12-01 12:39:25] Catálogo BaseLinker: 218 productos
+[2026-12-01 12:39:25] 218 productos en BaseLinker | depósito de stock: bl_75994 (encontrados: {'bl_75994': 218})
+[2026-12-01 12:39:25] Cambios de stock: 15 (a 0: 2, a 1: 13) | no están en BaseLinker: 0
+[2026-12-01 12:39:25]   T33001#DELFABRO: 0 -> 1 (volvió a estar disponible en la web)
+[2026-12-01 12:39:25]   SP16201#DELFABRO: 1 -> 0 (sin existencias en la web)
+[2026-12-01 12:39:25]   SP08102#DELFABRO: 1 -> 0 (sin existencias en la web)
+[2026-12-01 12:39:25]   T60304#DELFABRO: 0 -> 1 (volvió a estar disponible en la web)
+[2026-12-01 12:39:25]   T601A#DELFABRO: 0 -> 1 (volvió a estar disponible en la web)
+[2026-12-01 12:39:25]   T61230L#DELFABRO: 0 -> 1 (volvió a estar disponible en la web)
+[2026-12-01 12:39:25]   T1313#DELFABRO: 0 -> 1 (volvió a estar disponible en la web)
+[2026-12-01 12:39:25]   T1315#DELFABRO: 0 -> 1 (volvió a estar disponible en la web)
+[2026-12-01 12:39:25]   AP02TN#DELFABRO: 0 -> 1 (volvió a estar disponible en la web)
+[2026-12-01 12:39:25]   TC3#DELFABRO: 0 -> 1 (volvió a estar disponible en la web)
+[2026-12-01 12:39:25]   T06430#DELFABRO: 0 -> 1 (volvió a estar disponible en la web)
+[2026-12-01 12:39:25]   CAR.LED#DELFABRO: 0 -> 1 (volvió a estar disponible en la web)
+[2026-12-01 12:39:25]   30005#DELFABRO: 0 -> 1 (volvió a estar disponible en la web)
+[2026-12-01 12:39:25]   41020#DELFABRO: 0 -> 1 (volvió a estar disponible en la web)
+[2026-12-01 12:39:25]   50025#DELFABRO: 0 -> 1 (volvió a estar disponible en la web)
+[2026-12-01 12:39:26] updateInventoryProductsStock: 15 actualizados
+[2026-12-01 12:39:26] Listo.
