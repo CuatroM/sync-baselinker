@@ -1,0 +1,453 @@
+[
+{
+"id": "XP5200",
+"sku": "XP5200#ADV3",
+"items": [
+"MLA2337603599"
+],
+"fotos": [
+"t15/XP5200_1_ficha.jpg",
+"t15/XP5200_2_usos.jpg"
+]
+},
+{
+"id": "XP6200",
+"sku": "XP6200#ADV3",
+"items": [
+"MLA2337603623"
+],
+"fotos": [
+"t15/XP6200_1_ficha.jpg",
+"t15/XP6200_2_usos.jpg"
+]
+},
+{
+"id": "BP0500",
+"sku": "BP0500#ADV3",
+"items": [
+"MLA4259529958"
+],
+"fotos": [
+"t15/BP0500_1_ficha.jpg",
+"t15/BP0500_2_usos.jpg"
+]
+},
+{
+"id": "BC0750",
+"sku": "BC0750#ADV3",
+"items": [
+"MLA4259529968"
+],
+"fotos": [
+"t15/BC0750_1_ficha.jpg",
+"t15/BC0750_2_usos.jpg"
+]
+},
+{
+"id": "BC1000",
+"sku": "BC1000#ADV3",
+"items": [
+"MLA4259529978"
+],
+"fotos": [
+"t15/BC1000_1_ficha.jpg",
+"t15/BC1000_2_usos.jpg"
+]
+},
+{
+"id": "HL1400",
+"sku": "HL1400#ADV3",
+"items": [
+"MLA2337556529"
+],
+"fotos": [
+"t15/HL1400_1_ficha.jpg",
+"t15/HL1400_2_usos.jpg"
+]
+},
+{
+"id": "HL1800",
+"sku": "HL1800#ADV3",
+"items": [
+"MLA2337603667"
+],
+"fotos": [
+"t15/HL1800_1_ficha.jpg",
+"t15/HL1800_2_usos.jpg"
+]
+},
+{
+"id": "LLB20V",
+"sku": "LLB20V#ADV3",
+"items": [
+"MLA2337603685"
+],
+"fotos": [
+"t15/LLB20V_1_ficha.jpg",
+"t15/LLB20V_2_usos.jpg"
+]
+},
+{
+"id": "TP7100",
+"sku": "TP7100#ADV3",
+"items": [
+"MLA2337603703"
+],
+"fotos": [
+"t15/TP7100_1_ficha.jpg",
+"t15/TP7100_2_usos.jpg"
+]
+},
+{
+"id": "AA7000",
+"sku": "AA7000#ADV3",
+"items": [
+"MLA2337593491"
+],
+"fotos": [
+"t15/AA7000_1_ficha.jpg",
+"t15/AA7000_2_usos.jpg"
+]
+},
+{
+"id": "AA8500",
+"sku": "AA8500#ADV3",
+"items": [
+"MLA2337556583"
+],
+"fotos": [
+"t15/AA8500_1_ficha.jpg",
+"t15/AA8500_2_usos.jpg"
+]
+},
+{
+"id": "AA9500",
+"sku": "AA9500#ADV3",
+"items": [
+"MLA2337593527"
+],
+"fotos": [
+"t15/AA9500_1_ficha.jpg",
+"t15/AA9500_2_usos.jpg"
+]
+},
+{
+"id": "LRO300",
+"sku": "LRO300#ADV3",
+"items": [
+"MLA2337556631"
+],
+"fotos": [
+"t15/LRO300_1_ficha.jpg",
+"t15/LRO300_2_usos.jpg"
+]
+},
+{
+"id": "CA4000",
+"sku": "CA4000#ADV3",
+"items": [
+"MLA2337556647"
+],
+"fotos": [
+"t15/CA4000_1_ficha.jpg",
+"t15/CA4000_2_usos.jpg"
+]
+},
+{
+"id": "MT1350",
+"sku": "MT1350#ADV3",
+"items": [
+"MLA2337556671"
+],
+"fotos": [
+"t15/MT1350_1_ficha.jpg",
+"t15/MT1350_2_usos.jpg"
+]
+},
+{
+"id": "RT0800",
+"sku": "RT0800#ADV3",
+"items": [
+"MLA2337603837"
+],
+"fotos": [
+"t15/RT0800_1_ficha.jpg",
+"t15/RT0800_2_usos.jpg"
+]
+},
+{
+"id": "SC1500L",
+"sku": "SC1500L#ADV3",
+"items": [
+"MLA2337556699"
+],
+"fotos": [
+"t15/SC1500L_1_ficha.jpg",
+"t15/SC1500L_2_usos.jpg"
+]
+},
+{
+"id": "PP2000K",
+"sku": "PP2000K#ADV3",
+"items": [
+"MLA2337603869"
+],
+"fotos": [
+"t15/PP2000K_1_ficha.jpg",
+"t15/PP2000K_2_usos.jpg"
+]
+},
+{
+"id": "PC2000",
+"sku": "PC2000#ADV3",
+"items": [
+"MLA2337603885"
+],
+"fotos": [
+"t15/PC2000_1_ficha.jpg",
+"t15/PC2000_2_usos.jpg"
+]
+},
+{
+"id": "PC2000K",
+"sku": "PC2000K#ADV3",
+"items": [
+"MLA2337556771"
+],
+"fotos": [
+"t15/PC2000K_1_ficha.jpg",
+"t15/PC2000K_2_usos.jpg"
+]
+},
+{
+"id": "PPN600",
+"sku": "PPN600#ADV3",
+"items": [
+"MLA2337603909"
+],
+"fotos": [
+"t15/PPN600_1_ficha.jpg",
+"t15/PPN600_2_usos.jpg"
+]
+},
+{
+"id": "PAN900",
+"sku": "PAN900#ADV3",
+"items": [
+"MLA2337603919"
+],
+"fotos": [
+"t15/PAN900_1_ficha.jpg",
+"t15/PAN900_2_usos.jpg"
+]
+},
+{
+"id": "PNG100",
+"sku": "PNG100#ADV3",
+"items": [
+"MLA2337603931"
+],
+"fotos": [
+"t15/PNG100_1_ficha.jpg",
+"t15/PNG100_2_usos.jpg"
+]
+},
+{
+"id": "PNG200",
+"sku": "PNG200#ADV3",
+"items": [
+"MLA4259530284"
+],
+"fotos": [
+"t15/PNG200_1_ficha.jpg",
+"t15/PNG200_2_usos.jpg"
+]
+},
+{
+"id": "ARN140",
+"sku": "ARN140#ADV3",
+"items": [
+"MLA2337603957"
+],
+"fotos": [
+"t15/ARN140_1_ficha.jpg",
+"t15/ARN140_2_usos.jpg"
+]
+},
+{
+"id": "REM001",
+"sku": "REM001#ADV3",
+"items": [
+"MLA2337593791"
+],
+"fotos": [
+"t15/REM001_1_ficha.jpg",
+"t15/REM001_2_usos.jpg"
+]
+},
+{
+"id": "ENG002",
+"sku": "ENG002#ADV3",
+"items": [
+"MLA2337603993"
+],
+"fotos": [
+"t15/ENG002_1_ficha.jpg",
+"t15/ENG002_2_usos.jpg"
+]
+},
+{
+"id": "LTX001",
+"sku": "LTX001#ADV3",
+"items": [
+"MLA2337604007"
+],
+"fotos": [
+"t15/LTX001_1_ficha.jpg",
+"t15/LTX001_2_usos.jpg"
+]
+},
+{
+"id": "LHM001",
+"sku": "LHM001#ADV3",
+"items": [
+"MLA4259530342"
+],
+"fotos": [
+"t15/LHM001_1_ficha.jpg",
+"t15/LHM001_2_usos.jpg"
+]
+},
+{
+"id": "LHM002",
+"sku": "LHM002#ADV3",
+"items": [
+"MLA2337556863"
+],
+"fotos": [
+"t15/LHM002_1_ficha.jpg",
+"t15/LHM002_2_usos.jpg"
+]
+},
+{
+"id": "LHP001",
+"sku": "LHP001#ADV3",
+"items": [
+"MLA2337556877"
+],
+"fotos": [
+"t15/LHP001_1_ficha.jpg",
+"t15/LHP001_2_usos.jpg"
+]
+},
+{
+"id": "LHP002",
+"sku": "LHP002#ADV3",
+"items": [
+"MLA4259530374"
+],
+"fotos": [
+"t15/LHP002_1_ficha.jpg",
+"t15/LHP002_2_usos.jpg"
+]
+},
+{
+"id": "LSET06",
+"sku": "LSET06#ADV3",
+"items": [
+"MLA2337556899"
+],
+"fotos": [
+"t15/LSET06_1_ficha.jpg",
+"t15/LSET06_2_usos.jpg"
+]
+},
+{
+"id": "CSET20",
+"sku": "CSET20#ADV3",
+"items": [
+"MLA2337604053"
+],
+"fotos": [
+"t15/CSET20_1_ficha.jpg",
+"t15/CSET20_2_usos.jpg"
+]
+},
+{
+"id": "CAN40",
+"sku": "CAN40#ADV3",
+"items": [
+"MLA2337556927"
+],
+"fotos": [
+"t15/CAN40_1_ficha.jpg",
+"t15/CAN40_2_usos.jpg"
+]
+},
+{
+"id": "CAN50",
+"sku": "CAN50#ADV3",
+"items": [
+"MLA2337556943"
+],
+"fotos": [
+"t15/CAN50_1_ficha.jpg",
+"t15/CAN50_2_usos.jpg"
+]
+},
+{
+"id": "CAN63",
+"sku": "CAN63#ADV3",
+"items": [
+"MLA2337604079"
+],
+"fotos": [
+"t15/CAN63_1_ficha.jpg",
+"t15/CAN63_2_usos.jpg"
+]
+},
+{
+"id": "BMI380",
+"sku": "BMI380#ADV3",
+"items": [
+"MLA2337557001"
+],
+"fotos": [
+"t15/BMI380_1_ficha.jpg",
+"t15/BMI380_2_usos.jpg"
+]
+},
+{
+"id": "BMI516",
+"sku": "BMI516#ADV3",
+"items": [
+"MLA4259530480"
+],
+"fotos": [
+"t15/BMI516_1_ficha.jpg",
+"t15/BMI516_2_usos.jpg"
+]
+},
+{
+"id": "BMI716",
+"sku": "BMI716#ADV3",
+"items": [
+"MLA2337604159"
+],
+"fotos": [
+"t15/BMI716_1_ficha.jpg",
+"t15/BMI716_2_usos.jpg"
+]
+},
+{
+"id": "BMI100",
+"sku": "BMI100#ADV3",
+"items": [
+"MLA2337593999"
+],
+"fotos": [
+"t15/BMI100_1_ficha.jpg",
+"t15/BMI100_2_usos.jpg"
+]
+}
+]
