@@ -8945,5 +8945,274 @@
   "iva": 21,
   "lista": "WEB",
   "dudas": ""
+ },
+ {
+  "proveedor": "DELFABRO",
+  "marca": "Delfabro",
+  "rubros": "",
+  "excluir": "",
+  "stock_web": "DISPONIBLE",
+  "lista": "NACIONAL",
+  "dudas": "",
+  "sku": "2085",
+  "familia": "Criques Hidráulicos Tipo Botella",
+  "titulo": "Crique Botella Hidráulico 15 Tn Tope Fijo Delfabro",
+  "nombre": "Crique hidráulico botella 15 toneladas",
+  "uso_pdf": "El crique botella de 15 toneladas es una herramienta esencial para elevar cargas pesadas. Su diseño compacto y robusto lo hace ideal para levantar vehículos, maquinaria industrial y otros objetos con seguridad. Es ampliamente utilizado en talleres mecánicos, construcción, mantenimiento y el agro.",
+  "specs": {
+   "Marca": "Delfabro",
+   "Código": "2085",
+   "Modelo": "T/F B/P 15 Tn",
+   "Capacidad": "15 Tn",
+   "Altura cerrado": "260 mm",
+   "Recorrido del pistón": "140 mm",
+   "Altura abierto": "400 mm",
+   "Diámetro del vástago": "40 mm",
+   "Base": "Planchuela estructural 157 x 101 mm",
+   "Peso aproximado": "9,3 kg"
+  },
+  "notas": [
+   "Base planchuela con tope fijo",
+   "Doble sello hermético con válvula de seguridad de escape",
+   "Crique botella reforzado, apto para usos mecánicos pesados en taller y agro"
+  ],
+  "precio_lista": 169845.0,
+  "iva": 21,
+  "fotos": [
+   "https://delfabrohidraulicos.com/wp-content/uploads/2024/08/botella_15_tn_nueva.webp",
+   "https://delfabrohidraulicos.com/wp-content/uploads/2024/08/197.png",
+   "https://delfabrohidraulicos.com/wp-content/uploads/2024/08/198.png",
+   "https://delfabrohidraulicos.com/wp-content/uploads/2024/08/199-1.png",
+   "https://delfabrohidraulicos.com/wp-content/uploads/2024/08/Botella-15TN-1-pdf.jpg"
+  ],
+  "web": "https://delfabrohidraulicos.com/producto/crique-hidraulico-botella-15-toneladas/"
+ },
+ {
+  "proveedor": "DELFABRO",
+  "marca": "Delfabro",
+  "rubros": "",
+  "excluir": "",
+  "stock_web": "DISPONIBLE",
+  "lista": "NACIONAL",
+  "dudas": "",
+  "sku": "10090",
+  "familia": "Criques Hidráulicos Tipo Carritos",
+  "titulo": "Crique Carrito Hidráulico 20 Tn Profesional Delfabro",
+  "nombre": "Crique Carrito Hidráulico 20 Toneladas",
+  "uso_pdf": "El crique hidráulico de carrito de 20 toneladas es ideal para levantar cargas pesadas, como vehículos grandes o maquinaria. Diseñado para uso profesional con una altura máxima de 630 mm. Su diseño con ruedas facilita el traslado, siendo perfecto para talleres mecánicos y aplicaciones en el agro.",
+  "specs": {
+   "Marca": "Delfabro",
+   "Código": "10090",
+   "Modelo": "20 T",
+   "Capacidad": "20 Tn",
+   "Altura mínima": "230 mm",
+   "Altura máxima": "630 mm",
+   "Largo total": "1680 mm",
+   "Ancho total": "450 mm",
+   "Peso aproximado": "220 kg"
+  },
+  "notas": [
+   "Sistema de elevación hidráulico de fácil accionamiento",
+   "Estructura reforzada con ruedas para traslado",
+   "Producto nacional con soporte postventa y repuestos"
+  ],
+  "precio_lista": 4797045.0,
+  "iva": 21,
+  "fotos": [
+   "https://delfabrohidraulicos.com/wp-content/uploads/2024/08/crique-carrito3-jpg.webp",
+   "https://delfabrohidraulicos.com/wp-content/uploads/2024/08/carro-20.webp",
+   "https://delfabrohidraulicos.com/wp-content/uploads/2024/08/carro-201.webp",
+   "https://delfabrohidraulicos.com/wp-content/uploads/2024/08/carro-202.webp",
+   "https://delfabrohidraulicos.com/wp-content/uploads/2024/08/carro-202c.webp",
+   "https://delfabrohidraulicos.com/wp-content/uploads/2024/08/crique-carrito-jpg.webp",
+   "https://delfabrohidraulicos.com/wp-content/uploads/2024/08/crique-carrito-2-jpg.webp",
+   "https://delfabrohidraulicos.com/wp-content/uploads/2024/08/crique-carrito4-jpg.webp"
+  ],
+  "web": "https://delfabrohidraulicos.com/producto/crique-carrito-hidraulico-20-toneladas/"
+ },
+ {
+  "proveedor": "DELFABRO",
+  "marca": "Delfabro",
+  "rubros": "",
+  "excluir": "",
+  "stock_web": "DISPONIBLE",
+  "lista": "NACIONAL",
+  "dudas": "",
+  "sku": "40080",
+  "familia": "De Pie",
+  "titulo": "Prensa Hidráulica 70 Tn Pie 4 Columnas Doble Bomba Delfabro",
+  "nombre": "Prensa hidráulica manual 70 toneladas",
+  "uso_pdf": "La prensa hidráulica Delfabro de 70 toneladas con doble bomba manual combina fuerza, precisión y robustez. Su sistema de bombeo de arrime rápido y fuerza, junto con la mesa regulable y el malacate, permite realizar trabajos pesados con mayor comodidad y eficiencia en talleres mecánicos, industriales y agrícolas.",
+  "specs": {
+   "Marca": "Delfabro",
+   "Código": "40080",
+   "Material": "acero reforzado",
+   "Modelo": "Prensa de 70 Tn – Doble Bomba",
+   "Altura total": "1910 mm",
+   "Ancho total": "1002 mm",
+   "Ancho de columna": "120 mm",
+   "Ancho útil": "750 mm",
+   "Luz entre columnas": "280 mm",
+   "Luz mínima vástago-mesa": "250 mm",
+   "Luz máxima vástago-mesa": "660 mm",
+   "Carrera máxima del vástago": "220 mm",
+   "Mecanismo elevador de mesa": "Sí",
+   "Bomba": "Manual doble (arrime y fuerza)",
+   "Peso aproximado": "510 kg"
+  },
+  "notas": [
+   "Sistema de bombeo con doble bomba: arrime + fuerza",
+   "3 niveles ajustables para la mesa de trabajo",
+   "Incluye malacate",
+   "Incluye 2 paralelas reforzadas"
+  ],
+  "precio_lista": 8850888.0,
+  "iva": 10.5,
+  "fotos": [
+   "https://delfabrohidraulicos.com/wp-content/uploads/2024/08/40080.webp",
+   "https://delfabrohidraulicos.com/wp-content/uploads/2024/08/40080-3.webp",
+   "https://delfabrohidraulicos.com/wp-content/uploads/2024/08/40080-4.webp",
+   "https://delfabrohidraulicos.com/wp-content/uploads/2024/08/40080-2.webp",
+   "https://delfabrohidraulicos.com/wp-content/uploads/2024/08/40080-5.webp",
+   "https://delfabrohidraulicos.com/wp-content/uploads/2024/08/40080-6.webp",
+   "https://delfabrohidraulicos.com/wp-content/uploads/2024/08/40080-7.webp",
+   "https://delfabrohidraulicos.com/wp-content/uploads/2024/08/40080-8.webp",
+   "https://delfabrohidraulicos.com/wp-content/uploads/2024/08/40080-9.webp"
+  ],
+  "web": "https://delfabrohidraulicos.com/producto/prensa-hidraulica-manual-70-tn-toneladas/"
+ },
+ {
+  "proveedor": "DELFABRO",
+  "marca": "Delfabro",
+  "rubros": "",
+  "excluir": "",
+  "stock_web": "DISPONIBLE",
+  "lista": "NACIONAL",
+  "dudas": "",
+  "sku": "JC2",
+  "familia": "Conformadores",
+  "titulo": "Juego Conformadores Para Dobladora Hasta 2\" Delfabro",
+  "nombre": "Juego Conformadores para Dobladora hasta 2″",
+  "uso_pdf": "Juego de conformadores de fundición con todas las piezas, para dobladoras de caños hidráulicas de 12 toneladas. Sirve para doblar caños redondos de 2 mm a 6 mm de espesor.",
+  "specs": {
+   "Marca": "Delfabro",
+   "Código": "JC2",
+   "Medidas incluidas": "1/2\", 3/4\", 1\", 1 1/4\", 1 1/2\" y 2\"",
+   "Material": "Fundición nodular",
+   "Peso aproximado": "25 kg"
+  },
+  "notas": [
+   "Juego completo de 1/2\" a 2\"",
+   "Para dobladoras de caños hidráulicas de 12 toneladas",
+   "Dobla caños redondos de espesores de 2 mm a 6 mm"
+  ],
+  "precio_lista": 516545.0,
+  "iva": 21,
+  "fotos": [
+   "https://delfabrohidraulicos.com/wp-content/uploads/2025/06/D_666019-MLA50877071293_072022-F.jpg",
+   "https://delfabrohidraulicos.com/wp-content/uploads/2025/06/D_923197-MLA50877046409_072022-F.jpg"
+  ],
+  "web": "https://delfabrohidraulicos.com/producto/kit-de-conformadores-p-dobladora-de-canos-hierros-hasta-2/"
+ },
+ {
+  "proveedor": "DELFABRO",
+  "marca": "Delfabro",
+  "rubros": "",
+  "excluir": "",
+  "stock_web": "DISPONIBLE",
+  "lista": "NACIONAL",
+  "dudas": "",
+  "sku": "81030",
+  "familia": "Lubricación",
+  "titulo": "Bomba De Trasvase Aceite Con Tubo Succión Tambor Delfabro",
+  "nombre": "Bomba de Trasvase C/Tubo Succion",
+  "uso_pdf": "Bomba manual apta para el trasvase de aceites e hidrocarburos. Se provee con el tubo de succión para tambores de 200 litros y tachos de 20 litros. Ideal para el fraccionamiento de aceites en lubricentros, talleres y el campo.",
+  "specs": {
+   "Marca": "Delfabro",
+   "Código": "81030",
+   "Material": "acero con cabezales de aluminio",
+   "Caudal": "200 cc por accionamiento de palanca",
+   "Uso": "Tambores de 200 litros y tachos de 20 litros"
+  },
+  "notas": [
+   "Pico curvo rediseñado que minimiza el goteo",
+   "La altura del cuerpo permite llenar botellas de 1 litro y bidones de 4 litros",
+   "Funcionamiento suave y silencioso, con control del flujo",
+   "Soporta thinner (lubricar el vástago y las partes metálicas expuestas)"
+  ],
+  "precio_lista": 132275.0,
+  "iva": 10.5,
+  "fotos": [
+   "https://delfabrohidraulicos.com/wp-content/uploads/2025/03/Sin-fondo-2.jpg"
+  ],
+  "web": "https://delfabrohidraulicos.com/producto/bomba-de-trasvase-c-tubo-succion/"
+ },
+ {
+  "proveedor": "DELFABRO",
+  "marca": "Delfabro",
+  "rubros": "",
+  "excluir": "",
+  "stock_web": "DISPONIBLE",
+  "lista": "NACIONAL",
+  "dudas": "",
+  "sku": "RX",
+  "familia": "Repuesto Ruedas",
+  "titulo": "Rueda Plástica Maciza 94mm Carga 100 Kg Delfabro",
+  "nombre": "Rueda Plástica Maciza",
+  "uso_pdf": "Rueda de polietileno adaptable a todo tipo de mueble, escritorio o máquina. Diseñada con nervios especiales que brindan una gran resistencia.",
+  "specs": {
+   "Marca": "Delfabro",
+   "Código": "RX",
+   "Material": "Plástico (polietileno)",
+   "Diámetro externo": "94,5 mm",
+   "Espesor": "23 mm",
+   "Diámetro interno": "19,5 mm",
+   "Capacidad de carga": "100 kg"
+  },
+  "notas": [
+   "Nervios especiales de refuerzo",
+   "Adaptable a muebles, carros y máquinas"
+  ],
+  "precio_lista": 3122.0,
+  "iva": 21,
+  "fotos": [
+   "https://delfabrohidraulicos.com/wp-content/uploads/2025/06/D_848009-MLA73059409981_112023-F.jpg",
+   "https://delfabrohidraulicos.com/wp-content/uploads/2025/06/D_861367-MLA73059498719_112023-F.jpg"
+  ],
+  "web": "https://delfabrohidraulicos.com/producto/rueda-plastica-maciza-delfabro-s-r-l/"
+ },
+ {
+  "proveedor": "DELFABRO",
+  "marca": "Delfabro",
+  "rubros": "",
+  "excluir": "",
+  "stock_web": "DISPONIBLE",
+  "lista": "NACIONAL",
+  "dudas": "",
+  "sku": "R45",
+  "familia": "Varios",
+  "titulo": "Acople Rápido Compresor Aire 1/4 Macho Y Hembra Delfabro",
+  "nombre": "Acople Rápido Compresor De Aire Universal 1/4″",
+  "uso_pdf": "Juego de acople rápido universal para compresor de aire, ideal para pistolas de pintar y toda herramienta neumática. Permite conectar y desconectar con facilidad, sin fugas y con una restricción mínima de flujo.",
+  "specs": {
+   "Marca": "Delfabro",
+   "Código": "R45",
+   "Rosca": "1/4\"",
+   "Incluye": "Juego hembra + macho universal"
+  },
+  "notas": [
+   "Uso profesional",
+   "Para pistolas de pintar y herramientas neumáticas",
+   "Conexión y desconexión rápida sin fugas"
+  ],
+  "precio_lista": 6691.0,
+  "iva": 21,
+  "fotos": [
+   "https://delfabrohidraulicos.com/wp-content/uploads/2025/06/D_725018-MLA69754416187_062023-F.jpg",
+   "https://delfabrohidraulicos.com/wp-content/uploads/2025/06/D_605714-MLA69754322463_062023-F.jpg",
+   "https://delfabrohidraulicos.com/wp-content/uploads/2025/06/D_854974-MLA69738791936_062023-F.jpg",
+   "https://delfabrohidraulicos.com/wp-content/uploads/2025/06/D_938949-MLA54970282130_042023-F.jpg"
+  ],
+  "web": "https://delfabrohidraulicos.com/producto/acople-rapido-compresor-de-aire-universal-1-4-delfabro-srl/"
  }
 ]

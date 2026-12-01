@@ -379,6 +379,9 @@ DEL_CAT = [   # DELFABRO: búsquedas de categoría para lo que ML sugiere mal (a
     (r"^Bomba El[ée]ctrica de transferencia", "bomba de transferencia de aceite 12v"),
     (r"^Corrector de comba", "corrector de camber hidraulico"),
     (r"^Expansor Hidr", "MLA437839"),                           # Equipos Hidráulicos
+    (r"^Bomba De Trasvase", "bomba de trasvase manual para tambor"),
+    (r"^Acople R[aá]pido Compresor", "acople rapido para compresor de aire"),
+    (r"^Rueda Pl[aá]stica", "rueda plastica maciza"),
 ]
 
 
