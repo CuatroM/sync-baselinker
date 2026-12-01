@@ -8969,7 +8969,8 @@
    "Altura abierto": "400 mm",
    "Diámetro del vástago": "40 mm",
    "Base": "Planchuela estructural 157 x 101 mm",
-   "Peso aproximado": "9,3 kg"
+   "Peso aproximado": "9,3 kg",
+   "Capacidad (kg)": "15000"
   },
   "notas": [
    "Base planchuela con tope fijo",
@@ -9009,7 +9010,8 @@
    "Altura máxima": "630 mm",
    "Largo total": "1680 mm",
    "Ancho total": "450 mm",
-   "Peso aproximado": "220 kg"
+   "Peso aproximado": "220 kg",
+   "Capacidad (kg)": "20000"
   },
   "notas": [
    "Sistema de elevación hidráulico de fácil accionamiento",
