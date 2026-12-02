@@ -88,3 +88,7 @@ torreon:
 adv3:
   inventory_id: 67093        # INVENTARIO COMPLETO ADV3 2026 MATIAS
   # price_group_id: vacío = el grupo de precio por defecto del inventario
+
+carisio:
+  inventory_id: 67146        # INVENTARIO COMPLETO CARISIO 2026 MATIAS
+  # price_group_id: vacío = el grupo de precio por defecto del inventario
