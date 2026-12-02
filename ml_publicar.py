@@ -155,10 +155,10 @@ CAR_CAT = [   # CARISIO: búsqueda guiada en Mercado Libre
     (r"^Cabeza (Flexible )?Cuerpo Torcha Tig", "MLA371997"),     # Sopletes (como las torchas MIG); ML sugería plasma
     (r"^Pinza Porta Electrodo", "pinza porta electrodo"),
     (r"^Pinza Masa", "MLA416833"),                               # junto a las porta electrodo; ML sugería pinzas de mano
-    (r"^Pico De Contacto", "pico de contacto mig torcha"),
-    (r"^Tobera", "tobera torcha mig"),
-    (r"^Difusor Portatubo", "difusor porta tubo torcha mig"),
-    (r"^(Cola Capuchón|Busa Cerámica|Difusor Portamordaza)", "MLA392339"),   # Boquillas (consumibles de torcha); ML sugería plasma
+    (r"^Pico De Contacto", "MLA371997"),   # Sopletes: "Boquillas" de ML es para minitorno / pistola de calor
+    (r"^Tobera", "MLA371997"),
+    (r"^Difusor Portatubo", "MLA371997"),
+    (r"^(Cola Capuchón|Busa Cerámica|Difusor Portamordaza)", "MLA371997"),   # Sopletes (repuestos de torcha); ML sugería plasma
     (r"^Escuadra Magnética", "escuadra magnetica para soldar"),
     (r"^Guantes Soldador", "guantes de soldador cuero"),
     (r"^Yunque", "yunque bigornia"),
