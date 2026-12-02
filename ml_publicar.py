@@ -34,8 +34,9 @@ JYA = PROVEEDOR == "JYA"
 DEL = PROVEEDOR == "DELFABRO"
 TOR = PROVEEDOR == "TORREON"   # herramientas neumáticas TORREON y VTB: fichas de la web, precio web −30 %
 ADV = PROVEEDOR == "ADV3"      # ADV3: fichas de la web, precio lista PDF de ofertas (sin IVA), stock 1
-GEN = XP or JYA or DEL or TOR or ADV          # proveedores con fichas armadas desde su web (reglas genéricas de categoría y obligatorios)
-SUFIJO = "#EXTRAPOWER" if XP else "#JYA" if JYA else "#DELFABRO" if DEL else "#TORREON" if TOR else "#ADV3" if ADV else "#FEMA"
+CAR = PROVEEDOR == "CARISIO"   # CARISIO: fichas de la web, precio lista PDF (sin IVA), stock = web (en packs) − 2
+GEN = XP or JYA or DEL or TOR or ADV or CAR          # proveedores con fichas armadas desde su web (reglas genéricas de categoría y obligatorios)
+SUFIJO = "#EXTRAPOWER" if XP else "#JYA" if JYA else "#DELFABRO" if DEL else "#TORREON" if TOR else "#ADV3" if ADV else "#CARISIO" if CAR else "#FEMA"
 dry = os.environ.get("DRY_RUN", "1") == "1"
 _sk = os.environ["SKUS"].strip()
 if _sk.startswith("@"):                      # @tanda1 -> datos/tanda1.json
@@ -138,6 +139,29 @@ TOR_CAT = [   # TORREON / VTB: categoría fija, o "arbol:RAÍZ:Nombre1|Nombre2" 
     (r"^Aceite", "arbol:MLA437789:Aceite|Lubric|Otr"),
     (r"^Filtro Regulador", "arbol:MLA437789:Filtro|Otr"),
 ]
+CAR_CAT = [   # CARISIO: búsqueda guiada en Mercado Libre
+    (r"^Dobladora De Hierros", "dobladora de hierro estribera"),
+    (r"^Dobladora De Caños Hidr", "dobladora de caños hidraulica"),
+    (r"^Dobladora De Caños", "dobladora de caños manual"),
+    (r"^Roladora", "roladora de caños electrica"),
+    (r"^Lijadora De Banda", "lijadora de banda para metal"),
+    (r"^(Conformador|Coliza)", "conformador para dobladora de caños"),
+    (r"^Alambre Mig", "alambre mig para soldar rollo"),
+    (r"^Alambre (Flux|Tubular)", "alambre flux sin gas para soldar"),
+    (r"^Electrodos", "electrodos para soldar 6013"),
+    (r"^Torcha Mig", "torcha mig acople euro"),
+    (r"^(Regulador|Válvula Reguladora)", "regulador de gas co2 para soldadora"),
+    (r"^Cabeza (Flexible )?Cuerpo Torcha Tig", "torcha tig cabezal wp26"),
+    (r"^Pinza Porta Electrodo", "pinza porta electrodo"),
+    (r"^Pinza Masa", "pinza masa soldadora"),
+    (r"^Pico De Contacto", "pico de contacto mig torcha"),
+    (r"^Tobera", "tobera torcha mig"),
+    (r"^Difusor Portatubo", "difusor porta tubo torcha mig"),
+    (r"^(Cola Capuchón|Busa Cerámica|Difusor Portamordaza)", "consumibles torcha tig"),
+    (r"^Escuadra Magnética", "escuadra magnetica para soldar"),
+    (r"^Guantes Soldador", "guantes de soldador cuero"),
+    (r"^Yunque", "yunque bigornia"),
+]
 ADV_CAT = [   # ADV3: búsqueda guiada para Mercado Libre (o categoría fija / "arbol:...")
     (r"^Desmalezadora", "desmalezadora motoguadaña naftera"),
     (r"^Bomba De Agua Perif", "bomba de agua periferica"),
@@ -166,7 +190,7 @@ ADV_CAT = [   # ADV3: búsqueda guiada para Mercado Libre (o categoría fija / "
     (r"^Tubo Magn", "tubo magnetico para atornillador"),
 ]
 RAICES_OK = {"Herramientas", "Construcción", "Accesorios para Vehículos", "Industrias y Oficinas"}
-if ADV:  # ADV3: desmalezadoras, bombas, hidrolavadoras y candados pueden ir en Hogar y Jardín
+if ADV or CAR:  # ADV3 / CARISIO: desmalezadoras, bombas, hidrolavadoras y candados pueden ir en Hogar y Jardín
     RAICES_OK |= {"Hogar, Muebles y Jardín"}
 if XP:   # EXTRAPOWER también vende hogar, camping y electro (anafes, calefones, iluminación)
     RAICES_OK |= {"Hogar, Muebles y Jardín", "Electrodomésticos y Aires Ac.", "Deportes y Fitness"}
@@ -400,13 +424,13 @@ def elegir_categoria(f, t):
         return categoria_repuesto(f, t)
     if CATEGORIAS.get(f["familia"]):
         return CATEGORIAS[f["familia"]]
-    for exp, nombres in ([] if DEL or TOR or ADV else CAT_NOMBRE):
+    for exp, nombres in ([] if DEL or TOR or ADV or CAR else CAT_NOMBRE):
         if re.search(exp, t, re.I):
             c = categoria_por_nombre(nombres)
             if c:
                 return c
     consultas = [t]
-    for exp, q in (DEL_CAT if DEL else TOR_CAT if TOR else ADV_CAT if ADV else []):
+    for exp, q in (DEL_CAT if DEL else TOR_CAT if TOR else ADV_CAT if ADV else CAR_CAT if CAR else []):
         if re.search(exp, t, re.I):
             if re.fullmatch(r"MLA\d+", q):
                 return q
@@ -419,7 +443,7 @@ def elegir_categoria(f, t):
                 continue
             consultas = [q]
             break
-    for exp, fija, q in ([] if DEL or TOR or ADV else REGLAS_CAT):
+    for exp, fija, q in ([] if DEL or TOR or ADV or CAR else REGLAS_CAT):
         if re.search(exp, t, re.I):
             if fija:
                 return fija
@@ -457,11 +481,11 @@ def elegir_categoria(f, t):
 
 import glob
 fichas = {}
-for _arch in sorted(glob.glob("datos/xp_fichas*.json" if XP else "datos/jya_fichas*.json" if JYA else "datos/delfabro_fichas*.json" if DEL else "datos/torreon_fichas*.json" if TOR else "datos/adv3_fichas*.json" if ADV else "datos/fichas_*.json")):
+for _arch in sorted(glob.glob("datos/xp_fichas*.json" if XP else "datos/jya_fichas*.json" if JYA else "datos/delfabro_fichas*.json" if DEL else "datos/torreon_fichas*.json" if TOR else "datos/adv3_fichas*.json" if ADV else "datos/carisio_fichas*.json" if CAR else "datos/fichas_*.json")):
     for _f in json.load(open(_arch, encoding="utf-8")):
         fichas.setdefault(_f["sku"], _f)
 cfg = yaml.safe_load(open("config.yaml", encoding="utf-8"))
-b = cfg["extrapower"] if XP else cfg["jya"] if JYA else (cfg.get("delfabro") or {}) if DEL else (cfg.get("torreon") or {}) if TOR else (cfg.get("adv3") or {}) if ADV else cfg["baselinker"]
+b = cfg["extrapower"] if XP else cfg["jya"] if JYA else (cfg.get("delfabro") or {}) if DEL else (cfg.get("torreon") or {}) if TOR else (cfg.get("adv3") or {}) if ADV else (cfg.get("carisio") or {}) if CAR else cfg["baselinker"]
 
 # ---------------- primero la autorización de Mercado Libre (el código vence en minutos)
 ml = ML(os.environ.get("ML_CODIGO"))
@@ -474,7 +498,7 @@ por_sku = {sync.normalizar_codigo(p.get("sku")): p for p in cat_bl.values()}
 # ---------------- IVA por SKU desde el Excel de FEMA (columna IMPUESTOS)
 import io
 import pandas as pd
-if DEL or TOR or ADV:   # ADV3: lista PDF de ofertas (sin IVA) · DELFABRO: lista PDF (sin IVA) · TORREON: precio web −30 % (con IVA 10,5 %); los dos guardados en la ficha
+if DEL or TOR or ADV or CAR:   # CARISIO: lista PDF (sin IVA) · ADV3: lista PDF de ofertas (sin IVA) · DELFABRO: lista PDF (sin IVA) · TORREON: precio web −30 % (con IVA 10,5 %); los dos guardados en la ficha
     IVA = {sync.normalizar_codigo(k): v.get("iva") for k, v in fichas.items()}
     PRECIO_XLS = {sync.normalizar_codigo(k): float(v.get("precio_lista") or 0) for k, v in fichas.items()}
     MULT = 1
@@ -792,7 +816,7 @@ for sku in skus:
         origen = "BaseLinker"
         if base <= 0:   # no está en BaseLinker: mismo cálculo desde el Excel de FEMA (mayorista × 1,25)
             m = PRECIO_XLS.get(sync.normalizar_codigo(sku))
-            base, origen = (round(m * MULT, 2), "Lista PDF" if DEL or ADV else "Web −30 %" if TOR else "Excel FEMA") if m else (0, "")
+            base, origen = (round(m * MULT, 2), "Lista PDF" if DEL or ADV or CAR else "Web −30 %" if TOR else "Excel FEMA") if m else (0, "")
         if base <= 0:
             raise RuntimeError(f"sin precio: no está en BaseLinker ni en la lista de {PROVEEDOR}")
         precio = round(base * (1 + margen / 100), 2)
@@ -863,10 +887,10 @@ for sku in skus:
             f"{a['name']}: {', '.join(v['name'] for v in (a.get('values') or [])[:15])}"
             for a in cat_attrs if a["name"] in faltan)
         fila.update({"titulo": t, "categoria": f"{cat} {cat_info.get('name')}", "precio_base": base,
-                     "precio": precio, "stock": ((int(f.get("stock_web") or 0) + 5) if int(f.get("stock_web") or 0) >= 1 else 1) if TOR else stock_fijo, "fotos": " | ".join(x["nombre"] for x in imgs),
+                     "precio": precio, "stock": ((int(f.get("stock_web") or 0) + 5) if int(f.get("stock_web") or 0) >= 1 else 1) if TOR else (max(1, int(f.get("stock_web") or 0) // int(f.get("divisor") or 1) - 2) if CAR else stock_fijo), "fotos": " | ".join(x["nombre"] for x in imgs),
                      "atributos": len(atributos), "obligatorios_sin_dato": ", ".join(faltan)})
         item = {"title": t, "category_id": cat, "price": precio, "currency_id": "ARS",
-                "available_quantity": ((int(f.get("stock_web") or 0) + 5) if int(f.get("stock_web") or 0) >= 1 else 1) if TOR else stock_fijo, "buying_mode": "buy_it_now", "condition": "new",
+                "available_quantity": ((int(f.get("stock_web") or 0) + 5) if int(f.get("stock_web") or 0) >= 1 else 1) if TOR else (max(1, int(f.get("stock_web") or 0) // int(f.get("divisor") or 1) - 2) if CAR else stock_fijo), "buying_mode": "buy_it_now", "condition": "new",
                 "listing_type_id": tipo, "attributes": atributos,
                 "sale_terms": [{"id": "WARRANTY_TYPE", "value_name": "Garantía de fábrica"},
                                {"id": "WARRANTY_TIME", "value_name": "6 meses"}],

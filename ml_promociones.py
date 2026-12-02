@@ -43,7 +43,7 @@ if os.path.exists("datos/delfabro_fichas.json"):
             iva[sync.normalizar_codigo(f["sku"] + "#DELFABRO")] = float(str(f["iva"]).replace(",", ".").rstrip("%"))
 try:
     bl = sync.BaseLinker(os.environ["BL_TOKEN"])
-    for sec in ("baselinker", "extrapower", "jya", "delfabro", "torreon", "adv3"):
+    for sec in ("baselinker", "extrapower", "jya", "delfabro", "torreon", "adv3", "carisio"):
         b = cfg.get(sec)
         if not b or not b.get("inventory_id"):
             continue

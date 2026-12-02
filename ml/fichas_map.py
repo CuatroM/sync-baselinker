@@ -420,8 +420,25 @@ def descripcion_extrapower(f):
     return "\n".join(lineas)
 
 
+def descripcion_carisio(f):
+    """CARISIO: el texto de la web (ya limpio en la ficha) + cierre de la ferretería."""
+    lineas = [(f.get("titulo") or f["nombre"]).upper(), ""]
+    for l in f.get("descripcion") or []:
+        es_titulo = l.isupper() and len(l) < 60
+        if es_titulo and lineas[-1] != "":
+            lineas.append("")
+        lineas.append(l)
+    lineas += ["", "¿POR QUÉ COMPRARNOS?",
+               "Somos una ferretería con más de 70 años en el rubro. Producto nuevo y original Carisio con 6 MESES DE "
+               "GARANTÍA y atención personalizada antes y después de la compra.",
+               "", "¡Consultanos antes de comprar, respondemos rápido!"]
+    return "\n".join(lineas)
+
+
 def descripcion(f):
-    if f.get("proveedor") in ("EXTRAPOWER", "JYA", "DELFABRO", "TORREON", "ADV3"):
+    if f.get("proveedor") == "CARISIO" and f.get("descripcion"):
+        return descripcion_carisio(f)
+    if f.get("proveedor") in ("EXTRAPOWER", "JYA", "DELFABRO", "TORREON", "ADV3", "CARISIO"):
         return descripcion_extrapower(f)
     uso, rubros = USOS.get(f["familia"], ("", ""))
     if not uso:
