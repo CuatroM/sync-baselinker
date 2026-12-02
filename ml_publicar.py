@@ -140,7 +140,8 @@ TOR_CAT = [   # TORREON / VTB: categoría fija, o "arbol:RAÍZ:Nombre1|Nombre2" 
     (r"^Filtro Regulador", "arbol:MLA437789:Filtro|Otr"),
 ]
 CAR_CAT = [   # CARISIO: búsqueda guiada en Mercado Libre
-    (r"^Dobladora De Hierros", "dobladora de hierro estribera"),
+    (r"^Dobladora De Hierros", "arbol:MLA407134:Dobladoras de Hierro|Dobladora de Hierro|Estribera"),
+    (r"^Dobladora De Hierros", "MLA417303"),                      # ML sugería "Hierros para Construcción" (el material)
     (r"^Dobladora De Caños Hidr", "dobladora de caños hidraulica"),
     (r"^Dobladora De Caños", "dobladora de caños manual"),
     (r"^Roladora", "roladora de caños electrica"),
@@ -151,13 +152,13 @@ CAR_CAT = [   # CARISIO: búsqueda guiada en Mercado Libre
     (r"^Electrodos", "electrodos para soldar 6013"),
     (r"^Torcha Mig", "torcha mig acople euro"),
     (r"^(Regulador|Válvula Reguladora)", "regulador de gas co2 para soldadora"),
-    (r"^Cabeza (Flexible )?Cuerpo Torcha Tig", "torcha tig cabezal wp26"),
+    (r"^Cabeza (Flexible )?Cuerpo Torcha Tig", "MLA371997"),     # Sopletes (como las torchas MIG); ML sugería plasma
     (r"^Pinza Porta Electrodo", "pinza porta electrodo"),
-    (r"^Pinza Masa", "pinza masa soldadora"),
+    (r"^Pinza Masa", "MLA416833"),                               # junto a las porta electrodo; ML sugería pinzas de mano
     (r"^Pico De Contacto", "pico de contacto mig torcha"),
     (r"^Tobera", "tobera torcha mig"),
     (r"^Difusor Portatubo", "difusor porta tubo torcha mig"),
-    (r"^(Cola Capuchón|Busa Cerámica|Difusor Portamordaza)", "consumibles torcha tig"),
+    (r"^(Cola Capuchón|Busa Cerámica|Difusor Portamordaza)", "MLA392339"),   # Boquillas (consumibles de torcha); ML sugería plasma
     (r"^Escuadra Magnética", "escuadra magnetica para soldar"),
     (r"^Guantes Soldador", "guantes de soldador cuero"),
     (r"^Yunque", "yunque bigornia"),
@@ -609,6 +610,7 @@ def _sa(x):
 
 # valor por defecto cuando el texto no dice nada (atributo: palabras a buscar entre las opciones, en orden)
 DEFECTO_OPC = {
+    "TOOL_TYPE": ["pico", "tobera", "boquilla", "difusor", "soldad", "consumible", "repuesto", "otro"],
     "POWER_SUPPLY_TYPE": (["neumat", "aire"] if TOR else []) + ["corriente", "electric", "cable"],
     "HAND_SAW_TYPE": ["carpintero"], "FAUCET_CONTROL_TYPE": ["monocomando"],
     "UTILITY_KNIVE_TYPE": ["hoja segmentada", "retractil"], "HAND_PLANE_TYPE": ["bolsillo"], "IS_THERMIC": ["no"],
