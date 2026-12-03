@@ -81,6 +81,23 @@ for k, (p, iid) in enumerate(tareas, desde + 1):
             f["resultado"] = "OMITIDA: finalizada"
         elif not pics:
             f["resultado"] = "OMITIDA: no tiene portada"
+        elif p.get("fotos_web") and not it.get("variations"):
+            # galería completa nueva: foto 1 de la web + las 2 informativas + el resto de la web (reemplaza todas las fotos)
+            tope = maximo(it["category_id"])
+            web = p["fotos_web"][:max(1, tope - 2)]
+            if dry:
+                f["fotos_despues"] = len(web) + 2
+                f["resultado"] = f"SE REEMPLAZARÍA la galería: {len(pics)} -> {len(web) + 2} fotos (web + 2 informativas)"
+            else:
+                nuevas = [subir(r) for r in p["fotos"]]
+                cuerpo = {"pictures": [{"source": web[0]}] + [{"id": x} for x in nuevas] + [{"source": u} for u in web[1:]]}
+                r = ml.put(f"/items/{iid}", cuerpo)
+                if r.status_code not in (200, 201):
+                    raise RuntimeError(f"ML rechazó el cambio: {r.status_code} {r.text[:250]}")
+                f["fotos_despues"] = len(cuerpo["pictures"])
+                f["resultado"] = "GALERÍA REEMPLAZADA (web + 2 informativas)"
+                registro[iid] = {"sku": p["sku"], "fotos": nuevas, "archivos": p["fotos"]}
+                json.dump(registro, open(REG, "w", encoding="utf-8"), ensure_ascii=False, indent=0)
         elif ya and any(x in pics for x in ya) and p.get("reemplazar") and not it.get("variations"):
             # corrección: se cambian las imágenes informativas anteriores por las nuevas, en el mismo lugar
             if dry:
