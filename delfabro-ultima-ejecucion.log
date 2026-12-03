@@ -1,15 +1,15 @@
-[2026-12-02 13:18:07] 225 productos DELFABRO con página en la web | REAL
-[2026-12-02 13:18:54]   50/225 páginas leídas
-[2026-12-02 13:19:38]   100/225 páginas leídas
-[2026-12-02 13:20:38]   150/225 páginas leídas
-[2026-12-02 13:21:29]   200/225 páginas leídas
-[2026-12-02 13:21:57] Web: {'sin existencias': 58, 'disponible': 167}
-[2026-12-02 13:21:57] Inventario: 66518 'INVENTARIO COMPLETO DELFABRO 2026 MATIAS' | depósito por defecto: bl_75994
-[2026-12-02 13:21:58] Catálogo BaseLinker: 225 productos
-[2026-12-02 13:21:58] 225 productos en BaseLinker | depósito de stock: bl_75994 (encontrados: {'bl_75994': 225})
-[2026-12-02 13:21:58] Cambios de stock: 3 (a 0: 1, a 1: 2) | no están en BaseLinker: 0
-[2026-12-02 13:21:58]   SP08102#DELFABRO: 0 -> 1 (volvió a estar disponible en la web)
-[2026-12-02 13:21:58]   80015#DELFABRO: 0 -> 1 (volvió a estar disponible en la web)
-[2026-12-02 13:21:58]   81065#DELFABRO: 1 -> 0 (sin existencias en la web)
-[2026-12-02 13:21:59] updateInventoryProductsStock: 3 actualizados
-[2026-12-02 13:22:00] Listo.
+[2026-12-03 17:33:55] 225 productos DELFABRO con página en la web | REAL
+[2026-12-03 17:34:42]   50/225 páginas leídas
+[2026-12-03 17:35:33]   100/225 páginas leídas
+[2026-12-03 17:36:16]   150/225 páginas leídas
+[2026-12-03 17:36:58]   200/225 páginas leídas
+[2026-12-03 17:37:20] Web: {'sin existencias': 57, 'disponible': 168}
+[2026-12-03 17:37:20] Inventario: 66518 'INVENTARIO COMPLETO DELFABRO 2026 MATIAS' | depósito por defecto: bl_75994
+[2026-12-03 17:37:21] Catálogo BaseLinker: 225 productos
+[2026-12-03 17:37:21] 225 productos en BaseLinker | depósito de stock: bl_75994 (encontrados: {'bl_75994': 225})
+[2026-12-03 17:37:21] Cambios de stock: 3 (a 0: 1, a 1: 2) | no están en BaseLinker: 0
+[2026-12-03 17:37:21]   QJY4OF#DELFABRO: 0 -> 1 (volvió a estar disponible en la web)
+[2026-12-03 17:37:21]   T06220#DELFABRO: 0 -> 1 (volvió a estar disponible en la web)
+[2026-12-03 17:37:21]   T08009#DELFABRO: 1 -> 0 (sin existencias en la web)
+[2026-12-03 17:37:22] updateInventoryProductsStock: 3 actualizados
+[2026-12-03 17:37:22] Listo.
