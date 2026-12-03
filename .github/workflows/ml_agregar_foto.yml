@@ -13,7 +13,7 @@ on:
         description: "Foto en el repositorio (ej. datos/fotos_extra/CO-07-026500_medidas.jpg)"
         required: true
       posicion:
-        description: "final = al final; 2 = después de la portada"
+        description: "final = al final; 2 = después de la portada; portada = reemplaza la portada"
         default: "final"
       dry_run:
         description: "1 = simulación, 0 = agregar"
