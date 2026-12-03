@@ -30,7 +30,11 @@ SIS = {
     34: "TE QUEDA (NETO $)", 35: "NETO / COSTO",
     51: "ENVÍO A COBRAR (CREDIFIN)", 52: "COSTO PROMEDIO DEL ENVÍO CREDIFIN",
 }
-CREDIFIN_PCT, CREDIFIN_MIN = 4.5, 15000.0   # BA: costo real estimado del envío Credifin (% del precio N, con mínimo)
+# Credifin (regla del usuario), solo en publicaciones SIN Mercado Envíos y con las opciones de envío cargadas
+# (las que en la pestaña Publicaciones tienen un monto en ENVÍO CREDIFIN). Base: columna J, COSTO (BASE).
+#   AZ  envío que se le cobra al cliente = 7 % de J
+#   BA  costo del envío Credifin         = 4 % de J + IVA (21 %)
+CREDIFIN_COBRO, CREDIFIN_COSTO, IVA_ENVIO = 7, 4, 21
 ENC_LIBRE_DEF = {
     39: "IVA NETO VENTA EN MERCADO LIBRE", 40: "PRECIO DE VENTA EN MELI SIN IVA",
     41: "INGRESOS BRUTOS PRECIO SIN IVA 4,75%", 42: "COMERCIO E INDUSTRIA PRECIO SIN IVA 1,5%",
@@ -119,10 +123,7 @@ def extras(f, envio_cobrar=None):
     else:
         tipo, env_n = ({"A acordar": "A acordar", "Lo paga el comprador": "Mercado Envíos (lo paga el comprador)"}
                        .get(env, env or ""), 0.0)
-    a_acordar = tipo == "A acordar"
-    out = {26: tipo, 27: env_n, 28: _v(com), 30: _v(fin), 32: _v(f.get("iva")), 33: _v(fijo),
-           51: (_n(envio_cobrar) or 0.0) if a_acordar and envio_cobrar not in (None, "") else 0.0,
-           52: round(max(p * CREDIFIN_PCT / 100, CREDIFIN_MIN), 2) if a_acordar and p else 0.0}
+    out = {26: tipo, 27: env_n, 28: _v(com), 30: _v(fin), 32: _v(f.get("iva")), 33: _v(fijo), 51: 0.0, 52: 0.0}
     if not p or com == "":
         return out
     com_n, fin_n = round(p * float(com) / 100, 2), round(p * float(fin or 0) / 100, 2)
@@ -239,6 +240,7 @@ def subir(sheet_id, promos, filas, mmin, mrev, log=print):
             v = enc_viejo[i] if i < len(enc_viejo) else ""
             enc_total[i] = v if str(v).strip() and v not in SIS.values() else ENC_LIBRE_DEF.get(i, "")
     filas_dec = [enc_total]
+    cred_az, cred_ba = [], []
     for f in dec:
         c = f["costo"]
         if c and "#FEMA" in str(f["sku"]).upper():   # FEMA: el costo de BaseLinker trae IVA; acá va sin IVA
@@ -261,12 +263,20 @@ def subir(sheet_id, promos, filas, mmin, mrev, log=print):
         for j in plant:
             fila[j] = ""   # se escriben aparte, como fórmulas
         filas_dec.append(fila)
+        # Credifin: solo si no tiene Mercado Envíos y tiene las opciones de envío cargadas (monto en ENVÍO CREDIFIN)
+        r_ = len(filas_dec)
+        con_credifin = fila[26] == "A acordar" and _n(cobrar.get(f["mla"])) is not None
+        cred_az.append([f"=J{r_}*{CREDIFIN_COBRO}%" if con_credifin else 0])
+        cred_ba.append([f"=J{r_}*{CREDIFIN_COSTO}%*(1+{IVA_ENVIO}%)" if con_credifin else 0])
     sid, ncf = h.asegurar(T_DEC, len(filas_dec) + 50, ancho)
     h.escribir(T_DEC, filas_dec)
-    if plant:
-        n = len(filas_dec)
-        datos_f = [{"range": f"'{T_DEC}'!{_col(j)}2:{_col(j)}{n}", "values": [[t.format(r=r)] for r in range(2, n + 1)]}
-                   for j, t in plant.items()]
+    n = len(filas_dec)
+    datos_f = [{"range": f"'{T_DEC}'!{_col(51)}2:{_col(51)}{n}", "values": cred_az},
+               {"range": f"'{T_DEC}'!{_col(52)}2:{_col(52)}{n}", "values": cred_ba}]
+    log(f"Credifin: {sum(1 for x in cred_az if x[0])} publicaciones con envío a cobrar (7 % de J) y costo (4 % de J + IVA)")
+    if True:
+        datos_f += [{"range": f"'{T_DEC}'!{_col(j)}2:{_col(j)}{n}", "values": [[t.format(r=r)] for r in range(2, n + 1)]}
+                    for j, t in plant.items() if j not in (51, 52)]
         r = h.gs.post(f"{h.url}/values:batchUpdate", json={"valueInputOption": "USER_ENTERED", "data": datos_f})
         if r.status_code != 200:
             raise RuntimeError(f"Google Sheets (fórmulas) {r.status_code}: {r.text[:300]}")
