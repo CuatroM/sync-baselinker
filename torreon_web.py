@@ -123,11 +123,28 @@ def leer(url):
     if stock_total is None:
         stock_total = 0 if not disponible else None   # disponible sin número: stock ilimitado en la tienda
     # fotos
-    fotos = []
-    for u in re.findall(r'(?:https?:)?//[a-z0-9.-]*mitiendanube\.com/stores/[^"\'\s,)]+?/products/[^"\'\s,)]+?\.(?:webp|jpg|jpeg|png)', h):
-        f = foto_grande(u).replace("http://", "https://")
-        if f not in fotos:
-            fotos.append(f)
+    # solo la galería del producto: Tiendanube repite fotos de productos relacionados más abajo en la página
+    PAT = r'(?:https?:)?//[a-z0-9.-]*mitiendanube\.com/stores/[^"\'\s,)]+?/products/[^"\'\s,)]+?\.(?:webp|jpg|jpeg|png)'
+    MALO = re.compile(r"related|relacionad|js-item-product|item-product|product-item|recommend|cross|upsell|footer|header|logo|navbar|banner|cart", re.I)
+    def de(nodos):
+        out = []
+        for n in nodos:
+            for u in re.findall(PAT, str(n)):
+                f = foto_grande(u).replace("http://", "https://")
+                if f not in out:
+                    out.append(f)
+        return out
+    galeria = s.select("[data-store^='product-image'], .js-product-slide, .js-swiper-product, .product-slider, "
+                       ".js-product-image-container, [data-store='product-images']")
+    fotos, fuente = de(galeria), "galería"
+    if not fotos:   # tema sin galería reconocible: todas las imágenes de la página menos las de bloques de otros productos
+        nodos = [t for t in s.find_all(["img", "a", "source", "div"]) if t.name != "div" or t.get("data-zoom-url")
+                 if not any(MALO.search(" ".join(a_.get("class") or []) + " " + (a_.get("id") or "") + " " + str(a_.get("data-store") or ""))
+                            for a_ in t.parents if a_.name)]
+        fotos, fuente = de(nodos), "filtrada"
+    for v in var:   # las fotos de cada variante también son del producto
+        if v["foto"] and v["foto"] not in fotos:
+            fotos.append(v["foto"])
     # descripción
     d = s.select_one("[data-store^='product-description'], .product-description, .js-product-description, "
                      "#product-description, .user-content")
@@ -153,7 +170,7 @@ def leer(url):
     return {"url": url, "nombre": nombre, "sku": sku, "marca": (ld.get("brand") or {}).get("name", "") if isinstance(ld.get("brand"), dict) else (ld.get("brand") or ""),
             "precio_web": precio, "stock_web": stock_total, "disponible": disponible,
             "categorias": [x for x in migas if x.lower() not in ("inicio", "productos", "home")],
-            "variantes": var, "fotos": fotos[:12], "descripcion": desc[:4000], "tabla": tablas,
+            "variantes": var, "fotos": fotos[:12], "fotos_fuente": fuente, "descripcion": desc[:4000], "tabla": tablas,
             "meta_descripcion": meta("og:description") or meta("description")}
 
 
