@@ -1,13 +1,13 @@
-[2026-12-03 09:21:35] 1692 productos J&A con página en la tienda | REAL | stock: real
-[2026-12-03 09:24:19] Listado de la tienda: 1507 productos en 126 páginas (164 s)
-[2026-12-03 09:24:19] En el listado: 1211 | no aparecen, se revisa su página: 481
-[2026-12-03 09:34:44] ok: 1211 | ya no existen: 481 | con error: 0
-[2026-12-03 09:34:44] Productos nuevos en la web (no publicados): 296
-[2026-12-03 09:34:45] Catálogo BaseLinker: 1873 productos
-[2026-12-03 09:34:45] Depósito de stock: bl_75994 (encontrados: {'bl_75994': 1873})
-[2026-12-03 09:34:48] Productos con variantes en BaseLinker: 164
-[2026-12-03 09:34:48] Variantes de la web que no están en BaseLinker: 0
-[2026-12-03 09:34:48] Cambios: 73 de stock, 5 de precio | productos de la web que no están en BaseLinker: 0
-[2026-12-03 09:34:52] updateInventoryProductsStock: 73 actualizados
-[2026-12-03 09:34:52] updateInventoryProductsPrices: 5 actualizados
-[2026-12-03 09:34:52] Listo.
+[2026-12-04 07:22:41] 1692 productos J&A con página en la tienda | REAL | stock: real
+[2026-12-04 07:25:26] Listado de la tienda: 1517 productos en 127 páginas (165 s)
+[2026-12-04 07:25:26] En el listado: 1212 | no aparecen, se revisa su página: 480
+[2026-12-04 07:34:29] La tienda respondió 403: espero 90 s
+[2026-12-04 07:37:20] ok: 1212 | ya no existen: 480 | con error: 0
+[2026-12-04 07:37:20] Productos nuevos en la web (no publicados): 305
+[2026-12-04 07:37:22] Catálogo BaseLinker: 1873 productos
+[2026-12-04 07:37:22] Depósito de stock: bl_75994 (encontrados: {'bl_75994': 1873})
+[2026-12-04 07:37:26] Productos con variantes en BaseLinker: 164
+[2026-12-04 07:37:26] Variantes de la web que no están en BaseLinker: 0
+[2026-12-04 07:37:26] Cambios: 51 de stock, 0 de precio | productos de la web que no están en BaseLinker: 0
+[2026-12-04 07:37:28] updateInventoryProductsStock: 51 actualizados
+[2026-12-04 07:37:28] Listo.
