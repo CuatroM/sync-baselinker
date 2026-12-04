@@ -1,7 +1,10 @@
-[2026-12-03 00:07:20] 142 productos CARISIO | SIMULACIÓN
-[2026-12-03 00:08:36] Web: 106 páginas leídas, 0 con error
-[2026-12-03 00:08:36] Catálogo BaseLinker: 142 productos
-[2026-12-03 00:08:36] 142 productos en BaseLinker | depósito: bl_75994
-[2026-12-03 00:08:36] Web: {'con stock': 124, 'en 0': 18} | cambios de stock: 0 | no están en BaseLinker: 0
-[2026-12-03 00:08:36] SIMULACIÓN: no se escribió nada en BaseLinker
-[2026-12-03 00:08:36] Listo.
+[2026-12-04 01:23:54] 142 productos CARISIO | REAL
+[2026-12-04 01:25:37] Web: 106 páginas leídas, 0 con error
+[2026-12-04 01:25:38] Catálogo BaseLinker: 142 productos
+[2026-12-04 01:25:38] 142 productos en BaseLinker | depósito: bl_75994
+[2026-12-04 01:25:38] Web: {'con stock': 125, 'en 0': 17} | cambios de stock: 3 | no están en BaseLinker: 0
+[2026-12-04 01:25:38]   DCA2-MAN-SC#CARISIO stock: 22 -> 21 (web 23 − 2)
+[2026-12-04 01:25:38]   A4-16TN#CARISIO stock: 78 -> 76 (web 78 − 2)
+[2026-12-04 01:25:38]   PIMIGM6X25-0.8X20#CARISIO stock: 0 -> 4498 (web 4500 − 2)
+[2026-12-04 01:25:39] updateInventoryProductsStock: 3 actualizados
+[2026-12-04 01:25:39] Listo.
