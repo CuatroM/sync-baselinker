@@ -1,8 +1,8 @@
-[2026-12-06 13:52:05] 142 productos CARISIO | REAL
-[2026-12-06 13:53:37] Web: 106 páginas leídas, 0 con error
-[2026-12-06 13:53:37] Catálogo BaseLinker: 142 productos
-[2026-12-06 13:53:37] 142 productos en BaseLinker | depósito: bl_75994
-[2026-12-06 13:53:37] Web: {'con stock': 125, 'en 0': 17} | cambios de stock: 1 | no están en BaseLinker: 0
-[2026-12-06 13:53:37]   DCA3-12TN-6C#CARISIO stock: 74 -> 73 (web 75 − 2)
-[2026-12-06 13:53:38] updateInventoryProductsStock: 1 actualizados
-[2026-12-06 13:53:38] Listo.
+[2026-12-06 22:53:17] 142 productos CARISIO | REAL
+[2026-12-06 22:54:48] Web: 106 páginas leídas, 0 con error
+[2026-12-06 22:54:49] Catálogo BaseLinker: 142 productos
+[2026-12-06 22:54:49] 142 productos en BaseLinker | depósito: bl_75994
+[2026-12-06 22:54:49] Web: {'con stock': 125, 'en 0': 17} | cambios de stock: 1 | no están en BaseLinker: 0
+[2026-12-06 22:54:49]   AE71TGS-0.9-1KG#CARISIO stock: 5597 -> 5594 (web 5596 − 2)
+[2026-12-06 22:54:50] updateInventoryProductsStock: 1 actualizados
+[2026-12-06 22:54:50] Listo.
