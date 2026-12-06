@@ -12,7 +12,7 @@ filas = []
 for s in skus:
     base = s.split("#")[0]
     ids = []
-    for q in dict.fromkeys([base + suf, base]):
+    for q in dict.fromkeys([s if "#" in s else base + suf, base]):   # con sufijo propio (#EXTRAPOWER, #CARISIO...) se respeta
         r = ml.pedir("GET", f"/users/{ml.user_id}/items/search", params={"seller_sku": q})
         if r.status_code == 200:
             ids += [i for i in r.json().get("results") or [] if i not in ids]
