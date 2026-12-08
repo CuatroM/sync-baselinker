@@ -81,7 +81,8 @@ for k, (p, iid) in enumerate(tareas, desde + 1):
             f["resultado"] = "OMITIDA: finalizada"
         elif not pics:
             f["resultado"] = "OMITIDA: no tiene portada"
-        elif p.get("fotos_web") and not it.get("variations"):
+        elif p.get("fotos_web") and not it.get("variations") and not (ya and any(x in pics for x in ya)):
+            # (si ya tiene las informativas registradas, no se vuelve a reemplazar la galería)
             # galería completa nueva: foto 1 de la web + las 2 informativas + el resto de la web (reemplaza todas las fotos)
             tope = maximo(it["category_id"])
             web = p["fotos_web"][:max(1, tope - 2)]
