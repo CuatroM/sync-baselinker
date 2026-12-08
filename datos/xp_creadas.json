@@ -7706,5 +7706,61 @@
 {
 "item": "MLA4151790330",
 "sku": "G027"
+},
+{
+"sku": "A004#EXTRAPOWER",
+"mla": "MLA4291790502"
+},
+{
+"sku": "A005#EXTRAPOWER",
+"mla": "MLA4291681562"
+},
+{
+"sku": "A060#EXTRAPOWER",
+"mla": "MLA4291681568"
+},
+{
+"sku": "A061#EXTRAPOWER",
+"mla": "MLA2363650849"
+},
+{
+"sku": "A062#EXTRAPOWER",
+"mla": "MLA2363650857"
+},
+{
+"sku": "A063#EXTRAPOWER",
+"mla": "MLA4291790526"
+},
+{
+"sku": "A064#EXTRAPOWER",
+"mla": "MLA4291790548"
+},
+{
+"sku": "A065#EXTRAPOWER",
+"mla": "MLA2363650879"
+},
+{
+"sku": "F-1110#EXTRAPOWER",
+"mla": "MLA2363650883"
+},
+{
+"sku": "F-1111#EXTRAPOWER",
+"mla": "MLA4291741446"
+},
+{
+"sku": "NA2344#EXTRAPOWER",
+"mla": "MLA4291790566"
+},
+{
+"sku": "NA4060#EXTRAPOWER",
+"mla": "MLA4291790578"
+},
+{
+"sku": "NA6041#EXTRAPOWER",
+"mla": "MLA4291741470"
+},
+{
+"sku": "NA7536#EXTRAPOWER",
+"mla": "MLA4291790596"
 }
 ]
