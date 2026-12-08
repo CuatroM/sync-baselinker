@@ -25576,5 +25576,203 @@
 "disp": "STOCK BAJO",
 "adicional": "NACIONAL",
 "cod_nuevo": "28ZOC0010"
+},
+{
+"cod": "A004",
+"desc": "ANAFE ELECTRICO 1 HORNALLAS 1000 W",
+"lista": 20999.99,
+"stock": 17,
+"disp": "STOCK BAJO",
+"adicional": "B. JACK",
+"cod_nuevo": ""
+},
+{
+"cod": "A005",
+"desc": "ANAFE ELECTRICO 2 HORNALLAS 2000 W",
+"lista": 37999.99,
+"stock": 17,
+"disp": "STOCK BAJO",
+"adicional": "B. JACK",
+"cod_nuevo": ""
+},
+{
+"cod": "A060",
+"desc": "MONOCOMANDO NEGRO PICO EXTENSIBLE",
+"lista": 29999.99,
+"stock": 17,
+"disp": "STOCK BAJO",
+"adicional": "B. JACK",
+"cod_nuevo": ""
+},
+{
+"cod": "A061",
+"desc": "MONOCOMANDO PICO \"J\" NEGRO",
+"lista": 25999.99,
+"stock": 17,
+"disp": "STOCK ALTO",
+"adicional": "B. JACK",
+"cod_nuevo": ""
+},
+{
+"cod": "A062",
+"desc": "MONOCOMANDO PICO \"J\" PLATEADO",
+"lista": 25999.99,
+"stock": 17,
+"disp": "STOCK BAJO",
+"adicional": "B. JACK",
+"cod_nuevo": ""
+},
+{
+"cod": "A063",
+"desc": "MONOCOMANDO PICO \"L\" NEGRO",
+"lista": 28999.99,
+"stock": 17,
+"disp": "STOCK BAJO",
+"adicional": "B. JACK",
+"cod_nuevo": ""
+},
+{
+"cod": "A064",
+"desc": "MONOCOMANDO PICO \"L\" PLATEADO",
+"lista": 28999.99,
+"stock": 17,
+"disp": "STOCK BAJO",
+"adicional": "B. JACK",
+"cod_nuevo": ""
+},
+{
+"cod": "A065",
+"desc": "MONOCOMANDO PLATEADO PICO EXTENSIBLE",
+"lista": 29999.99,
+"stock": 17,
+"disp": "STOCK BAJO",
+"adicional": "B. JACK",
+"cod_nuevo": ""
+},
+{
+"cod": "F-1110",
+"desc": "VENTILADOR RETRÁCTIL 42\" - 3 ASPAS",
+"lista": 65000.0,
+"stock": 17,
+"disp": "STOCK BAJO",
+"adicional": "BLACK JACK",
+"cod_nuevo": ""
+},
+{
+"cod": "F-1111",
+"desc": "VENTILADOR RETRÁCTIL 42\" - 4 ASPAS",
+"lista": 90000.0,
+"stock": 17,
+"disp": "STOCK BAJO",
+"adicional": "BLACK JACK",
+"cod_nuevo": ""
+},
+{
+"cod": "NA2344",
+"desc": "ANAFE DE CAMPING C/PATAS REBATIBLES",
+"lista": 70000.0,
+"stock": 17,
+"disp": "STOCK ALTO",
+"adicional": "KOVEA",
+"cod_nuevo": ""
+},
+{
+"cod": "NA4060",
+"desc": "VIDRIO (POLICAR) RECT. 105x50",
+"lista": 1649.99,
+"stock": 17,
+"disp": "STOCK ALTO",
+"adicional": "NACIONAL",
+"cod_nuevo": ""
+},
+{
+"cod": "NA8400",
+"desc": "MOSQUITERO AUTOAD 100x100 CM",
+"lista": 16021.11,
+"stock": 17,
+"disp": "STOCK ALTO",
+"adicional": "NACIONAL",
+"cod_nuevo": ""
+},
+{
+"cod": "NA8401",
+"desc": "MOSQUITERO AUTOAD 100x120 CM",
+"lista": 18309.84,
+"stock": 17,
+"disp": "STOCK ALTO",
+"adicional": "NACIONAL",
+"cod_nuevo": ""
+},
+{
+"cod": "NA8402",
+"desc": "MOSQUITERO AUTOAD 120x120 CM",
+"lista": 21056.32,
+"stock": 17,
+"disp": "STOCK ALTO",
+"adicional": "NACIONAL",
+"cod_nuevo": ""
+},
+{
+"cod": "NA8403",
+"desc": "MOSQUITERO AUTOAD 120x150 CM",
+"lista": 23345.05,
+"stock": 2,
+"disp": "STOCK BAJO",
+"adicional": "NACIONAL",
+"cod_nuevo": ""
+},
+{
+"cod": "NA8564",
+"desc": "MOSQUITERO AUTOAD 150x150 CM",
+"lista": 28990.58,
+"stock": 17,
+"disp": "STOCK ALTO",
+"adicional": "NACIONAL",
+"cod_nuevo": ""
+},
+{
+"cod": "NA8565",
+"desc": "MOSQUITERO AUTOAD 150x180 CM",
+"lista": 30668.98,
+"stock": 17,
+"disp": "STOCK ALTO",
+"adicional": "NACIONAL",
+"cod_nuevo": ""
+},
+{
+"cod": "NA8566",
+"desc": "MOSQUITERO AUTOAD 100x210 CM",
+"lista": 26396.69,
+"stock": 0,
+"disp": "SIN STOCK",
+"adicional": "NACIONAL",
+"cod_nuevo": ""
+},
+{
+"cod": "NA6041",
+"desc": "MANGO ALUM. P/SACAHOJAS 1,5m",
+"lista": 9000.0,
+"stock": 17,
+"disp": "STOCK ALTO",
+"adicional": "NACIONAL",
+"cod_nuevo": ""
+},
+{
+"cod": "NA7536",
+"desc": "CALEFON ECO BLACK ELECT 25LT",
+"lista": 14531.49,
+"stock": 17,
+"disp": "STOCK ALTO",
+"adicional": "DILUVIO",
+"cod_nuevo": ""
+},
+{
+"cod": "KM-1900",
+"desc": "MASCARA SOLDAR FOTOSEN. LLAMAS",
+"lista": 33236.26,
+"stock": 17,
+"disp": "STOCK ALTO",
+"adicional": "VERSA",
+"cod_nuevo": ""
 }
 ]
