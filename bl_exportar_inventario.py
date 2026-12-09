@@ -43,6 +43,7 @@ with open("salida/bl_inventario.csv", "w", newline="", encoding="utf-8-sig") as 
     w = csv.DictWriter(fh, fieldnames=list(filas[0].keys()) if filas else ["sku"], delimiter=";")
     w.writeheader()
     w.writerows(filas)
-json.dump({"inventory_id": inv, "nombre": elegidos[0].get("name"), "productos": crudo},
-          open("salida/bl_inventario.json", "w", encoding="utf-8"), ensure_ascii=False)
+if len(crudo) <= 5000:   # inventarios grandes (FEMA): solo el CSV, el JSON completo pesa demasiado
+    json.dump({"inventory_id": inv, "nombre": elegidos[0].get("name"), "productos": crudo},
+              open("salida/bl_inventario.json", "w", encoding="utf-8"), ensure_ascii=False)
 sync.log(f"{len(filas)} productos | con fotos: {sum(1 for f in filas if f['fotos'])} | con EAN: {sum(1 for f in filas if f['ean'])}")
