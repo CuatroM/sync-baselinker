@@ -30,6 +30,8 @@ from ml.cliente import API, log, sku_de
 
 dry = (os.environ.get("DRY_RUN") or "1").strip() != "0"
 limite = int(os.environ.get("LIMITE") or 0)
+TIEMPO_MAX = int(os.environ.get("TIEMPO_MAX") or 290)   # minutos
+INICIO = __import__("time").time()
 cfg = yaml.safe_load(open("config.yaml", encoding="utf-8"))
 SHEET = cfg["planilla_ml"]["sheet_id"]
 AR = timezone(timedelta(hours=-3))
@@ -173,6 +175,13 @@ ATR = "id,title,status,price,currency_id,shipping,seller_custom_field,attributes
 def publicaciones(ids):
     """Como ml.publicaciones, pero si ML corta un pedido (403/429 pasajero) espera y reintenta; si sigue, las pide de a una."""
     for i in range(0, len(ids), 20):
+        if time.time() - INICIO > TIEMPO_MAX * 60:   # cortar a tiempo y guardar lo hecho (GitHub corta a los 340 min)
+            resto = ids[i:]
+            log(f"Tiempo máximo ({TIEMPO_MAX} min): quedan {len(resto)} publicaciones sin revisar; se guardan como estaban")
+            saltadas.extend(x for x in resto if x in previo)
+            return
+        if i and i % 1000 == 0:
+            log(f"  revisadas {i} de {len(ids)}")
         lote = ids[i:i + 20]
         for espera in (0, 20, 60, 120):
             if espera:
