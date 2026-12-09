@@ -82,7 +82,7 @@ jobs:
           git config user.email "github-actions@users.noreply.github.com"
           git checkout -q --orphan wix-datos
           git rm -rfq .
-          rm -rf salida datos_wix
+          rm -rf salida datos_wix __pycache__ ml/__pycache__
           cp /tmp/out/* .
           git add -A
           git commit -qm "Wix FEMA: datos y reportes"

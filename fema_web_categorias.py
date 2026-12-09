@@ -148,7 +148,7 @@ def main():
             if (cat, sub) not in por_producto[p]:
                 por_producto[p].append((cat, sub))
 
-    resultado = {}
+    resultado, puntaje, descartadas = {}, {}, []
     token = re.compile(r"[A-Za-z0-9][A-Za-z0-9\-\.]*[A-Za-z0-9]|[A-Za-z0-9]")
     for i, (u, ubic) in enumerate(por_producto.items(), 1):
         pag = get(u)
@@ -157,20 +157,35 @@ def main():
         encontrados = {t.upper() for t in token.findall(texto(pag))} & skus
         if not encontrados:
             continue
+        # El código "fuerte" es el que figura en el link, el título o el encabezado de la página.
+        # Hay páginas con listas largas de códigos (equivalencias, relacionados): ahí solo vale el fuerte.
+        cabecera = " ".join([u] + re.findall(r"(?is)<title[^>]*>(.*?)</title>", pag) + re.findall(r"(?is)<h1[^>]*>(.*?)</h1>", pag))
+        cab = texto(cabecera).replace(".html", " ").replace("/", " ")
+        en_cabecera = {t.upper() for t in token.findall(cab.replace("-", " ") + " " + cab)} & encontrados
+        if en_cabecera:
+            elegidos, nivel = en_cabecera, 2
+        elif len(encontrados) <= 3:
+            elegidos, nivel = encontrados, 1
+        else:
+            descartadas.append((u, len(encontrados)))
+            continue
         fotos = fotos_de(pag)
         # la ubicación más específica primero (con subcategoría)
         ubic = sorted(ubic, key=lambda x: x[1] is None)
-        for s in encontrados:
-            if s in resultado:
+        for s in elegidos:
+            if puntaje.get(s, 0) >= nivel:
                 continue
+            puntaje[s] = nivel
             resultado[s] = {"categoria": ubic[0][0], "subcategoria": ubic[0][1], "otras": [list(x) for x in ubic[1:]],
-                            "url": u, "fotos": fotos}
+                            "url": u, "fotos": fotos, "codigo_en_titulo": nivel == 2}
         if i % 200 == 0:
             sync.log(f"Productos de la web revisados: {i}/{len(por_producto)} | SKU vinculados: {len(resultado)}")
 
     os.makedirs(os.path.dirname(SALIDA), exist_ok=True)
     json.dump(resultado, open(SALIDA, "w", encoding="utf-8"), ensure_ascii=False, indent=0)
     json.dump([[c, s, u] for c, s, u in cats], open("datos_wix/fema_web_menu.json", "w", encoding="utf-8"), ensure_ascii=False, indent=0)
+    for u, n in descartadas:
+        sync.log(f"Página con {n} códigos sin ninguno en el título, no se usa: {u}")
     sync.log(f"Listo: {len(por_producto)} productos en la web | {len(resultado)} SKU del inventario vinculados a una categoría")
 
 
