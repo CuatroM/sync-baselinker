@@ -1,0 +1,643 @@
+[
+ {
+  "sku": "DCA2-MAN-SC#CARISIO",
+  "item": "MLA2344415805",
+  "portada": "blanco_carisio/DCA2-MAN-SC_portada.jpg"
+ },
+ {
+  "sku": "DCA5-BR#CARISIO",
+  "item": "MLA4268666722",
+  "portada": "blanco_carisio/DCA5-BR_portada.jpg"
+ },
+ {
+  "sku": "DCA5-MAN-8C-SP#CARISIO",
+  "item": "MLA2344392095",
+  "portada": "blanco_carisio/DCA5-MAN-8C-SP_portada.jpg"
+ },
+ {
+  "sku": "DCA3-12TN-6C#CARISIO",
+  "item": "MLA2344415833",
+  "portada": "blanco_carisio/DCA3-12TN-6C_portada.jpg"
+ },
+ {
+  "sku": "DHE-E1#CARISIO",
+  "item": "MLA4268666760",
+  "portada": "blanco_carisio/DHE-E1_portada.jpg"
+ },
+ {
+  "sku": "CONCC-MANA2-01#CARISIO",
+  "item": "MLA2344392153",
+  "portada": "blanco_carisio/CONCC-MANA2-01_portada.jpg",
+  "segunda": "blanco_carisio/CONCC-MANA2-01_2.jpg"
+ },
+ {
+  "sku": "CONF-MANA2-01#CARISIO",
+  "item": "MLA4268666780",
+  "portada": "blanco_carisio/CONF-MANA2-01_portada.jpg"
+ },
+ {
+  "sku": "COL-MANA2-01#CARISIO",
+  "item": "MLA4268596496",
+  "portada": "blanco_carisio/COL-MANA2-01_portada.jpg"
+ },
+ {
+  "sku": "CONCC-MANA2-02#CARISIO",
+  "item": "MLA4268666848",
+  "portada": "blanco_carisio/CONCC-MANA2-02_portada.jpg",
+  "segunda": "blanco_carisio/CONCC-MANA2-02_2.jpg"
+ },
+ {
+  "sku": "CONF-MANA2-02#CARISIO",
+  "item": "MLA2344416007",
+  "portada": "blanco_carisio/CONF-MANA2-02_portada.jpg"
+ },
+ {
+  "sku": "COL-MANA2-02#CARISIO",
+  "item": "MLA2344427645",
+  "portada": "blanco_carisio/COL-MANA2-02_portada.jpg"
+ },
+ {
+  "sku": "CONCC-MANA2-03#CARISIO",
+  "item": "MLA2344416155",
+  "portada": "blanco_carisio/CONCC-MANA2-03_portada.jpg",
+  "segunda": "blanco_carisio/CONCC-MANA2-03_2.jpg"
+ },
+ {
+  "sku": "CONF-MANA2-03#CARISIO",
+  "item": "MLA4268667134",
+  "portada": "blanco_carisio/CONF-MANA2-03_portada.jpg"
+ },
+ {
+  "sku": "COL-MANA2-03#CARISIO",
+  "item": "MLA2344416315",
+  "portada": "blanco_carisio/COL-MANA2-03_portada.jpg"
+ },
+ {
+  "sku": "CONCC-MANA2-04#CARISIO",
+  "item": "MLA2344427933",
+  "portada": "blanco_carisio/CONCC-MANA2-04_portada.jpg",
+  "segunda": "blanco_carisio/CONCC-MANA2-04_2.jpg"
+ },
+ {
+  "sku": "CONF-MANA2-04#CARISIO",
+  "item": "MLA4268667260",
+  "portada": "blanco_carisio/CONF-MANA2-04_portada.jpg"
+ },
+ {
+  "sku": "COL-MANA2-04#CARISIO",
+  "item": "MLA4268667274",
+  "portada": "blanco_carisio/COL-MANA2-04_portada.jpg"
+ },
+ {
+  "sku": "COL-MANA2-05#CARISIO",
+  "item": "MLA2344427965",
+  "portada": "blanco_carisio/COL-MANA2-05_portada.jpg"
+ },
+ {
+  "sku": "CONCC-MANA2-06#CARISIO",
+  "item": "MLA2344427971",
+  "portada": "blanco_carisio/CONCC-MANA2-06_portada.jpg"
+ },
+ {
+  "sku": "CONF-MANA2-06#CARISIO",
+  "item": "MLA2344416411",
+  "portada": "blanco_carisio/CONF-MANA2-06_portada.jpg",
+  "segunda": "blanco_carisio/CONF-MANA2-06_2.jpg"
+ },
+ {
+  "sku": "COL-MANA2-06#CARISIO",
+  "item": "MLA2344416425",
+  "portada": "blanco_carisio/COL-MANA2-06_portada.jpg",
+  "segunda": "blanco_carisio/COL-MANA2-06_2.jpg"
+ },
+ {
+  "sku": "COL-MANA2-07#CARISIO",
+  "item": "MLA2344392711",
+  "portada": "blanco_carisio/COL-MANA2-07_portada.jpg"
+ },
+ {
+  "sku": "CONCC-MANA2-08#CARISIO",
+  "item": "MLA2344392729",
+  "portada": "blanco_carisio/CONCC-MANA2-08_portada.jpg",
+  "segunda": "blanco_carisio/CONCC-MANA2-08_2.jpg"
+ },
+ {
+  "sku": "CONF-MANA2-08#CARISIO",
+  "item": "MLA2344392739",
+  "portada": "blanco_carisio/CONF-MANA2-08_portada.jpg"
+ },
+ {
+  "sku": "COL-MANA2-08#CARISIO",
+  "item": "MLA2344392753",
+  "portada": "blanco_carisio/COL-MANA2-08_portada.jpg"
+ },
+ {
+  "sku": "CONCC-MANA2-10#CARISIO",
+  "item": "MLA2344392757",
+  "portada": "blanco_carisio/CONCC-MANA2-10_portada.jpg",
+  "segunda": "blanco_carisio/CONCC-MANA2-10_2.jpg"
+ },
+ {
+  "sku": "CONF-MANA2-10#CARISIO",
+  "item": "MLA2344392761",
+  "portada": "blanco_carisio/CONF-MANA2-10_portada.jpg"
+ },
+ {
+  "sku": "COL-MANA2-10#CARISIO",
+  "item": "MLA2344428039",
+  "portada": "blanco_carisio/COL-MANA2-10_portada.jpg"
+ },
+ {
+  "sku": "CONCC-MANA2-06-NOD#CARISIO",
+  "item": "MLA2344428049",
+  "portada": "blanco_carisio/CONCC-MANA2-06-NOD_portada.jpg"
+ },
+ {
+  "sku": "CONCC-MANA2-10-NOD#CARISIO",
+  "item": "MLA2344392793",
+  "portada": "blanco_carisio/CONCC-MANA2-10-NOD_portada.jpg"
+ },
+ {
+  "sku": "CONF-MANA2-06-NOD#CARISIO",
+  "item": "MLA2344428065",
+  "portada": "blanco_carisio/CONF-MANA2-06-NOD_portada.jpg"
+ },
+ {
+  "sku": "CONF-MANA2-10-NOD#CARISIO",
+  "item": "MLA2344428071",
+  "portada": "blanco_carisio/CONF-MANA2-10-NOD_portada.jpg"
+ },
+ {
+  "sku": "CONCC-MANA2-12#CARISIO",
+  "item": "MLA2344416557",
+  "portada": "blanco_carisio/CONCC-MANA2-12_portada.jpg",
+  "segunda": "blanco_carisio/CONCC-MANA2-12_2.jpg"
+ },
+ {
+  "sku": "CONF-MANA2-11#CARISIO",
+  "item": "MLA2344416609",
+  "portada": "blanco_carisio/CONF-MANA2-11_portada.jpg"
+ },
+ {
+  "sku": "COL-MANA2-15X15#CARISIO",
+  "item": "MLA2344428181",
+  "portada": "blanco_carisio/COL-MANA2-15X15_portada.jpg"
+ },
+ {
+  "sku": "CONCC-MANA2-13#CARISIO",
+  "item": "MLA2344416679",
+  "portada": "blanco_carisio/CONCC-MANA2-13_portada.jpg",
+  "segunda": "blanco_carisio/CONCC-MANA2-13_2.jpg"
+ },
+ {
+  "sku": "CONF-MANA2-12#CARISIO",
+  "item": "MLA2344392987",
+  "portada": "blanco_carisio/CONF-MANA2-12_portada.jpg"
+ },
+ {
+  "sku": "COL-MANA2-11#CARISIO",
+  "item": "MLA2344428317",
+  "portada": "blanco_carisio/COL-MANA2-11_portada.jpg"
+ },
+ {
+  "sku": "CONCC-MANA2-14#CARISIO",
+  "item": "MLA2344393077",
+  "portada": "blanco_carisio/CONCC-MANA2-14_portada.jpg",
+  "segunda": "blanco_carisio/CONCC-MANA2-14_2.jpg"
+ },
+ {
+  "sku": "CONF-MANA2-13#CARISIO",
+  "item": "MLA2344416851",
+  "portada": "blanco_carisio/CONF-MANA2-13_portada.jpg"
+ },
+ {
+  "sku": "COL-MANA2-12#CARISIO",
+  "item": "MLA2344428371",
+  "portada": "blanco_carisio/COL-MANA2-12_portada.jpg"
+ },
+ {
+  "sku": "CONCC-MANA2-15#CARISIO",
+  "item": "MLA2344416877",
+  "portada": "blanco_carisio/CONCC-MANA2-15_portada.jpg",
+  "segunda": "blanco_carisio/CONCC-MANA2-15_2.jpg"
+ },
+ {
+  "sku": "CONF-MANA2-14#CARISIO",
+  "item": "MLA2344393155",
+  "portada": "blanco_carisio/CONF-MANA2-14_portada.jpg"
+ },
+ {
+  "sku": "COL-MANA2-13#CARISIO",
+  "item": "MLA2344416983",
+  "portada": "blanco_carisio/COL-MANA2-13_portada.jpg"
+ },
+ {
+  "sku": "AER70S6-0,8-15KG#CARISIO",
+  "item": "MLA2344428515",
+  "portada": "blanco_carisio/AER70S6-0,8-15KG_portada.jpg",
+  "segunda": "blanco_carisio/AER70S6-0,8-15KG_2.jpg"
+ },
+ {
+  "sku": "AER70S6-0.9-15KG#CARISIO",
+  "item": "MLA4268667862",
+  "portada": "blanco_carisio/AER70S6-0.9-15KG_portada.jpg",
+  "segunda": "blanco_carisio/AER70S6-0.9-15KG_2.jpg"
+ },
+ {
+  "sku": "AER70S6-1,2-15KG#CARISIO",
+  "item": "MLA2344417021",
+  "portada": "blanco_carisio/AER70S6-1,2-15KG_portada.jpg",
+  "segunda": "blanco_carisio/AER70S6-1,2-15KG_2.jpg"
+ },
+ {
+  "sku": "AER70S6-0.8-5KG#CARISIO",
+  "item": "MLA2344428549",
+  "portada": "blanco_carisio/AER70S6-0.8-5KG_portada.jpg",
+  "segunda": "blanco_carisio/AER70S6-0.8-5KG_2.jpg"
+ },
+ {
+  "sku": "AER70S6-0.9-5KG#CARISIO",
+  "item": "MLA2344428571",
+  "portada": "blanco_carisio/AER70S6-0.9-5KG_portada.jpg",
+  "segunda": "blanco_carisio/AER70S6-0.9-5KG_2.jpg"
+ },
+ {
+  "sku": "AER70S6-1,2-5KG#CARISIO",
+  "item": "MLA4268667918",
+  "portada": "blanco_carisio/AER70S6-1,2-5KG_portada.jpg",
+  "segunda": "blanco_carisio/AER70S6-1,2-5KG_2.jpg"
+ },
+ {
+  "sku": "E71T-11-1.2-15KG#CARISIO",
+  "item": "MLA4268667952",
+  "portada": "blanco_carisio/E71T-11-1.2-15KG_portada.jpg",
+  "segunda": "blanco_carisio/E71T-11-1.2-15KG_2.jpg"
+ },
+ {
+  "sku": "ALFX5-1R0.8#CARISIO",
+  "item": "MLA2344393395",
+  "portada": "blanco_carisio/ALFX5-1R0.8_portada.jpg",
+  "segunda": "blanco_carisio/ALFX5-1R0.8_2.jpg"
+ },
+ {
+  "sku": "ALFX5-1R0.9#CARISIO",
+  "item": "MLA2344428803",
+  "portada": "blanco_carisio/ALFX5-1R0.9_portada.jpg",
+  "segunda": "blanco_carisio/ALFX5-1R0.9_2.jpg"
+ },
+ {
+  "sku": "AE71TGS-0.8-1KG#CARISIO",
+  "item": "MLA2344417255",
+  "portada": "blanco_carisio/AE71TGS-0.8-1KG_portada.jpg",
+  "segunda": "blanco_carisio/AE71TGS-0.8-1KG_2.jpg"
+ },
+ {
+  "sku": "AE71TGS-0.9-1KG#CARISIO",
+  "item": "MLA2344428845",
+  "portada": "blanco_carisio/AE71TGS-0.9-1KG_portada.jpg",
+  "segunda": "blanco_carisio/AE71TGS-0.9-1KG_2.jpg"
+ },
+ {
+  "sku": "E6013PA-2.0-1KG#CARISIO",
+  "item": "MLA2344428859",
+  "portada": "blanco_carisio/E6013PA-2.0-1KG_portada.jpg"
+ },
+ {
+  "sku": "E6013PA-2.5-5KG#CARISIO",
+  "item": "MLA4268668158",
+  "portada": "blanco_carisio/E6013PA-2.5-5KG_portada.jpg"
+ },
+ {
+  "sku": "E6013PA-3.2-5KG#CARISIO",
+  "item": "MLA2344417315",
+  "portada": "blanco_carisio/E6013PA-3.2-5KG_portada.jpg"
+ },
+ {
+  "sku": "E6013PA-2.5-20KG#CARISIO",
+  "item": "MLA2344428969",
+  "portada": "blanco_carisio/E6013PA-2.5-20KG_portada.jpg"
+ },
+ {
+  "sku": "E6013PA-3.2-20KG#CARISIO",
+  "item": "MLA2344417409",
+  "portada": "blanco_carisio/E6013PA-3.2-20KG_portada.jpg"
+ },
+ {
+  "sku": "TORC15-3MTS#CARISIO",
+  "item": "MLA2344429133",
+  "portada": "blanco_carisio/TORC15-3MTS_portada.jpg"
+ },
+ {
+  "sku": "TORC15-4MTS#CARISIO",
+  "item": "MLA2344393837",
+  "portada": "blanco_carisio/TORC15-4MTS_portada.jpg"
+ },
+ {
+  "sku": "TORC15-5MTS#CARISIO",
+  "item": "MLA2344393845",
+  "portada": "blanco_carisio/TORC15-5MTS_portada.jpg"
+ },
+ {
+  "sku": "TORC24-3MTS#CARISIO",
+  "item": "MLA2344429187",
+  "portada": "blanco_carisio/TORC24-3MTS_portada.jpg"
+ },
+ {
+  "sku": "TORC24-4MTS#CARISIO",
+  "item": "MLA2344429207",
+  "portada": "blanco_carisio/TORC24-4MTS_portada.jpg"
+ },
+ {
+  "sku": "TORC24-5MTS#CARISIO",
+  "item": "MLA2344429219",
+  "portada": "blanco_carisio/TORC24-5MTS_portada.jpg"
+ },
+ {
+  "sku": "TORC305A-3MTS#CARISIO",
+  "item": "MLA2344393913",
+  "portada": "blanco_carisio/TORC305A-3MTS_portada.jpg"
+ },
+ {
+  "sku": "TORC305A-4MTS#CARISIO",
+  "item": "MLA2344393939",
+  "portada": "blanco_carisio/TORC305A-4MTS_portada.jpg"
+ },
+ {
+  "sku": "TORC300A-5MTS#CARISIO",
+  "item": "MLA2344417715",
+  "portada": "blanco_carisio/TORC300A-5MTS_portada.jpg"
+ },
+ {
+  "sku": "TORC405A-4MTS#CARISIO",
+  "item": "MLA2344417809",
+  "portada": "blanco_carisio/TORC405A-4MTS_portada.jpg",
+  "segunda": "blanco_carisio/TORC405A-4MTS_2.jpg"
+ },
+ {
+  "sku": "TORC405A-5MTS#CARISIO",
+  "item": "MLA2344394089",
+  "portada": "blanco_carisio/TORC405A-5MTS_portada.jpg"
+ },
+ {
+  "sku": "ACCSD-009#CARISIO",
+  "item": "MLA2344417835",
+  "portada": "blanco_carisio/ACCSD-009_portada.jpg"
+ },
+ {
+  "sku": "ACCSD-007#CARISIO",
+  "item": "MLA2344394113",
+  "portada": "blanco_carisio/ACCSD-007_portada.jpg"
+ },
+ {
+  "sku": "TIG-001#CARISIO",
+  "item": "MLA2344394115",
+  "portada": "blanco_carisio/TIG-001_portada.jpg"
+ },
+ {
+  "sku": "TIG-002#CARISIO",
+  "item": "MLA2344417867",
+  "portada": "blanco_carisio/TIG-002_portada.jpg"
+ },
+ {
+  "sku": "TIG-003#CARISIO",
+  "item": "MLA4268668666",
+  "portada": "blanco_carisio/TIG-003_portada.jpg"
+ },
+ {
+  "sku": "TIG-004#CARISIO",
+  "item": "MLA2344394139",
+  "portada": "blanco_carisio/TIG-004_portada.jpg"
+ },
+ {
+  "sku": "MMA-001#CARISIO",
+  "item": "MLA4268668678",
+  "portada": "blanco_carisio/MMA-001_portada.jpg"
+ },
+ {
+  "sku": "MMA-002#CARISIO",
+  "item": "MLA2344394181",
+  "portada": "blanco_carisio/MMA-002_portada.jpg"
+ },
+ {
+  "sku": "MMA-003#CARISIO",
+  "item": "MLA2344394193",
+  "portada": "blanco_carisio/MMA-003_portada.jpg"
+ },
+ {
+  "sku": "MMA-004#CARISIO",
+  "item": "MLA2344394241",
+  "portada": "blanco_carisio/MMA-004_portada.jpg"
+ },
+ {
+  "sku": "PIMIGM6X25-0.6X20#CARISIO",
+  "item": "MLA2344418013",
+  "portada": "blanco_carisio/PIMIGM6X25-0.6X20_portada.jpg"
+ },
+ {
+  "sku": "PIMIGM6X25-0.9X20#CARISIO",
+  "item": "MLA2344394277",
+  "portada": "blanco_carisio/PIMIGM6X25-0.9X20_portada.jpg"
+ },
+ {
+  "sku": "PIMIGM6X25-1.0X20#CARISIO",
+  "item": "MLA2344429591",
+  "portada": "blanco_carisio/PIMIGM6X25-1.0X20_portada.jpg"
+ },
+ {
+  "sku": "PIMIGM6X25-1.2X20#CARISIO",
+  "item": "MLA2344418019",
+  "portada": "blanco_carisio/PIMIGM6X25-1.2X20_portada.jpg"
+ },
+ {
+  "sku": "PIMIGM6X28-0.6X20#CARISIO",
+  "item": "MLA4268668808",
+  "portada": "blanco_carisio/PIMIGM6X28-0.6X20_portada.jpg"
+ },
+ {
+  "sku": "PIMIGM6X28-0.8X20#CARISIO",
+  "item": "MLA4268668816",
+  "portada": "blanco_carisio/PIMIGM6X28-0.8X20_portada.jpg"
+ },
+ {
+  "sku": "PIMIGM6X28-0.9X20#CARISIO",
+  "item": "MLA2344418031",
+  "portada": "blanco_carisio/PIMIGM6X28-0.9X20_portada.jpg"
+ },
+ {
+  "sku": "PIMIGM6X28-1.0X20#CARISIO",
+  "item": "MLA2344418053",
+  "portada": "blanco_carisio/PIMIGM6X28-1.0X20_portada.jpg"
+ },
+ {
+  "sku": "PIMIGM6X28-1.2X20#CARISIO",
+  "item": "MLA4268668868",
+  "portada": "blanco_carisio/PIMIGM6X28-1.2X20_portada.jpg"
+ },
+ {
+  "sku": "PIMIGM6X28-1.6X20#CARISIO",
+  "item": "MLA2344418109",
+  "portada": "blanco_carisio/PIMIGM6X28-1.6X20_portada.jpg"
+ },
+ {
+  "sku": "PIMIGM8X30-0.6X20#CARISIO",
+  "item": "MLA4268668928",
+  "portada": "blanco_carisio/PIMIGM8X30-0.6X20_portada.jpg"
+ },
+ {
+  "sku": "PIMIGM8X30-0.8X20#CARISIO",
+  "item": "MLA2344429751",
+  "portada": "blanco_carisio/PIMIGM8X30-0.8X20_portada.jpg"
+ },
+ {
+  "sku": "PIMIGM8X30-0.9X20#CARISIO",
+  "item": "MLA2344418159",
+  "portada": "blanco_carisio/PIMIGM8X30-0.9X20_portada.jpg"
+ },
+ {
+  "sku": "PIMIGM8X30-1.0X20#CARISIO",
+  "item": "MLA4268668952",
+  "portada": "blanco_carisio/PIMIGM8X30-1.0X20_portada.jpg"
+ },
+ {
+  "sku": "PIMIGM8X30-1.2X20#CARISIO",
+  "item": "MLA2344429759",
+  "portada": "blanco_carisio/PIMIGM8X30-1.2X20_portada.jpg"
+ },
+ {
+  "sku": "PIMIGM8X30-1.6X20#CARISIO",
+  "item": "MLA2344394465",
+  "portada": "blanco_carisio/PIMIGM8X30-1.6X20_portada.jpg"
+ },
+ {
+  "sku": "PIMIGM8X37-0.8X20#CARISIO",
+  "item": "MLA2344429793",
+  "portada": "blanco_carisio/PIMIGM8X37-0.8X20_portada.jpg"
+ },
+ {
+  "sku": "PIMIGM8X37-0.9X20#CARISIO",
+  "item": "MLA2344418233",
+  "portada": "blanco_carisio/PIMIGM8X37-0.9X20_portada.jpg"
+ },
+ {
+  "sku": "PIMIGM8X37-1.0X20#CARISIO",
+  "item": "MLA4268669030",
+  "portada": "blanco_carisio/PIMIGM8X37-1.0X20_portada.jpg"
+ },
+ {
+  "sku": "PIMIGM8X37-1.2X20#CARISIO",
+  "item": "MLA2344429879",
+  "portada": "blanco_carisio/PIMIGM8X37-1.2X20_portada.jpg"
+ },
+ {
+  "sku": "TOBMB15X10#CARISIO",
+  "item": "MLA2344418295",
+  "portada": "blanco_carisio/TOBMB15X10_portada.jpg"
+ },
+ {
+  "sku": "TOBMB24X5#CARISIO",
+  "item": "MLA4268669108",
+  "portada": "blanco_carisio/TOBMB24X5_portada.jpg"
+ },
+ {
+  "sku": "TOBMB36X4#CARISIO",
+  "item": "MLA4268669112",
+  "portada": "blanco_carisio/TOBMB36X4_portada.jpg"
+ },
+ {
+  "sku": "TOBMB405AX4#CARISIO",
+  "item": "MLA4268669114",
+  "portada": "blanco_carisio/TOBMB405AX4_portada.jpg"
+ },
+ {
+  "sku": "TOBMB305AX4#CARISIO",
+  "item": "MLA2344394605",
+  "portada": "blanco_carisio/TOBMB305AX4_portada.jpg"
+ },
+ {
+  "sku": "TIG-005X10#CARISIO",
+  "item": "MLA2344418305",
+  "portada": "blanco_carisio/TIG-005X10_portada.jpg"
+ },
+ {
+  "sku": "TIG-006X10#CARISIO",
+  "item": "MLA2344429891",
+  "portada": "blanco_carisio/TIG-006X10_portada.jpg"
+ },
+ {
+  "sku": "TIG-007X10#CARISIO",
+  "item": "MLA2344418309",
+  "portada": "blanco_carisio/TIG-007X10_portada.jpg"
+ },
+ {
+  "sku": "TIG-008X10#CARISIO",
+  "item": "MLA2344394629",
+  "portada": "blanco_carisio/TIG-008X10_portada.jpg"
+ },
+ {
+  "sku": "TIG-009X10#CARISIO",
+  "item": "MLA2344394655",
+  "portada": "blanco_carisio/TIG-009X10_portada.jpg"
+ },
+ {
+  "sku": "TIG-010X10#CARISIO",
+  "item": "MLA2344429965",
+  "portada": "blanco_carisio/TIG-010X10_portada.jpg"
+ },
+ {
+  "sku": "TIG-011X10#CARISIO",
+  "item": "MLA2344418417",
+  "portada": "blanco_carisio/TIG-011X10_portada.jpg"
+ },
+ {
+  "sku": "TIG-012X10#CARISIO",
+  "item": "MLA2344429991",
+  "portada": "blanco_carisio/TIG-012X10_portada.jpg"
+ },
+ {
+  "sku": "TIG-013X10#CARISIO",
+  "item": "MLA2344394731",
+  "portada": "blanco_carisio/TIG-013X10_portada.jpg"
+ },
+ {
+  "sku": "TIG-014X10#CARISIO",
+  "item": "MLA4268669222",
+  "portada": "blanco_carisio/TIG-014X10_portada.jpg"
+ },
+ {
+  "sku": "ACCSD-005#CARISIO",
+  "item": "MLA4268669226",
+  "portada": "blanco_carisio/ACCSD-005_portada.jpg"
+ },
+ {
+  "sku": "ACCSD-006#CARISIO",
+  "item": "MLA2344430007",
+  "portada": "blanco_carisio/ACCSD-006_portada.jpg"
+ },
+ {
+  "sku": "ACCSD-001#CARISIO",
+  "item": "MLA2344394747",
+  "portada": "blanco_carisio/ACCSD-001_portada.jpg",
+  "segunda": "blanco_carisio/ACCSD-001_2.jpg"
+ },
+ {
+  "sku": "ACCSD-002#CARISIO",
+  "item": "MLA2344394759",
+  "portada": "blanco_carisio/ACCSD-002_portada.jpg",
+  "segunda": "blanco_carisio/ACCSD-002_2.jpg"
+ },
+ {
+  "sku": "YUN-YUNQUE10#CARISIO",
+  "item": "MLA2344418459",
+  "portada": "blanco_carisio/YUN-YUNQUE10_portada.jpg"
+ },
+ {
+  "sku": "YUN-YUNQUE5#CARISIO",
+  "item": "MLA4268669284",
+  "portada": "blanco_carisio/YUN-YUNQUE5_portada.jpg"
+ },
+ {
+  "sku": "YUN-YUNQUE1#CARISIO",
+  "item": "MLA2344394827",
+  "portada": "blanco_carisio/YUN-YUNQUE1_portada.jpg"
+ }
+]
