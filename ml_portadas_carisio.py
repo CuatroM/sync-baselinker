@@ -50,12 +50,14 @@ for k, e in enumerate(L, 1):
     if it.get("catalog_listing") or it.get("variations"):
         n["saltada"] += 1; log(f"{pre} | OMITIDA: catálogo o variantes"); continue
     pics = [p["id"] for p in it.get("pictures") or []]
-    inf = [x for x in (INF.get(iid, {}).get("fotos") or []) if x in pics]
+    # infografías: se vuelven a subir desde sus archivos (ML cambió los IDs de las fotos al desenfocarlas)
+    inf_arch = INF.get(iid, {}).get("archivos") or []
+    inf = inf_arch
     plan = ["portada blanca"] + [f"infografía {i + 1}" for i in range(len(inf))] + (["2ª foto blanca"] if e.get("segunda") else [])
     if dry:
         n["ok"] += 1; log(f"{pre} | fotos {len(pics)} -> {len(plan)}: {', '.join(plan)}"); continue
     try:
-        nuevas = [subir(e["portada"])] + inf + ([subir(e["segunda"])] if e.get("segunda") else [])
+        nuevas = [subir(e["portada"])] + [subir(x) for x in inf_arch] + ([subir(e["segunda"])] if e.get("segunda") else [])
         p = ml.put(f"/items/{iid}", {"pictures": [{"id": x} for x in nuevas]})
         if p.status_code not in (200, 201):
             n["error"] += 1; log(f"{pre} | ERROR ML {p.status_code} {p.text[:200]}"); continue
