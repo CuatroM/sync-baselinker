@@ -14,6 +14,8 @@ https://auth.mercadolibre.com.ar/authorization?response_type=code&client_id=APP_
 
 **Reportes VENTAS (ML + Mercado Pago):** Actions → *Reportes VENTAS* → Run workflow. Período (`2026-10`, `2026-10-01:2026-10-15`, `ayer`, `hoy`, `completo` = últimos 12 meses, o vacío = mes en curso) y, si querés las ventas de ML, el código TG‑ (sin código arma solo Mercado Pago). El Excel queda en el artefacto **reporte-ventas** de la ejecución (se borra a los 5 días). Usa el secret `MP_ACCESS_TOKEN` (Access Token de producción de la app "Reportes VENTAS" de Mercado Pago, misma cuenta que vende en ML).
 
+**Wix (tienda Alexis Nalbandian):** Actions → *Wix - Publicar productos FEMA* → Run workflow. Crea en Wix los productos del inventario FEMA de BaseLinker y actualiza los que ya están (por SKU), con título y descripción para la web armados con las fichas técnicas, fotos y categorías de la web de FEMA. No toca precio ni stock de los existentes (eso lo sincroniza BaseLinker). Empezar con `simulacion = 1` (vista previa en la rama `wix-datos`, archivo `wix_fema_vista_previa.csv`), después `simulacion = 0` con `limite = 10`, y recién ahí por tandas (`desde` / `limite`). Secrets: `WIX_API_KEY` (clave de API de Wix con permisos de Wix Stores, Categorías y Biblioteca de medios) y `WIX_SITE_ID` (`c96eb3fb-f918-41d6-b6be-c05667450a31`).
+
 **Diagnóstico:** el proceso "Diagnóstico del sitio del proveedor" (Actions → Run workflow) prueba el login y la descarga sin tocar BaseLinker; con `solo_baselinker = 1` lista catálogos, grupos de precio y depósitos.
 
 Descarga la lista de precios y stock del proveedor (Excel o CSV) cada 4 horas y actualiza BaseLinker por API. Solo envía los productos que cambiaron.

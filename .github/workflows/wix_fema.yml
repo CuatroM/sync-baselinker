@@ -1,0 +1,89 @@
+name: Wix - Publicar productos FEMA (tienda Alexis Nalbandian)
+
+on:
+  workflow_dispatch:
+    inputs:
+      simulacion:
+        description: "1 = solo vista previa, no escribe en Wix | 0 = aplicar"
+        default: "1"
+      solo:
+        description: "todos | nuevos | existentes"
+        default: "todos"
+      desde:
+        description: "Empezar desde el producto N (para tandas)"
+        default: "0"
+      limite:
+        description: "Cantidad máxima de productos (0 = todos)"
+        default: "10"
+      recargar_web:
+        description: "1 = volver a recorrer las categorías de la web de FEMA"
+        default: "0"
+      fotos:
+        description: "url | importar"
+        default: "url"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: wix-fema
+  cancel-in-progress: false
+
+jobs:
+  wix:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+
+      - name: Traer categorías de la web ya guardadas (rama wix-datos)
+        run: |
+          mkdir -p datos_wix
+          if git fetch -q --depth 1 origin wix-datos 2>/dev/null; then
+            git show origin/wix-datos:fema_web_categorias.json > datos_wix/fema_web_categorias.json 2>/dev/null || rm -f datos_wix/fema_web_categorias.json
+            git show origin/wix-datos:fema_web_menu.json > datos_wix/fema_web_menu.json 2>/dev/null || rm -f datos_wix/fema_web_menu.json
+          fi
+          ls -la datos_wix
+
+      - name: Recorrer categorías de la web de FEMA
+        if: ${{ github.event.inputs.recargar_web == '1' || hashFiles('datos_wix/fema_web_categorias.json') == '' }}
+        env:
+          BL_TOKEN: ${{ secrets.BL_TOKEN }}
+        run: |
+          set -o pipefail
+          python fema_web_categorias.py 2>&1 | tee web.txt
+
+      - name: Crear / actualizar productos en Wix
+        env:
+          BL_TOKEN: ${{ secrets.BL_TOKEN }}
+          WIX_API_KEY: ${{ secrets.WIX_API_KEY }}
+          WIX_SITE_ID: ${{ secrets.WIX_SITE_ID }}
+          DRY_RUN: ${{ github.event.inputs.simulacion }}
+          SOLO: ${{ github.event.inputs.solo }}
+          DESDE: ${{ github.event.inputs.desde }}
+          LIMITE: ${{ github.event.inputs.limite }}
+          FOTOS: ${{ github.event.inputs.fotos }}
+        run: |
+          set -o pipefail
+          python wix_fema.py 2>&1 | tee resultado.txt
+
+      - name: Guardar datos y reportes en la rama "wix-datos"
+        if: always()
+        run: |
+          mkdir -p /tmp/out
+          cp datos_wix/*.json /tmp/out/ 2>/dev/null || true
+          cp salida/wix_fema_*.csv /tmp/out/ 2>/dev/null || true
+          cat web.txt resultado.txt > /tmp/out/ultima-ejecucion.log 2>/dev/null || true
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git checkout -q --orphan wix-datos
+          git rm -rfq .
+          rm -rf salida datos_wix
+          cp /tmp/out/* .
+          git add -A
+          git commit -qm "Wix FEMA: datos y reportes"
+          git push -qf origin wix-datos
