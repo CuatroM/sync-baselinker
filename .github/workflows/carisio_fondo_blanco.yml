@@ -1,0 +1,42 @@
+name: CARISIO - Preparar portadas en fondo blanco (no toca ML)
+
+on:
+  workflow_dispatch:
+    inputs:
+      skus:
+        description: "SKUs separados por coma (vacío = las 124 publicadas)"
+        default: ""
+        required: false
+
+permissions:
+  contents: write
+
+jobs:
+  preparar:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt "rembg[cpu]" scipy
+      - name: Preparar fotos
+        env:
+          SKUS: ${{ github.event.inputs.skus }}
+        run: |
+          set -o pipefail
+          python carisio_fondo_blanco.py 2>&1 | tee resultado.txt
+      - name: Guardar en la rama "fondo-blanco"
+        if: always()
+        run: |
+          mkdir -p /tmp/out && cp resultado.txt /tmp/out/ && cp -r salida/* /tmp/out/ 2>/dev/null || true
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git checkout -q --orphan fondo-blanco
+          git rm -rfq .
+          rm -rf salida
+          cp -r /tmp/out/* .
+          git add -A
+          git commit -qm "CARISIO portadas en fondo blanco"
+          git push -qf origin fondo-blanco
