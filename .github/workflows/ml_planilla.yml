@@ -13,6 +13,10 @@ on:
         description: "Aplicar cambios en ML solo a las primeras N publicaciones (vacío = todas)"
         required: false
         default: ""
+      solo_envios:
+        description: "1 = solo costos de envío (no toca el precio mayorista, mucho más rápido), 0 = envíos y mayorista"
+        required: false
+        default: "1"
 
 concurrency:
   group: mercadolibre
@@ -36,6 +40,7 @@ jobs:
           ML_CODIGO: ${{ github.event.inputs.codigo }}
           DRY_RUN: ${{ github.event.inputs.dry_run }}
           LIMITE: ${{ github.event.inputs.limite }}
+          SOLO_ENVIOS: ${{ github.event.inputs.solo_envios }}
           BL_TOKEN: ${{ secrets.BL_TOKEN }}
           ML_CLIENT_ID: ${{ secrets.ML_CLIENT_ID }}
           ML_CLIENT_SECRET: ${{ secrets.ML_CLIENT_SECRET }}

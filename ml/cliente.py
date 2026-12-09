@@ -63,7 +63,7 @@ class ML:
                 time.sleep(5 * intento)
                 continue
             if r.status_code == 403 and metodo == "GET" and intento < reintentos:   # bloqueo pasajero de ML al leer mucho
-                time.sleep(20 * intento)
+                time.sleep(10 * intento)
                 continue
             return r
         return r

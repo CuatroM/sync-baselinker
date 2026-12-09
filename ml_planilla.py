@@ -30,6 +30,7 @@ from ml.cliente import API, log, sku_de
 
 dry = (os.environ.get("DRY_RUN") or "1").strip() != "0"
 limite = int(os.environ.get("LIMITE") or 0)
+solo_envios = (os.environ.get("SOLO_ENVIOS") or "0").strip() == "1"   # 1 = no toca el precio mayorista
 TIEMPO_MAX = int(os.environ.get("TIEMPO_MAX") or 290)   # minutos
 INICIO = __import__("time").time()
 cfg = yaml.safe_load(open("config.yaml", encoding="utf-8"))
@@ -166,6 +167,10 @@ ids = []
 for est in ("active", "paused"):
     ids += ml.ids_publicaciones(status=est)
 ids = list(dict.fromkeys(ids))
+# primero las que estaban "a acordar" (las que llevan costo de envío), así siempre se completan aunque corte por tiempo;
+# después las que la última corrida no llegó a revisar (sin fecha ACTUALIZADO más vieja primero)
+ids.sort(key=lambda x: (0 if str(previo.get(x, {}).get("TIPO DE ENVÍO", "")).startswith("A acordar") else 1,
+                        str(previo.get(x, {}).get("ACTUALIZADO", ""))))
 log(f"Publicaciones activas y pausadas: {len(ids)} | {'SIMULACIÓN' if dry else 'REAL'}")
 
 filas, cambios, n_cambios = [], {"mayorista": 0, "envios": 0, "errores": 0}, 0
@@ -183,7 +188,7 @@ def publicaciones(ids):
         if i and i % 1000 == 0:
             log(f"  revisadas {i} de {len(ids)}")
         lote = ids[i:i + 20]
-        for espera in (0, 20, 60, 120):
+        for espera in (0, 30, 90):
             if espera:
                 log(f"ML respondió {r.status_code} al pedir publicaciones: espero {espera} s y reintento")
                 time.sleep(espera)
@@ -224,7 +229,9 @@ for it in publicaciones(ids):
     tocar = not limite or n_cambios < limite
     # mayorista
     firma_m = f"{cant}|{pm}" if pm else ""
-    if pm and str(p.get("MAYORISTA APLICADO", "")) != firma_m:
+    if pm and solo_envios:
+        estado.append("mayorista: no se revisó (solo envíos)")
+    elif pm and str(p.get("MAYORISTA APLICADO", "")) != firma_m:
         if dry or not tocar:
             estado.append("mayorista: se aplicaría")
         else:
