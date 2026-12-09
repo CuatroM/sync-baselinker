@@ -20,6 +20,12 @@ if not elegidos:
 inv = int(elegidos[0]["inventory_id"])
 sync.log(f"Exportando inventario {inv}: {elegidos[0].get('name')}")
 lista = bl.catalogo(inv)
+try:
+    cats = {c["category_id"]: c.get("name") for c in (bl.llamar("getInventoryCategories", {"inventory_id": inv}).get("categories") or [])}
+except Exception as e:
+    sync.log(f"No pude leer las categorías: {e}")
+    cats = {}
+sync.log(f"Categorías en el inventario: {len(cats)}")
 ids = list(lista)
 filas, crudo = [], {}
 for k in range(0, len(ids), 100):
@@ -30,8 +36,8 @@ for k in range(0, len(ids), 100):
         filas.append({"product_id": pid, "sku": p.get("sku"), "ean": p.get("ean"), "nombre": tf.get("name"),
                       "precio": json.dumps(p.get("prices"), ensure_ascii=False), "stock": json.dumps(p.get("stock")),
                       "fotos": len(p.get("images") or {}), "descripcion": (tf.get("description") or "")[:200],
-                      "caracteristicas": json.dumps(tf.get("features"), ensure_ascii=False)[:300],
-                      "categoria_bl": p.get("category_id"), "peso": p.get("weight")})
+                      "caracteristicas": json.dumps(tf.get("features"), ensure_ascii=False)[:300], "stock_total": sum(int(v or 0) for v in (p.get("stock") or {}).values()),
+                      "categoria_bl": p.get("category_id"), "categoria": cats.get(p.get("category_id"), ""), "peso": p.get("weight")})
 os.makedirs("salida", exist_ok=True)
 with open("salida/bl_inventario.csv", "w", newline="", encoding="utf-8-sig") as fh:
     w = csv.DictWriter(fh, fieldnames=list(filas[0].keys()) if filas else ["sku"], delimiter=";")
