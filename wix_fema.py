@@ -172,8 +172,8 @@ def cargar_bl():
         d = bl.llamar("getInventoryProductsData", {"inventory_id": BL_INVENTARIO, "products": [int(x) for x in ids[k:k + 100]]})
         for pid, p in (d.get("products") or {}).items():
             sku = (p.get("sku") or "").strip()
-            if not sku:
-                continue
+            if not re.match(r"^[A-Za-z0-9][A-Za-z0-9\-\./ ]*#FEMA$", sku, re.I):
+                continue   # SKU vacío, "-" o sin el sufijo #FEMA
             tf = p.get("text_fields") or {}
             precios = p.get("prices") or {}
             precio = precios.get(BL_GRUPO_PRECIO)
@@ -199,6 +199,11 @@ def titulo_web(sku, ficha, bl):
     t = (ficha or {}).get("titulo") or (ficha or {}).get("nombre") or bl.get("nombre") or sku
     t = re.sub(rf"(?<![A-Za-z0-9]){re.escape(sku)}(?![A-Za-z0-9])", "", t, flags=re.I)   # sin código interno
     t = re.sub(r"\s+", " ", t).strip(" -–,")
+    letras = [c for c in t if c.isalpha()]
+    if letras and sum(c.isupper() for c in letras) / len(letras) > 0.8:   # TODO EN MAYÚSCULAS -> Tipo Título
+        t = " ".join("-".join(x.upper() if any(ch.isdigit() for ch in x) else x.capitalize() for x in w.split("-"))
+                     for w in t.lower().split(" "))
+        t = re.sub(r"\bfema\b", "FEMA", t, flags=re.I)
     if len(t) > 80:
         t = t[:80].rsplit(" ", 1)[0].strip(" -–,")
     return t
@@ -226,8 +231,10 @@ def descripcion_web(titulo, ficha, bl, categoria):
     intro += "."
     if uso:
         intro += " " + e(uso if uso.endswith(".") else uso + ".")
+    elif categoria == "REPUESTOS":
+        intro += " Repuesto para mantenimiento y reparación de máquinas y equipos, con la calidad y el respaldo de FEMA."
     else:
-        intro += f" Pensado para trabajos de {e((categoria or 'taller y obra').lower())}, con la calidad y el respaldo de FEMA."
+        intro += " Producto con la calidad y el respaldo de FEMA, para uso profesional y en el hogar."
     partes.append(f"<p>{intro}</p>")
 
     filas = [(k, v) for k, v in specs.items() if str(v).strip() and k.lower() not in ("descripción", "producto")]
@@ -323,7 +330,7 @@ def main():
         plan.append({"sku": b["sku"], "base": s, "accion": "actualizar" if pid else "crear", "product_id": pid,
                      "titulo": t, "categoria": cat, "subcategoria": sub or "", "fotos": fotos[:MAX_FOTOS],
                      "precio": b["precio"], "stock": max(b["stock"], 0), "marca": ((f or {}).get("marca") or "")[:50],
-                     "con_ficha": bool(f), "descripcion": descripcion_web(t, f, b, sub or cat)})
+                     "con_ficha": bool(f), "descripcion": descripcion_web(t, f, b, cat)})
 
     os.makedirs("salida", exist_ok=True)
     campos = ["sku", "accion", "titulo", "categoria", "subcategoria", "fotos", "precio", "stock", "marca", "con_ficha", "descripcion"]
