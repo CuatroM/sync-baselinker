@@ -5,7 +5,8 @@ Por cada SKU del inventario "INVENTARIO COMPLETO FEMA 2026 MATIAS":
   - Título y descripción nuevos para la web, armados con las fichas técnicas (datos/fichas_*.json).
   - Categoría y subcategoría de la web de FEMA (datos_wix/fema_web_categorias.json, de fema_web_categorias.py);
     si el producto no está en la web, la sección de la ficha ("REPUESTOS > Honda") o su familia.
-  - Fotos de la web de FEMA (hasta 3); si no hay, las de BaseLinker. Sin foto -> se crea oculto.
+  - Fotos de la web de FEMA (hasta 3); si no hay, las de BaseLinker. Sin foto -> no se carga.
+  - Solo productos con ficha técnica (los de los PDF de FEMA). FASE=equipos (todo menos repuestos) o repuestos.
   - Si el SKU ya existe en Wix: actualiza título, descripción, marca y categorías (no toca precio ni stock;
     las fotos solo se cargan si el producto no tiene ninguna).
   - Si no existe: lo crea con el precio y el stock de BaseLinker (después los mantiene la sincronización de Base).
@@ -54,6 +55,7 @@ solo = (os.environ.get("SOLO") or "todos").strip().lower()
 desde = int(os.environ.get("DESDE") or 0)
 limite = int(os.environ.get("LIMITE") or 0)
 modo_fotos = (os.environ.get("FOTOS") or "url").strip().lower()
+fase = (os.environ.get("FASE") or "equipos").strip().lower()      # equipos | repuestos
 log = sync.log
 
 
@@ -310,7 +312,15 @@ def main():
     existentes = wix.variantes()
     log(f"Wix: {len(existentes)} variantes con SKU")
 
-    skus = sorted(bl)
+    def es_repuesto(s):
+        x = fichas.get(s) or {}
+        return "REPUESTO" in ((x.get("seccion") or "") + " " + (x.get("familia") or "") + " " +
+                              (web.get(s, {}).get("categoria") or "")).upper()
+
+    # Solo productos con ficha técnica (los de los PDF de FEMA); por fases: primero equipos, después repuestos
+    omitidos = [{"sku": bl[s]["sku"], "motivo": "sin ficha técnica"} for s in sorted(bl) if s not in fichas]
+    skus = sorted(s for s in bl if s in fichas and (es_repuesto(s) if fase == "repuestos" else not es_repuesto(s)))
+    log(f"Con ficha técnica: {sum(1 for s in bl if s in fichas)} | fase {fase}: {len(skus)} | sin ficha (no se cargan): {len(omitidos)}")
     if solo == "nuevos":
         skus = [s for s in skus if bl[s]["sku"].upper() not in existentes]
     elif solo == "existentes":
@@ -332,7 +342,16 @@ def main():
                      "precio": b["precio"], "stock": max(b["stock"], 0), "marca": ((f or {}).get("marca") or "")[:50],
                      "con_ficha": bool(f), "descripcion": descripcion_web(t, f, b, cat)})
 
+    # Sin foto no se agrega (los que ya están en Wix igual se actualizan: conservan su foto)
+    for p in [p for p in plan if p["accion"] == "crear" and not p["fotos"]]:
+        omitidos.append({"sku": p["sku"], "motivo": "sin foto"})
+    plan = [p for p in plan if not (p["accion"] == "crear" and not p["fotos"])]
+
     os.makedirs("salida", exist_ok=True)
+    with open("salida/wix_fema_omitidos.csv", "w", newline="", encoding="utf-8-sig") as fh:
+        w = csv.DictWriter(fh, fieldnames=["sku", "motivo"], delimiter=";")
+        w.writeheader()
+        w.writerows(omitidos)
     campos = ["sku", "accion", "titulo", "categoria", "subcategoria", "fotos", "precio", "stock", "marca", "con_ficha", "descripcion"]
     with open("salida/wix_fema_vista_previa.csv", "w", newline="", encoding="utf-8-sig") as fh:
         w = csv.DictWriter(fh, fieldnames=campos, delimiter=";", extrasaction="ignore")
@@ -340,7 +359,7 @@ def main():
         for p in plan:
             w.writerow({**p, "fotos": len(p["fotos"])})
     resumen = {"crear": sum(p["accion"] == "crear" for p in plan), "actualizar": sum(p["accion"] == "actualizar" for p in plan),
-               "sin_foto": sum(not p["fotos"] for p in plan), "sin_ficha": sum(not p["con_ficha"] for p in plan),
+               "omitidos_sin_foto": sum(o["motivo"] == "sin foto" for o in omitidos),
                "sin_precio": sum(p["accion"] == "crear" and p["precio"] <= 0 for p in plan),
                "con_categoria_web": sum(p["base"] in web for p in plan)}
     log(f"Plan: {resumen}")
@@ -414,7 +433,7 @@ def main():
             m = fotos_wix(p)
             prod = {
                 "name": p["titulo"], "plainDescription": p["descripcion"], "productType": "PHYSICAL",
-                "physicalProperties": {}, "visible": bool(m),
+                "physicalProperties": {}, "visible": True,
                 "variantsInfo": {"variants": [{
                     "sku": p["sku"], "visible": True, "physicalProperties": {},
                     "price": {"actualPrice": {"amount": f"{p['precio']:.2f}"}},

@@ -6,6 +6,9 @@ on:
       simulacion:
         description: "1 = solo vista previa, no escribe en Wix | 0 = aplicar"
         default: "1"
+      fase:
+        description: "equipos (todo menos repuestos) | repuestos"
+        default: "equipos"
       solo:
         description: "todos | nuevos | existentes"
         default: "todos"
@@ -64,6 +67,7 @@ jobs:
           WIX_SITE_ID: ${{ secrets.WIX_SITE_ID }}
           DRY_RUN: ${{ github.event.inputs.simulacion }}
           SOLO: ${{ github.event.inputs.solo }}
+          FASE: ${{ github.event.inputs.fase }}
           DESDE: ${{ github.event.inputs.desde }}
           LIMITE: ${{ github.event.inputs.limite }}
           FOTOS: ${{ github.event.inputs.fotos }}
