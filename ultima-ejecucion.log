@@ -1,0 +1,222 @@
+[2026-12-10 12:07:30] Fichas técnicas FEMA: 6968
+[2026-12-10 12:07:30] SKU con categoría de la web de FEMA: 7300
+[2026-12-10 12:07:43] Catálogo BaseLinker: 16483 productos
+[2026-12-10 12:07:53] BaseLinker: 1000 productos leídos
+[2026-12-10 12:08:00] BaseLinker: 2000 productos leídos
+[2026-12-10 12:08:07] BaseLinker: 3000 productos leídos
+[2026-12-10 12:08:17] BaseLinker: 4000 productos leídos
+[2026-12-10 12:08:23] BaseLinker: 5000 productos leídos
+[2026-12-10 12:08:32] BaseLinker: 6000 productos leídos
+[2026-12-10 12:08:39] BaseLinker: 7000 productos leídos
+[2026-12-10 12:08:47] BaseLinker: 8000 productos leídos
+[2026-12-10 12:08:55] BaseLinker: 9000 productos leídos
+[2026-12-10 12:09:02] BaseLinker: 10000 productos leídos
+[2026-12-10 12:09:11] BaseLinker: 11000 productos leídos
+[2026-12-10 12:09:20] BaseLinker: 12000 productos leídos
+[2026-12-10 12:09:27] BaseLinker: 13000 productos leídos
+[2026-12-10 12:09:34] BaseLinker: 14000 productos leídos
+[2026-12-10 12:09:42] BaseLinker: 15000 productos leídos
+[2026-12-10 12:09:49] BaseLinker: 16000 productos leídos
+[2026-12-10 12:09:53] BaseLinker: 16400 productos FEMA
+[2026-12-10 12:09:54] Wix: 269 variantes con SKU
+[2026-12-10 12:09:54] Con ficha técnica: 6940 | fase equipos: 1780 | sin ficha (no se cargan): 9460
+[2026-12-10 12:09:54] A procesar: 1770 (solo=todos, desde=10, límite=-, simulación=False)
+[2026-12-10 12:09:55] Plan: {'crear': 1700, 'actualizar': 25, 'omitidos_sin_foto': 45, 'sin_precio': 0, 'con_categoria_web': 1725}
+[2026-12-10 12:09:57] Categoría creada: SENSITIVA Y AMOLADORAS DE BANCO
+[2026-12-10 12:09:57] Categoría creada: APAREJOS
+[2026-12-10 12:09:58] Categoría creada: Aparejo eléctrico
+[2026-12-10 12:09:59] Categoría creada: Carro de traslación manual
+[2026-12-10 12:09:59] Categoría creada: Iman elevador
+[2026-12-10 12:10:00] Categoría creada: Patin de carga
+[2026-12-10 12:10:01] Categoría creada: Electrobombas 12/24 volts p/combustible
+[2026-12-10 12:10:01] Categoría creada: AUTOMOTRIZ
+[2026-12-10 12:10:02] Categoría creada: Cargador - Arrancador
+[2026-12-10 12:10:02] Categoría creada: Transpalets manuales
+[2026-12-10 12:10:03] Categoría creada: Elevadores de autos
+[2026-12-10 12:10:04] Categoría creada: Herramientas Taller
+[2026-12-10 12:10:04] Categoría creada: Pisonador - Placa compactadora
+[2026-12-10 12:10:04] Actualizados: 25/25
+[2026-12-10 12:10:06] Categoría creada: ACCESORIOS
+[2026-12-10 12:10:07] Categoría creada: ADHESIVOS - TEKBOND
+[2026-12-10 12:10:07] Creados: 25/1700
+[2026-12-10 12:10:08] Creados: 50/1700
+[2026-12-10 12:10:10] Categoría creada: PINTURAS - TEK BOND
+[2026-12-10 12:10:10] Creados: 75/1700
+[2026-12-10 12:10:12] Categoría creada: JARDINERIA
+[2026-12-10 12:10:12] Categoría creada: Motosierras y electrosierras
+[2026-12-10 12:10:13] Categoría creada: ABRASIVOS
+[2026-12-10 12:10:14] Categoría creada: NORTON
+[2026-12-10 12:10:14] Creados: 100/1700
+[2026-12-10 12:10:15] Creados: 125/1700
+[2026-12-10 12:10:16] Creados: 150/1700
+[2026-12-10 12:10:17] Categoría creada: CANDADOS
+[2026-12-10 12:10:18] Categoría creada: SEGURIDAD
+[2026-12-10 12:10:19] Categoría creada: Sujecion de Cargas
+[2026-12-10 12:10:19] Creados: 175/1700
+[2026-12-10 12:10:21] Categoría creada: MOTORES
+[2026-12-10 12:10:21] Categoría creada: Motores eléctricos p/hormigoneras
+[2026-12-10 12:10:22] Categoría creada: ELECTROBOMBAS
+[2026-12-10 12:10:23] Categoría creada: Electrobombas sumergibles solares
+[2026-12-10 12:10:23] Categoría creada: Caños/Mangueras de riego
+[2026-12-10 12:10:23] Creados: 200/1700
+[2026-12-10 12:10:26] Categoría creada: Materiales
+[2026-12-10 12:10:27] Categoría creada: Ventiladores
+[2026-12-10 12:10:27] Categoría creada: Steel House
+[2026-12-10 12:10:27] Creados: 225/1700
+[2026-12-10 12:10:28] Creados: 250/1700
+[2026-12-10 12:10:28] Wix /stores/v3/bulk/products-with-inventory/create: 429, reintento 1
+[2026-12-10 12:10:38] Wix /stores/v3/bulk/products-with-inventory/create: 429, reintento 2
+[2026-12-10 12:10:58] Wix /stores/v3/bulk/products-with-inventory/create: 429, reintento 3
+[2026-12-10 12:11:30] Creados: 275/1700
+[2026-12-10 12:11:31] Creados: 300/1700
+[2026-12-10 12:11:32] Creados: 325/1700
+[2026-12-10 12:11:33] Creados: 350/1700
+[2026-12-10 12:11:35] Categoría creada: CARBORUNDUM
+[2026-12-10 12:11:35] Creados: 375/1700
+[2026-12-10 12:11:36] Creados: 400/1700
+[2026-12-10 12:11:37] Creados: 425/1700
+[2026-12-10 12:11:37] Creados: 450/1700
+[2026-12-10 12:11:38] Creados: 475/1700
+[2026-12-10 12:11:39] Creados: 500/1700
+[2026-12-10 12:11:39] Wix /stores/v3/bulk/products-with-inventory/create: 429, reintento 1
+[2026-12-10 12:11:49] Wix /stores/v3/bulk/products-with-inventory/create: 429, reintento 2
+[2026-12-10 12:12:11] Categoría creada: Tanques surtidores y bidones de acero
+[2026-12-10 12:12:11] Creados: 525/1700
+[2026-12-10 12:12:17] Categoría creada: HERRAMIENTAS A BATERIA
+[2026-12-10 12:12:17] Categoría creada: Accesorios
+[2026-12-10 12:12:18] Categoría creada: Consumibles p/soldadoras
+[2026-12-10 12:12:18] Creados: 550/1700
+[2026-12-10 12:12:20] Categoría creada: HERRAMIENTAS ELECTRICAS
+[2026-12-10 12:12:20] Categoría creada: Malacate manual
+[2026-12-10 12:12:20] Creados: 575/1700
+[2026-12-10 12:12:22] Categoría creada: Carro de trslación eléctrico
+[2026-12-10 12:12:22] Categoría creada: Soporte giratorio p/aparejos
+[2026-12-10 12:12:22] Creados: 600/1700
+[2026-12-10 12:12:24] Categoría creada: Aparejo Elevador Manual
+[2026-12-10 12:12:25] Categoría creada: Grampa de sujeción
+[2026-12-10 12:12:25] Categoría creada: ASPIRADORAS
+[2026-12-10 12:12:25] Creados: 625/1700
+[2026-12-10 12:12:27] Categoría creada: LIMPIEZA
+[2026-12-10 12:12:28] Categoría creada: CAJAS DE HERRAMIENTAS
+[2026-12-10 12:12:28] Categoría creada: Caja herramientas Vanguard
+[2026-12-10 12:12:29] Categoría creada: Caja herramientas Nacionales
+[2026-12-10 12:12:30] Categoría creada: HERRAMIENTAS MANUALES
+[2026-12-10 12:12:30] Categoría creada: Cizallas - Criquets - Morsas
+[2026-12-10 12:12:31] Categoría creada: Desmalezadoras
+[2026-12-10 12:12:31] Categoría creada: Cabezales
+[2026-12-10 12:12:31] Creados: 650/1700
+[2026-12-10 12:12:33] Creados: 675/1700
+[2026-12-10 12:12:34] Categoría creada: Destornilladores Rucci
+[2026-12-10 12:12:34] Creados: 700/1700
+[2026-12-10 12:12:35] Creados: 725/1700
+[2026-12-10 12:12:37] Categoría creada: Herramientas Rucci
+[2026-12-10 12:12:37] Creados: 750/1700
+[2026-12-10 12:12:37] Wix /stores/v3/bulk/products-with-inventory/create: 429, reintento 1
+[2026-12-10 12:12:47] Wix /stores/v3/bulk/products-with-inventory/create: 429, reintento 2
+[2026-12-10 12:13:08] Creados: 775/1700
+[2026-12-10 12:13:10] Categoría creada: Electrobombas cuenta litros
+[2026-12-10 12:13:10] Categoría creada: Electrobombas 12 volts p/agua
+[2026-12-10 12:13:11] Categoría creada: Electrobombas 220 volts p/combustible
+[2026-12-10 12:13:12] Categoría creada: Electrobombas centrífugas y periféricas
+[2026-12-10 12:13:12] Categoría creada: Electrobombas sumergibles monofásicas
+[2026-12-10 12:13:13] Categoría creada: Electrobombas p/calefacción
+[2026-12-10 12:13:13] Creados: 800/1700
+[2026-12-10 12:13:14] Categoría creada: Herramientas de jardín
+[2026-12-10 12:13:15] Categoría creada: Macetas
+[2026-12-10 12:13:16] Categoría creada: RAFIA Y NYLON
+[2026-12-10 12:13:16] Categoría creada: AIRE LIBRE
+[2026-12-10 12:13:17] Categoría creada: Reposeras
+[2026-12-10 12:13:18] Categoría creada: Motores a explosión
+[2026-12-10 12:13:18] Categoría creada: MOTOBOMBAS
+[2026-12-10 12:13:19] Categoría creada: Motobombas
+[2026-12-10 12:13:19] Creados: 825/1700
+[2026-12-10 12:13:22] Categoría creada: COMPRESORES
+[2026-12-10 12:13:22] Categoría creada: Compresores
+[2026-12-10 12:13:22] Creados: 850/1700
+[2026-12-10 12:13:23] Creados: 875/1700
+[2026-12-10 12:13:25] Categoría creada: HIDROLAVADORAS
+[2026-12-10 12:13:26] Categoría creada: Motohoyadora
+[2026-12-10 12:13:27] Categoría creada: Trituradoras FEMA
+[2026-12-10 12:13:27] Categoría creada: Generadores DIESEL
+[2026-12-10 12:13:28] Categoría creada: Generadores DIESEL insonorizados
+[2026-12-10 12:13:28] Categoría creada: Generadores FEMA nafteros
+[2026-12-10 12:13:29] Categoría creada: Nylon
+[2026-12-10 12:13:29] Creados: 900/1700
+[2026-12-10 12:13:31] Categoría creada: Soldadoras MMA
+[2026-12-10 12:13:31] Categoría creada: Cortacesped
+[2026-12-10 12:13:32] Categoría creada: Tractores
+[2026-12-10 12:13:33] Categoría creada: ACOPLES
+[2026-12-10 12:13:33] Creados: 925/1700
+[2026-12-10 12:13:34] Creados: 950/1700
+[2026-12-10 12:13:35] Categoría creada: Set de herramientas
+[2026-12-10 12:13:35] Creados: 975/1700
+[2026-12-10 12:13:37] Categoría creada: Matillos
+[2026-12-10 12:13:37] Categoría creada: Alicates - Llaves - Pinzas
+[2026-12-10 12:13:38] Categoría creada: Llaves combinadas
+[2026-12-10 12:13:38] Creados: 1000/1700
+[2026-12-10 12:13:38] Wix /stores/v3/bulk/products-with-inventory/create: 429, reintento 1
+[2026-12-10 12:13:48] Wix /stores/v3/bulk/products-with-inventory/create: 429, reintento 2
+[2026-12-10 12:14:10] Categoría creada: DUCA
+[2026-12-10 12:14:10] Creados: 1025/1700
+[2026-12-10 12:14:11] Categoría creada: Doble lado para el hogar
+[2026-12-10 12:14:12] Categoría creada: De fibra de aluminio - Dieléctricas
+[2026-12-10 12:14:12] Categoría creada: Andamio - Plataformas - Puntales
+[2026-12-10 12:14:13] Categoría creada: Encofrado
+[2026-12-10 12:14:14] Categoría creada: Carretillas plegables, carros y cajas
+[2026-12-10 12:14:14] Creados: 1050/1700
+[2026-12-10 12:14:15] Categoría creada: Carretillas
+[2026-12-10 12:14:16] Categoría creada: Transpalets a batería
+[2026-12-10 12:14:16] Categoría creada: Plataformas hidraúlicas
+[2026-12-10 12:14:17] Categoría creada: Autoelevadores eléctricos
+[2026-12-10 12:14:18] Categoría creada: Desarmadora de ruedas
+[2026-12-10 12:14:18] Categoría creada: Balanceadora de Cubierta
+[2026-12-10 12:14:19] Categoría creada: Hormigoneras - Carretillas - Baldes
+[2026-12-10 12:14:19] Creados: 1075/1700
+[2026-12-10 12:14:20] Categoría creada: Escarificador de pisos
+[2026-12-10 12:14:22] Categoría creada: Corta pisos
+[2026-12-10 12:14:23] Categoría creada: Alisadoras - Discos de alisadoras
+[2026-12-10 12:14:24] Categoría creada: Fratachadora
+[2026-12-10 12:14:24] Categoría creada: Regla vibratoria
+[2026-12-10 12:14:25] Categoría creada: Pulidora de pisos
+[2026-12-10 12:14:25] Creados: 1100/1700
+[2026-12-10 12:14:26] Categoría creada: Pulverizadores
+[2026-12-10 12:14:27] Categoría creada: ENERGÍA RENOVABLE
+[2026-12-10 12:14:28] Categoría creada: Termotanques solares
+[2026-12-10 12:14:28] Categoría creada: Paneles solares
+[2026-12-10 12:14:29] Categoría creada: Reguladores de Carga
+[2026-12-10 12:14:29] Categoría creada: Clavos
+[2026-12-10 12:14:30] Categoría creada: Alambres
+[2026-12-10 12:14:30] Creados: 1125/1700
+[2026-12-10 12:14:32] Categoría creada: Luz LED
+[2026-12-10 12:14:32] Creados: 1150/1700
+[2026-12-10 12:14:33] Creados: 1175/1700
+[2026-12-10 12:14:34] Creados: 1200/1700
+[2026-12-10 12:14:35] Creados: 1225/1700
+[2026-12-10 12:14:36] Creados: 1250/1700
+[2026-12-10 12:14:36] Wix /stores/v3/bulk/products-with-inventory/create: 429, reintento 1
+[2026-12-10 12:14:46] Wix /stores/v3/bulk/products-with-inventory/create: 429, reintento 2
+[2026-12-10 12:15:07] Creados: 1275/1700
+[2026-12-10 12:15:09] Categoría creada: MOTORES ELECTRICOS WEG
+[2026-12-10 12:15:09] Categoría creada: Herramientas neumáticas
+[2026-12-10 12:15:09] Creados: 1300/1700
+[2026-12-10 12:15:10] Creados: 1325/1700
+[2026-12-10 12:15:11] Creados: 1350/1700
+[2026-12-10 12:15:12] Creados: 1375/1700
+[2026-12-10 12:15:13] Creados: 1400/1700
+[2026-12-10 12:15:15] Categoría creada: Vibrador de concreto
+[2026-12-10 12:15:15] Creados: 1425/1700
+[2026-12-10 12:15:16] Creados: 1450/1700
+[2026-12-10 12:15:17] Creados: 1475/1700
+[2026-12-10 12:15:18] Creados: 1500/1700
+[2026-12-10 12:15:18] Wix /stores/v3/bulk/products-with-inventory/create: 429, reintento 1
+[2026-12-10 12:15:28] Wix /stores/v3/bulk/products-with-inventory/create: 429, reintento 2
+[2026-12-10 12:15:48] Wix /stores/v3/bulk/products-with-inventory/create: 429, reintento 3
+[2026-12-10 12:16:19] Creados: 1525/1700
+[2026-12-10 12:16:20] Creados: 1550/1700
+[2026-12-10 12:16:21] Creados: 1575/1700
+[2026-12-10 12:16:22] Creados: 1600/1700
+[2026-12-10 12:16:23] Creados: 1625/1700
+[2026-12-10 12:16:25] Creados: 1650/1700
+[2026-12-10 12:16:26] Creados: 1675/1700
+[2026-12-10 12:16:27] Creados: 1700/1700
+[2026-12-10 12:17:33] Listo: 1725 OK / 0 con error | categorías nuevas: 114
