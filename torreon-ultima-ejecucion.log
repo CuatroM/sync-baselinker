@@ -1,7 +1,17 @@
-[2026-12-09 11:07:43] 71 productos TORREON | REAL
-[2026-12-09 11:08:35] Web: 40 con stock, 31 sin stock, 0 con error
-[2026-12-09 11:08:35] Inventario 66973 'INVENTARIO COMPLETO TORREON 2026 MATIAS' | grupo de precio: 65271
-[2026-12-09 11:08:36] Catálogo BaseLinker: 71 productos
-[2026-12-09 11:08:36] 71 productos en BaseLinker | depósito: bl_75994
-[2026-12-09 11:08:36] Cambios: 0 de stock, 0 de precio | no están en BaseLinker: 0
-[2026-12-09 11:08:36] Listo.
+[2026-12-10 02:54:43] 71 productos TORREON | REAL
+[2026-12-10 02:55:51] Web: 42 con stock, 29 sin stock, 0 con error
+[2026-12-10 02:55:51] Inventario 66973 'INVENTARIO COMPLETO TORREON 2026 MATIAS' | grupo de precio: 65271
+[2026-12-10 02:55:52] Catálogo BaseLinker: 71 productos
+[2026-12-10 02:55:52] 71 productos en BaseLinker | depósito: bl_75994
+[2026-12-10 02:55:52] Cambios: 9 de stock, 0 de precio | no están en BaseLinker: 0
+[2026-12-10 02:55:52]   AR24#TORREON stock: 0 -> 1 (web con 1 en stock)
+[2026-12-10 02:55:52]   AV25#TORREON stock: 0 -> 1 (web con 1 en stock)
+[2026-12-10 02:55:52]   LN178#TORREON stock: 0 -> 3 (web con 3 en stock)
+[2026-12-10 02:55:52]   LN115#TORREON stock: 3 -> 2 (web con 2 en stock)
+[2026-12-10 02:55:52]   DC22L#TORREON stock: 1 -> 0 (sin stock en la web)
+[2026-12-10 02:55:52]   DCA22L#TORREON stock: 1 -> 0 (sin stock en la web)
+[2026-12-10 02:55:52]   ZZ6P#TORREON stock: 0 -> 1 (web con 1 en stock)
+[2026-12-10 02:55:52]   ZZ6R#TORREON stock: 0 -> 1 (web con 1 en stock)
+[2026-12-10 02:55:52]   TP16#TORREON stock: 1 -> 0 (sin stock en la web)
+[2026-12-10 02:55:53] updateInventoryProductsStock: 9 actualizados
+[2026-12-10 02:55:53] Listo.
