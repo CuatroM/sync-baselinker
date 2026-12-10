@@ -22,8 +22,8 @@ on:
         description: "1 = volver a recorrer las categorías de la web de FEMA"
         default: "0"
       fotos:
-        description: "url | importar"
-        default: "url"
+        description: "cuadrar (1200x1200 fondo blanco) | url | importar"
+        default: "cuadrar"
 
 permissions:
   contents: write
