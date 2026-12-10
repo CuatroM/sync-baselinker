@@ -1,0 +1,48 @@
+name: Wix - Fotos cuadradas 1200x1200 (tienda Alexis Nalbandian)
+
+on:
+  workflow_dispatch:
+    inputs:
+      simulacion:
+        description: "1 = solo cuenta cuántas fotos hay que cuadrar | 0 = aplicar"
+        default: "1"
+      desde:
+        description: "Empezar desde el producto N (para tandas)"
+        default: "0"
+      limite:
+        description: "Cantidad máxima de productos (0 = todos)"
+        default: "10"
+
+concurrency:
+  group: wix-fema
+  cancel-in-progress: false
+
+jobs:
+  fotos:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Traer fotos de la web de FEMA ya guardadas (rama wix-datos)
+        run: |
+          mkdir -p datos_wix
+          git fetch -q --depth 1 origin wix-datos && git show origin/wix-datos:fema_web_categorias.json > datos_wix/fema_web_categorias.json || true
+      - name: Cuadrar fotos de los productos
+        env:
+          WIX_API_KEY: ${{ secrets.WIX_API_KEY }}
+          WIX_SITE_ID: ${{ secrets.WIX_SITE_ID }}
+          DRY_RUN: ${{ github.event.inputs.simulacion }}
+          DESDE: ${{ github.event.inputs.desde }}
+          LIMITE: ${{ github.event.inputs.limite }}
+        run: python wix_fotos.py
+      - name: Guardar el resultado
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: wix-fotos-resultado
+          path: salida/wix_fotos_resultado.csv
+          if-no-files-found: ignore

@@ -29,6 +29,7 @@ import time
 import requests
 
 import sync
+from foto_cuadrada import cuadrar, descargar, nombre_archivo, subir_a_wix
 
 SUFIJO = "#FEMA"
 BL_INVENTARIO = int(os.environ.get("BL_INVENTARIO") or 61608)        # INVENTARIO COMPLETO FEMA 2026 MATIAS
@@ -54,7 +55,7 @@ dry = (os.environ.get("DRY_RUN") or "1").strip() != "0"
 solo = (os.environ.get("SOLO") or "todos").strip().lower()
 desde = int(os.environ.get("DESDE") or 0)
 limite = int(os.environ.get("LIMITE") or 0)
-modo_fotos = (os.environ.get("FOTOS") or "url").strip().lower()
+modo_fotos = (os.environ.get("FOTOS") or "cuadrar").strip().lower()   # cuadrar (1200x1200 fondo blanco) | url | importar
 fase = (os.environ.get("FASE") or "equipos").strip().lower()      # equipos | repuestos
 log = sync.log
 
@@ -374,6 +375,13 @@ def main():
     def fotos_wix(p):
         items = []
         for u in p["fotos"]:
+            if modo_fotos == "cuadrar":
+                try:
+                    fid = subir_a_wix(wix.s, cuadrar(descargar(u)), nombre_archivo(p["titulo"]))
+                    items.append({"id": fid, "altText": p["titulo"][:1000]})
+                except Exception as ex:
+                    log(f"{p['sku']}: no pude preparar la foto {u}: {ex}")
+                continue
             if modo_fotos == "importar":
                 try:
                     u = wix.importar_foto(u, p["titulo"])
