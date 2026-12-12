@@ -43,6 +43,7 @@ ENC_LIBRE_DEF = {
     50: "PORCENTAJE UTILIDAD (SOBRE COSTO)", 53: "GANANCIA",
 }
 ULTIMA = 54   # columnas hasta BB
+PORCENTAJES = (28, 30, 32)   # % COMISIÓN ML, % FINANCIACIÓN (CUOTAS), % IVA: se escriben como porcentaje
 
 class Hoja:
     def __init__(self, sheet_id):
@@ -294,8 +295,8 @@ def subir(sheet_id, promos, filas, mmin, mrev, log=print):
         for i, v in lib.items():
             fila[i] = v
         for i, v in extras(dict(f, costo=c), cobrar.get(f["mla"])).items():
-            if i == 32 and v not in ("", None):
-                v = round(float(v) / 100, 4)   # IVA como porcentaje (21 % / 10,5 %), así lo toman tus fórmulas
+            if i in PORCENTAJES and v not in ("", None):
+                v = round(float(v) / 100, 4)   # % comisión, % financiación e IVA como porcentaje, así lo toman tus fórmulas
             fila[POS.get(i, i)] = v
         for j in plant:
             fila[j] = ""   # se escriben aparte, como fórmulas
@@ -322,10 +323,10 @@ def subir(sheet_id, promos, filas, mmin, mrev, log=print):
         anchos += [90] * 4 + [130, 100, 80, 100, 90, 100, 60, 90, 110, 80] + [90] * 3 + [110] * 15
     formato(h, sid, ncf, ancho, col_sug=DEC_ENC.index("SUGERENCIA"), col_dec=I_DEC,
             editables=(I_DEC, I_PRE), anchos=anchos)
-    # % IVA con formato porcentaje (21,0 % / 10,5 %)
-    h.lote([{"repeatCell": {"range": {"sheetId": sid, "startRowIndex": 1, "startColumnIndex": POS[32], "endColumnIndex": POS[32] + 1},
+    # % comisión, % financiación e IVA con formato porcentaje (14,3 % / 21,0 % / 10,5 %)
+    h.lote([{"repeatCell": {"range": {"sheetId": sid, "startRowIndex": 1, "startColumnIndex": POS[k], "endColumnIndex": POS[k] + 1},
                             "cell": {"userEnteredFormat": {"numberFormat": {"type": "PERCENT", "pattern": "0.0%"}}},
-                            "fields": "userEnteredFormat.numberFormat"}}])
+                            "fields": "userEnteredFormat.numberFormat"}} for k in PORCENTAJES])
 
     # Cupones (campañas propias ya activas): una fila por publicación
     propias = [p for p in promos if p["tipo"] in CAMPANIAS_PROPIAS]

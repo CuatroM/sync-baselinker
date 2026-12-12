@@ -1,4 +1,4 @@
-name: Promociones - pasar el IVA a porcentaje (solo esa columna)
+name: Promociones - pasar % comisión, % financiación e IVA a porcentaje
 
 on:
   workflow_dispatch:
