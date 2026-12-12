@@ -72,10 +72,13 @@ def buscar(sku):
 cfg = yaml.safe_load(open("config.yaml", encoding="utf-8"))
 cont = sync.descargar_lista(cfg)
 lista = sync.leer_lista(cont, cfg)
+os.makedirs("salida", exist_ok=True)
+open("salida/lista_fema_original" + (".xlsx" if cont[:2] == b"PK" else ".xls" if cont[:2] == b"\xd0\xcf" else ".csv"), "wb").write(cont)
 df = pd.read_excel(io.BytesIO(cont), dtype=object) if cont[:2] in (b"PK", b"\xd0\xcf") else \
     pd.read_csv(io.StringIO(cont.decode("utf-8-sig", errors="replace")), sep=None, engine="python", dtype=object)
 df.columns = [str(c).strip() for c in df.columns]
 sync.log(f"Columnas de la lista: {list(df.columns)}")
+sync.log("Primeras filas:\n" + df.head(5).to_string()[:1500])
 colde = lambda *k: next((c for c in df.columns if any(x in c.upper() for x in k)), None)
 C_DESC, C_SUG, C_UNI = colde("DESCRIP", "NOMBRE", "TITULO", "DETALLE"), colde("SUGERIDO"), colde("UNIDAD")
 bl = sync.BaseLinker(os.environ["BL_TOKEN"])
