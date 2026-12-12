@@ -2,7 +2,7 @@
 Solo lectura: productos de la lista de FEMA que NO están en BaseLinker.
 Descarga la lista del proveedor (igual que la sincronización), la compara con el catálogo FEMA de BaseLinker y
 arma salida/fema_nuevos.csv + salida/FEMA_nuevos_para_BaseLinker.xlsx con SKU, descripción, precio, stock, unidad,
-y si el código es NUEVO (no estaba sin vincular el 04/10/2026) o es de los que ya faltaban antes.
+y si el código es NUEVO (no estaba sin vincular el 25/11/2026) o es de los que ya faltaban antes.
 """
 import io
 import json
@@ -85,7 +85,7 @@ for p in bl.catalogo(int(b["inventory_id"])).values():
     s = sync.normalizar_codigo(p.get("sku"))
     skus.add(s)
     skus.add(s.split("#")[0])
-antes = set(json.load(open("datos/fema_sin_vincular_20261004.json")))
+antes = set(json.load(open("datos/fema_sin_vincular_20261125.json")))
 filas = []
 for _, f in df.iterrows():
     c = sync.normalizar_codigo(f.get("SKU"))
@@ -95,7 +95,7 @@ for _, f in df.iterrows():
     filas.append({"SKU": c + "#FEMA", "CODIGO FEMA": c, "DESCRIPCION": ("" if pd.isna(f.get(C_DESC)) else str(f.get(C_DESC)).strip()) if C_DESC else "",
                   "PRECIO MAYORISTA": d.get("precio", ""), "STOCK": d.get("stock", 0),
                   "PRECIO SUGERIDO ML": f.get(C_SUG, "") if C_SUG else "", "UNIDAD DE VENTA": f.get(C_UNI, "") if C_UNI else "",
-                  "NUEVO": "SI (apareció después del 04/10)" if c not in antes else "no (ya faltaba)"})
+                  "NUEVO": "SI (apareció después del 25/11)" if c not in antes else "no (ya faltaba)"})
 # los que tienen stock y precio: se buscan en la web de FEMA (nombre y fotos), porque la lista no trae descripción
 for f in filas:
     if float(f["STOCK"] or 0) > 0 and f["PRECIO MAYORISTA"] not in ("", None):
@@ -137,5 +137,5 @@ out = pd.DataFrame(filas).sort_values(["NUEVO", "STOCK"], ascending=[False, Fals
 out.to_csv("salida/fema_nuevos.csv", sep=";", index=False, encoding="utf-8-sig")
 out.to_excel("salida/FEMA_sin_BaseLinker.xlsx", index=False)
 con = out[out["STOCK"].astype(float) > 0]
-sync.log(f"Sin BaseLinker: {len(out)} | con stock: {len(con)} | nuevos desde 04/10: {(out['NUEVO'].str.startswith('SI')).sum()} "
+sync.log(f"Sin BaseLinker: {len(out)} | con stock: {len(con)} | nuevos desde 25/11: {(out['NUEVO'].str.startswith('SI')).sum()} "
          f"(con stock: {(con['NUEVO'].str.startswith('SI')).sum()})")
