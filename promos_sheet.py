@@ -205,7 +205,7 @@ def subir(sheet_id, promos, filas, mmin, mrev, log=print):
     cuenta = {}
     for n, r in enumerate(fv[1:], 2):
         for j, c in enumerate(r):
-            if isinstance(c, str) and c.startswith("="):
+            if isinstance(c, str) and c.startswith("=") and j not in (51, 52):   # AZ/BA: Credifin, las reescribe el sistema
                 cuenta[j] = cuenta.get(j, 0) + 1
                 plant.setdefault(j, plantilla(c, n))
                 if j < len(DEC_ENC) or j in SIS:
