@@ -1,12 +1,10 @@
-[2026-12-11 06:05:31] 142 productos CARISIO | REAL
-[2026-12-11 06:07:01] Web: 106 páginas leídas, 0 con error
-[2026-12-11 06:07:01] Catálogo BaseLinker: 142 productos
-[2026-12-11 06:07:01] 142 productos en BaseLinker | depósito: bl_75994
-[2026-12-11 06:07:01] Web: {'con stock': 124, 'en 0': 18} | cambios de stock: 5 | no están en BaseLinker: 0
-[2026-12-11 06:07:01]   DCA2-MAN-SC#CARISIO stock: 20 -> 21 (web 23 − 2)
-[2026-12-11 06:07:01]   COL-MANA2-06#CARISIO stock: 18 -> 16 (web 18 − 2)
-[2026-12-11 06:07:01]   CONF-MANA2-10#CARISIO stock: 9 -> 8 (web 10 − 2)
-[2026-12-11 06:07:01]   AE71TGS-0.9-1KG#CARISIO stock: 5594 -> 5591 (web 5593 − 2)
-[2026-12-11 06:07:01]   TOBMB405AX4#CARISIO stock: 43 -> 38 (web 160 u. = 40 packs − 2)
-[2026-12-11 06:07:02] updateInventoryProductsStock: 5 actualizados
-[2026-12-11 06:07:02] Listo.
+[2026-12-12 01:51:59] 142 productos CARISIO | REAL
+[2026-12-12 01:53:42] Web: 106 páginas leídas, 0 con error
+[2026-12-12 01:53:42] Catálogo BaseLinker: 142 productos
+[2026-12-12 01:53:42] 142 productos en BaseLinker | depósito: bl_75994
+[2026-12-12 01:53:42] Web: {'con stock': 124, 'en 0': 18} | cambios de stock: 3 | no están en BaseLinker: 0
+[2026-12-12 01:53:42]   DCA3-12TN-6C#CARISIO stock: 73 -> 72 (web 74 − 2)
+[2026-12-12 01:53:42]   COL-MANA2-04#CARISIO stock: 18 -> 15 (web 17 − 2)
+[2026-12-12 01:53:42]   AER70S6-0.9-5KG#CARISIO stock: 210 -> 190 (web 192 − 2)
+[2026-12-12 01:53:43] updateInventoryProductsStock: 3 actualizados
+[2026-12-12 01:53:43] Listo.
