@@ -27,6 +27,13 @@ for r in val[1:]:
 mu = []
 for quiero in ("SI", "NO", ""):
     mu += [i for i, r in enumerate(val[1:], 1) if str(r[idd] if len(r) > idd else "").strip().upper() == quiero][:3]
+# más muestras: 3 con envío "A acordar" (Credifin) y 2 con IVA 10,5 %
+ita = next((i for i, t in enumerate(enc) if str(t).upper().startswith("TIPO DE ENV")), None)
+iiv = next((i for i, t in enumerate(enc) if str(t).strip().upper() == "% IVA"), None)
+if ita is not None:
+    mu += [i for i, r in enumerate(val[1:], 1) if len(r) > ita and r[ita] == "A acordar" and i not in mu][:3]
+if iiv is not None:
+    mu += [i for i, r in enumerate(val[1:], 1) if len(r) > iiv and r[iiv] in (0.105, 10.5) and i not in mu][:2]
 out = {"locale": loc, "filas": len(val) - 1, "decisiones": dec, "encabezado": enc,
        "muestras": [{"fila": i + 1, "formulas": form[i] if i < len(form) else [], "valores": val[i]} for i in mu]}
 # ¿en qué columnas hay fórmulas y cuántas filas las tienen?
