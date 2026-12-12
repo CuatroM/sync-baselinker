@@ -1,0 +1,14 @@
+[2026-12-12 05:17:13] Login en el sitio del proveedor OK
+[2026-12-12 05:17:13] Descargando lista: http://admineco.tatl0idwxj-ez94d7m1z4mr.p.temp-site.link/utilidades_info_sellers.php
+[2026-12-12 05:17:18] Recibido: 594,412 bytes | application/vnd.ms-excel | attachment; filename="lista-precios-fema-121226.xlsx"
+[2026-12-12 05:17:18] Lista del proveedor: 18688 productos con datos válidos
+[2026-12-12 05:17:19] Columnas de la lista: ['SKU', 'DESCRIPCION', 'STOCK', 'PRECIO MAYORISTA', 'PRECIO SUGERIDO ML', 'IMPUESTOS', 'UNIDAD DE VENTA']
+[2026-12-12 05:17:19] Primeras filas:
+       SKU DESCRIPCION STOCK PRECIO MAYORISTA PRECIO SUGERIDO ML IMPUESTOS UNIDAD DE VENTA
+0        -         NaN     0        68428.664         128303.745        21             NaN
+1  3503500         NaN     0         4142.816            7767.78        21             NaN
+2  5200545         NaN     0        19735.632           37004.31        21             NaN
+3    88665         NaN     0          6717.12            12594.6        21             NaN
+4    88666         NaN     0         5623.632           10544.31        21             NaN
+[2026-12-12 05:17:31] Catálogo BaseLinker: 16483 productos
+[2026-12-12 05:19:18] Sin BaseLinker: 2278 | con stock: 175 | nuevos desde 25/11: 100 (con stock: 9)
