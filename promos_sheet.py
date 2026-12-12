@@ -239,13 +239,18 @@ def subir(sheet_id, promos, filas, mmin, mrev, log=print):
     cuenta = {}
     for n, r in enumerate(fv[1:], 2):
         for j, c in enumerate(r):
-            if isinstance(c, str) and c.startswith("=") and j not in (POS[51], POS[52]):   # Credifin: las reescribe el sistema
+            if isinstance(c, str) and c.startswith("=") and not (j in (POS[51], POS[52]) and re.match(r"^=J\d+\*\d+%", c)):
+                # (las fórmulas de Credifin del sistema, =J*7% / =J*4%*(1+21%), se reescriben; las tuyas se respetan)
                 cuenta[j] = cuenta.get(j, 0) + 1
                 plant.setdefault(j, plantilla(c, n))
                 if j < len(DEC_ENC) or j in SISP:
                     sueltas.append((n, j))
     datos = max(len(fv) - 1, 1)
     plant = {j: t for j, t in plant.items() if cuenta[j] >= datos / 2 and j >= len(DEC_ENC)}
+    # si armaste tus propias fórmulas en las columnas de Credifin, el sistema no las toca
+    CRED_PROPIA = [k for k in (51, 52) if POS[k] in plant]
+    if CRED_PROPIA:
+        log("Credifin: usás tus propias fórmulas en " + ", ".join(_col(POS[k]) for k in CRED_PROPIA) + " (el sistema no las reemplaza)")
     for n, j in sueltas:
         if j not in plant:
             r = fv[n - 1]
@@ -309,12 +314,14 @@ def subir(sheet_id, promos, filas, mmin, mrev, log=print):
     sid, ncf = h.asegurar(T_DEC, len(filas_dec) + 50, ancho)
     h.escribir(T_DEC, filas_dec)
     n = len(filas_dec)
-    datos_f = [{"range": f"'{T_DEC}'!{_col(POS[51])}2:{_col(POS[51])}{n}", "values": cred_az},
-               {"range": f"'{T_DEC}'!{_col(POS[52])}2:{_col(POS[52])}{n}", "values": cred_ba}]
-    log(f"Credifin: {sum(1 for x in cred_az if x[0])} publicaciones con envío a cobrar (7 % de J) y costo (4 % de J + IVA)")
+    datos_f = [x for k, x in ((51, {"range": f"'{T_DEC}'!{_col(POS[51])}2:{_col(POS[51])}{n}", "values": cred_az}),
+                              (52, {"range": f"'{T_DEC}'!{_col(POS[52])}2:{_col(POS[52])}{n}", "values": cred_ba}))
+               if k not in CRED_PROPIA]
+    if not CRED_PROPIA:
+        log(f"Credifin: {sum(1 for x in cred_az if x[0])} publicaciones con envío a cobrar (7 % de J) y costo (4 % de J + IVA)")
     if True:
         datos_f += [{"range": f"'{T_DEC}'!{_col(j)}2:{_col(j)}{n}", "values": [[t.format(r=r)] for r in range(2, n + 1)]}
-                    for j, t in plant.items() if j not in (POS[51], POS[52])]
+                    for j, t in plant.items() if j not in [POS[k] for k in (51, 52) if k not in CRED_PROPIA]]
         r = h.gs.post(f"{h.url}/values:batchUpdate", json={"valueInputOption": "USER_ENTERED", "data": datos_f})
         if r.status_code != 200:
             raise RuntimeError(f"Google Sheets (fórmulas) {r.status_code}: {r.text[:300]}")
