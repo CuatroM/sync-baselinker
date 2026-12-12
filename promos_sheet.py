@@ -132,6 +132,34 @@ def extras(f, envio_cobrar=None):
     return out
 
 
+def _norm(t):
+    import unicodedata
+    t = unicodedata.normalize("NFKD", str(t or "")).encode("ascii", "ignore").decode().upper()
+    return " ".join(t.replace("CREDEFIN", "CREDIFIN").split())
+
+
+# cómo reconocer cada columna del sistema por su encabezado (si moviste columnas, se escribe donde esté el título)
+BUSCAR = {
+    26: lambda t: t.startswith("TIPO DE ENVIO"), 27: lambda t: t.startswith("COSTO ENVIO ML"),
+    28: lambda t: t.startswith("% COMISION"), 29: lambda t: t.startswith("COMISION ML"),
+    30: lambda t: t.startswith("% FINANCIACION"), 31: lambda t: t.startswith("FINANCIACION ("),
+    32: lambda t: t == "% IVA", 33: lambda t: t.startswith("CARGO FIJO"),
+    34: lambda t: t.startswith("TE QUEDA"), 35: lambda t: t.startswith("NETO / COSTO"),
+    51: lambda t: "COBRAR" in t and "CREDIFIN" in t and "GANANCIA" not in t,
+    52: lambda t: "COSTO PROMEDIO" in t and "CREDIFIN" in t,
+}
+
+
+def ubicar(enc):
+    """{columna lógica del sistema: columna real en la planilla}."""
+    normal = [_norm(x) for x in enc]
+    pos = {}
+    for k, f in BUSCAR.items():
+        hall = [i for i, t in enumerate(normal) if t and f(t)]
+        pos[k] = hall[0] if hall else k
+    return pos
+
+
 _REF = re.compile(r"(\$?)([A-Z]{1,3})(\$?)(\d+)(?![\d(])")
 
 
@@ -183,6 +211,11 @@ def subir(sheet_id, promos, filas, mmin, mrev, log=print):
     # lo ya cargado: DECISIÓN, PRECIO A PONER y toda columna que no sea del sistema (por posición)
     prev, libres, enc_viejo = {}, {}, []
     viejo = h.leer(f"'{T_DEC}'")
+    POS = ubicar(viejo[0] if viejo else [])
+    SISP = set(POS.values())
+    MOVIDA = any(POS[k] != k for k in POS)
+    if MOVIDA:
+        log("Columnas del sistema ubicadas por su título: " + ", ".join(f"{SIS[k][:22]}→{_col(v)}" for k, v in POS.items() if v != k))
     if viejo:
         enc_viejo = viejo[0]
         ip, im = enc_viejo.index("ID PROMO"), enc_viejo.index("MLA")
@@ -194,7 +227,7 @@ def subir(sheet_id, promos, filas, mmin, mrev, log=print):
             pp = r[ipp] if ipp is not None else ""
             if str(d).strip() or str(pp).strip():
                 prev[(r[ip], r[im])] = (d, pp)
-            lib = {i: v for i, v in enumerate(r) if i >= len(DEC_ENC) and i not in SIS and str(v).strip()}
+            lib = {i: v for i, v in enumerate(r) if i >= len(DEC_ENC) and i not in SISP and str(v).strip()}
             if lib:
                 libres[(r[ip], r[im])] = lib
     log(f"Planilla: {len(prev)} decisiones ya cargadas se conservan")
@@ -205,10 +238,10 @@ def subir(sheet_id, promos, filas, mmin, mrev, log=print):
     cuenta = {}
     for n, r in enumerate(fv[1:], 2):
         for j, c in enumerate(r):
-            if isinstance(c, str) and c.startswith("=") and j not in (51, 52):   # AZ/BA: Credifin, las reescribe el sistema
+            if isinstance(c, str) and c.startswith("=") and j not in (POS[51], POS[52]):   # Credifin: las reescribe el sistema
                 cuenta[j] = cuenta.get(j, 0) + 1
                 plant.setdefault(j, plantilla(c, n))
-                if j < len(DEC_ENC) or j in SIS:
+                if j < len(DEC_ENC) or j in SISP:
                     sueltas.append((n, j))
     datos = max(len(fv) - 1, 1)
     plant = {j: t for j, t in plant.items() if cuenta[j] >= datos / 2 and j >= len(DEC_ENC)}
@@ -231,14 +264,16 @@ def subir(sheet_id, promos, filas, mmin, mrev, log=print):
     orden = {"SÍ": 0, "REVISAR": 1, "NO": 2, "YA ADHERIDA": 3, "COSTO DUDOSO": 4, "SIN COSTO": 5, "SIN PRECIO": 6}
     dec = sorted((f for f in filas if f["tipo"] not in CAMPANIAS_PROPIAS),
                  key=lambda f: (f["promo"], orden.get(f["sugerencia"], 9), -(f["x"] or 0)))
-    ancho = max([ULTIMA, len(enc_viejo)] + [max(l) + 1 for l in libres.values()])
+    ancho = max([ULTIMA, len(enc_viejo), max(SISP) + 1] + [max(l) + 1 for l in libres.values()])
     enc_total = DEC_ENC + [""] * (ancho - len(DEC_ENC))
+    real_a_logica = {v: k for k, v in POS.items()}
     for i in range(len(DEC_ENC), ancho):
-        if i in SIS:
-            enc_total[i] = SIS[i]
+        v = enc_viejo[i] if i < len(enc_viejo) else ""
+        if i in real_a_logica:
+            enc_total[i] = v if str(v).strip() else SIS[real_a_logica[i]]   # se respeta tu título
         else:
-            v = enc_viejo[i] if i < len(enc_viejo) else ""
-            enc_total[i] = v if str(v).strip() and v not in SIS.values() else ENC_LIBRE_DEF.get(i, "")
+            # títulos por defecto solo si la planilla está con el orden original
+            enc_total[i] = v if str(v).strip() and v not in SIS.values() else ("" if MOVIDA else ENC_LIBRE_DEF.get(i, ""))
     filas_dec = [enc_total]
     cred_az, cred_ba = [], []
     for f in dec:
@@ -259,31 +294,38 @@ def subir(sheet_id, promos, filas, mmin, mrev, log=print):
         for i, v in lib.items():
             fila[i] = v
         for i, v in extras(dict(f, costo=c), cobrar.get(f["mla"])).items():
-            fila[i] = v
+            if i == 32 and v not in ("", None):
+                v = round(float(v) / 100, 4)   # IVA como porcentaje (21 % / 10,5 %), así lo toman tus fórmulas
+            fila[POS.get(i, i)] = v
         for j in plant:
             fila[j] = ""   # se escriben aparte, como fórmulas
         filas_dec.append(fila)
         # Credifin: solo si no tiene Mercado Envíos y tiene las opciones de envío cargadas (monto en ENVÍO CREDIFIN)
         r_ = len(filas_dec)
-        con_credifin = fila[26] == "A acordar" and _n(cobrar.get(f["mla"])) is not None
+        con_credifin = fila[POS[26]] == "A acordar" and _n(cobrar.get(f["mla"])) is not None
         cred_az.append([f"=J{r_}*{CREDIFIN_COBRO}%" if con_credifin else 0])
         cred_ba.append([f"=J{r_}*{CREDIFIN_COSTO}%*(1+{IVA_ENVIO}%)" if con_credifin else 0])
     sid, ncf = h.asegurar(T_DEC, len(filas_dec) + 50, ancho)
     h.escribir(T_DEC, filas_dec)
     n = len(filas_dec)
-    datos_f = [{"range": f"'{T_DEC}'!{_col(51)}2:{_col(51)}{n}", "values": cred_az},
-               {"range": f"'{T_DEC}'!{_col(52)}2:{_col(52)}{n}", "values": cred_ba}]
+    datos_f = [{"range": f"'{T_DEC}'!{_col(POS[51])}2:{_col(POS[51])}{n}", "values": cred_az},
+               {"range": f"'{T_DEC}'!{_col(POS[52])}2:{_col(POS[52])}{n}", "values": cred_ba}]
     log(f"Credifin: {sum(1 for x in cred_az if x[0])} publicaciones con envío a cobrar (7 % de J) y costo (4 % de J + IVA)")
     if True:
         datos_f += [{"range": f"'{T_DEC}'!{_col(j)}2:{_col(j)}{n}", "values": [[t.format(r=r)] for r in range(2, n + 1)]}
-                    for j, t in plant.items() if j not in (51, 52)]
+                    for j, t in plant.items() if j not in (POS[51], POS[52])]
         r = h.gs.post(f"{h.url}/values:batchUpdate", json={"valueInputOption": "USER_ENTERED", "data": datos_f})
         if r.status_code != 200:
             raise RuntimeError(f"Google Sheets (fórmulas) {r.status_code}: {r.text[:300]}")
+    anchos = [110, 180, 110, 110, 120, 320, 90, 60, 100, 100, 80, 100, 100, 110, 90, 90, 80, 110, 100, 90, 100, 90]
+    if not MOVIDA:   # si armaste tu propio orden de columnas, no se tocan tus anchos
+        anchos += [90] * 4 + [130, 100, 80, 100, 90, 100, 60, 90, 110, 80] + [90] * 3 + [110] * 15
     formato(h, sid, ncf, ancho, col_sug=DEC_ENC.index("SUGERENCIA"), col_dec=I_DEC,
-            editables=(I_DEC, I_PRE),
-            anchos=[110, 180, 110, 110, 120, 320, 90, 60, 100, 100, 80, 100, 100, 110, 90, 90, 80, 110, 100, 90, 100, 90]
-            + [90] * 4 + [130, 100, 80, 100, 90, 100, 60, 90, 110, 80] + [90] * 3 + [110] * 15)
+            editables=(I_DEC, I_PRE), anchos=anchos)
+    # % IVA con formato porcentaje (21,0 % / 10,5 %)
+    h.lote([{"repeatCell": {"range": {"sheetId": sid, "startRowIndex": 1, "startColumnIndex": POS[32], "endColumnIndex": POS[32] + 1},
+                            "cell": {"userEnteredFormat": {"numberFormat": {"type": "PERCENT", "pattern": "0.0%"}}},
+                            "fields": "userEnteredFormat.numberFormat"}}])
 
     # Cupones (campañas propias ya activas): una fila por publicación
     propias = [p for p in promos if p["tipo"] in CAMPANIAS_PROPIAS]
