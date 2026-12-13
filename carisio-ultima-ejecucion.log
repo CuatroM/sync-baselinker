@@ -1,9 +1,6 @@
-[2026-12-12 19:59:19] 142 productos CARISIO | REAL
-[2026-12-12 20:00:49] Web: 106 páginas leídas, 0 con error
-[2026-12-12 20:00:50] Catálogo BaseLinker: 142 productos
-[2026-12-12 20:00:50] 142 productos en BaseLinker | depósito: bl_75994
-[2026-12-12 20:00:50] Web: {'con stock': 124, 'en 0': 18} | cambios de stock: 2 | no están en BaseLinker: 0
-[2026-12-12 20:00:50]   CONCC-MANA2-15#CARISIO stock: 5 -> 4 (web 6 − 2)
-[2026-12-12 20:00:50]   YUN-YUNQUE1#CARISIO stock: 21 -> 20 (web 22 − 2)
-[2026-12-12 20:00:50] updateInventoryProductsStock: 2 actualizados
-[2026-12-12 20:00:50] Listo.
+[2026-12-13 08:51:50] 142 productos CARISIO | REAL
+[2026-12-13 08:53:27] Web: 106 páginas leídas, 0 con error
+[2026-12-13 08:53:28] Catálogo BaseLinker: 142 productos
+[2026-12-13 08:53:28] 142 productos en BaseLinker | depósito: bl_75994
+[2026-12-13 08:53:28] Web: {'con stock': 124, 'en 0': 18} | cambios de stock: 0 | no están en BaseLinker: 0
+[2026-12-13 08:53:28] Listo.
