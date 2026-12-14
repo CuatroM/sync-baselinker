@@ -1,6 +1,8 @@
-[2026-12-14 03:57:34] 142 productos CARISIO | REAL
-[2026-12-14 03:59:16] Web: 106 páginas leídas, 0 con error
-[2026-12-14 03:59:18] Catálogo BaseLinker: 142 productos
-[2026-12-14 03:59:18] 142 productos en BaseLinker | depósito: bl_75994
-[2026-12-14 03:59:18] Web: {'con stock': 124, 'en 0': 18} | cambios de stock: 0 | no están en BaseLinker: 0
-[2026-12-14 03:59:18] Listo.
+[2026-12-14 21:27:47] 142 productos CARISIO | REAL
+[2026-12-14 21:29:45] Web: 106 páginas leídas, 0 con error
+[2026-12-14 21:29:46] Catálogo BaseLinker: 142 productos
+[2026-12-14 21:29:46] 142 productos en BaseLinker | depósito: bl_75994
+[2026-12-14 21:29:46] Web: {'con stock': 124, 'en 0': 18} | cambios de stock: 1 | no están en BaseLinker: 0
+[2026-12-14 21:29:46]   TOBMB24X5#CARISIO stock: 162 -> 158 (web 802 u. = 160 packs − 2)
+[2026-12-14 21:29:47] updateInventoryProductsStock: 1 actualizados
+[2026-12-14 21:29:47] Listo.
