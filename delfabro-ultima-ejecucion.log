@@ -1,17 +1,11 @@
-[2026-12-13 10:28:18] 225 productos DELFABRO con página en la web | REAL
-[2026-12-13 10:44:12]   50/225 páginas leídas
-[2026-12-13 11:00:07]   100/225 páginas leídas
-[2026-12-13 11:16:02]   150/225 páginas leídas
-[2026-12-13 11:31:58]   200/225 páginas leídas
-[2026-12-13 11:39:56] Web: {'error': 225}
-[2026-12-13 11:39:56]   T02002: error: HTTP 403
-[2026-12-13 11:39:56]   T02006: error: HTTP 403
-[2026-12-13 11:39:56]   T02112: error: HTTP 403
-[2026-12-13 11:39:56]   T02020: error: HTTP 403
-[2026-12-13 11:39:56]   SPB02: error: HTTP 403
-[2026-12-13 11:39:56]   SPB04: error: HTTP 403
-[2026-12-13 11:39:56]   SPB06: error: HTTP 403
-[2026-12-13 11:39:56]   SPB12: error: HTTP 403
-[2026-12-13 11:39:56]   SPB20: error: HTTP 403
-[2026-12-13 11:39:56]   SPB30: error: HTTP 403
-[2026-12-13 11:39:56] Demasiadas páginas con error (¿web caída o bloqueada?): no se cambia nada.
+[2026-12-14 02:53:02] 225 productos DELFABRO con página en la web | REAL
+[2026-12-14 02:53:53]   50/225 páginas leídas
+[2026-12-14 02:54:45]   100/225 páginas leídas
+[2026-12-14 02:55:35]   150/225 páginas leídas
+[2026-12-14 02:56:20]   200/225 páginas leídas
+[2026-12-14 02:56:41] Web: {'disponible': 166, 'sin existencias': 59}
+[2026-12-14 02:56:42] Inventario: 66518 'INVENTARIO COMPLETO DELFABRO 2026 MATIAS' | depósito por defecto: bl_75994
+[2026-12-14 02:56:42] Catálogo BaseLinker: 225 productos
+[2026-12-14 02:56:42] 225 productos en BaseLinker | depósito de stock: bl_75994 (encontrados: {'bl_75994': 225})
+[2026-12-14 02:56:42] Cambios de stock: 0 (a 0: 0, a 1: 0) | no están en BaseLinker: 0
+[2026-12-14 02:56:42] Listo.
