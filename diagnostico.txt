@@ -1,0 +1,67 @@
+[2026-12-14 15:11:37] Conectado a Mercado Libre (usuario 272895589)
+[2026-12-14 15:11:37] Cuenta: CLABUTOR (id 272895589)
+[2026-12-14 15:11:44] active: 6345 publicaciones
+[2026-12-14 15:13:16]    aviso: ML rechazó un tramo de publicaciones (HTTPError); reintento 1/3
+[2026-12-14 15:15:16]    aviso: ML rechazó un tramo de publicaciones (HTTPError); reintento 2/3
+[2026-12-14 15:18:48]    aviso: ML rechazó un tramo de publicaciones (HTTPError); reintento 1/3
+[2026-12-14 15:20:48]    aviso: ML rechazó un tramo de publicaciones (HTTPError); reintento 2/3
+[2026-12-14 15:23:48]    aviso: ML rechazó un tramo de publicaciones (HTTPError); reintento 3/3
+[2026-12-14 15:27:48]    aviso: ML rechazó un tramo de publicaciones (HTTPError); reintento 4/3
+[2026-12-14 15:31:48]    se saltean 20 publicaciones que ML no devolvió
+[2026-12-14 15:32:48]    aviso: ML rechazó un tramo de publicaciones (HTTPError); reintento 1/3
+[2026-12-14 15:34:49]    aviso: ML rechazó un tramo de publicaciones (HTTPError); reintento 2/3
+[2026-12-14 15:37:49]    aviso: ML rechazó un tramo de publicaciones (HTTPError); reintento 3/3
+[2026-12-14 15:41:49]    aviso: ML rechazó un tramo de publicaciones (HTTPError); reintento 4/3
+[2026-12-14 15:45:49]    se saltean 20 publicaciones que ML no devolvió
+[2026-12-14 15:48:01]    aviso: ML rechazó un tramo de publicaciones (HTTPError); reintento 1/3
+[2026-12-14 15:51:02]    aviso: ML rechazó un tramo de publicaciones (HTTPError); reintento 1/3
+[2026-12-14 15:53:02]    aviso: ML rechazó un tramo de publicaciones (HTTPError); reintento 2/3
+[2026-12-14 15:56:35]    aviso: ML rechazó un tramo de publicaciones (HTTPError); reintento 1/3
+[2026-12-14 15:58:35]    aviso: ML rechazó un tramo de publicaciones (HTTPError); reintento 2/3
+[2026-12-14 16:01:35]    aviso: ML rechazó un tramo de publicaciones (HTTPError); reintento 3/3
+[2026-12-14 16:05:36]    aviso: ML rechazó un tramo de publicaciones (HTTPError); reintento 1/3
+[2026-12-14 16:07:36]    aviso: ML rechazó un tramo de publicaciones (HTTPError); reintento 2/3
+[2026-12-14 16:10:36]    aviso: ML rechazó un tramo de publicaciones (HTTPError); reintento 3/3
+[2026-12-14 16:14:38]    aviso: ML rechazó un tramo de publicaciones (HTTPError); reintento 1/3
+[2026-12-14 16:16:39]    aviso: ML rechazó un tramo de publicaciones (HTTPError); reintento 1/3
+[2026-12-14 16:18:39]    aviso: ML rechazó un tramo de publicaciones (HTTPError); reintento 2/3
+[2026-12-14 16:23:11]    aviso: ML rechazó un tramo de publicaciones (HTTPError); reintento 1/3
+[2026-12-14 16:25:43]    aviso: ML rechazó un tramo de publicaciones (HTTPError); reintento 1/3
+[2026-12-14 16:27:44]    aviso: ML rechazó un tramo de publicaciones (HTTPError); reintento 2/3
+[2026-12-14 16:30:44]    aviso: ML rechazó un tramo de publicaciones (HTTPError); reintento 3/3
+[2026-12-14 16:34:44]    aviso: ML rechazó un tramo de publicaciones (HTTPError); reintento 4/3
+[2026-12-14 16:38:44]    se saltean 20 publicaciones que ML no devolvió
+[2026-12-14 16:39:44]    aviso: ML rechazó un tramo de publicaciones (HTTPError); reintento 1/3
+[2026-12-14 16:43:09]    aviso: ML rechazó un tramo de publicaciones (HTTPError); reintento 1/3
+[2026-12-14 16:45:52]    aviso: ML rechazó un tramo de publicaciones (HTTPError); reintento 1/3
+[2026-12-14 16:47:52]    aviso: ML rechazó un tramo de publicaciones (HTTPError); reintento 2/3
+[2026-12-14 16:51:04]    aviso: ML rechazó un tramo de publicaciones (HTTPError); reintento 1/3
+[2026-12-14 16:53:15]    aviso: ML rechazó un tramo de publicaciones (HTTPError); reintento 1/3
+[2026-12-14 16:55:17]    aviso: ML rechazó un tramo de publicaciones (HTTPError); reintento 1/3
+[2026-12-14 16:57:17]    aviso: ML rechazó un tramo de publicaciones (HTTPError); reintento 2/3
+[2026-12-14 17:01:10]    aviso: ML rechazó un tramo de publicaciones (HTTPError); reintento 1/3
+[2026-12-14 17:03:21]    aviso: ML rechazó un tramo de publicaciones (HTTPError); reintento 1/3
+[2026-12-14 17:05:32]    aviso: ML rechazó un tramo de publicaciones (HTTPError); reintento 1/3
+[2026-12-14 17:10:59]    aviso: ML rechazó un tramo de publicaciones (HTTPError); reintento 1/3
+[2026-12-14 17:12:59]    aviso: ML rechazó un tramo de publicaciones (HTTPError); reintento 2/3
+[2026-12-14 17:16:11]    aviso: ML rechazó un tramo de publicaciones (HTTPError); reintento 1/3
+[2026-12-14 17:18:11]    aviso: ML rechazó un tramo de publicaciones (HTTPError); reintento 2/3
+[2026-12-14 17:21:12]    aviso: ML rechazó un tramo de publicaciones (HTTPError); reintento 1/3
+[2026-12-14 17:23:12]    aviso: ML rechazó un tramo de publicaciones (HTTPError); reintento 2/3
+[2026-12-14 17:26:54]    aviso: ML rechazó un tramo de publicaciones (HTTPError); reintento 1/3
+[2026-12-14 17:28:54]    aviso: ML rechazó un tramo de publicaciones (HTTPError); reintento 2/3
+[2026-12-14 17:32:06]    aviso: ML rechazó un tramo de publicaciones (HTTPError); reintento 1/3
+[2026-12-14 17:36:40]    aviso: ML rechazó un tramo de publicaciones (HTTPError); reintento 1/3
+[2026-12-14 17:38:40]    aviso: ML rechazó un tramo de publicaciones (HTTPError); reintento 2/3
+[2026-12-14 17:43:24]    aviso: ML rechazó un tramo de publicaciones (HTTPError); reintento 1/3
+[2026-12-14 17:44:25]    active: 1000 leídas
+[2026-12-14 17:45:25]    aviso: ML rechazó un tramo de publicaciones (HTTPError); reintento 1/3
+[2026-12-14 17:47:25]    aviso: ML rechazó un tramo de publicaciones (HTTPError); reintento 2/3
+[2026-12-14 17:50:58]    aviso: ML rechazó un tramo de publicaciones (HTTPError); reintento 1/3
+[2026-12-14 17:52:59]    aviso: ML rechazó un tramo de publicaciones (HTTPError); reintento 2/3
+[2026-12-14 17:55:59]    aviso: ML rechazó un tramo de publicaciones (HTTPError); reintento 3/3
+[2026-12-14 17:59:59]    aviso: ML rechazó un tramo de publicaciones (HTTPError); reintento 4/3
+[2026-12-14 18:03:59]    se saltean 20 publicaciones que ML no devolvió
+[2026-12-14 18:04:59]    aviso: ML rechazó un tramo de publicaciones (HTTPError); reintento 1/3
+[2026-12-14 18:07:00]    aviso: ML rechazó un tramo de publicaciones (HTTPError); reintento 1/3
+[2026-12-14 18:09:00]    aviso: ML rechazó un tramo de publicaciones (HTTPError); reintento 2/3
