@@ -1,11 +1,18 @@
-[2026-12-14 02:53:02] 225 productos DELFABRO con página en la web | REAL
-[2026-12-14 02:53:53]   50/225 páginas leídas
-[2026-12-14 02:54:45]   100/225 páginas leídas
-[2026-12-14 02:55:35]   150/225 páginas leídas
-[2026-12-14 02:56:20]   200/225 páginas leídas
-[2026-12-14 02:56:41] Web: {'disponible': 166, 'sin existencias': 59}
-[2026-12-14 02:56:42] Inventario: 66518 'INVENTARIO COMPLETO DELFABRO 2026 MATIAS' | depósito por defecto: bl_75994
-[2026-12-14 02:56:42] Catálogo BaseLinker: 225 productos
-[2026-12-14 02:56:42] 225 productos en BaseLinker | depósito de stock: bl_75994 (encontrados: {'bl_75994': 225})
-[2026-12-14 02:56:42] Cambios de stock: 0 (a 0: 0, a 1: 0) | no están en BaseLinker: 0
-[2026-12-14 02:56:42] Listo.
+[2026-12-14 20:12:14] 225 productos DELFABRO con página en la web | REAL
+[2026-12-14 20:15:12]   50/225 páginas leídas
+[2026-12-14 20:17:58]   100/225 páginas leídas
+[2026-12-14 20:26:59]   150/225 páginas leídas
+[2026-12-14 20:29:48]   200/225 páginas leídas
+[2026-12-14 20:31:15] Web: {'disponible': 164, 'sin existencias': 59, 'error': 2}
+[2026-12-14 20:31:15]   1094: error: HTTPSConnectionPool(host='delfabrohidraulicos.com', port=443): Read timed out. (read timeout=40)
+[2026-12-14 20:31:15]   30005: error: HTTPSConnectionPool(host='delfabrohidraulicos.com', port=443): Read timed out. (read timeout=40)
+[2026-12-14 20:31:15] Inventario: 66518 'INVENTARIO COMPLETO DELFABRO 2026 MATIAS' | depósito por defecto: bl_75994
+[2026-12-14 20:31:16] Catálogo BaseLinker: 225 productos
+[2026-12-14 20:31:16] 225 productos en BaseLinker | depósito de stock: bl_75994 (encontrados: {'bl_75994': 225})
+[2026-12-14 20:31:16] Cambios de stock: 4 (a 0: 2, a 1: 2) | no están en BaseLinker: 0
+[2026-12-14 20:31:16]   T08612#DELFABRO: 1 -> 0 (sin existencias en la web)
+[2026-12-14 20:31:16]   T61230L#DELFABRO: 1 -> 0 (sin existencias en la web)
+[2026-12-14 20:31:16]   80020#DELFABRO: 0 -> 1 (volvió a estar disponible en la web)
+[2026-12-14 20:31:16]   40050#DELFABRO: 0 -> 1 (volvió a estar disponible en la web)
+[2026-12-14 20:31:17] updateInventoryProductsStock: 4 actualizados
+[2026-12-14 20:31:17] Listo.

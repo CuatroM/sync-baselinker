@@ -1,0 +1,3 @@
+﻿sku;motivo
+1094;error: HTTPSConnectionPool(host='delfabrohidraulicos.com', port=443): Read timed out. (read timeout=40)
+30005;error: HTTPSConnectionPool(host='delfabrohidraulicos.com', port=443): Read timed out. (read timeout=40)
