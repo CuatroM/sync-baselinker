@@ -1,8 +1,10 @@
-[2026-12-14 21:27:47] 142 productos CARISIO | REAL
-[2026-12-14 21:29:45] Web: 106 páginas leídas, 0 con error
-[2026-12-14 21:29:46] Catálogo BaseLinker: 142 productos
-[2026-12-14 21:29:46] 142 productos en BaseLinker | depósito: bl_75994
-[2026-12-14 21:29:46] Web: {'con stock': 124, 'en 0': 18} | cambios de stock: 1 | no están en BaseLinker: 0
-[2026-12-14 21:29:46]   TOBMB24X5#CARISIO stock: 162 -> 158 (web 802 u. = 160 packs − 2)
-[2026-12-14 21:29:47] updateInventoryProductsStock: 1 actualizados
-[2026-12-14 21:29:47] Listo.
+[2026-12-15 19:46:59] 142 productos CARISIO | REAL
+[2026-12-15 19:49:18] Web: 106 páginas leídas, 0 con error
+[2026-12-15 19:49:18] Catálogo BaseLinker: 142 productos
+[2026-12-15 19:49:18] 142 productos en BaseLinker | depósito: bl_75994
+[2026-12-15 19:49:18] Web: {'con stock': 124, 'en 0': 18} | cambios de stock: 3 | no están en BaseLinker: 0
+[2026-12-15 19:49:18]   AER70S6-0.9-15KG#CARISIO stock: 144 -> 114 (web 116 − 2)
+[2026-12-15 19:49:18]   TORC24-4MTS#CARISIO stock: 136 -> 135 (web 137 − 2)
+[2026-12-15 19:49:18]   YUN-YUNQUE1#CARISIO stock: 20 -> 19 (web 21 − 2)
+[2026-12-15 19:49:19] updateInventoryProductsStock: 3 actualizados
+[2026-12-15 19:49:19] Listo.
