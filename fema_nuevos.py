@@ -99,9 +99,9 @@ for _, f in df.iterrows():
                   "PRECIO MAYORISTA": d.get("precio", ""), "STOCK": d.get("stock", 0),
                   "PRECIO SUGERIDO ML": f.get(C_SUG, "") if C_SUG else "", "UNIDAD DE VENTA": f.get(C_UNI, "") if C_UNI else "",
                   "NUEVO": "SI (apareció después del 25/11)" if c not in antes else "no (ya faltaba)"})
-# los que tienen stock y precio: se buscan en la web de FEMA (nombre y fotos), porque la lista no trae descripción
+# los que tienen stock y precio, y todos los nuevos (aunque estén en 0): se buscan en la web de FEMA (nombre y fotos), porque la lista no trae descripción
 for f in filas:
-    if float(f["STOCK"] or 0) > 0 and f["PRECIO MAYORISTA"] not in ("", None):
+    if (float(f["STOCK"] or 0) > 0 and f["PRECIO MAYORISTA"] not in ("", None)) or f["NUEVO"].startswith("SI"):
         try:
             url, fotos = buscar(f["CODIGO FEMA"])
         except Exception as e:
