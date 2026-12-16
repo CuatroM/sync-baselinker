@@ -59,7 +59,7 @@ def buscar(sku):
         og = re.search(r'property="og:image" content="([^"]+)"', pag)
         carpeta = re.search(r"Model/Product/(\d+)/", og.group(1)) if og else None
         if not carpeta:
-            continue
+            return u, []   # la página es del producto pero no tiene fotos: igual sirve para el nombre
         nums = []
         for f in re.findall(rf"Model/Product/{carpeta.group(1)}/([^\"'\s)>]+?\.(?:jpe?g|png|webp)(?:\.webp)?)", pag, re.I):
             if f not in nums and not f.startswith("thumb_"):
