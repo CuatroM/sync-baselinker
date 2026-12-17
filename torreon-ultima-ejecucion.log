@@ -1,7 +1,9 @@
-[2026-12-17 05:41:13] 71 productos TORREON | REAL
-[2026-12-17 05:42:18] Web: 39 con stock, 32 sin stock, 0 con error
-[2026-12-17 05:42:18] Inventario 66973 'INVENTARIO COMPLETO TORREON 2026 MATIAS' | grupo de precio: 65271
-[2026-12-17 05:42:18] Catálogo BaseLinker: 71 productos
-[2026-12-17 05:42:18] 71 productos en BaseLinker | depósito: bl_75994
-[2026-12-17 05:42:18] Cambios: 0 de stock, 0 de precio | no están en BaseLinker: 0
-[2026-12-17 05:42:18] Listo.
+[2026-12-17 15:01:29] 71 productos TORREON | REAL
+[2026-12-17 15:02:21] Web: 39 con stock, 32 sin stock, 0 con error
+[2026-12-17 15:02:21] Inventario 66973 'INVENTARIO COMPLETO TORREON 2026 MATIAS' | grupo de precio: 65271
+[2026-12-17 15:02:22] Catálogo BaseLinker: 71 productos
+[2026-12-17 15:02:22] 71 productos en BaseLinker | depósito: bl_75994
+[2026-12-17 15:02:22] Cambios: 1 de stock, 0 de precio | no están en BaseLinker: 0
+[2026-12-17 15:02:22]   FD7285#TORREON stock: 3 -> 2 (web con 2 en stock)
+[2026-12-17 15:02:22] updateInventoryProductsStock: 1 actualizados
+[2026-12-17 15:02:22] Listo.
