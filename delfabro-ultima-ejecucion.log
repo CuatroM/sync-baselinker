@@ -1,1 +1,11 @@
-[2026-12-17 10:42:24] 225 productos DELFABRO con página en la web | REAL
+[2026-12-17 17:34:48] 225 productos DELFABRO con página en la web | REAL
+[2026-12-17 17:37:13]   50/225 páginas leídas
+[2026-12-17 17:39:42]   100/225 páginas leídas
+[2026-12-17 17:42:10]   150/225 páginas leídas
+[2026-12-17 17:44:41]   200/225 páginas leídas
+[2026-12-17 17:46:05] Web: {'disponible': 164, 'sin existencias': 61}
+[2026-12-17 17:46:05] Inventario: 66518 'INVENTARIO COMPLETO DELFABRO 2026 MATIAS' | depósito por defecto: bl_75994
+[2026-12-17 17:46:06] Catálogo BaseLinker: 225 productos
+[2026-12-17 17:46:06] 225 productos en BaseLinker | depósito de stock: bl_75994 (encontrados: {'bl_75994': 225})
+[2026-12-17 17:46:06] Cambios de stock: 0 (a 0: 0, a 1: 0) | no están en BaseLinker: 0
+[2026-12-17 17:46:06] Listo.
