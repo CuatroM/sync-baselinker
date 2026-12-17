@@ -60,6 +60,17 @@ TITULOS = {   # títulos cuidados (máx. 60 caracteres); si no hay, se arma desd
     "69503222": "Elevador De Autos 2 Columnas 4000 Kg 3hp 220v Traba Manual",
     "69503223": "Elevador De Autos 2 Columnas 4000 Kg 3hp 380v Traba Manual",
     "69350850": "Aparejo Electrico Fema 800 Eco 800 Kg 220v Doble Gancho 30m",
+    "69370640": "Compresor A Tornillo Duca 7,5hp 5,5kw Vsd 380v Insonorizado",
+    "69370642": "Compresor A Tornillo Duca 10 Hp 7,5 Kw Vsd 380v Insonorizado",
+    "69370645": "Compresor A Tornillo Duca 15 Hp 11 Kw Vsd 380v Insonorizado",
+    "69370648": "Compresor A Tornillo Duca 20 Hp 15 Kw Vsd 380v Insonorizado",
+    "69370652": "Compresor A Tornillo Duca 30 Hp 22 Kw Vsd 380v Insonorizado",
+    "9950048": "Gazebo Plegable 3x3 Fema Estructura Acero Lona Azul 420d",
+    "9950050": "Gazebo Plegable 3x3 Fema Estructura Acero Lona Verde 420d",
+    "9950052": "Gazebo Plegable 3x3 Fema Acero Con 3 Laterales Lona Azul",
+    "9950054": "Gazebo Plegable 3x3 Fema Acero Con 3 Laterales Lona Verde",
+    "9950056": "Gazebo 3x3 Fema Aluminio Hexagonal 3 Laterales Lona Azul",
+    "9950058": "Gazebo 3x3 Fema Aluminio Hexagonal 3 Laterales Lona Verde",
 }
 CATEGORIAS = {   # categoría forzada por familia (si no, la sugiere Mercado Libre)
     "Aspiradora Polvo y Líquido": "MLA371973",
