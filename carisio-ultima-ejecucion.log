@@ -1,10 +1,9 @@
-[2026-12-16 21:20:30] 142 productos CARISIO | REAL
-[2026-12-16 21:22:40] Web: 106 páginas leídas, 0 con error
-[2026-12-16 21:22:40] Catálogo BaseLinker: 142 productos
-[2026-12-16 21:22:40] 142 productos en BaseLinker | depósito: bl_75994
-[2026-12-16 21:22:40] Web: {'con stock': 124, 'en 0': 18} | cambios de stock: 3 | no están en BaseLinker: 0
-[2026-12-16 21:22:40]   COL-MANA2-06#CARISIO stock: 16 -> 15 (web 17 − 2)
-[2026-12-16 21:22:40]   AER70S6-1,2-15KG#CARISIO stock: 319 -> 318 (web 320 − 2)
-[2026-12-16 21:22:40]   YUN-YUNQUE1#CARISIO stock: 19 -> 18 (web 20 − 2)
-[2026-12-16 21:22:41] updateInventoryProductsStock: 3 actualizados
-[2026-12-16 21:22:41] Listo.
+[2026-12-17 06:26:46] 142 productos CARISIO | REAL
+[2026-12-17 06:28:06] Web: 106 páginas leídas, 0 con error
+[2026-12-17 06:28:07] Catálogo BaseLinker: 142 productos
+[2026-12-17 06:28:07] 142 productos en BaseLinker | depósito: bl_75994
+[2026-12-17 06:28:07] Web: {'con stock': 124, 'en 0': 18} | cambios de stock: 2 | no están en BaseLinker: 0
+[2026-12-17 06:28:07]   DCA3-12TN-6C#CARISIO stock: 72 -> 71 (web 73 − 2)
+[2026-12-17 06:28:07]   DHE-E1#CARISIO stock: 18 -> 17 (web 19 − 2)
+[2026-12-17 06:28:08] updateInventoryProductsStock: 2 actualizados
+[2026-12-17 06:28:08] Listo.
