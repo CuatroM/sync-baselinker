@@ -214,6 +214,7 @@ if JYA:  # J&A: marroquinería, bazar, regalería, textil, librería, juguetes
                   "Animales y Mascotas", "Souvenirs, Cotillón y Fiestas", "Accesorios para Vehículos", "Computación",
                   "Celulares y Teléfonos", "Electrónica, Audio y Video", "Salud y Equipamiento Médico"}
 RAICES_FAM = {   # familias que además pueden ir en otras categorías raíz
+    "Gazebo": {"Hogar, Muebles y Jardín", "Deportes y Fitness"},
     "Electrobombas": {"Hogar, Muebles y Jardín"},
     "Repuestos": {"Hogar, Muebles y Jardín", "Electrodomésticos y Aires Ac."},
     "Energía Solar": {"Hogar, Muebles y Jardín", "Electrodomésticos y Aires Ac."},
