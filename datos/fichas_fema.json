@@ -2374,5 +2374,240 @@
   "fotos": [
    "https://www.femacba.com.ar/mods/html/fil/Model/Product/24722/9950058-1.jpg.webp"
   ]
+ },
+ {
+  "sku": "69502135",
+  "familia": "Carretilla",
+  "nombre": "Carretilla De Carga 2 Posiciones Fema 400 Kg",
+  "specs": {
+   "Marca": "Fema",
+   "Capacidad de carga": "400 kg",
+   "Material": "Acero",
+   "Posiciones": "2 (se usa como carretilla de 2 ruedas o como carro de 4 ruedas)",
+   "Ruedas": "2 neumáticas de 10\" + 2 giratorias sólidas",
+   "Características": "Ultra reforzada"
+  },
+  "dudas_confirmadas": [],
+  "dudas": [],
+  "notas": [
+   "Datos del PDF de FEMA Carretillas Plegables, Carros y Cajas (dic 2026)"
+  ]
+ },
+ {
+  "sku": "69502111",
+  "familia": "Carretilla",
+  "nombre": "Carretilla Plegable Aluminio Fema 60 Kg",
+  "specs": {
+   "Marca": "Fema",
+   "Material": "Aluminio",
+   "Capacidad de carga": "60 kg",
+   "Cantidad de ruedas": "2",
+   "Tipo de ruedas": "Macizas",
+   "Medidas": "40 x 40 x 90 cm",
+   "Características": "Plegable, con sujeta cajón y gabinete para el tensor"
+  },
+  "dudas_confirmadas": [],
+  "dudas": [],
+  "notas": [
+   "Datos del PDF de FEMA Carretillas Plegables, Carros y Cajas (dic 2026)"
+  ]
+ },
+ {
+  "sku": "69502124",
+  "familia": "Caja",
+  "nombre": "Caja Plegable Apilable Fema",
+  "specs": {
+   "Marca": "Fema",
+   "Material": "Polipropileno",
+   "Capacidad de carga": "25 kg",
+   "Medidas": "57 x 41 x 26,5 cm",
+   "Peso": "2 kg",
+   "Características": "Plegable y apilable"
+  },
+  "dudas_confirmadas": [],
+  "dudas": [],
+  "notas": [
+   "Datos del PDF de FEMA Carretillas Plegables, Carros y Cajas (dic 2026)"
+  ]
+ },
+ {
+  "sku": "69502129",
+  "familia": "Carretilla",
+  "nombre": "Carretilla Fija Aluminio Fema 200 Kg 1 Manija",
+  "specs": {
+   "Marca": "Fema",
+   "Material": "Aluminio",
+   "Capacidad de carga": "200 kg",
+   "Cantidad de ruedas": "2",
+   "Tipo de ruedas": "Neumáticas",
+   "Medidas": "47 x 51 x 159 cm",
+   "Características": "Fija, 1 manija"
+  },
+  "dudas_confirmadas": [],
+  "dudas": [],
+  "notas": [
+   "Datos del PDF de FEMA Carretillas Plegables, Carros y Cajas (dic 2026)"
+  ]
+ },
+ {
+  "sku": "69502130",
+  "familia": "Carretilla",
+  "nombre": "Carretilla Fija Aluminio Fema 200 Kg 2 Manijas",
+  "specs": {
+   "Marca": "Fema",
+   "Material": "Aluminio",
+   "Capacidad de carga": "200 kg",
+   "Cantidad de ruedas": "2",
+   "Tipo de ruedas": "Neumáticas",
+   "Medidas": "47 x 51 x 159 cm",
+   "Características": "Fija, 2 manijas"
+  },
+  "dudas_confirmadas": [],
+  "dudas": [],
+  "notas": [
+   "Datos del PDF de FEMA Carretillas Plegables, Carros y Cajas (dic 2026)"
+  ]
+ },
+ {
+  "sku": "69502131",
+  "familia": "Carretilla",
+  "nombre": "Carretilla Fija Aluminio Fema 200 Kg 2 Manijas Antichoque",
+  "specs": {
+   "Marca": "Fema",
+   "Material": "Aluminio",
+   "Capacidad de carga": "200 kg",
+   "Cantidad de ruedas": "2",
+   "Tipo de ruedas": "Neumáticas",
+   "Medidas": "47 x 51 x 159 cm",
+   "Características": "Fija, 2 manijas, protección antichoque"
+  },
+  "dudas_confirmadas": [],
+  "dudas": [],
+  "notas": [
+   "Datos del PDF de FEMA Carretillas Plegables, Carros y Cajas (dic 2026)"
+  ]
+ },
+ {
+  "sku": "69502138",
+  "familia": "Carretilla",
+  "nombre": "Carretilla Plegable Aluminio Fema 200 Kg 4 Bidones",
+  "specs": {
+   "Marca": "Fema",
+   "Material": "Aluminio",
+   "Capacidad de carga": "200 kg",
+   "Cantidad de ruedas": "2",
+   "Tipo de ruedas": "Neumáticas",
+   "Medidas": "47 x 51 x 159 cm",
+   "Características": "Plegable, porta 4 bidones"
+  },
+  "dudas_confirmadas": [],
+  "dudas": [],
+  "notas": [
+   "Datos del PDF de FEMA Carretillas Plegables, Carros y Cajas (dic 2026)"
+  ]
+ },
+ {
+  "sku": "69502150",
+  "familia": "Carretilla",
+  "nombre": "Carretilla Plegable Aluminio Fema 200 Kg Doble Uso",
+  "specs": {
+   "Marca": "Fema",
+   "Material": "Aluminio",
+   "Capacidad de carga": "200 kg",
+   "Cantidad de ruedas": "4",
+   "Tipo de ruedas": "Neumáticas",
+   "Medidas": "47 x 51 x 159 cm",
+   "Características": "Plegable, doble uso: carretilla de 2 ruedas o plataforma de 4 ruedas"
+  },
+  "dudas_confirmadas": [],
+  "dudas": [],
+  "notas": [
+   "Datos del PDF de FEMA Carretillas Plegables, Carros y Cajas (dic 2026)"
+  ]
+ },
+ {
+  "sku": "69502186",
+  "familia": "Carro",
+  "nombre": "Carro Fijo Acero 3 Bandejas",
+  "specs": {
+   "Marca": "Duca",
+   "Material": "Acero",
+   "Capacidad de carga": "40 kg",
+   "Bandejas": "3",
+   "Cantidad de ruedas": "4",
+   "Ruedas": "Macizas de 75 mm",
+   "Medidas": "70,6 x 35 x 66,5 cm"
+  },
+  "dudas_confirmadas": [],
+  "dudas": [],
+  "notas": [
+   "Datos del PDF de FEMA Carretillas Plegables, Carros y Cajas (dic 2026)"
+  ]
+ },
+ {
+  "sku": "69502230",
+  "familia": "Carretilla",
+  "nombre": "Carretilla Bandeja Chapa Fema 150 Kg 65 L Rueda Doble Neumática (pack 5)",
+  "specs": {
+   "Marca": "Fema",
+   "Material": "Chapa",
+   "Espesor de la bandeja": "1 mm",
+   "Ruedas": "2 neumáticas",
+   "Medida de rueda": "3 x 8",
+   "Manija": "Caño 32 x 1,2 mm",
+   "Capacidad": "150 kg - 65 litros",
+   "Medidas (L x H x C x A x B x h, cm)": "139 x 46 x 56 x 82 x 65,5 x 21,5",
+   "Uso": "Construcción - Jardinería",
+   "Unidades": "Pack de 5 unidades"
+  },
+  "dudas_confirmadas": [],
+  "dudas": [],
+  "notas": [
+   "Datos del PDF de FEMA Carretillas Plegables, Carros y Cajas (dic 2026)"
+  ]
+ },
+ {
+  "sku": "69502230-1",
+  "familia": "Carretilla",
+  "nombre": "Carretilla Bandeja Chapa Fema 150 Kg 65 L Rueda Doble Neumática",
+  "specs": {
+   "Marca": "Fema",
+   "Material": "Chapa",
+   "Espesor de la bandeja": "1 mm",
+   "Ruedas": "2 neumáticas",
+   "Medida de rueda": "3 x 8",
+   "Manija": "Caño 32 x 1,2 mm",
+   "Capacidad": "150 kg - 65 litros",
+   "Medidas (L x H x C x A x B x h, cm)": "139 x 46 x 56 x 82 x 65,5 x 21,5",
+   "Uso": "Construcción - Jardinería",
+   "Unidades": "1 unidad"
+  },
+  "dudas_confirmadas": [],
+  "dudas": [],
+  "notas": [
+   "Datos del PDF de FEMA Carretillas Plegables, Carros y Cajas (dic 2026)"
+  ]
+ },
+ {
+  "sku": "69502253-1",
+  "familia": "Carretilla",
+  "nombre": "Carretilla Bandeja Chapa Fema 132 Kg 67 L Rueda Maciza",
+  "specs": {
+   "Marca": "Fema",
+   "Material": "Chapa",
+   "Espesor de la bandeja": "1 mm",
+   "Ruedas": "1 maciza",
+   "Medida de rueda": "40 x 8",
+   "Manija": "Caño 32 x 1,2 mm",
+   "Capacidad": "132 kg - 67 litros",
+   "Medidas (L x H x C x A x B x h, cm)": "143 x 51,5 x 52,7 x 83 x 68 x 25",
+   "Uso": "Construcción - Jardinería",
+   "Unidades": "1 unidad"
+  },
+  "dudas_confirmadas": [],
+  "dudas": [],
+  "notas": [
+   "Datos del PDF de FEMA Carretillas Plegables, Carros y Cajas (dic 2026)"
+  ]
  }
 ]
