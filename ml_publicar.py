@@ -60,6 +60,7 @@ TITULOS = {   # títulos cuidados (máx. 60 caracteres); si no hay, se arma desd
     "69503222": "Elevador De Autos 2 Columnas 4000 Kg 3hp 220v Traba Manual",
     "69503223": "Elevador De Autos 2 Columnas 4000 Kg 3hp 380v Traba Manual",
     "69350850": "Aparejo Electrico Fema 800 Eco 800 Kg 220v Doble Gancho 30m",
+    "69502135": "Carretilla De Carga 2 Posiciones Fema 400 Kg Acero Reforzada",
     "69370640": "Compresor A Tornillo Duca 7,5hp 5,5kw Vsd 380v Insonorizado",
     "69370642": "Compresor A Tornillo Duca 10 Hp 7,5 Kw Vsd 380v Insonorizado",
     "69370645": "Compresor A Tornillo Duca 15 Hp 11 Kw Vsd 380v Insonorizado",
