@@ -1,9 +1,9 @@
-[2026-12-17 19:41:43] Login en el sitio del proveedor OK
-[2026-12-17 19:41:43] Descargando lista: http://admineco.tatl0idwxj-ez94d7m1z4mr.p.temp-site.link/utilidades_info_sellers.php
-[2026-12-17 19:41:49] Recibido: 594,337 bytes | application/vnd.ms-excel | attachment; filename="lista-precios-fema-171226.xlsx"
-[2026-12-17 19:41:51] Lista del proveedor: 18686 productos con datos válidos
-[2026-12-17 19:42:03] Catálogo BaseLinker: 16483 productos
-[2026-12-17 19:42:03] SKU sin '#FEMA': 0 pendientes; en esta ejecución hasta 1500
-[2026-12-17 19:42:03] Cambios detectados: 160 de stock, 0 de precio. Códigos del proveedor sin vincular en BaseLinker: 2287
-[2026-12-17 19:42:20] updateInventoryProductsStock: 160 actualizados
-[2026-12-17 19:42:20] Listo. 160 cambios, 2287 sin vincular, 0 advertencias.
+[2026-12-18 02:11:11] Login en el sitio del proveedor OK
+[2026-12-18 02:11:11] Descargando lista: http://admineco.tatl0idwxj-ez94d7m1z4mr.p.temp-site.link/utilidades_info_sellers.php
+[2026-12-18 02:11:17] Recibido: 594,341 bytes | application/vnd.ms-excel | attachment; filename="lista-precios-fema-171226.xlsx"
+[2026-12-18 02:11:18] Lista del proveedor: 18686 productos con datos válidos
+[2026-12-18 02:11:30] Catálogo BaseLinker: 16483 productos
+[2026-12-18 02:11:30] SKU sin '#FEMA': 0 pendientes; en esta ejecución hasta 1500
+[2026-12-18 02:11:30] Cambios detectados: 88 de stock, 0 de precio. Códigos del proveedor sin vincular en BaseLinker: 2287
+[2026-12-18 02:11:39] updateInventoryProductsStock: 88 actualizados
+[2026-12-18 02:11:39] Listo. 88 cambios, 2287 sin vincular, 0 advertencias.
