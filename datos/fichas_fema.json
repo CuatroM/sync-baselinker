@@ -2632,5 +2632,28 @@
   "fuente": [
    "Datos del PDF de FEMA Carretillas Plegables, Carros y Cajas (dic 2026)"
   ]
+ },
+ {
+  "sku": "69502256-1",
+  "familia": "Carretilla",
+  "nombre": "Carretilla Bandeja Chapa Fema 152 Kg 67 L Rueda Maciza",
+  "specs": {
+   "Marca": "Fema",
+   "Material": "Chapa",
+   "Espesor de la bandeja": "1 mm",
+   "Ruedas": "1 maciza",
+   "Manija": "Caño 32 x 1,2 mm",
+   "Capacidad": "152 kg - 67 litros",
+   "Uso": "Construcción - Jardinería",
+   "Unidades": "1 unidad"
+  },
+  "dudas_confirmadas": [
+   "67 L, 152 kg, rueda maciza: confirmado por el usuario (el PDF no coincidía)"
+  ],
+  "dudas": [],
+  "notas": [],
+  "fuente": [
+   "PDF de FEMA Carretillas (dic 2026) + confirmación del usuario"
+  ]
  }
 ]
