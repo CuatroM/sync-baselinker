@@ -3297,7 +3297,7 @@
   "var_sku": "AER70S6-0,8-15KG",
   "var_nombre": "",
   "divisor": 1,
-  "precio_lista": 46703.29,
+  "precio_lista": 49038.45,
   "iva": 21,
   "un": 1,
   "stock_web": 4
@@ -3346,7 +3346,7 @@
   "var_sku": "AER70S6-0.9-15KG",
   "var_nombre": "",
   "divisor": 1,
-  "precio_lista": 46703.29,
+  "precio_lista": 49038.45,
   "iva": 21,
   "un": 1,
   "stock_web": 146
@@ -3395,7 +3395,7 @@
   "var_sku": "AER70S6-1,2-15KG",
   "var_nombre": "",
   "divisor": 1,
-  "precio_lista": 42905.02,
+  "precio_lista": 45050.27,
   "iva": 21,
   "un": 1,
   "stock_web": 321
@@ -3444,7 +3444,7 @@
   "var_sku": "AER70S6-0.8-5KG",
   "var_nombre": "",
   "divisor": 1,
-  "precio_lista": 17419.69,
+  "precio_lista": 18290.67,
   "iva": 21,
   "un": 1,
   "stock_web": 689
@@ -3493,7 +3493,7 @@
   "var_sku": "AER70S6-0.9-5KG",
   "var_nombre": "",
   "divisor": 1,
-  "precio_lista": 17148.9,
+  "precio_lista": 18006.35,
   "iva": 21,
   "un": 1,
   "stock_web": 212
@@ -3542,7 +3542,7 @@
   "var_sku": "AER70S6-1,2-5KG",
   "var_nombre": "",
   "divisor": 1,
-  "precio_lista": 15343.76,
+  "precio_lista": 16110.95,
   "iva": 21,
   "un": 1,
   "stock_web": 439
@@ -3597,7 +3597,7 @@
   "var_sku": "E71T-11-1.2-15KG",
   "var_nombre": "",
   "divisor": 1,
-  "precio_lista": 73399.93,
+  "precio_lista": 77069.93,
   "iva": 21,
   "un": 1,
   "stock_web": 130
@@ -3650,7 +3650,7 @@
   "var_sku": "ALFX5-1R0.8",
   "var_nombre": "",
   "divisor": 1,
-  "precio_lista": 28644.23,
+  "precio_lista": 30076.44,
   "iva": 21,
   "un": 1,
   "stock_web": 1182
@@ -3703,7 +3703,7 @@
   "var_sku": "ALFX5-1R0.9",
   "var_nombre": "",
   "divisor": 1,
-  "precio_lista": 28644.23,
+  "precio_lista": 30076.44,
   "iva": 21,
   "un": 1,
   "stock_web": 296
@@ -3756,7 +3756,7 @@
   "var_sku": "AE71TGS-0.8-1KG",
   "var_nombre": "",
   "divisor": 1,
-  "precio_lista": 7412.62,
+  "precio_lista": 7783.25,
   "iva": 21,
   "un": 1,
   "stock_web": 1956
@@ -3809,7 +3809,7 @@
   "var_sku": "AE71TGS-0.9-1KG",
   "var_nombre": "",
   "divisor": 1,
-  "precio_lista": 6855.6,
+  "precio_lista": 7198.38,
   "iva": 21,
   "un": 1,
   "stock_web": 5599
@@ -3871,7 +3871,7 @@
   "var_sku": "E6013PA-2.0 1KG",
   "var_nombre": "2mm",
   "divisor": 1,
-  "precio_lista": 5003.39,
+  "precio_lista": 5253.56,
   "iva": 21,
   "un": 1,
   "stock_web": 860
@@ -3933,7 +3933,7 @@
   "var_sku": "E6013PA-2.5-1KG",
   "var_nombre": "2.5mm",
   "divisor": 1,
-  "precio_lista": 4686.33,
+  "precio_lista": 4920.65,
   "iva": 21,
   "un": 1,
   "stock_web": 0
@@ -3995,7 +3995,7 @@
   "var_sku": "E6013PA-3.2-1KG",
   "var_nombre": "3.25mm",
   "divisor": 1,
-  "precio_lista": 4397.06,
+  "precio_lista": 4616.91,
   "iva": 21,
   "un": 1,
   "stock_web": 0
@@ -4057,7 +4057,7 @@
   "var_sku": "E6013PA-2.5 5KG",
   "var_nombre": "2.5mm",
   "divisor": 1,
-  "precio_lista": 16870.82,
+  "precio_lista": 17714.36,
   "iva": 21,
   "un": 1,
   "stock_web": 278
@@ -4119,7 +4119,7 @@
   "var_sku": "E6013PA-3.2 5KG",
   "var_nombre": "3.25mm",
   "divisor": 1,
-  "precio_lista": 15829.4,
+  "precio_lista": 16620.87,
   "iva": 21,
   "un": 1,
   "stock_web": 116
@@ -4173,7 +4173,7 @@
   "var_sku": "E6013PA-2.5 20KG",
   "var_nombre": "2.5mm",
   "divisor": 1,
-  "precio_lista": 56236.19,
+  "precio_lista": 59048.0,
   "iva": 21,
   "un": 1,
   "stock_web": 69
@@ -4227,7 +4227,7 @@
   "var_sku": "E6013PA-3.2 20KG",
   "var_nombre": "3.25mm",
   "divisor": 1,
-  "precio_lista": 52765.25,
+  "precio_lista": 55403.51,
   "iva": 21,
   "un": 1,
   "stock_web": 29
@@ -4274,7 +4274,7 @@
   "var_sku": "TORC15-3MTS",
   "var_nombre": "",
   "divisor": 1,
-  "precio_lista": 62079.5,
+  "precio_lista": 65183.48,
   "iva": 21,
   "un": 1,
   "stock_web": 11
@@ -4321,7 +4321,7 @@
   "var_sku": "TORC15-4MTS",
   "var_nombre": "",
   "divisor": 1,
-  "precio_lista": 72116.79,
+  "precio_lista": 75722.63,
   "iva": 21,
   "un": 1,
   "stock_web": 149
@@ -4368,7 +4368,7 @@
   "var_sku": "TORC15-5MTS",
   "var_nombre": "",
   "divisor": 1,
-  "precio_lista": 80927.28,
+  "precio_lista": 84973.64,
   "iva": 21,
   "un": 1,
   "stock_web": 31
@@ -4415,7 +4415,7 @@
   "var_sku": "TORC24-3MTS",
   "var_nombre": "",
   "divisor": 1,
-  "precio_lista": 80555.63,
+  "precio_lista": 84583.41,
   "iva": 21,
   "un": 1,
   "stock_web": 31
@@ -4462,7 +4462,7 @@
   "var_sku": "TORC24-4MTS",
   "var_nombre": "",
   "divisor": 1,
-  "precio_lista": 80637.92,
+  "precio_lista": 84669.82,
   "iva": 21,
   "un": 1,
   "stock_web": 138
@@ -4509,7 +4509,7 @@
   "var_sku": "TORC24-5MTS",
   "var_nombre": "",
   "divisor": 1,
-  "precio_lista": 99974.57,
+  "precio_lista": 104973.3,
   "iva": 21,
   "un": 1,
   "stock_web": 55
@@ -4556,7 +4556,7 @@
   "var_sku": "TORC305A-3MTS",
   "var_nombre": "",
   "divisor": 1,
-  "precio_lista": 114409.0,
+  "precio_lista": 120129.45,
   "iva": 21,
   "un": 1,
   "stock_web": 25
@@ -4603,7 +4603,7 @@
   "var_sku": "TORC305A-4MTS",
   "var_nombre": "",
   "divisor": 1,
-  "precio_lista": 133275.85,
+  "precio_lista": 139939.64,
   "iva": 21,
   "un": 1,
   "stock_web": 41
@@ -4650,7 +4650,7 @@
   "var_sku": "TORC300A-5MTS",
   "var_nombre": "",
   "divisor": 1,
-  "precio_lista": 152142.71,
+  "precio_lista": 159749.85,
   "iva": 21,
   "un": 1,
   "stock_web": 6
@@ -4699,7 +4699,7 @@
   "var_sku": "TORC405A-4MTS",
   "var_nombre": "",
   "divisor": 1,
-  "precio_lista": 168085.4,
+  "precio_lista": 176489.67,
   "iva": 21,
   "un": 1,
   "stock_web": 30
@@ -4748,7 +4748,7 @@
   "var_sku": "TORC405A-5MTS",
   "var_nombre": "",
   "divisor": 1,
-  "precio_lista": 195529.71,
+  "precio_lista": 205306.2,
   "iva": 21,
   "un": 1,
   "stock_web": 10
@@ -4797,7 +4797,7 @@
   "var_sku": "ACCSD-009",
   "var_nombre": "",
   "divisor": 1,
-  "precio_lista": 45544.08,
+  "precio_lista": 47821.28,
   "iva": 21,
   "un": 1,
   "stock_web": 5
@@ -4846,7 +4846,7 @@
   "var_sku": "ACCSD-007",
   "var_nombre": "",
   "divisor": 1,
-  "precio_lista": 50410.94,
+  "precio_lista": 52931.49,
   "iva": 21,
   "un": 1,
   "stock_web": 129
@@ -4904,7 +4904,7 @@
   "var_sku": "TIG-001",
   "var_nombre": "Wp 18",
   "divisor": 1,
-  "precio_lista": 13367.58,
+  "precio_lista": 14035.96,
   "iva": 21,
   "un": 1,
   "stock_web": 13
@@ -4962,7 +4962,7 @@
   "var_sku": "TIG-002",
   "var_nombre": "Wp 26",
   "divisor": 1,
-  "precio_lista": 12597.83,
+  "precio_lista": 13227.72,
   "iva": 21,
   "un": 1,
   "stock_web": 17
@@ -5020,7 +5020,7 @@
   "var_sku": "TIG-003",
   "var_nombre": "Wp 18F",
   "divisor": 1,
-  "precio_lista": 19943.21,
+  "precio_lista": 20940.37,
   "iva": 21,
   "un": 1,
   "stock_web": 18
@@ -5078,7 +5078,7 @@
   "var_sku": "TIG-004",
   "var_nombre": "Wp 26F",
   "divisor": 1,
-  "precio_lista": 17477.35,
+  "precio_lista": 18351.22,
   "iva": 21,
   "un": 1,
   "stock_web": 20
@@ -5130,7 +5130,7 @@
   "var_sku": "MMA-001",
   "var_nombre": "300A",
   "divisor": 1,
-  "precio_lista": 6493.45,
+  "precio_lista": 6818.12,
   "iva": 21,
   "un": 1,
   "stock_web": 180
@@ -5182,7 +5182,7 @@
   "var_sku": "MMA-002",
   "var_nombre": "500A",
   "divisor": 1,
-  "precio_lista": 6493.45,
+  "precio_lista": 6818.12,
   "iva": 21,
   "un": 1,
   "stock_web": 210
@@ -5234,7 +5234,7 @@
   "var_sku": "MMA-003",
   "var_nombre": "300A",
   "divisor": 1,
-  "precio_lista": 3350.47,
+  "precio_lista": 3517.99,
   "iva": 21,
   "un": 1,
   "stock_web": 65
@@ -5286,7 +5286,7 @@
   "var_sku": "MMA-004",
   "var_nombre": "500A",
   "divisor": 1,
-  "precio_lista": 3975.93,
+  "precio_lista": 4174.73,
   "iva": 21,
   "un": 1,
   "stock_web": 50
@@ -5349,7 +5349,7 @@
   "var_sku": "PIMIGM6X25-0.6X20",
   "var_nombre": "0,6mm",
   "divisor": 1,
-  "precio_lista": 26484.98,
+  "precio_lista": 27809.23,
   "iva": 21,
   "un": 20,
   "stock_web": 25
@@ -5412,7 +5412,7 @@
   "var_sku": "PIMIGM6X25-0.8X20",
   "var_nombre": "0,8mm",
   "divisor": 1,
-  "precio_lista": 26484.98,
+  "precio_lista": 27809.23,
   "iva": 21,
   "un": 20,
   "stock_web": 0
@@ -5475,7 +5475,7 @@
   "var_sku": "PIMIGM6X25-0.9X20",
   "var_nombre": "0,9mm",
   "divisor": 1,
-  "precio_lista": 26484.98,
+  "precio_lista": 27809.23,
   "iva": 21,
   "un": 20,
   "stock_web": 60
@@ -5538,7 +5538,7 @@
   "var_sku": "PIMIGM6X25-1.0X20",
   "var_nombre": "1,0mm",
   "divisor": 1,
-  "precio_lista": 26484.98,
+  "precio_lista": 27809.23,
   "iva": 21,
   "un": 20,
   "stock_web": 17
@@ -5601,7 +5601,7 @@
   "var_sku": "PIMIGM6X25-1.2X20",
   "var_nombre": "1,2mm",
   "divisor": 1,
-  "precio_lista": 26484.98,
+  "precio_lista": 27809.23,
   "iva": 21,
   "un": 20,
   "stock_web": 2900
@@ -5664,7 +5664,7 @@
   "var_sku": "PIMIGM6X28-0.8X20",
   "var_nombre": "0,6mm",
   "divisor": 1,
-  "precio_lista": 38685.93,
+  "precio_lista": 40620.23,
   "iva": 21,
   "un": 20,
   "stock_web": 30
@@ -5727,7 +5727,7 @@
   "var_sku": "PIMIGM6X28-0.8X20",
   "var_nombre": "0,8mm",
   "divisor": 1,
-  "precio_lista": 38685.93,
+  "precio_lista": 40620.23,
   "iva": 21,
   "un": 20,
   "stock_web": 30
@@ -5790,7 +5790,7 @@
   "var_sku": "PIMIGM6X28-0.9X20",
   "var_nombre": "0,9mm",
   "divisor": 1,
-  "precio_lista": 38685.93,
+  "precio_lista": 40620.23,
   "iva": 21,
   "un": 20,
   "stock_web": 140
@@ -5853,7 +5853,7 @@
   "var_sku": "PIMIGM6X28-0.8X20",
   "var_nombre": "1,0mm",
   "divisor": 1,
-  "precio_lista": 38685.93,
+  "precio_lista": 40620.23,
   "iva": 21,
   "un": 20,
   "stock_web": 30
@@ -5916,7 +5916,7 @@
   "var_sku": "PIMIGM6X28-1.2X20",
   "var_nombre": "1,2mm",
   "divisor": 1,
-  "precio_lista": 38685.93,
+  "precio_lista": 40620.23,
   "iva": 21,
   "un": 20,
   "stock_web": 85
@@ -5979,7 +5979,7 @@
   "var_sku": "PIMIGM6X28-0.8X20",
   "var_nombre": "1,6mm",
   "divisor": 1,
-  "precio_lista": 38685.93,
+  "precio_lista": 40620.23,
   "iva": 21,
   "un": 20,
   "stock_web": 30
@@ -6042,7 +6042,7 @@
   "var_sku": "PIMIGM8X30-0.8X20",
   "var_nombre": "0,6mm",
   "divisor": 1,
-  "precio_lista": 26674.95,
+  "precio_lista": 28008.7,
   "iva": 21,
   "un": 20,
   "stock_web": 102
@@ -6105,7 +6105,7 @@
   "var_sku": "PIMIGM8X30-0.8X20",
   "var_nombre": "0,8mm",
   "divisor": 1,
-  "precio_lista": 26674.95,
+  "precio_lista": 28008.7,
   "iva": 21,
   "un": 20,
   "stock_web": 102
@@ -6168,7 +6168,7 @@
   "var_sku": "PIMIGM8X30-0.9X20",
   "var_nombre": "0,9mm",
   "divisor": 1,
-  "precio_lista": 26674.95,
+  "precio_lista": 28008.7,
   "iva": 21,
   "un": 20,
   "stock_web": 65
@@ -6231,7 +6231,7 @@
   "var_sku": "PIMIGM8X30-0.8X20",
   "var_nombre": "1,0mm",
   "divisor": 1,
-  "precio_lista": 26674.95,
+  "precio_lista": 28008.7,
   "iva": 21,
   "un": 20,
   "stock_web": 102
@@ -6294,7 +6294,7 @@
   "var_sku": "PIMIGM8X30-1.2X20",
   "var_nombre": "1,2mm",
   "divisor": 1,
-  "precio_lista": 26674.95,
+  "precio_lista": 28008.7,
   "iva": 21,
   "un": 20,
   "stock_web": 51
@@ -6357,7 +6357,7 @@
   "var_sku": "PIMIGM8X30-1.6X20",
   "var_nombre": "1,6mm",
   "divisor": 1,
-  "precio_lista": 26674.95,
+  "precio_lista": 28008.7,
   "iva": 21,
   "un": 20,
   "stock_web": 28
@@ -6420,7 +6420,7 @@
   "var_sku": "PIMIGM8X37-0.8X20",
   "var_nombre": "0,8mm",
   "divisor": 1,
-  "precio_lista": 33166.04,
+  "precio_lista": 34824.34,
   "iva": 21,
   "un": 20,
   "stock_web": 24
@@ -6483,7 +6483,7 @@
   "var_sku": "PIMIGM8X37-0.9X20",
   "var_nombre": "0,9mm",
   "divisor": 1,
-  "precio_lista": 33166.04,
+  "precio_lista": 34824.34,
   "iva": 21,
   "un": 20,
   "stock_web": 37
@@ -6546,7 +6546,7 @@
   "var_sku": "PIMIGM8X37-1.0X20",
   "var_nombre": "1,0mm",
   "divisor": 1,
-  "precio_lista": 33166.04,
+  "precio_lista": 34824.34,
   "iva": 21,
   "un": 20,
   "stock_web": 15
@@ -6609,7 +6609,7 @@
   "var_sku": "PIMIGM8X37-1.2X20",
   "var_nombre": "1,2mm",
   "divisor": 1,
-  "precio_lista": 33166.04,
+  "precio_lista": 34824.34,
   "iva": 21,
   "un": 20,
   "stock_web": 27
@@ -6672,7 +6672,7 @@
   "var_sku": "PIMIGM8X37-1.6X20",
   "var_nombre": "1,6mm",
   "divisor": 1,
-  "precio_lista": 33166.04,
+  "precio_lista": 34824.34,
   "iva": 21,
   "un": 20,
   "stock_web": 1
@@ -6734,7 +6734,7 @@
   "var_sku": "TOBMB15",
   "var_nombre": "",
   "divisor": 10,
-  "precio_lista": 25756.43,
+  "precio_lista": 27044.25,
   "iva": 21,
   "un": 10,
   "stock_web": 572
@@ -6796,7 +6796,7 @@
   "var_sku": "TOBMB24",
   "var_nombre": "",
   "divisor": 5,
-  "precio_lista": 16611.54,
+  "precio_lista": 17442.12,
   "iva": 21,
   "un": 5,
   "stock_web": 822
@@ -6858,7 +6858,7 @@
   "var_sku": "TOBMB36",
   "var_nombre": "",
   "divisor": 4,
-  "precio_lista": 29154.09,
+  "precio_lista": 30611.79,
   "iva": 21,
   "un": 4,
   "stock_web": 358
@@ -6919,7 +6919,7 @@
   "var_sku": "TOBMB405A",
   "var_nombre": "",
   "divisor": 4,
-  "precio_lista": 40187.35,
+  "precio_lista": 42196.72,
   "iva": 21,
   "un": 4,
   "stock_web": 180
@@ -6980,7 +6980,7 @@
   "var_sku": "TOBMB305A",
   "var_nombre": "",
   "divisor": 4,
-  "precio_lista": 30082.59,
+  "precio_lista": 31586.72,
   "iva": 21,
   "un": 4,
   "stock_web": 278
@@ -7042,7 +7042,7 @@
   "var_sku": "PTMB150",
   "var_nombre": "",
   "divisor": 20,
-  "precio_lista": 48601.57,
+  "precio_lista": 51031.65,
   "iva": 21,
   "un": 20,
   "stock_web": 40
@@ -7102,7 +7102,7 @@
   "var_sku": "PTMB240",
   "var_nombre": "",
   "divisor": 20,
-  "precio_lista": 48601.57,
+  "precio_lista": 51031.65,
   "iva": 21,
   "un": 20,
   "stock_web": 40
@@ -7162,7 +7162,7 @@
   "var_sku": "PTMB360",
   "var_nombre": "",
   "divisor": 20,
-  "precio_lista": 73090.74,
+  "precio_lista": 76745.28,
   "iva": 21,
   "un": 20,
   "stock_web": 40
@@ -7221,7 +7221,7 @@
   "var_sku": "TIG-005",
   "var_nombre": "Largo",
   "divisor": 10,
-  "precio_lista": 30282.53,
+  "precio_lista": 31796.66,
   "iva": 21,
   "un": 10,
   "stock_web": 300
@@ -7280,7 +7280,7 @@
   "var_sku": "TIG-006",
   "var_nombre": "Mediano",
   "divisor": 10,
-  "precio_lista": 33310.77,
+  "precio_lista": 34976.31,
   "iva": 21,
   "un": 10,
   "stock_web": 200
@@ -7339,7 +7339,7 @@
   "var_sku": "TIG-007",
   "var_nombre": "Corto",
   "divisor": 10,
-  "precio_lista": 27557.1,
+  "precio_lista": 28934.96,
   "iva": 21,
   "un": 10,
   "stock_web": 300
@@ -7398,7 +7398,7 @@
   "var_sku": "TIG-008",
   "var_nombre": "N4 (6mm)",
   "divisor": 10,
-  "precio_lista": 10058.12,
+  "precio_lista": 10561.03,
   "iva": 21,
   "un": 10,
   "stock_web": 150
@@ -7457,7 +7457,7 @@
   "var_sku": "TIG-009",
   "var_nombre": "N5 (8mm)",
   "divisor": 10,
-  "precio_lista": 10058.12,
+  "precio_lista": 10561.03,
   "iva": 21,
   "un": 10,
   "stock_web": 150
@@ -7516,7 +7516,7 @@
   "var_sku": "TIG-010",
   "var_nombre": "N6 (10mm)",
   "divisor": 10,
-  "precio_lista": 10058.12,
+  "precio_lista": 10561.03,
   "iva": 21,
   "un": 10,
   "stock_web": 150
@@ -7575,7 +7575,7 @@
   "var_sku": "TIG-011",
   "var_nombre": "N7 (11mm)",
   "divisor": 10,
-  "precio_lista": 10058.12,
+  "precio_lista": 10561.03,
   "iva": 21,
   "un": 10,
   "stock_web": 140
@@ -7634,7 +7634,7 @@
   "var_sku": "TIG-012",
   "var_nombre": "N10 (16mm)",
   "divisor": 10,
-  "precio_lista": 16093.0,
+  "precio_lista": 16897.65,
   "iva": 21,
   "un": 10,
   "stock_web": 30
@@ -7691,7 +7691,7 @@
   "var_sku": "TIG-013",
   "var_nombre": "1.6mm",
   "divisor": 10,
-  "precio_lista": 22495.6,
+  "precio_lista": 23620.38,
   "iva": 21,
   "un": 10,
   "stock_web": 100
@@ -7748,7 +7748,7 @@
   "var_sku": "TIG-014",
   "var_nombre": "2.4mm",
   "divisor": 10,
-  "precio_lista": 22495.6,
+  "precio_lista": 23620.38,
   "iva": 21,
   "un": 10,
   "stock_web": 100
@@ -7814,7 +7814,7 @@
   "var_sku": "ACCSD-004",
   "var_nombre": "12kg",
   "divisor": 1,
-  "precio_lista": 3493.31,
+  "precio_lista": 3667.98,
   "iva": 21,
   "un": 1,
   "stock_web": 0
@@ -7880,7 +7880,7 @@
   "var_sku": "ACCSD-005",
   "var_nombre": "33kg",
   "divisor": 1,
-  "precio_lista": 8678.1,
+  "precio_lista": 9112.01,
   "iva": 21,
   "un": 1,
   "stock_web": 97
@@ -7946,7 +7946,7 @@
   "var_sku": "ACCSD-006",
   "var_nombre": "44kg",
   "divisor": 1,
-  "precio_lista": 17356.22,
+  "precio_lista": 18224.03,
   "iva": 21,
   "un": 1,
   "stock_web": 79
@@ -8003,7 +8003,7 @@
   "var_sku": "ACCSD-001",
   "var_nombre": "16\" Color Dorado",
   "divisor": 1,
-  "precio_lista": 9818.03,
+  "precio_lista": 10308.93,
   "iva": 21,
   "un": 1,
   "stock_web": 50
@@ -8060,7 +8060,7 @@
   "var_sku": "ACCSD-002",
   "var_nombre": "14\" Color Blanco",
   "divisor": 1,
-  "precio_lista": 8567.79,
+  "precio_lista": 8996.18,
   "iva": 21,
   "un": 1,
   "stock_web": 58

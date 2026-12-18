@@ -1,0 +1,1307 @@
+[
+{
+"sku": "DCA2-MAN-SC",
+"desc": "Dobladora A2 (sin conformador ni coliza)",
+"nov": 615552.11,
+"dic": 615552.11,
+"est": "igual",
+"iva": 10.5,
+"en_fichas": true
+},
+{
+"sku": "DCA1-MAN-SC",
+"desc": "Dobladora A1 (sin conformador ni coliza)",
+"nov": 522533.51,
+"dic": 522533.51,
+"est": "igual",
+"iva": 10.5,
+"en_fichas": false
+},
+{
+"sku": "DCB1-HHW25",
+"desc": "Dobladora B1 manual 7 conformadores",
+"nov": 295217.87,
+"dic": 295217.87,
+"est": "igual",
+"iva": 10.5,
+"en_fichas": true
+},
+{
+"sku": "DCB76-HHW76-17C",
+"desc": "Roladora eléctrica B76 17 conformadores",
+"nov": 3104071.66,
+"dic": 3104071.66,
+"est": "igual",
+"iva": 10.5,
+"en_fichas": true
+},
+{
+"sku": "DCA5-BR",
+"desc": "Dobladora A5 con pie 8 conformadores",
+"nov": 1275671.81,
+"dic": 1275671.81,
+"est": "igual",
+"iva": 10.5,
+"en_fichas": true
+},
+{
+"sku": "DCA5-MAN-8C-SP",
+"desc": "Dobladora A5 sin pie (banco) 8 conformadores",
+"nov": 1003873.47,
+"dic": 1003873.47,
+"est": "igual",
+"iva": 10.5,
+"en_fichas": true
+},
+{
+"sku": "DCA3-12TN-6C",
+"desc": "Dobladora hidráulica A3 12 Tn 6 conformadores",
+"nov": 300304.29,
+"dic": 300304.29,
+"est": "igual",
+"iva": 10.5,
+"en_fichas": true
+},
+{
+"sku": "A4-16TN",
+"desc": "Dobladora hidráulica A4 16 Tn 8 conformadores",
+"nov": 419767.56,
+"dic": 419767.56,
+"est": "igual",
+"iva": 10.5,
+"en_fichas": true
+},
+{
+"sku": "LIJ-LIJADOR1-01",
+"desc": "Lijadora de banda 1100x120",
+"nov": 449110.03,
+"dic": 449110.03,
+"est": "igual",
+"iva": 10.5,
+"en_fichas": true
+},
+{
+"sku": "DHE-E1",
+"desc": "Dobladora estribera de hierros",
+"nov": 281172.99,
+"dic": 281172.99,
+"est": "igual",
+"iva": 10.5,
+"en_fichas": true
+},
+{
+"sku": "CONCC-MANA2-01",
+"desc": "Conformador y coliza 3/8\"",
+"nov": 63250.62,
+"dic": 63250.62,
+"est": "igual",
+"iva": 10.5,
+"en_fichas": true
+},
+{
+"sku": "CONF-MANA2-01",
+"desc": "Conformador 3/8\"",
+"nov": 44463.03,
+"dic": 44463.03,
+"est": "igual",
+"iva": 10.5,
+"en_fichas": true
+},
+{
+"sku": "COL-MANA2-01",
+"desc": "Coliza 3/8\"",
+"nov": 18787.59,
+"dic": 18787.59,
+"est": "igual",
+"iva": 10.5,
+"en_fichas": true
+},
+{
+"sku": "CONCC-MANA2-02",
+"desc": "Conformador y coliza 1/2\"",
+"nov": 63250.62,
+"dic": 63250.62,
+"est": "igual",
+"iva": 10.5,
+"en_fichas": true
+},
+{
+"sku": "CONF-MANA2-02",
+"desc": "Conformador 1/2\"",
+"nov": 44463.03,
+"dic": 44463.03,
+"est": "igual",
+"iva": 10.5,
+"en_fichas": true
+},
+{
+"sku": "COL-MANA2-02",
+"desc": "Coliza 1/2\"",
+"nov": 18787.59,
+"dic": 18787.59,
+"est": "igual",
+"iva": 10.5,
+"en_fichas": true
+},
+{
+"sku": "CONCC-MANA2-03",
+"desc": "Conformador y coliza 5/8\"",
+"nov": 70042.19,
+"dic": 70042.19,
+"est": "igual",
+"iva": 10.5,
+"en_fichas": true
+},
+{
+"sku": "CONF-MANA2-03",
+"desc": "Conformador 5/8\"",
+"nov": 49458.35,
+"dic": 49458.35,
+"est": "igual",
+"iva": 10.5,
+"en_fichas": true
+},
+{
+"sku": "COL-MANA2-03",
+"desc": "Coliza 5/8\"",
+"nov": 20583.83,
+"dic": 20583.83,
+"est": "igual",
+"iva": 10.5,
+"en_fichas": true
+},
+{
+"sku": "CONCC-MANA2-04",
+"desc": "Conformador y coliza 3/4\"",
+"nov": 81550.58,
+"dic": 81550.58,
+"est": "igual",
+"iva": 10.5,
+"en_fichas": true
+},
+{
+"sku": "CONF-MANA2-04",
+"desc": "Conformador 3/4\"",
+"nov": 56168.13,
+"dic": 56168.13,
+"est": "igual",
+"iva": 10.5,
+"en_fichas": true
+},
+{
+"sku": "COL-MANA2-04",
+"desc": "Coliza 3/4\"",
+"nov": 25381.41,
+"dic": 25381.41,
+"est": "igual",
+"iva": 10.5,
+"en_fichas": true
+},
+{
+"sku": "CONCC-MANA2-05",
+"desc": "Conformador y coliza 7/8\"",
+"nov": 102844.63,
+"dic": 102844.63,
+"est": "igual",
+"iva": 10.5,
+"en_fichas": true
+},
+{
+"sku": "CONF-MANA2-05",
+"desc": "Conformador 7/8\"",
+"nov": 66631.91,
+"dic": 66631.91,
+"est": "igual",
+"iva": 10.5,
+"en_fichas": true
+},
+{
+"sku": "COL-MANA2-05",
+"desc": "Coliza 7/8\"",
+"nov": 36212.72,
+"dic": 36212.72,
+"est": "igual",
+"iva": 10.5,
+"en_fichas": true
+},
+{
+"sku": "CONCC-MANA2-06",
+"desc": "Conformador y coliza 1\"",
+"nov": 112726.57,
+"dic": 112726.57,
+"est": "igual",
+"iva": 10.5,
+"en_fichas": true
+},
+{
+"sku": "CONF-MANA2-06",
+"desc": "Conformador 1\"",
+"nov": 73472.14,
+"dic": 73472.14,
+"est": "igual",
+"iva": 10.5,
+"en_fichas": true
+},
+{
+"sku": "COL-MANA2-06",
+"desc": "Coliza 1\"",
+"nov": 39254.43,
+"dic": 39254.43,
+"est": "igual",
+"iva": 10.5,
+"en_fichas": true
+},
+{
+"sku": "CONCC-MANA2-07",
+"desc": "Conformador y coliza 1 1/8\"",
+"nov": 170680.59,
+"dic": 170680.59,
+"est": "igual",
+"iva": 10.5,
+"en_fichas": true
+},
+{
+"sku": "CONF-MANA2-07",
+"desc": "Conformador 1 1/8\"",
+"nov": 113193.49,
+"dic": 113193.49,
+"est": "igual",
+"iva": 10.5,
+"en_fichas": true
+},
+{
+"sku": "COL-MANA2-07",
+"desc": "Coliza 1 1/8\"",
+"nov": 57487.1,
+"dic": 57487.1,
+"est": "igual",
+"iva": 10.5,
+"en_fichas": true
+},
+{
+"sku": "CONCC-MANA2-08",
+"desc": "Conformador y coliza 1 1/4\"",
+"nov": 170680.59,
+"dic": 170680.59,
+"est": "igual",
+"iva": 10.5,
+"en_fichas": true
+},
+{
+"sku": "CONF-MANA2-08",
+"desc": "Conformador 1 1/4\"",
+"nov": 113193.49,
+"dic": 113193.49,
+"est": "igual",
+"iva": 10.5,
+"en_fichas": true
+},
+{
+"sku": "COL-MANA2-08",
+"desc": "Coliza 1 1/4\"",
+"nov": 57487.1,
+"dic": 57487.1,
+"est": "igual",
+"iva": 10.5,
+"en_fichas": true
+},
+{
+"sku": "CONCC-MANA2-09",
+"desc": "Conformador y coliza 1 3/8\"",
+"nov": 195069.16,
+"dic": 195069.16,
+"est": "igual",
+"iva": 10.5,
+"en_fichas": true
+},
+{
+"sku": "CONF-MANA2-09",
+"desc": "Conformador 1 3/8\"",
+"nov": 130654.86,
+"dic": 130654.86,
+"est": "igual",
+"iva": 10.5,
+"en_fichas": true
+},
+{
+"sku": "COL-MANA2-09",
+"desc": "Coliza 1 3/8\"",
+"nov": 64414.3,
+"dic": 64414.3,
+"est": "igual",
+"iva": 10.5,
+"en_fichas": true
+},
+{
+"sku": "CONCC-MANA2-10",
+"desc": "Conformador y coliza 1 1/2\"",
+"nov": 195069.16,
+"dic": 195069.16,
+"est": "igual",
+"iva": 10.5,
+"en_fichas": true
+},
+{
+"sku": "CONF-MANA2-10",
+"desc": "Conformador 1 1/2\"",
+"nov": 130654.86,
+"dic": 130654.86,
+"est": "igual",
+"iva": 10.5,
+"en_fichas": true
+},
+{
+"sku": "COL-MANA2-10",
+"desc": "Coliza 1 1/2\"",
+"nov": 64414.3,
+"dic": 64414.3,
+"est": "igual",
+"iva": 10.5,
+"en_fichas": true
+},
+{
+"sku": "CONCC-MANA2-06-NOD",
+"desc": "Conformador y coliza 1\" nodular",
+"nov": 126301.42,
+"dic": 126301.42,
+"est": "igual",
+"iva": 10.5,
+"en_fichas": true
+},
+{
+"sku": "CONCC-MANA2-10-NOD",
+"desc": "Conformador y coliza 1 1/2\" nodular",
+"nov": 230100.6,
+"dic": 230100.6,
+"est": "igual",
+"iva": 10.5,
+"en_fichas": true
+},
+{
+"sku": "CONF-MANA2-06-NOD",
+"desc": "Conformador 1\" nodular",
+"nov": 87046.99,
+"dic": 87046.99,
+"est": "igual",
+"iva": 10.5,
+"en_fichas": true
+},
+{
+"sku": "CONF-MANA2-10-NOD",
+"desc": "Conformador 1 1/2\" nodular",
+"nov": 165686.31,
+"dic": 165686.31,
+"est": "igual",
+"iva": 10.5,
+"en_fichas": true
+},
+{
+"sku": "CONCC-MANA2-12",
+"desc": "Conformador y coliza 15x15 mm",
+"nov": 83094.21,
+"dic": 83094.21,
+"est": "igual",
+"iva": 10.5,
+"en_fichas": true
+},
+{
+"sku": "CONF-MANA2-11",
+"desc": "Conformador 15x15 mm",
+"nov": 47183.8,
+"dic": 47183.8,
+"est": "igual",
+"iva": 10.5,
+"en_fichas": true
+},
+{
+"sku": "COL-MANA2-15X15",
+"desc": "Coliza 15x15 mm",
+"nov": 35909.38,
+"dic": 35909.38,
+"est": "igual",
+"iva": 10.5,
+"en_fichas": true
+},
+{
+"sku": "CONCC-MANA2-13",
+"desc": "Conformador y coliza 20x20 mm",
+"nov": 122093.96,
+"dic": 122093.96,
+"est": "igual",
+"iva": 10.5,
+"en_fichas": true
+},
+{
+"sku": "CONF-MANA2-12",
+"desc": "Conformador 20x20 mm",
+"nov": 81932.61,
+"dic": 81932.61,
+"est": "igual",
+"iva": 10.5,
+"en_fichas": true
+},
+{
+"sku": "COL-MANA2-11",
+"desc": "Coliza 20x20 mm",
+"nov": 40162.39,
+"dic": 40162.39,
+"est": "igual",
+"iva": 10.5,
+"en_fichas": true
+},
+{
+"sku": "CONCC-MANA2-14",
+"desc": "Conformador y coliza 25x25 mm",
+"nov": 171318.34,
+"dic": 171318.34,
+"est": "igual",
+"iva": 10.5,
+"en_fichas": true
+},
+{
+"sku": "CONF-MANA2-13",
+"desc": "Conformador 25x25 mm",
+"nov": 118824.49,
+"dic": 118824.49,
+"est": "igual",
+"iva": 10.5,
+"en_fichas": true
+},
+{
+"sku": "COL-MANA2-12",
+"desc": "Coliza 25x25 mm",
+"nov": 52493.85,
+"dic": 52493.85,
+"est": "igual",
+"iva": 10.5,
+"en_fichas": true
+},
+{
+"sku": "CONCC-MANA2-15",
+"desc": "Conformador y coliza 30x30 mm",
+"nov": 192701.42,
+"dic": 192701.42,
+"est": "igual",
+"iva": 10.5,
+"en_fichas": true
+},
+{
+"sku": "CONF-MANA2-14",
+"desc": "Conformador 30x30 mm",
+"nov": 123893.32,
+"dic": 123893.32,
+"est": "igual",
+"iva": 10.5,
+"en_fichas": true
+},
+{
+"sku": "COL-MANA2-13",
+"desc": "Coliza 30x30 mm",
+"nov": 68808.11,
+"dic": 68808.11,
+"est": "igual",
+"iva": 10.5,
+"en_fichas": true
+},
+{
+"sku": "AER70S6-0,8-15KG",
+"desc": "Alambre ER70S-6 15 kg 0,8",
+"nov": 46703.29,
+"dic": 49038.45,
+"est": "+5%",
+"iva": 21,
+"en_fichas": true
+},
+{
+"sku": "AER70S6-0.9-15KG",
+"desc": "Alambre ER70S-6 15 kg 0,9",
+"nov": 46703.29,
+"dic": 49038.45,
+"est": "+5%",
+"iva": 21,
+"en_fichas": true
+},
+{
+"sku": "AER70S6-1,2-15KG",
+"desc": "Alambre ER70S-6 15 kg 1,2",
+"nov": 42905.02,
+"dic": 45050.27,
+"est": "+5%",
+"iva": 21,
+"en_fichas": true
+},
+{
+"sku": "AER70S6-0.8-5KG",
+"desc": "Alambre ER70S-6 5 kg 0,8",
+"nov": 17419.69,
+"dic": 18290.67,
+"est": "+5%",
+"iva": 21,
+"en_fichas": true
+},
+{
+"sku": "AER70S6-0.9-5KG",
+"desc": "Alambre ER70S-6 5 kg 0,9",
+"nov": 17148.9,
+"dic": 18006.35,
+"est": "+5%",
+"iva": 21,
+"en_fichas": true
+},
+{
+"sku": "AER70S6-1,2-5KG",
+"desc": "Alambre ER70S-6 5 kg 1,2",
+"nov": 15343.76,
+"dic": 16110.95,
+"est": "+5%",
+"iva": 21,
+"en_fichas": true
+},
+{
+"sku": "E71T-11-1.2-15KG",
+"desc": "Alambre flux tubular E71T-11 15 kg 1,2",
+"nov": 73399.93,
+"dic": 77069.93,
+"est": "+5%",
+"iva": 21,
+"en_fichas": true
+},
+{
+"sku": "ALFX5-1R0.8",
+"desc": "Alambre flux E71T-GS 5 kg 0,8",
+"nov": 28644.23,
+"dic": 30076.44,
+"est": "+5%",
+"iva": 21,
+"en_fichas": true
+},
+{
+"sku": "ALFX5-1R0.9",
+"desc": "Alambre flux E71T-GS 5 kg 0,9",
+"nov": 28644.23,
+"dic": 30076.44,
+"est": "+5%",
+"iva": 21,
+"en_fichas": true
+},
+{
+"sku": "AE71TGS-0.8-1KG",
+"desc": "Alambre flux E71T-GS 1 kg 0,8",
+"nov": 7412.62,
+"dic": 7783.25,
+"est": "+5%",
+"iva": 21,
+"en_fichas": true
+},
+{
+"sku": "AE71TGS-0.9-1KG",
+"desc": "Alambre flux E71T-GS 1 kg 0,9",
+"nov": 6855.6,
+"dic": 7198.38,
+"est": "+5%",
+"iva": 21,
+"en_fichas": true
+},
+{
+"sku": "E6013PA-2.0-1KG",
+"desc": "Electrodos 6013 1 kg 2 mm",
+"nov": 5003.39,
+"dic": 5253.56,
+"est": "+5%",
+"iva": 21,
+"en_fichas": true
+},
+{
+"sku": "E6013PA-2.5-1KG",
+"desc": "Electrodos 6013 1 kg 2,5 mm",
+"nov": 4686.33,
+"dic": 4920.65,
+"est": "+5%",
+"iva": 21,
+"en_fichas": true
+},
+{
+"sku": "E6013PA-3.2-1KG",
+"desc": "Electrodos 6013 1 kg 3,2 mm",
+"nov": 4397.06,
+"dic": 4616.91,
+"est": "+5%",
+"iva": 21,
+"en_fichas": true
+},
+{
+"sku": "E6013PA-2.5-5KG",
+"desc": "Electrodos 6013 5 kg 2,5 mm",
+"nov": 16870.82,
+"dic": 17714.36,
+"est": "+5%",
+"iva": 21,
+"en_fichas": true
+},
+{
+"sku": "E6013PA-3.2-5KG",
+"desc": "Electrodos 6013 5 kg 3,2 mm",
+"nov": 15829.4,
+"dic": 16620.87,
+"est": "+5%",
+"iva": 21,
+"en_fichas": true
+},
+{
+"sku": "E6013PA-2.5-20KG",
+"desc": "Electrodos 6013 20 kg 2,5 mm",
+"nov": 56236.19,
+"dic": 59048.0,
+"est": "+5%",
+"iva": 21,
+"en_fichas": true
+},
+{
+"sku": "E6013PA-3.2-20KG",
+"desc": "Electrodos 6013 20 kg 3,2 mm",
+"nov": 52765.25,
+"dic": 55403.51,
+"est": "+5%",
+"iva": 21,
+"en_fichas": true
+},
+{
+"sku": "TORC15-3MTS",
+"desc": "Torcha MIG AK15 150A 3 m",
+"nov": 62079.5,
+"dic": 65183.48,
+"est": "+5%",
+"iva": 21,
+"en_fichas": true
+},
+{
+"sku": "TORC15-4MTS",
+"desc": "Torcha MIG AK15 150A 4 m",
+"nov": 72116.79,
+"dic": 75722.63,
+"est": "+5%",
+"iva": 21,
+"en_fichas": true
+},
+{
+"sku": "TORC15-5MTS",
+"desc": "Torcha MIG AK15 150A 5 m",
+"nov": 80927.28,
+"dic": 84973.64,
+"est": "+5%",
+"iva": 21,
+"en_fichas": true
+},
+{
+"sku": "TORC24-3MTS",
+"desc": "Torcha MIG 24KD 250A 3 m",
+"nov": 80555.63,
+"dic": 84583.41,
+"est": "+5%",
+"iva": 21,
+"en_fichas": true
+},
+{
+"sku": "TORC24-4MTS",
+"desc": "Torcha MIG 24KD 250A 4 m",
+"nov": 80637.92,
+"dic": 84669.82,
+"est": "+5%",
+"iva": 21,
+"en_fichas": true
+},
+{
+"sku": "TORC24-5MTS",
+"desc": "Torcha MIG 24KD 250A 5 m",
+"nov": 99974.57,
+"dic": 104973.3,
+"est": "+5%",
+"iva": 21,
+"en_fichas": true
+},
+{
+"sku": "TORC305A-3MTS",
+"desc": "Torcha MIG 305A 3 m",
+"nov": 114409.0,
+"dic": 120129.45,
+"est": "+5%",
+"iva": 21,
+"en_fichas": true
+},
+{
+"sku": "TORC305A-4MTS",
+"desc": "Torcha MIG 305A 4 m",
+"nov": 133275.85,
+"dic": 139939.64,
+"est": "+5%",
+"iva": 21,
+"en_fichas": true
+},
+{
+"sku": "TORC300A-5MTS",
+"desc": "Torcha MIG 305A 5 m",
+"nov": 152142.71,
+"dic": 159749.85,
+"est": "+5%",
+"iva": 21,
+"en_fichas": true
+},
+{
+"sku": "TORC405A-4MTS",
+"desc": "Torcha MIG 405A 4 m",
+"nov": 168085.4,
+"dic": 176489.67,
+"est": "+5%",
+"iva": 21,
+"en_fichas": true
+},
+{
+"sku": "TORC405A-5MTS",
+"desc": "Torcha MIG 405A 5 m",
+"nov": 195529.71,
+"dic": 205306.2,
+"est": "+5%",
+"iva": 21,
+"en_fichas": true
+},
+{
+"sku": "ACCSD-009",
+"desc": "Regulador gas CO2 doble manómetro",
+"nov": 45544.08,
+"dic": 47821.28,
+"est": "+5%",
+"iva": 21,
+"en_fichas": true
+},
+{
+"sku": "ACCSD-007",
+"desc": "Válvula regulador CO2 caudalímetro",
+"nov": 50410.94,
+"dic": 52931.49,
+"est": "+5%",
+"iva": 21,
+"en_fichas": true
+},
+{
+"sku": "TIG-001",
+"desc": "Cuerpo torcha TIG VP18",
+"nov": 13367.58,
+"dic": 14035.96,
+"est": "+5%",
+"iva": 21,
+"en_fichas": true
+},
+{
+"sku": "TIG-002",
+"desc": "Cuerpo torcha TIG VP26",
+"nov": 12597.83,
+"dic": 13227.72,
+"est": "+5%",
+"iva": 21,
+"en_fichas": true
+},
+{
+"sku": "TIG-003",
+"desc": "Cuerpo flexible torcha TIG VP18F",
+"nov": 19943.21,
+"dic": 20940.37,
+"est": "+5%",
+"iva": 21,
+"en_fichas": true
+},
+{
+"sku": "TIG-004",
+"desc": "Cuerpo flexible torcha TIG VP26F",
+"nov": 17477.35,
+"dic": 18351.22,
+"est": "+5%",
+"iva": 21,
+"en_fichas": true
+},
+{
+"sku": "MMA-001",
+"desc": "Pinza porta electrodo 300A",
+"nov": 6493.45,
+"dic": 6818.12,
+"est": "+5%",
+"iva": 21,
+"en_fichas": true
+},
+{
+"sku": "MMA-002",
+"desc": "Pinza porta electrodo 500A",
+"nov": 6493.45,
+"dic": 6818.12,
+"est": "+5%",
+"iva": 21,
+"en_fichas": true
+},
+{
+"sku": "MMA-003",
+"desc": "Pinza masa 300A",
+"nov": 3350.47,
+"dic": 3517.99,
+"est": "+5%",
+"iva": 21,
+"en_fichas": true
+},
+{
+"sku": "MMA-004",
+"desc": "Pinza masa 500A",
+"nov": 3975.93,
+"dic": 4174.73,
+"est": "+5%",
+"iva": 21,
+"en_fichas": true
+},
+{
+"sku": "PIMIGM6X25-0.6X20",
+"desc": "Picos de contacto M6X25 0.6 mm x20",
+"nov": 26484.98,
+"dic": 27809.23,
+"est": "+5%",
+"iva": 21,
+"en_fichas": true
+},
+{
+"sku": "PIMIGM6X25-0.8X20",
+"desc": "Picos de contacto M6X25 0.8 mm x20",
+"nov": 26484.98,
+"dic": 27809.23,
+"est": "+5%",
+"iva": 21,
+"en_fichas": true
+},
+{
+"sku": "PIMIGM6X25-0.9X20",
+"desc": "Picos de contacto M6X25 0.9 mm x20",
+"nov": 26484.98,
+"dic": 27809.23,
+"est": "+5%",
+"iva": 21,
+"en_fichas": true
+},
+{
+"sku": "PIMIGM6X25-1.0X20",
+"desc": "Picos de contacto M6X25 1.0 mm x20",
+"nov": 26484.98,
+"dic": 27809.23,
+"est": "+5%",
+"iva": 21,
+"en_fichas": true
+},
+{
+"sku": "PIMIGM6X25-1.2X20",
+"desc": "Picos de contacto M6X25 1.2 mm x20",
+"nov": 26484.98,
+"dic": 27809.23,
+"est": "+5%",
+"iva": 21,
+"en_fichas": true
+},
+{
+"sku": "PIMIGM6X28-0.6X20",
+"desc": "Picos de contacto M6X28 0.6 mm x20",
+"nov": 38685.93,
+"dic": 40620.23,
+"est": "+5%",
+"iva": 21,
+"en_fichas": true
+},
+{
+"sku": "PIMIGM6X28-0.8X20",
+"desc": "Picos de contacto M6X28 0.8 mm x20",
+"nov": 38685.93,
+"dic": 40620.23,
+"est": "+5%",
+"iva": 21,
+"en_fichas": true
+},
+{
+"sku": "PIMIGM6X28-0.9X20",
+"desc": "Picos de contacto M6X28 0.9 mm x20",
+"nov": 38685.93,
+"dic": 40620.23,
+"est": "+5%",
+"iva": 21,
+"en_fichas": true
+},
+{
+"sku": "PIMIGM6X28-1.0X20",
+"desc": "Picos de contacto M6X28 1.0 mm x20",
+"nov": 38685.93,
+"dic": 40620.23,
+"est": "+5%",
+"iva": 21,
+"en_fichas": true
+},
+{
+"sku": "PIMIGM6X28-1.2X20",
+"desc": "Picos de contacto M6X28 1.2 mm x20",
+"nov": 38685.93,
+"dic": 40620.23,
+"est": "+5%",
+"iva": 21,
+"en_fichas": true
+},
+{
+"sku": "PIMIGM6X28-1.6X20",
+"desc": "Picos de contacto M6X28 1.6 mm x20",
+"nov": 38685.93,
+"dic": 40620.23,
+"est": "+5%",
+"iva": 21,
+"en_fichas": true
+},
+{
+"sku": "PIMIGM8X30-0.6X20",
+"desc": "Picos de contacto M8X30 0.6 mm x20",
+"nov": 26674.95,
+"dic": 28008.7,
+"est": "+5%",
+"iva": 21,
+"en_fichas": true
+},
+{
+"sku": "PIMIGM8X30-0.8X20",
+"desc": "Picos de contacto M8X30 0.8 mm x20",
+"nov": 26674.95,
+"dic": 28008.7,
+"est": "+5%",
+"iva": 21,
+"en_fichas": true
+},
+{
+"sku": "PIMIGM8X30-0.9X20",
+"desc": "Picos de contacto M8X30 0.9 mm x20",
+"nov": 26674.95,
+"dic": 28008.7,
+"est": "+5%",
+"iva": 21,
+"en_fichas": true
+},
+{
+"sku": "PIMIGM8X30-1.0X20",
+"desc": "Picos de contacto M8X30 1.0 mm x20",
+"nov": 26674.95,
+"dic": 28008.7,
+"est": "+5%",
+"iva": 21,
+"en_fichas": true
+},
+{
+"sku": "PIMIGM8X30-1.2X20",
+"desc": "Picos de contacto M8X30 1.2 mm x20",
+"nov": 26674.95,
+"dic": 28008.7,
+"est": "+5%",
+"iva": 21,
+"en_fichas": true
+},
+{
+"sku": "PIMIGM8X30-1.6X20",
+"desc": "Picos de contacto M8X30 1.6 mm x20",
+"nov": 26674.95,
+"dic": 28008.7,
+"est": "+5%",
+"iva": 21,
+"en_fichas": true
+},
+{
+"sku": "PIMIGM8X37-0.8X20",
+"desc": "Picos de contacto M8X37 0.8 mm x20",
+"nov": 33166.04,
+"dic": 34824.34,
+"est": "+5%",
+"iva": 21,
+"en_fichas": true
+},
+{
+"sku": "PIMIGM8X37-0.9X20",
+"desc": "Picos de contacto M8X37 0.9 mm x20",
+"nov": 33166.04,
+"dic": 34824.34,
+"est": "+5%",
+"iva": 21,
+"en_fichas": true
+},
+{
+"sku": "PIMIGM8X37-1.0X20",
+"desc": "Picos de contacto M8X37 1.0 mm x20",
+"nov": 33166.04,
+"dic": 34824.34,
+"est": "+5%",
+"iva": 21,
+"en_fichas": true
+},
+{
+"sku": "PIMIGM8X37-1.2X20",
+"desc": "Picos de contacto M8X37 1.2 mm x20",
+"nov": 33166.04,
+"dic": 34824.34,
+"est": "+5%",
+"iva": 21,
+"en_fichas": true
+},
+{
+"sku": "PIMIGM8X37-1.6X20",
+"desc": "Picos de contacto M8X37 1.6 mm x20",
+"nov": 33166.04,
+"dic": 34824.34,
+"est": "+5%",
+"iva": 21,
+"en_fichas": true
+},
+{
+"sku": "TOBMB15X10",
+"desc": "Tobera MB15 cónica x10",
+"nov": 25756.43,
+"dic": 27044.25,
+"est": "+5%",
+"iva": 21,
+"en_fichas": true
+},
+{
+"sku": "TOBMB24X5",
+"desc": "Tobera MB24 cónica x5",
+"nov": 16611.54,
+"dic": 17442.12,
+"est": "+5%",
+"iva": 21,
+"en_fichas": true
+},
+{
+"sku": "TOBMB36X4",
+"desc": "Tobera MB36 cónica x4",
+"nov": 29154.09,
+"dic": 30611.79,
+"est": "+5%",
+"iva": 21,
+"en_fichas": true
+},
+{
+"sku": "TOBMB405AX4",
+"desc": "Tobera 400A cónica x4",
+"nov": 40187.35,
+"dic": 42196.72,
+"est": "+5%",
+"iva": 21,
+"en_fichas": true
+},
+{
+"sku": "TOBMB305AX4",
+"desc": "Tobera 300A cónica x4",
+"nov": 30082.59,
+"dic": 31586.72,
+"est": "+5%",
+"iva": 21,
+"en_fichas": true
+},
+{
+"sku": "PTMB150X20",
+"desc": "Difusor portatubo MB15 x20",
+"nov": 48601.57,
+"dic": 51031.65,
+"est": "+5%",
+"iva": 21,
+"en_fichas": true
+},
+{
+"sku": "PTMB240X20",
+"desc": "Difusor portatubo MB24 x20",
+"nov": 48601.57,
+"dic": 51031.65,
+"est": "+5%",
+"iva": 21,
+"en_fichas": true
+},
+{
+"sku": "PTMB360X20",
+"desc": "Difusor portatubo MB36 x20",
+"nov": 73090.74,
+"dic": 76745.28,
+"est": "+5%",
+"iva": 21,
+"en_fichas": true
+},
+{
+"sku": "TIG-005X10",
+"desc": "Cola capuchón TIG larga x10",
+"nov": 30282.53,
+"dic": 31796.66,
+"est": "+5%",
+"iva": 21,
+"en_fichas": true
+},
+{
+"sku": "TIG-006X10",
+"desc": "Cola capuchón TIG media x10",
+"nov": 33310.77,
+"dic": 34976.31,
+"est": "+5%",
+"iva": 21,
+"en_fichas": true
+},
+{
+"sku": "TIG-007X10",
+"desc": "Cola capuchón TIG corta x10",
+"nov": 27557.1,
+"dic": 28934.96,
+"est": "+5%",
+"iva": 21,
+"en_fichas": true
+},
+{
+"sku": "TIG-008X10",
+"desc": "Busa cerámica TIG N°4 x10",
+"nov": 10058.12,
+"dic": 10561.03,
+"est": "+5%",
+"iva": 21,
+"en_fichas": true
+},
+{
+"sku": "TIG-009X10",
+"desc": "Busa cerámica TIG N°5 x10",
+"nov": 10058.12,
+"dic": 10561.03,
+"est": "+5%",
+"iva": 21,
+"en_fichas": true
+},
+{
+"sku": "TIG-010X10",
+"desc": "Busa cerámica TIG N°6 x10",
+"nov": 10058.12,
+"dic": 10561.03,
+"est": "+5%",
+"iva": 21,
+"en_fichas": true
+},
+{
+"sku": "TIG-011X10",
+"desc": "Busa cerámica TIG N°7 x10",
+"nov": 10058.12,
+"dic": 10561.03,
+"est": "+5%",
+"iva": 21,
+"en_fichas": true
+},
+{
+"sku": "TIG-012X10",
+"desc": "Busa cerámica TIG N°10 x10",
+"nov": 16093.0,
+"dic": 16897.65,
+"est": "+5%",
+"iva": 21,
+"en_fichas": true
+},
+{
+"sku": "TIG-013X10",
+"desc": "Difusor portamordaza TIG 1,6 mm x10",
+"nov": 22495.6,
+"dic": 23620.38,
+"est": "+5%",
+"iva": 21,
+"en_fichas": true
+},
+{
+"sku": "TIG-014X10",
+"desc": "Difusor portamordaza TIG 2,4 mm x10",
+"nov": 22495.6,
+"dic": 23620.38,
+"est": "+5%",
+"iva": 21,
+"en_fichas": true
+},
+{
+"sku": "ACCSD-004",
+"desc": "Escuadra magnética 3\" 12 kg",
+"nov": 3493.31,
+"dic": 3667.98,
+"est": "+5%",
+"iva": 21,
+"en_fichas": true
+},
+{
+"sku": "ACCSD-005",
+"desc": "Escuadra magnética 4\" 33 kg",
+"nov": 8678.1,
+"dic": 9112.01,
+"est": "+5%",
+"iva": 21,
+"en_fichas": true
+},
+{
+"sku": "ACCSD-006",
+"desc": "Escuadra magnética 5\" 44 kg",
+"nov": 17356.22,
+"dic": 18224.03,
+"est": "+5%",
+"iva": 21,
+"en_fichas": true
+},
+{
+"sku": "ACCSD-001",
+"desc": "Guante soldador dorado 16\" par",
+"nov": 9818.03,
+"dic": 10308.93,
+"est": "+5%",
+"iva": 21,
+"en_fichas": true
+},
+{
+"sku": "ACCSD-002",
+"desc": "Guante soldador blanco 14\" par",
+"nov": 8567.79,
+"dic": 8996.18,
+"est": "+5%",
+"iva": 21,
+"en_fichas": true
+},
+{
+"sku": "DELANTAL-LARGO",
+"desc": "Delantal cuero soldadura largo",
+"nov": 28571.57,
+"dic": 30000.15,
+"est": "+5%",
+"iva": 21,
+"en_fichas": false
+},
+{
+"sku": "YUN-YUNQUE25",
+"desc": "Yunque bigornia 25 kg",
+"nov": 521444.37,
+"dic": 521444.37,
+"est": "igual",
+"iva": 21,
+"en_fichas": false
+},
+{
+"sku": "YUN-YUNQUE10",
+"desc": "Yunque bigornia 10 kg",
+"nov": 212306.9,
+"dic": 212306.9,
+"est": "igual",
+"iva": 21,
+"en_fichas": true
+},
+{
+"sku": "YUN-YUNQUE5",
+"desc": "Yunque bigornia 5 kg",
+"nov": 114513.5,
+"dic": 114513.5,
+"est": "igual",
+"iva": 21,
+"en_fichas": true
+},
+{
+"sku": "YUN-YUNQUE1",
+"desc": "Yunque bigornia 1 kg",
+"nov": 23891.62,
+"dic": 23891.62,
+"est": "igual",
+"iva": 21,
+"en_fichas": true
+}
+]
