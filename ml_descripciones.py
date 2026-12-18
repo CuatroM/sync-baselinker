@@ -58,6 +58,9 @@ for sku in skus:
         r = ml.pedir("PUT", f"/items/{iid}/description", params={"api_version": 2}, json={"plain_text": texto})
         if r.status_code == 404:
             r = ml.pedir("POST", f"/items/{iid}/description", json={"plain_text": texto})
+        if r.status_code == 400 and "catalog_listing" in r.text:
+            res.append([sku, iid, "OMITIDA: publicación de catálogo (ML no deja cambiar la descripción)"])
+            continue
         res.append([sku, iid, "OK" if r.status_code in (200, 201) else f"ERROR {r.status_code}: {r.text[:250]}"])
     log(f"{sku}: {len(ids)} publicaciones")
 os.makedirs("salida", exist_ok=True)
