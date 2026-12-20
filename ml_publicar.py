@@ -95,6 +95,7 @@ REGLAS_CAT = [
     (r"^Filtro de Pintura", None, "colador filtro de pintura para soplete"),
     (r"^Sellador (Parabrisas|Carrocería)", None, "sellador poliuretano automotor"),
     (r"^Pasta para Pulir", None, "pasta para pulir automotor"),
+    (r"^Reposera", None, "reposera plegable playa"),
     # ---- tanda 4
     (r"^Piedra Partida", "MLA413514", None),                                                     # Piedra Partida
     (r"^Adhesivo Cerámico", "MLA433729", None),                                                  # Adhesivos para Pisos y Muros
