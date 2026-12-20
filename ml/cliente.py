@@ -101,7 +101,9 @@ class ML:
                     lote = self.get("/items", ids=",".join(ids[i:i + 20]), attributes=atributos)
                     break
                 except Exception as e:
-                    log(f"   aviso: ML rechazó un tramo de publicaciones ({e.__class__.__name__}); reintento {intento + 1}/3")
+                    det = getattr(getattr(e, "response", None), "text", "")[:200]
+                    cod = getattr(getattr(e, "response", None), "status_code", "")
+                    log(f"   aviso: ML rechazó un tramo de publicaciones ({e.__class__.__name__} {cod} {det}); reintento {intento + 1}/3")
                     time.sleep(60 * (intento + 1))
             if lote is None:
                 log(f"   se saltean {len(ids[i:i + 20])} publicaciones que ML no devolvió")
