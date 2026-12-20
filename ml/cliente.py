@@ -91,26 +91,49 @@ class ML:
             scroll = d.get("scroll_id")
         return ids
 
+    def _item(self, iid, atributos):
+        """Una publicación sola (GET /items/{id}); reintenta solo ante 429/5xx."""
+        for intento in range(1, 5):
+            r = self.ses.get(f"{API}/items/{iid}", params={"attributes": atributos}, timeout=60)
+            if r.status_code == 429 or r.status_code >= 500:
+                time.sleep(3 * intento)
+                continue
+            return r.json() if r.status_code == 200 else None
+        return None
+
     def publicaciones(self, ids, atributos="id,title,status,price,available_quantity,"
                                            "seller_custom_field,attributes,variations,shipping"):
-        """Detalle de publicaciones, de a 20 por pedido."""
+        """Detalle de publicaciones. Usa el pedido múltiple (de a 20); si Mercado Libre lo rechaza
+        con 'ResourceDeprecated' (ya no lo permite para esta app/cuenta), pasa a pedirlas de a una,
+        en paralelo, sin esperas largas."""
+        from concurrent.futures import ThreadPoolExecutor
         for i in range(0, len(ids), 20):
+            tramo = ids[i:i + 20]
             lote = None
-            for intento in range(4):   # ML a veces responde 403 pasajero: espera y reintenta; si sigue, saltea el tramo
-                try:
-                    lote = self.get("/items", ids=",".join(ids[i:i + 20]), attributes=atributos)
-                    break
-                except Exception as e:
-                    det = getattr(getattr(e, "response", None), "text", "")[:200]
-                    cod = getattr(getattr(e, "response", None), "status_code", "")
-                    log(f"   aviso: ML rechazó un tramo de publicaciones ({e.__class__.__name__} {cod} {det}); reintento {intento + 1}/3")
-                    time.sleep(60 * (intento + 1))
+            if getattr(self, "multiget", True):
+                for intento in range(4):   # 403 pasajero: espera y reintenta; si sigue, saltea el tramo
+                    r = self.ses.get(f"{API}/items", params={"ids": ",".join(tramo), "attributes": atributos},
+                                     timeout=60)
+                    if r.status_code == 200:
+                        lote = [x["body"] for x in r.json() if x.get("code") == 200]
+                        break
+                    if r.status_code == 403 and "deprecated" in r.text.lower():
+                        log("   Mercado Libre ya no permite el pedido múltiple (/items?ids=) en esta cuenta: "
+                            "se leen las publicaciones de a una")
+                        self.multiget = False
+                        break
+                    log(f"   aviso: ML rechazó un tramo de publicaciones ({r.status_code} {r.text[:200]}); "
+                        f"reintento {intento + 1}/3")
+                    time.sleep(30 * (intento + 1))
+            if lote is None and not getattr(self, "multiget", True):
+                with ThreadPoolExecutor(max_workers=5) as ex:
+                    lote = [x for x in ex.map(lambda iid: self._item(iid, atributos), tramo) if x]
+                if len(lote) < len(tramo):
+                    log(f"   no se pudieron leer {len(tramo) - len(lote)} publicaciones de este tramo")
             if lote is None:
-                log(f"   se saltean {len(ids[i:i + 20])} publicaciones que ML no devolvió")
+                log(f"   se saltean {len(tramo)} publicaciones que ML no devolvió")
                 continue
-            for x in lote:
-                if x.get("code") == 200:
-                    yield x["body"]
+            yield from lote
 
 
 def sku_de(item):

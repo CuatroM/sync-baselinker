@@ -30,7 +30,7 @@ with open(nombre, "w", newline="", encoding="utf-8-sig") as f:
             total += 1
             if n % 20 == 0:
                 f.flush()
-                time.sleep(1)          # ritmo pausado: ML bloquea (403) si se lee muy rápido
+                time.sleep(0.2)        # ritmo pausado
             if n % 1000 == 0:
                 log(f"   {estado}: {n} leídas")
 log(f"Total exportado: {total} -> {nombre}")
