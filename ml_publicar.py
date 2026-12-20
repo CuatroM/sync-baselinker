@@ -567,6 +567,37 @@ for linea in (os.environ.get("EXTRA") or "").split(";"):
 fotos = [] if GEN else [x for x in listar(os.environ["DRIVE_FOTOS"], profundidad=0) if not x["carpeta"]]
 fichas_img = [] if GEN else [x for x in listar(os.environ["DRIVE_FICHAS"], profundidad=0) if not x["carpeta"]]
 EXT = (".jpg", ".jpeg", ".png", ".webp")
+# FOTOS_WEB=1: si no hay foto en Drive, usar las de la web de FEMA (datos/fema_web_fotos.json) antes que la caja
+FOTOS_WEB = (json.load(open("datos/fema_web_fotos.json", encoding="utf-8"))
+             if os.environ.get("FOTOS_WEB") == "1" and os.path.exists("datos/fema_web_fotos.json") else {})
+# FOTO_LADO=2000: todas las fotos se suben cuadradas de ese tamaño, con fondo blanco (producto centrado, sin recortar)
+FOTO_LADO = int(os.environ.get("FOTO_LADO") or 0)
+
+
+def cuadrar(datos, lado=FOTO_LADO, margen=0.05):
+    import io as _io
+    from PIL import Image
+    import numpy as _np
+    im = Image.open(_io.BytesIO(datos))
+    if im.mode in ("RGBA", "LA", "P"):
+        im = im.convert("RGBA")
+        fondo = Image.new("RGBA", im.size, (255, 255, 255, 255))
+        fondo.alpha_composite(im)
+        im = fondo
+    im = im.convert("RGB")
+    a = _np.asarray(im).astype(_np.int16)        # se recorta el borde blanco para que el producto quede centrado
+    nb = _np.argwhere(~((a.min(axis=2) > 235) & (_np.ptp(a, axis=2) < 20)))
+    if len(nb):
+        (y0, x0), (y1, x1) = nb.min(0), nb.max(0) + 1
+        im = im.crop((x0, y0, x1, y1))
+    util = round(lado * (1 - 2 * margen))
+    esc = util / max(im.size)
+    im = im.resize((max(1, round(im.width * esc)), max(1, round(im.height * esc))), Image.LANCZOS)
+    lienzo = Image.new("RGB", (lado, lado), "white")
+    lienzo.paste(im, ((lado - im.width) // 2, (lado - im.height) // 2))
+    out = _io.BytesIO()
+    lienzo.save(out, "JPEG", quality=90)
+    return out.getvalue()
 
 
 def imagenes(sku):
@@ -586,6 +617,8 @@ def imagenes(sku):
              and re.fullmatch(rf"{re.escape(sku)}_ficha(nueva)?", os.path.splitext(x["nombre"])[0], re.I)]
     if not unicas and (fichas.get(sku) or {}).get("fotos"):   # producto nuevo sin foto en Drive: fotos de la web de FEMA
         unicas = [{"nombre": u.rsplit("/", 1)[-1], "url": u} for u in fichas[sku]["fotos"]]
+    if not unicas and FOTOS_WEB.get(sku):   # sin foto en Drive ni en la ficha: fotos de la web de FEMA (categorías web)
+        unicas = [{"nombre": u.rsplit("/", 1)[-1].replace(".webp", ""), "url": u} for u in FOTOS_WEB[sku]]
     return unicas[:9] + ficha[:1]
 
 
@@ -959,6 +992,12 @@ for sku in skus:
             nombre = x["nombre"]
             if x.get("url"):
                 nombre = os.path.splitext(nombre)[0][:40] + ".jpg"
+            if FOTO_LADO:
+                try:
+                    datos = cuadrar(datos)
+                    nombre = os.path.splitext(nombre)[0][:40] + f"_{FOTO_LADO}.jpg"
+                except Exception as e:
+                    log(f"{sku}: no pude cuadrar {x['nombre']}: {e}")
             for intento in range(3):
                 up = ml.pedir("POST", "/pictures/items/upload", files={"file": (nombre, datos)})
                 if up.status_code in (200, 201):
