@@ -159,6 +159,26 @@ TOR_CAT = [   # TORREON / VTB: categoría fija, o "arbol:RAÍZ:Nombre1|Nombre2" 
     (r"^Aceite", "arbol:MLA437789:Aceite|Lubric|Otr"),
     (r"^Filtro Regulador", "arbol:MLA437789:Filtro|Otr"),
 ]
+JOL_CAT = [   # JOLDEN (LACATUS/EKRON/AIRON): búsqueda guiada o categoría fija
+    (r"^Cortacaños", "cortacaños para caño de cobre"),
+    (r"^Barrehojas", "rastrillo barrehojas metalico"),
+    (r"^Cadena", "cadena galvanizada eslabon por metro"),
+    (r"^Abrazadera", "MLA416688"),                     # Abrazaderas
+    (r"^Bocallave", "tubo bocallave magnetico para atornillador"),
+    (r"^Buscapolo", "buscapolo destornillador probador de tension"),
+    (r"^Pinza Brusela", "pinza brusela para electronica"),
+    (r"^Destornillador", "juego de destornilladores"),
+    (r"^Cortavidrio", "MLA377244"),                    # Cortadoras de Vidrios
+    (r"^Cinta Teflón", "cinta teflon para rosca"),
+    (r"^Cepillo Manual", "MLA417178"),                 # Cepillos de Alambre
+    (r"^Accesorio para Cortadora de Cer", "MLA412694"),  # Cortadoras de Cerámica
+    (r"^Compresor de Resortes|^Compresor para Resortes", "compresor de resortes de suspension"),
+    (r"^Caja de Seguridad Portavalores", "caja de seguridad portavalores con llave"),
+    (r"^Atornillador Neumático", "atornillador neumatico de impacto"),
+    (r"^Bomba Trasvasadora", "bomba trasvasadora manual de combustible"),
+    (r"^Clavos", "clavos para clavadora neumatica"),
+    (r"^Acople para Herramientas Neum", "acople rapido neumatico"),
+]
 CAR_CAT = [   # CARISIO: búsqueda guiada en Mercado Libre
     (r"^Dobladora De Hierros", "arbol:MLA407134:Dobladoras de Hierro|Dobladora de Hierro|Estribera"),
     (r"^Dobladora De Hierros", "MLA417303"),                      # ML sugería "Hierros para Construcción" (el material)
@@ -452,7 +472,7 @@ def elegir_categoria(f, t):
             if c:
                 return c
     consultas = [t]
-    for exp, q in (DEL_CAT if DEL else TOR_CAT if TOR else ADV_CAT if ADV else CAR_CAT if CAR else []):
+    for exp, q in (DEL_CAT if DEL else TOR_CAT if TOR else ADV_CAT if ADV else CAR_CAT if CAR else JOL_CAT if JOL else []):
         if re.search(exp, t, re.I):
             if re.fullmatch(r"MLA\d+", q):
                 return q
