@@ -80,6 +80,9 @@ CATEGORIAS = {   # categoría forzada por familia (si no, la sugiere Mercado Lib
 }
 # reglas por tipo de producto (sobre el título): (expresión, categoría fija o None, búsqueda para Mercado Libre)
 REGLAS_CAT = [
+    (r"^Pastina", "MLA413524", None),                                                            # Pastina
+    (r"^Membrana Asf", "MLA372048", None),                                                       # Membrana Asfáltica
+    (r"^Malla de Refuerzo", None, "malla fibra de vidrio refuerzo revoque"),
     (r"^Tanque para Compresor", "MLA455731", None),                                             # Tanques de Aire Comprimido
     (r"^Motocompresor", "MLA30839", None),                                                       # Compresores
     (r"^Candado", "MLA36552", None),                                                             # Candados
@@ -751,6 +754,9 @@ def completar_obligatorios(attrs, cat_attrs, f, t):
     if re.search(r"membrana|impermeab|emulsi", tl):
         poner("PAINT_TYPE", "Impermeabilizante")
     poner("IS_FLAMMABLE", "Sí" if "solvente" in tl else "No")
+    # aditivos / hidrófugos / desmoldantes (Mapei, Weber): ML pide el formato
+    poner("FORMAT", "Líquido" if re.search(r"litro|\bml\b|bid[oó]n|balde|tambor", tl) else
+          "Pasta" if "pasta" in tl else "Polvo")
     if re.search(r"\b18v\b|bater", tl):
         poner("POWER_SUPPLY_TYPE", "Batería")
     poner("POWER_SUPPLY_TYPES", "Energía industrial" if "380" in tl else "Corriente doméstica")
