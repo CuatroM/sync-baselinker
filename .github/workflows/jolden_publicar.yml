@@ -1,4 +1,4 @@
-name: Mercado Libre - Crear publicaciones CARISIO
+name: Mercado Libre - Crear publicaciones JOLDEN
 
 on:
   workflow_dispatch:
@@ -10,11 +10,11 @@ on:
         description: "Códigos separados por coma (sin #JOLDEN), o @jolden_lote1 para un lote preparado"
         default: "@jolden_lote1"
       margen:
-        description: "Margen % sobre el precio de BaseLinker (lista PDF sin IVA). 150 = x2,5"
+        description: "Margen % sobre el precio de BaseLinker (lista L1 sin IVA). 150 = x2,5"
         default: "150"
       stock:
         description: "Stock a publicar"
-        default: "1"
+        default: "10"
       dry_run:
         description: "1 = validar sin crear nada, 0 = crear (quedan pausadas)"
         default: "1"
@@ -59,7 +59,7 @@ jobs:
           ENVIO: ${{ github.event.inputs.envio }}
           EXTRA: ${{ github.event.inputs.extra }}
           PRECIO_MINIMO: ${{ github.event.inputs.precio_minimo }}
-          PROVEEDOR: "CARISIO"
+          PROVEEDOR: "JOLDEN"
           ML_CLIENT_ID: ${{ secrets.ML_CLIENT_ID }}
           ML_CLIENT_SECRET: ${{ secrets.ML_CLIENT_SECRET }}
           BL_TOKEN: ${{ secrets.BL_TOKEN }}
