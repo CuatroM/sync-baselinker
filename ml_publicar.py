@@ -162,11 +162,13 @@ TOR_CAT = [   # TORREON / VTB: categoría fija, o "arbol:RAÍZ:Nombre1|Nombre2" 
 JOL_CAT = [   # JOLDEN (LACATUS/EKRON/AIRON): búsqueda guiada o categoría fija
     (r"^Cortacaños", "cortacaños para caño de cobre"),
     (r"^Barrehojas", "rastrillo barrehojas metalico"),
-    (r"^Cadena", "cadena galvanizada eslabon por metro"),
+    (r"^Cadena", "arbol:MLA1500:Cadenas"),
+    (r"^Cadena", "arbol:MLA407134:Cadenas"),
     (r"^Abrazadera", "MLA416688"),                     # Abrazaderas
     (r"^Bocallave", "tubo bocallave magnetico para atornillador"),
     (r"^Buscapolo", "buscapolo destornillador probador de tension"),
-    (r"^Pinza Brusela", "pinza brusela para electronica"),
+    (r"^Pinza Brusela", "arbol:MLA407134:Pinzas de Punta|Pinzas Brusela"),
+    (r"^Pinza Brusela", "MLA30798"),
     (r"^Destornillador", "juego de destornilladores"),
     (r"^Cortavidrio", "MLA377244"),                    # Cortadoras de Vidrios
     (r"^Cinta Teflón", "cinta teflon para rosca"),
@@ -581,6 +583,9 @@ if TOR and os.path.exists("datos/torreon_extra.json"):   # datos que exige ML (t
         EXTRA.setdefault(_k, {}).update(_v)
 if ADV and os.path.exists("datos/adv3_extra.json"):   # datos obligatorios que ML pide en algunas categorías
     for _k, _v in json.load(open("datos/adv3_extra.json", encoding="utf-8")).items():
+        EXTRA.setdefault(_k, {}).update(_v)
+if JOL and os.path.exists("datos/jolden_extra.json"):   # datos obligatorios de ML (capacidad de criques, etc.)
+    for _k, _v in json.load(open("datos/jolden_extra.json", encoding="utf-8")).items():
         EXTRA.setdefault(_k, {}).update(_v)
 if JYA and os.path.exists("datos/jya_extra.json"):   # datos que exige ML y no están en la tienda (p. ej. Equipo en gorras)
     for _k, _v in json.load(open("datos/jya_extra.json", encoding="utf-8")).items():
