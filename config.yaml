@@ -92,3 +92,7 @@ adv3:
 carisio:
   inventory_id: 67146        # INVENTARIO COMPLETO CARISIO 2026 MATIAS
   # price_group_id: vacío = el grupo de precio por defecto del inventario
+
+jolden:
+  inventory_id: 67524   # INVENTARIO COMPLETO JOLDEN 2026 MATIAS
+  sufijo: "#JOLDEN"
