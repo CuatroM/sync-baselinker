@@ -1,6 +1,8 @@
-[2026-12-20 23:47:14] 142 productos CARISIO | REAL
-[2026-12-20 23:48:33] Web: 106 páginas leídas, 0 con error
-[2026-12-20 23:48:34] Catálogo BaseLinker: 142 productos
-[2026-12-20 23:48:34] 142 productos en BaseLinker | depósito: bl_75994
-[2026-12-20 23:48:34] Web: {'con stock': 124, 'en 0': 18} | cambios de stock: 0 | no están en BaseLinker: 0
-[2026-12-20 23:48:34] Listo.
+[2026-12-21 06:06:51] 142 productos CARISIO | REAL
+[2026-12-21 06:08:24] Web: 106 páginas leídas, 0 con error
+[2026-12-21 06:08:25] Catálogo BaseLinker: 142 productos
+[2026-12-21 06:08:25] 142 productos en BaseLinker | depósito: bl_75994
+[2026-12-21 06:08:25] Web: {'con stock': 124, 'en 0': 18} | cambios de stock: 1 | no están en BaseLinker: 0
+[2026-12-21 06:08:25]   TORC405A-4MTS#CARISIO stock: 28 -> 25 (web 27 − 2)
+[2026-12-21 06:08:26] updateInventoryProductsStock: 1 actualizados
+[2026-12-21 06:08:26] Listo.
