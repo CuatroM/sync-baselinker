@@ -79,6 +79,9 @@ CATEGORIAS = {   # categoría forzada por familia (si no, la sugiere Mercado Lib
 }
 # reglas por tipo de producto (sobre el título): (expresión, categoría fija o None, búsqueda para Mercado Libre)
 REGLAS_CAT = [
+    (r"^Tanque para Compresor", "MLA455731", None),                                             # Tanques de Aire Comprimido
+    (r"^Motocompresor", "MLA30839", None),                                                       # Compresores
+    (r"^Candado", "MLA36552", None),                                                             # Candados
     (r"^(Lija|HOJA Lija|Bandas Tela|Rollos Tela|Tela Esmeril|Espuma Abrasiva|Fibra Abrasiva|Rollos de Fibra"
      r"|Discos Speed Grip|Discos Speed Lok|Rueda Flap Lija)", "MLA384753", None),               # Lijas
     (r"^(Disco|Ruedas? |Rueda Convoluta|Clipper|Para Sensitiva|Bujes de Reduccion)", "MLA372119", None),  # Discos y Piedras
@@ -922,6 +925,9 @@ for sku in skus:
         atributos = [{"id": k, "value_name": v} for k, v in attrs.items() if k in ids_cat]
         faltan = [a["name"] for a in cat_attrs if (a.get("tags") or {}).get("required")
                   and a["id"] not in attrs and a["id"] not in ("ITEM_CONDITION",)]
+        def caja_fema():
+            return [x for x in fotos if os.path.splitext(x["nombre"])[0].lower() == "caja_fema"
+                    and os.path.splitext(x["nombre"])[1].lower() in EXT][:1]
         imgs = imagenes(sku)
         if not GEN and not [x for x in imgs if "_ficha" not in x["nombre"].lower()]:
             # producto sin foto propia: imagen genérica de la caja FEMA (+ ficha si existe)
@@ -1048,6 +1054,8 @@ for sku in skus:
         if dry:
             # en simulación se sube solo la primera foto (no queda asociada a ninguna publicación)
             item["pictures"] = item["pictures"][:1] if XP else [x for x in [subir(imgs[0])] if x]
+            if not item["pictures"]:
+                item["pictures"] = [x for x in (subir(c) for c in caja_fema()) if x]
             r = enviar("/items/validate")
             if sin_gtin(r):
                 fila["resultado"] = DESCARTE_GTIN
@@ -1062,6 +1070,8 @@ for sku in skus:
         else:
             if not XP:
                 item["pictures"] = [x for x in (subir(i) for i in imgs) if x]
+                if not [x for x in item["pictures"]]:   # ninguna foto se pudo bajar/subir: caja FEMA
+                    item["pictures"] = [x for x in (subir(c) for c in caja_fema()) if x]
             r = enviar("/items")
             if sin_gtin(r):
                 fila["resultado"] = DESCARTE_GTIN
