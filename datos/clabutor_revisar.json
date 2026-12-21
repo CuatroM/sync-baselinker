@@ -46,5 +46,61 @@
  {
   "sku": "90590",
   "motivo": "Título repetido con otros SKU (falta diferenciar variante)"
+ },
+ {
+  "sku": "57100425",
+  "motivo": "ML pide un atributo obligatorio que no tenemos (forma del perfil)"
+ },
+ {
+  "sku": "57100427",
+  "motivo": "ML la manda a Andamios; va en Perfiles pero falta la forma del perfil"
+ },
+ {
+  "sku": "57100429",
+  "motivo": "ML pide un atributo obligatorio que no tenemos (forma del perfil)"
+ },
+ {
+  "sku": "57100431",
+  "motivo": "ML la manda a Andamios; va en Perfiles pero falta la forma del perfil"
+ },
+ {
+  "sku": "57100587",
+  "motivo": "ML pide un atributo obligatorio que no tenemos (forma del perfil)"
+ },
+ {
+  "sku": "57100615",
+  "motivo": "ML pide un atributo obligatorio que no tenemos (forma del perfil)"
+ },
+ {
+  "sku": "57105712",
+  "motivo": "Título repetido con otro SKU"
+ },
+ {
+  "sku": "57105715",
+  "motivo": "Título repetido con otro SKU"
+ },
+ {
+  "sku": "M100110",
+  "motivo": "ML pide un atributo obligatorio que no tenemos (formato)"
+ },
+ {
+  "sku": "M100120",
+  "motivo": "ML pide un atributo obligatorio que no tenemos (formato)"
+ },
+ {
+  "sku": "M100120-1",
+  "motivo": "ML pide un atributo obligatorio que no tenemos (formato)"
+ },
+ {
+  "sku": "M100170",
+  "motivo": "ML pide un atributo obligatorio que no tenemos (formato)"
+ },
+ {
+  "sku": "M100180",
+  "motivo": "ML pide un atributo obligatorio que no tenemos (formato)"
+ },
+ {
+  "sku": "M100180-1",
+  "motivo": "ML pide un atributo obligatorio que no tenemos (formato)"
  }
 ]
