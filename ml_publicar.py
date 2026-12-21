@@ -760,7 +760,8 @@ def completar_obligatorios(attrs, cat_attrs, f, t):
     def poner(aid, val):
         if aid in req and aid not in attrs and val:
             ops = [v["name"] for v in req[aid].get("values") or []]
-            attrs[aid] = next((o for o in ops if o.lower() == val.lower()), val)
+            attrs[aid] = next((o for o in ops if o.lower() == val.lower()), None) or \
+                next((o for o in ops if val.lower() in o.lower()), val)   # ej. "Polvo" -> "En polvo"
     if "llave" in tl or "juego llaves" in tl:
         poner("WRENCH_TYPE", "Francesa" if "francesa" in tl or "ajustable" in tl else
               "Allen en T" if "allen" in tl and ("mango t" in tl or "llave t" in tl) else "Allen" if "allen" in tl else
