@@ -840,8 +840,7 @@
 "proveedor": "JOLDEN",
 "specs": {
 "Marca": "Airon",
-"Modelo": "111-2006",
-"5 piezas": ""
+"Modelo": "111-2006"
 },
 "uso_pdf": "",
 "notas": [],
@@ -2724,12 +2723,7 @@
 "proveedor": "JOLDEN",
 "specs": {
 "Marca": "Lacatus",
-"Modelo": "134-5115",
-"4 piezas": "",
-"Pinza universal": "",
-"Alicate corte oblicuo": "",
-"Pinza boca plana": "",
-"Media caña recta": ""
+"Modelo": "134-5115"
 },
 "uso_pdf": "",
 "notas": [],
@@ -4041,8 +4035,7 @@
 "proveedor": "JOLDEN",
 "specs": {
 "Marca": "Lacatus",
-"Modelo": "176-0400",
-"Piezas": ""
+"Modelo": "176-0400"
 },
 "uso_pdf": "",
 "notas": [],
@@ -4085,14 +4078,6 @@
 "specs": {
 "Marca": "Lacatus",
 "Modelo": "176-0700",
-"7 piezas": "",
-"1. punta fina": "",
-"2. punta fina 45°": "",
-"3. punta fina autocerrado": "",
-"4. punta chata": "",
-"5. punta curva cruzada": "",
-"6. punta chata larga": "",
-"7. punta chata 45° larga": "",
 "Presentación": "Blister"
 },
 "uso_pdf": "",
@@ -9070,11 +9055,7 @@
 "specs": {
 "Marca": "Lacatus",
 "Modelo": "214-6125",
-"Diámetro externo": "",
-"Diámetro del eje": "",
-"R.p.m. máximo": "",
-"Recomendado": "4500 R.P.M.",
-"Tipo de alambre": ""
+"Recomendado": "4500 R.P.M."
 },
 "uso_pdf": "",
 "notas": [],
@@ -10082,8 +10063,7 @@
 "proveedor": "JOLDEN",
 "specs": {
 "Marca": "Lacatus",
-"Modelo": "218-1010",
-"1/2\" x 10 mts": ""
+"Modelo": "218-1010"
 },
 "uso_pdf": "",
 "notas": [],
@@ -10114,8 +10094,7 @@
 "proveedor": "JOLDEN",
 "specs": {
 "Marca": "Lacatus",
-"Modelo": "218-1020",
-"1/2\" x 20 mts": ""
+"Modelo": "218-1020"
 },
 "uso_pdf": "",
 "notas": [],
@@ -10146,8 +10125,7 @@
 "proveedor": "JOLDEN",
 "specs": {
 "Marca": "Lacatus",
-"Modelo": "218-1910",
-"3/4\" x 10 mts": ""
+"Modelo": "218-1910"
 },
 "uso_pdf": "",
 "notas": [],
@@ -13140,9 +13118,7 @@
 "proveedor": "JOLDEN",
 "specs": {
 "Marca": "Lacatus",
-"Modelo": "259-2061",
-"3 punta plana": "",
-"3 punta phillips": ""
+"Modelo": "259-2061"
 },
 "uso_pdf": "",
 "notas": [],
@@ -13188,9 +13164,7 @@
 "proveedor": "JOLDEN",
 "specs": {
 "Marca": "Lacatus",
-"Modelo": "259-2111",
-"11 piezas": "",
-"Puntas surtidas": ""
+"Modelo": "259-2111"
 },
 "uso_pdf": "",
 "notas": [],
@@ -13231,8 +13205,7 @@
 "proveedor": "JOLDEN",
 "specs": {
 "Marca": "Lacatus",
-"Modelo": "259-2121",
-"Puntas surtidas": ""
+"Modelo": "259-2121"
 },
 "uso_pdf": "",
 "notas": [],
@@ -13282,8 +13255,7 @@
 "proveedor": "JOLDEN",
 "specs": {
 "Marca": "Lacatus",
-"Modelo": "259-2205",
-"4 puntas standard": ""
+"Modelo": "259-2205"
 },
 "uso_pdf": "",
 "notas": [],
@@ -13332,9 +13304,7 @@
 "proveedor": "JOLDEN",
 "specs": {
 "Marca": "Lacatus",
-"Modelo": "259-2406",
-"4 punta plana": "",
-"2 punta phillips": ""
+"Modelo": "259-2406"
 },
 "uso_pdf": "",
 "notas": [],
@@ -13376,9 +13346,7 @@
 "proveedor": "JOLDEN",
 "specs": {
 "Marca": "Lacatus",
-"Modelo": "259-2411",
-"6 punta plana": "",
-"3 punta phillips": ""
+"Modelo": "259-2411"
 },
 "uso_pdf": "",
 "notas": [],
@@ -16964,8 +16932,7 @@
 "proveedor": "JOLDEN",
 "specs": {
 "Marca": "Lacatus",
-"Modelo": "298-1003",
-"3 piezas": ""
+"Modelo": "298-1003"
 },
 "uso_pdf": "",
 "notas": [],
@@ -21640,10 +21607,8 @@
 "specs": {
 "Marca": "Lacatus",
 "Modelo": "449-0307",
-"Martillos": "",
 "Para alisar": "BOCAS PLANAS , REDONDA Y CUADRADA.",
-"Martillo para alisar y corte": "BOCA CUADRADA",
-"Aguantadores": ""
+"Martillo para alisar y corte": "BOCA CUADRADA"
 },
 "uso_pdf": "",
 "notas": [],
@@ -21711,8 +21676,7 @@
 "proveedor": "JOLDEN",
 "specs": {
 "Marca": "Lacatus",
-"Modelo": "449-0603",
-"3 piezas": ""
+"Modelo": "449-0603"
 },
 "uso_pdf": "",
 "notas": [],
@@ -21751,8 +21715,7 @@
 "proveedor": "JOLDEN",
 "specs": {
 "Marca": "Airon",
-"Modelo": "452-0066",
-"Juego x 5 piezas": ""
+"Modelo": "452-0066"
 },
 "uso_pdf": "",
 "notas": [],
@@ -26147,8 +26110,7 @@
 "proveedor": "JOLDEN",
 "specs": {
 "Marca": "Lacatus",
-"Modelo": "494-8908",
-"8 piezas en 1": ""
+"Modelo": "494-8908"
 },
 "uso_pdf": "",
 "notas": [],
@@ -28322,9 +28284,7 @@
 "specs": {
 "Marca": "Lacatus",
 "Modelo": "509-3013",
-"": "10, 11, 12, 13, 14, 15, 17, 19, 21, 22, 24, 27, 32 mm",
-"Largo": "",
-"Material": ""
+"": "10, 11, 12, 13, 14, 15, 17, 19, 21, 22, 24, 27, 32 mm"
 },
 "uso_pdf": "",
 "notas": [],
@@ -28378,7 +28338,6 @@
 "specs": {
 "Marca": "Lacatus",
 "Modelo": "509-3032",
-"19 tubos 1/2” hexagonales": "",
 "6 tubos 1/2” estriados": "10, 12, 14, 15, 17, 19 mm",
 "2 tubos sacabujías de 1/2“": "16 y 21 mm",
 "2 extensiones 1/2”": "5” y 10”"
@@ -28431,10 +28390,8 @@
 "specs": {
 "Marca": "Lacatus",
 "Modelo": "509-3048",
-"Lado a": "",
 "Mm": "8; 10; 11 y 13 mm",
-"Sae": "5/16\"; 3/8\"; 7/16\" Y 1/2\"",
-"Lado b": ""
+"Sae": "5/16\"; 3/8\"; 7/16\" Y 1/2\""
 },
 "uso_pdf": "",
 "notas": [],
@@ -32682,8 +32639,7 @@
 "proveedor": "JOLDEN",
 "specs": {
 "Marca": "Lacatus",
-"Modelo": "572-6125",
-"Kit de adaptadores": ""
+"Modelo": "572-6125"
 },
 "uso_pdf": "",
 "notas": [],
@@ -32745,8 +32701,7 @@
 "proveedor": "JOLDEN",
 "specs": {
 "Marca": "Lacatus",
-"Modelo": "572-6150",
-"Kit de adaptadores": ""
+"Modelo": "572-6150"
 },
 "uso_pdf": "",
 "notas": [],
@@ -32808,8 +32763,7 @@
 "proveedor": "JOLDEN",
 "specs": {
 "Marca": "Lacatus",
-"Modelo": "572-6200",
-"Kit de adaptadores": ""
+"Modelo": "572-6200"
 },
 "uso_pdf": "",
 "notas": [],
@@ -34027,8 +33981,7 @@
 "proveedor": "JOLDEN",
 "specs": {
 "Marca": "Lacatus",
-"Modelo": "580-8300",
-"300 amp": ""
+"Modelo": "580-8300"
 },
 "uso_pdf": "",
 "notas": [],
@@ -34064,8 +34017,7 @@
 "proveedor": "JOLDEN",
 "specs": {
 "Marca": "Lacatus",
-"Modelo": "580-8500",
-"500 amp": ""
+"Modelo": "580-8500"
 },
 "uso_pdf": "",
 "notas": [],
@@ -35803,8 +35755,7 @@
 "proveedor": "JOLDEN",
 "specs": {
 "Marca": "Lacatus",
-"Modelo": "602-1000",
-"Medidas aproximadas": ""
+"Modelo": "602-1000"
 },
 "uso_pdf": "",
 "notas": [],
@@ -35855,8 +35806,7 @@
 "proveedor": "JOLDEN",
 "specs": {
 "Marca": "Lacatus",
-"Modelo": "602-1101",
-"Medidas aproximadas": ""
+"Modelo": "602-1101"
 },
 "uso_pdf": "",
 "notas": [],
@@ -35903,8 +35853,7 @@
 "proveedor": "JOLDEN",
 "specs": {
 "Marca": "Lacatus",
-"Modelo": "602-1102",
-"Medidas aproximadas": ""
+"Modelo": "602-1102"
 },
 "uso_pdf": "",
 "notas": [],
@@ -35956,8 +35905,7 @@
 "proveedor": "JOLDEN",
 "specs": {
 "Marca": "Lacatus",
-"Modelo": "602-1103",
-"Medidas aproximadas": ""
+"Modelo": "602-1103"
 },
 "uso_pdf": "",
 "notas": [],
@@ -38820,8 +38768,7 @@
 "proveedor": "JOLDEN",
 "specs": {
 "Marca": "Lacatus",
-"Modelo": "619-0615",
-"Contiene": ""
+"Modelo": "619-0615"
 },
 "uso_pdf": "",
 "notas": [],
@@ -38860,8 +38807,6 @@
 "specs": {
 "Marca": "Lacatus",
 "Modelo": "619-0740",
-"Contiene": "",
-"38 puntas": "",
 "14 hexagonales de 30 y 75 mm": "H4, H5, H6, H7, H8, H10, H12",
 "14 torx de 30 y 75 mm": "T20, T25, T30, T40, T45, T50, T55",
 "10 multiestria 30 y 75 mm": "M5, M6, M8, M10, M12"
@@ -38911,9 +38856,7 @@
 "proveedor": "JOLDEN",
 "specs": {
 "Marca": "Lacatus",
-"Modelo": "619-0746",
-"46 piezas": "",
-"13 llaves tubo de 4 a 14 mm": ""
+"Modelo": "619-0746"
 },
 "uso_pdf": "",
 "notas": [],
@@ -39804,8 +39747,7 @@
 "Marca": "Airon",
 "Modelo": "627-0616",
 "Entrada de aire": "1/4\"",
-"Presión máxima": "90 Psi",
-"16 piezas": ""
+"Presión máxima": "90 Psi"
 },
 "uso_pdf": "",
 "notas": [],
@@ -40186,8 +40128,7 @@
 "proveedor": "JOLDEN",
 "specs": {
 "Marca": "Lacatus",
-"Modelo": "635-1004",
-"4 boquillas": ""
+"Modelo": "635-1004"
 },
 "uso_pdf": "",
 "notas": [],
@@ -40226,8 +40167,7 @@
 "proveedor": "JOLDEN",
 "specs": {
 "Marca": "Lacatus",
-"Modelo": "635-1027",
-"4 boquillas": ""
+"Modelo": "635-1027"
 },
 "uso_pdf": "",
 "notas": [],
@@ -41080,8 +41020,7 @@
 "proveedor": "JOLDEN",
 "specs": {
 "Marca": "Lacatus",
-"Modelo": "639-0500",
-"Accesorio": ""
+"Modelo": "639-0500"
 },
 "uso_pdf": "",
 "notas": [],
@@ -41155,8 +41094,7 @@
 "proveedor": "JOLDEN",
 "specs": {
 "Marca": "Lacatus",
-"Modelo": "639-0518",
-"Accesorio": ""
+"Modelo": "639-0518"
 },
 "uso_pdf": "",
 "notas": [],
@@ -41197,8 +41135,7 @@
 "proveedor": "JOLDEN",
 "specs": {
 "Marca": "Lacatus",
-"Modelo": "639-0520",
-"Accesorio": ""
+"Modelo": "639-0520"
 },
 "uso_pdf": "",
 "notas": [],
@@ -41237,8 +41174,7 @@
 "proveedor": "JOLDEN",
 "specs": {
 "Marca": "Lacatus",
-"Modelo": "639-0540",
-"Accesorio": ""
+"Modelo": "639-0540"
 },
 "uso_pdf": "",
 "notas": [],
@@ -41281,8 +41217,7 @@
 "proveedor": "JOLDEN",
 "specs": {
 "Marca": "Lacatus",
-"Modelo": "639-0560",
-"Accesorios": ""
+"Modelo": "639-0560"
 },
 "uso_pdf": "",
 "notas": [],
@@ -41329,8 +41264,7 @@
 "proveedor": "JOLDEN",
 "specs": {
 "Marca": "Lacatus",
-"Modelo": "639-0580",
-"Accesorios": ""
+"Modelo": "639-0580"
 },
 "uso_pdf": "",
 "notas": [],
@@ -41665,8 +41599,7 @@
 "proveedor": "JOLDEN",
 "specs": {
 "Marca": "Lacatus",
-"Modelo": "645-0618",
-"6 piezas": ""
+"Modelo": "645-0618"
 },
 "uso_pdf": "",
 "notas": [],
@@ -41699,8 +41632,7 @@
 "proveedor": "JOLDEN",
 "specs": {
 "Marca": "Lacatus",
-"Modelo": "645-0638",
-"6 piezas": ""
+"Modelo": "645-0638"
 },
 "uso_pdf": "",
 "notas": [],
@@ -41733,8 +41665,7 @@
 "proveedor": "JOLDEN",
 "specs": {
 "Marca": "Lacatus",
-"Modelo": "645-1218",
-"12 piezas": ""
+"Modelo": "645-1218"
 },
 "uso_pdf": "",
 "notas": [],
@@ -43949,8 +43880,7 @@
 "proveedor": "JOLDEN",
 "specs": {
 "Marca": "Lacatus",
-"Modelo": "661-7008",
-"5 sierra copa": ""
+"Modelo": "661-7008"
 },
 "uso_pdf": "",
 "notas": [],
@@ -43991,8 +43921,7 @@
 "proveedor": "JOLDEN",
 "specs": {
 "Marca": "Lacatus",
-"Modelo": "661-7011",
-"8 sierra copa": ""
+"Modelo": "661-7011"
 },
 "uso_pdf": "",
 "notas": [],
@@ -44031,8 +43960,7 @@
 "proveedor": "JOLDEN",
 "specs": {
 "Marca": "Lacatus",
-"Modelo": "661-7016",
-"12 sierra copa": ""
+"Modelo": "661-7016"
 },
 "uso_pdf": "",
 "notas": [],
@@ -52654,7 +52582,6 @@
 "specs": {
 "Marca": "Lacatus",
 "Modelo": "785-1000",
-"Medidas externas": "",
 "Largo": "46 cm; ANCHO: 33 cm; ALTO: 16 CM",
 "Medidas internas": "LARGO: 44 cm; ANCHO: 31,50 cm; ALTO: 10,50 CM"
 },
@@ -67348,8 +67275,6 @@
 "specs": {
 "Marca": "Ekron",
 "Modelo": "915-1087",
-"Presión máx.": "",
-"Medidas": "",
 "(índice de capas)": "IDEAL PARA CARGAS MODERADAS EN APLICACIONES LIVIANAS O INTERMEDIAS."
 },
 "uso_pdf": "",
@@ -67410,7 +67335,6 @@
 "specs": {
 "Marca": "Ekron",
 "Modelo": "915-1089",
-"Medidas": "",
 "6 p.r. (índice de capas)": "IDEAL PARA CARGAS MODERADAS EN APLICACIONES LIVIANAS O INTERMEDIAS."
 },
 "uso_pdf": "",
@@ -67564,8 +67488,6 @@
 "specs": {
 "Marca": "Ekron",
 "Modelo": "915-1610",
-"Presión máx.": "",
-"Medidas": "",
 "(índice de capas)": "IDEAL PARA CARGAS MODERADAS EN APLICACIONES LIVIANAS O INTERMEDIAS."
 },
 "uso_pdf": "",
@@ -67624,7 +67546,6 @@
 "specs": {
 "Marca": "Ekron",
 "Modelo": "915-1611",
-"Medidas": "",
 "4 p.r. (índice de capas)": "IDEAL PARA CARGAS MODERADAS EN APLICACIONES LIVIANAS O INTERMEDIAS."
 },
 "uso_pdf": "",
@@ -67664,7 +67585,6 @@
 "specs": {
 "Marca": "Ekron",
 "Modelo": "915-1612",
-"Medidas": "",
 "6 p.r. (índice de capas)": "IDEAL PARA CARGAS MODERADAS EN APLICACIONES LIVIANAS O INTERMEDIAS."
 },
 "uso_pdf": "",
