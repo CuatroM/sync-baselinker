@@ -34,9 +34,10 @@ JYA = PROVEEDOR == "JYA"
 DEL = PROVEEDOR == "DELFABRO"
 TOR = PROVEEDOR == "TORREON"   # herramientas neumáticas TORREON y VTB: fichas de la web, precio web −30 %
 ADV = PROVEEDOR == "ADV3"      # ADV3: fichas de la web, precio lista PDF de ofertas (sin IVA), stock 1
+JOL = PROVEEDOR == "JOLDEN"   # JOLDEN (LACATUS/EKRON/AIRON): fichas de la web, precio lista L1 (sin IVA), stock fijo 10
 CAR = PROVEEDOR == "CARISIO"   # CARISIO: fichas de la web, precio lista PDF (sin IVA), stock = web (en packs) − 2
-GEN = XP or JYA or DEL or TOR or ADV or CAR          # proveedores con fichas armadas desde su web (reglas genéricas de categoría y obligatorios)
-SUFIJO = "#EXTRAPOWER" if XP else "#JYA" if JYA else "#DELFABRO" if DEL else "#TORREON" if TOR else "#ADV3" if ADV else "#CARISIO" if CAR else "#FEMA"
+GEN = XP or JYA or DEL or TOR or ADV or CAR or JOL          # proveedores con fichas armadas desde su web (reglas genéricas de categoría y obligatorios)
+SUFIJO = "#EXTRAPOWER" if XP else "#JYA" if JYA else "#DELFABRO" if DEL else "#TORREON" if TOR else "#ADV3" if ADV else "#CARISIO" if CAR else "#JOLDEN" if JOL else "#FEMA"
 dry = os.environ.get("DRY_RUN", "1") == "1"
 _sk = os.environ["SKUS"].strip()
 if _sk.startswith("@"):                      # @tanda1 -> datos/tanda1.json
@@ -49,7 +50,7 @@ print(f"{len(skus)} SKUs a procesar ({PROVEEDOR})", flush=True)
 margen = float(os.environ["MARGEN"].replace(",", ".").replace("%", ""))
 tipo = os.environ.get("TIPO", "gold_special")            # gold_special = Clásica
 envio = os.environ.get("ENVIO", "me2")
-stock_fijo = int(os.environ.get("STOCK") or 1)
+stock_fijo = int(os.environ.get("STOCK") or (10 if os.environ.get("PROVEEDOR", "").upper() == "JOLDEN" else 1))
 
 TITULOS = {   # títulos cuidados (máx. 60 caracteres); si no hay, se arma desde la ficha
     "69351050": "Aspiradora Industrial Polvo Y Liquido 60 L 1200w Fema Inox",
@@ -207,7 +208,7 @@ ADV_CAT = [   # ADV3: búsqueda guiada para Mercado Libre (o categoría fija / "
     (r"^Tubo Magn", "tubo magnetico para atornillador"),
 ]
 RAICES_OK = {"Herramientas", "Construcción", "Accesorios para Vehículos", "Industrias y Oficinas"}
-if ADV or CAR:  # ADV3 / CARISIO: desmalezadoras, bombas, hidrolavadoras y candados pueden ir en Hogar y Jardín
+if ADV or CAR or JOL:  # ADV3 / CARISIO / JOLDEN: desmalezadoras, bombas, hidrolavadoras y candados pueden ir en Hogar y Jardín
     RAICES_OK |= {"Hogar, Muebles y Jardín"}
 if XP:   # EXTRAPOWER también vende hogar, camping y electro (anafes, calefones, iluminación)
     RAICES_OK |= {"Hogar, Muebles y Jardín", "Electrodomésticos y Aires Ac.", "Deportes y Fitness"}
@@ -442,7 +443,7 @@ def elegir_categoria(f, t):
         return categoria_repuesto(f, t)
     if CATEGORIAS.get(f["familia"]):
         return CATEGORIAS[f["familia"]]
-    for exp, nombres in ([] if DEL or TOR or ADV or CAR else CAT_NOMBRE):
+    for exp, nombres in ([] if DEL or TOR or ADV or CAR or JOL else CAT_NOMBRE):
         if re.search(exp, t, re.I):
             c = categoria_por_nombre(nombres)
             if c:
@@ -461,7 +462,7 @@ def elegir_categoria(f, t):
                 continue
             consultas = [q]
             break
-    for exp, fija, q in ([] if DEL or TOR or ADV or CAR else REGLAS_CAT):
+    for exp, fija, q in ([] if DEL or TOR or ADV or CAR or JOL else REGLAS_CAT):
         if re.search(exp, t, re.I):
             if fija:
                 return fija
@@ -499,11 +500,11 @@ def elegir_categoria(f, t):
 
 import glob
 fichas = {}
-for _arch in sorted(glob.glob("datos/xp_fichas*.json" if XP else "datos/jya_fichas*.json" if JYA else "datos/delfabro_fichas*.json" if DEL else "datos/torreon_fichas*.json" if TOR else "datos/adv3_fichas*.json" if ADV else "datos/carisio_fichas*.json" if CAR else "datos/fichas_*.json")):
+for _arch in sorted(glob.glob("datos/xp_fichas*.json" if XP else "datos/jya_fichas*.json" if JYA else "datos/delfabro_fichas*.json" if DEL else "datos/torreon_fichas*.json" if TOR else "datos/adv3_fichas*.json" if ADV else "datos/carisio_fichas*.json" if CAR else "datos/jolden_fichas*.json" if JOL else "datos/fichas_*.json")):
     for _f in json.load(open(_arch, encoding="utf-8")):
         fichas.setdefault(_f["sku"], _f)
 cfg = yaml.safe_load(open("config.yaml", encoding="utf-8"))
-b = cfg["extrapower"] if XP else cfg["jya"] if JYA else (cfg.get("delfabro") or {}) if DEL else (cfg.get("torreon") or {}) if TOR else (cfg.get("adv3") or {}) if ADV else (cfg.get("carisio") or {}) if CAR else cfg["baselinker"]
+b = cfg["extrapower"] if XP else cfg["jya"] if JYA else (cfg.get("delfabro") or {}) if DEL else (cfg.get("torreon") or {}) if TOR else (cfg.get("adv3") or {}) if ADV else (cfg.get("carisio") or {}) if CAR else (cfg.get("jolden") or {}) if JOL else cfg["baselinker"]
 
 # ---------------- primero la autorización de Mercado Libre (el código vence en minutos)
 ml = ML(os.environ.get("ML_CODIGO"))
@@ -516,7 +517,7 @@ por_sku = {sync.normalizar_codigo(p.get("sku")): p for p in cat_bl.values()}
 # ---------------- IVA por SKU desde el Excel de FEMA (columna IMPUESTOS)
 import io
 import pandas as pd
-if DEL or TOR or ADV or CAR:   # CARISIO: lista PDF (sin IVA) · ADV3: lista PDF de ofertas (sin IVA) · DELFABRO: lista PDF (sin IVA) · TORREON: precio web −30 % (con IVA 10,5 %); los dos guardados en la ficha
+if DEL or TOR or ADV or CAR or JOL:   # JOLDEN: lista L1 (sin IVA) · CARISIO: lista PDF (sin IVA) · ADV3: lista PDF de ofertas (sin IVA) · DELFABRO: lista PDF (sin IVA) · TORREON: precio web −30 % (con IVA 10,5 %); los dos guardados en la ficha
     IVA = {sync.normalizar_codigo(k): v.get("iva") for k, v in fichas.items()}
     PRECIO_XLS = {sync.normalizar_codigo(k): float(v.get("precio_lista") or 0) for k, v in fichas.items()}
     MULT = 1
@@ -868,7 +869,7 @@ for sku in skus:
         origen = "BaseLinker"
         if base <= 0:   # no está en BaseLinker: mismo cálculo desde el Excel de FEMA (mayorista × 1,25)
             m = PRECIO_XLS.get(sync.normalizar_codigo(sku))
-            base, origen = (round(m * MULT, 2), "Lista PDF" if DEL or ADV or CAR else "Web −30 %" if TOR else "Excel FEMA") if m else (0, "")
+            base, origen = (round(m * MULT, 2), "Lista PDF" if DEL or ADV or CAR else "Lista L1" if JOL else "Web −30 %" if TOR else "Excel FEMA") if m else (0, "")
         if base <= 0:
             raise RuntimeError(f"sin precio: no está en BaseLinker ni en la lista de {PROVEEDOR}")
         precio = round(base * (1 + margen / 100), 2)
