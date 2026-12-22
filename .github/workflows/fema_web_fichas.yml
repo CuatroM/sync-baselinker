@@ -1,0 +1,46 @@
+name: FEMA - Bajar datos de la web para fichas (sin ficha)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: fema-web-fichas
+  cancel-in-progress: false
+
+jobs:
+  web:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Retomar lo ya bajado (rama fema-web-fichas)
+        run: |
+          mkdir -p salida
+          if git fetch -q --depth 1 origin fema-web-fichas 2>/dev/null; then
+            git show origin/fema-web-fichas:fema_web_fichas.json > salida/fema_web_fichas.json 2>/dev/null || rm -f salida/fema_web_fichas.json
+          fi
+      - name: Leer la web de FEMA
+        run: |
+          set -o pipefail
+          python fema_web_fichas.py 2>&1 | tee web.txt
+      - name: Guardar en la rama "fema-web-fichas"
+        if: always()
+        run: |
+          mkdir -p /tmp/out
+          cp salida/fema_web_fichas.json web.txt /tmp/out/ 2>/dev/null || true
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git checkout -q --orphan fema-web-fichas
+          git rm -rfq .
+          rm -rf salida __pycache__ ml/__pycache__
+          cp /tmp/out/* .
+          git add -A
+          git commit -qm "FEMA web: datos para fichas"
+          git push -qf origin fema-web-fichas
