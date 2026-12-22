@@ -1,11 +1,6 @@
-[2026-12-21 18:08:53] 142 productos CARISIO | REAL
-[2026-12-21 18:10:19] Web: 106 páginas leídas, 0 con error
-[2026-12-21 18:10:20] Catálogo BaseLinker: 142 productos
-[2026-12-21 18:10:20] 142 productos en BaseLinker | depósito: bl_75994
-[2026-12-21 18:10:20] Web: {'con stock': 124, 'en 0': 18} | cambios de stock: 4 | no están en BaseLinker: 0
-[2026-12-21 18:10:20]   A4-16TN#CARISIO stock: 73 -> 72 (web 74 − 2)
-[2026-12-21 18:10:20]   CONF-MANA2-10-NOD#CARISIO stock: 9 -> 8 (web 10 − 2)
-[2026-12-21 18:10:20]   ACCSD-005#CARISIO stock: 95 -> 117 (web 119 − 2)
-[2026-12-21 18:10:20]   ACCSD-006#CARISIO stock: 77 -> 75 (web 77 − 2)
-[2026-12-21 18:10:28] updateInventoryProductsStock: 4 actualizados
-[2026-12-21 18:10:28] Listo.
+[2026-12-22 02:20:20] 142 productos CARISIO | REAL
+[2026-12-22 02:22:28] Web: 106 páginas leídas, 0 con error
+[2026-12-22 02:22:28] Catálogo BaseLinker: 142 productos
+[2026-12-22 02:22:28] 142 productos en BaseLinker | depósito: bl_75994
+[2026-12-22 02:22:28] Web: {'con stock': 124, 'en 0': 18} | cambios de stock: 0 | no están en BaseLinker: 0
+[2026-12-22 02:22:28] Listo.
