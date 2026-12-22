@@ -189,7 +189,6 @@ JOL_CAT = [   # JOLDEN (LACATUS/EKRON/AIRON): búsqueda guiada o categoría fija
     (r"^Buscapolo", "buscapolo destornillador probador de tension"),
     (r"^Pinza Brusela", "arbol:MLA407134:Pinzas de Punta|Pinzas Brusela"),
     (r"^Pinza Brusela", "MLA30798"),
-    (r"^Destornillador", "juego de destornilladores"),
     (r"^Cortavidrio", "MLA377244"),                    # Cortadoras de Vidrios
     (r"^Cinta Teflón", "cinta teflon para rosca"),
     (r"^Cepillo Manual", "MLA417178"),                 # Cepillos de Alambre
@@ -200,11 +199,21 @@ JOL_CAT = [   # JOLDEN (LACATUS/EKRON/AIRON): búsqueda guiada o categoría fija
     (r"^Bomba Trasvasadora", "bomba trasvasadora manual de combustible"),
     (r"^Clavos", "clavos para clavadora neumatica"),
     (r"^Acople para Herramientas Neum", "acople rapido neumatico"),
+    (r"^Rueda de Corte", "MLA412694"),                       # Cortadoras de Cerámica
+    (r"^Destornillador .*(Juego|x \d+ |Set)", "MLA372030"),  # Sets de Destornilladores
+    (r"^Destornillador", "arbol:MLA407134:Destornilladores"),
+    (r"^Cepillo Descarbonizador", "MLA459716"),              # Cepillos
+    (r"^(Capa|Conjunto) con Capucha", "arbol:MLA1430:Pilotos y Capas de Lluvia|Pilotos|Capas de Lluvia"),
+    (r"^(Capa|Conjunto) con Capucha", "capa de lluvia impermeable con capucha"),
+    (r"^Correderas", "MLA357158"),                           # Otros Herrajes
+    (r"^Cierra ?Puertas", "MLA429496"),                      # Brazos Hidráulicos
+    (r"^Gancho", "MLA456052"),                               # Mosquetones / ganchos
     (r"^Rueda", "MLA399136"),                                # Ruedas para Carritos y Muebles
     (r"^Cubierta|^Camara", "cubierta para carretilla"),
     (r"^Tornillo|^Tirafondo", "MLA372054"),                  # Tornillos
     (r"^Precinto", "precintos plasticos para cables"),
-    (r"^Cancamo|^Cáncamo", "cancamo de acero"),
+    (r"^Cancamo|^Cáncamo", "arbol:MLA407134:Cáncamos|Cancamos"),
+    (r"^Cancamo|^Cáncamo", "MLA456051"),                     # Grilletes (herrajes de izaje)
     (r"^Grillete", "grillete para cadena"),
     (r"^Tensor", "tensor ojo gancho para cable de acero"),
     (r"^Guardacabo", "guardacabo para cable de acero"),
