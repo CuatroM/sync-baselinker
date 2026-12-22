@@ -53,6 +53,9 @@ envio = os.environ.get("ENVIO", "me2")
 stock_fijo = int(os.environ.get("STOCK") or (10 if os.environ.get("PROVEEDOR", "").upper() == "JOLDEN" else 1))
 
 TITULOS = {   # títulos cuidados (máx. 60 caracteres); si no hay, se arma desde la ficha
+    "326999": "Sellador Adhesivo Poliuretano Tekbond PU40 705 g Sachet Gris",
+    "704252": "Sellador Adhesivo Poliuretano Tekbond PU40 705 g Sachet Negro",
+    "90590": "Sellador Adhesivo Poliuretano Tekbond PU40 705 g Sachet Blanco",
     "69351050": "Aspiradora Industrial Polvo Y Liquido 60 L 1200w Fema Inox",
     "69351065": "Aspiradora Industrial Polvo Y Liquido 20 L 1400w Fema Inox",
     "69351110": "Aspiradora Industrial 80l 2000w 2 Motores Polvo Liquido Fema",
@@ -80,6 +83,20 @@ CATEGORIAS = {   # categoría forzada por familia (si no, la sugiere Mercado Lib
 }
 # reglas por tipo de producto (sobre el título): (expresión, categoría fija o None, búsqueda para Mercado Libre)
 REGLAS_CAT = [
+    (r"^Manguera De Riego Trenzada", "MLA11040", None),                                         # Mangueras
+    (r"^Motor para Hormigonera", "MLA413673", None),                                             # Motores Eléctricos
+    (r"^Trituradora de Forrajes", "MLA413983", None),                                            # Chipeadoras
+    (r"^Ojalillo para Cabezal", "MLA413607", None),                                              # Carreteles
+    (r"^(Base Rompedora de Cadena|Punta para Rompedor de Cadena)", "MLA455588", None),           # Cadenas para Motosierras
+    (r"^Ánodo de Magnesio", "MLA4851", None),                                                    # Termotanques
+    (r"^Secador Refrigerador de Aire", "MLA30839", None),                                        # Compresores
+    (r"^Filtro de Pintura", None, "colador filtro de pintura descartable"),
+    (r"^Tractor Cortac", None, "tractor cortacesped"),
+    (r"^Autoelevador", None, "autoelevador montacargas electrico"),
+    (r"^Sierra Corta Todo", None, "cortadora de hormigon pavimento"),
+    (r"^Criquet Tipo Hi-Lift", None, "crique hi lift"),
+    (r"^Trituradora .*Eléctrico", None, "chipeadora electrica trituradora de ramas"),
+    (r"^Mascara Descartable", None, "barbijo descartable"),
     (r"^(Cabezal (Desmalezadora|para Bordeadora|Castel)|Mariposa para Cabezal)", "MLA413607", None),  # Carreteles
     (r"^Trituradora .*(Nafta|Briggs)", "MLA413983", None),                                       # Chipeadoras a Combustión
     (r"^Transpalet", None, "transpaleta zorra hidraulica pallet"),
@@ -826,6 +843,9 @@ def completar_obligatorios(attrs, cat_attrs, f, t):
     if re.search(r"membrana|impermeab|emulsi", tl):
         poner("PAINT_TYPE", "Impermeabilizante")
     poner("IS_FLAMMABLE", "Sí" if "solvente" in tl else "No")
+    poner("MATERIAL", "Aluminio" if "aluminio" in tl else "Plástico")
+    if "tablero" in tl:
+        poner("ORGANIZER_TYPE", "tablero")
     if "sumergible" in tl:
         poner("SUBMERSIBLE_PUMP_TYPE", "pozo")          # se elige la opción de ML que contenga "pozo"
     m = re.search(r"(\d[\d.]*)\s*w\b", tl)
