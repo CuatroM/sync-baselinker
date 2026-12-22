@@ -1,17 +1,18 @@
-"""Lista una carpeta pública de Drive (con subcarpetas) y guarda salida/drive_listado.csv. Solo lectura."""
-import csv
+"""Lista el contenido de las carpetas de Drive (fotos y fichas) para ver qué hay: PDFs, imágenes, subcarpetas."""
+import collections
+import json
 import os
 
 from drive.carpeta import listar
 
+out = {}
+for nombre, link in (("fichas", os.environ["DRIVE_FICHAS"]), ("fotos", os.environ["DRIVE_FOTOS"])):
+    l = listar(link, profundidad=3)
+    out[nombre] = l
+    ext = collections.Counter(x["nombre"].rsplit(".", 1)[-1].lower() for x in l if not x["carpeta"])
+    print(nombre, len(l), dict(ext.most_common(10)))
+    for x in l:
+        if x["carpeta"] or x["nombre"].lower().endswith(".pdf"):
+            print("  ", "[carpeta]" if x["carpeta"] else "[pdf]", x["ruta"])
 os.makedirs("salida", exist_ok=True)
-items = listar(os.environ["CARPETA"], profundidad=int(os.environ.get("PROFUNDIDAD") or 3))
-with open("salida/drive_listado.csv", "w", newline="", encoding="utf-8") as f:
-    w = csv.writer(f, delimiter=";")
-    w.writerow(["id", "ruta", "nombre", "carpeta"])
-    for x in items:
-        w.writerow([x["id"], x["ruta"], x["nombre"], "1" if x["carpeta"] else ""])
-print(f"{len(items)} elementos ({sum(1 for x in items if not x['carpeta'])} archivos, "
-      f"{sum(1 for x in items if x['carpeta'])} carpetas)")
-for x in items[:40]:
-    print(("[carpeta] " if x["carpeta"] else "") + x["ruta"])
+json.dump(out, open("salida/drive_listado.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)

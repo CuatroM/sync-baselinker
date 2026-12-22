@@ -1,14 +1,7 @@
-name: Drive - Listar carpeta (solo lectura)
+name: Drive - Listar carpetas de fotos y fichas
 
 on:
   workflow_dispatch:
-    inputs:
-      carpeta:
-        description: "Link de la carpeta de Drive (pública)"
-        required: true
-      profundidad:
-        description: "Niveles de subcarpetas a recorrer"
-        default: "3"
 
 permissions:
   contents: write
@@ -16,7 +9,7 @@ permissions:
 jobs:
   listar:
     runs-on: ubuntu-24.04
-    timeout-minutes: 60
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -25,21 +18,19 @@ jobs:
       - run: pip install -r requirements.txt
       - name: Listar
         env:
-          CARPETA: ${{ github.event.inputs.carpeta }}
-          PROFUNDIDAD: ${{ github.event.inputs.profundidad }}
+          DRIVE_FOTOS: "https://drive.google.com/drive/folders/1n-pnG6JIS5q1TBEWn3jS0BYY9I36xlra"
+          DRIVE_FICHAS: "https://drive.google.com/drive/folders/1X55cdaq-c1zUjD6M158xQ7YjZRyxo17C"
         run: |
           set -o pipefail
-          python drive_listar.py 2>&1 | tee resultado.txt
-      - name: Guardar resultado en la rama "diagnostico"
+          python drive_listar.py 2>&1 | tee listado.txt
+      - name: Guardar en la rama "drive-listado"
         if: always()
         run: |
-          mkdir -p /tmp/out && cp resultado.txt /tmp/out/diagnostico.txt && cp salida/* /tmp/out/ 2>/dev/null || true
+          mkdir -p /tmp/out && cp salida/drive_listado.json listado.txt /tmp/out/ 2>/dev/null || true
           git config user.name "github-actions"
           git config user.email "github-actions@users.noreply.github.com"
-          git checkout -q --orphan diagnostico
+          git checkout -q --orphan drive-listado
           git rm -rfq .
-          rm -rf salida
+          rm -rf salida __pycache__ drive/__pycache__
           cp /tmp/out/* .
-          git add -A
-          git commit -qm "Listado carpeta Drive"
-          git push -qf origin diagnostico
+          git add -A && git commit -qm "Drive: listado" && git push -qf origin drive-listado
