@@ -102,5 +102,61 @@
  {
   "sku": "M100180-1",
   "motivo": "ML pide un atributo obligatorio que no tenemos (formato)"
+ },
+ {
+  "sku": "W1003400",
+  "motivo": "ML pide atributos que no tenemos / categoría equivocada"
+ },
+ {
+  "sku": "W1003610",
+  "motivo": "ML pide atributos que no tenemos / categoría equivocada"
+ },
+ {
+  "sku": "W1004425",
+  "motivo": "Accesorio Climaver: ML sugiere una categoría equivocada"
+ },
+ {
+  "sku": "W1004433",
+  "motivo": "Accesorio Climaver: ML sugiere una categoría equivocada"
+ },
+ {
+  "sku": "W1004437",
+  "motivo": "Accesorio Climaver: ML sugiere una categoría equivocada"
+ },
+ {
+  "sku": "W1004441",
+  "motivo": "Accesorio Climaver: ML sugiere una categoría equivocada"
+ },
+ {
+  "sku": "W1004445",
+  "motivo": "Accesorio Climaver: ML sugiere una categoría equivocada"
+ },
+ {
+  "sku": "57065920",
+  "motivo": "ML pide atributos que no tenemos / categoría equivocada"
+ },
+ {
+  "sku": "57065930",
+  "motivo": "ML pide atributos que no tenemos / categoría equivocada"
+ },
+ {
+  "sku": "69359604",
+  "motivo": "ML pide atributos que no tenemos / categoría equivocada"
+ },
+ {
+  "sku": "69359763",
+  "motivo": "ML sugiere una categoría equivocada"
+ },
+ {
+  "sku": "BOM-07-31110",
+  "motivo": "ML pide atributos que no tenemos / categoría equivocada"
+ },
+ {
+  "sku": "69350270",
+  "motivo": "ML sugiere una categoría equivocada"
+ },
+ {
+  "sku": "69356810",
+  "motivo": "ML sugiere una categoría equivocada"
  }
 ]

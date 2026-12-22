@@ -82,7 +82,7 @@ CATEGORIAS = {   # categoría forzada por familia (si no, la sugiere Mercado Lib
 REGLAS_CAT = [
     (r"^Pastina", "MLA413524", None),                                                            # Pastina
     (r"^Membrana Asf", "MLA372048", None),                                                       # Membrana Asfáltica
-    (r"^Malla de Refuerzo", None, "malla fibra de vidrio refuerzo revoque"),
+    (r"^Malla de (Refuerzo|Fibra)", None, "malla fibra de vidrio refuerzo revoque"),
     (r"^Tanque para Compresor", "MLA455731", None),                                             # Tanques de Aire Comprimido
     (r"^Motocompresor", "MLA30839", None),                                                       # Compresores
     (r"^Candado", "MLA36552", None),                                                             # Candados
@@ -780,6 +780,14 @@ def completar_obligatorios(attrs, cat_attrs, f, t):
     if re.search(r"membrana|impermeab|emulsi", tl):
         poner("PAINT_TYPE", "Impermeabilizante")
     poner("IS_FLAMMABLE", "Sí" if "solvente" in tl else "No")
+    if "sumergible" in tl:
+        poner("SUBMERSIBLE_PUMP_TYPE", "pozo")          # se elige la opción de ML que contenga "pozo"
+    m = re.search(r"(\d[\d.]*)\s*w\b", tl)
+    if m:
+        poner("MAX_POWER", f"{m.group(1).replace('.', '')} W")
+    m = re.search(r"(\d[\d.]*)\s*kg\b", tl)
+    if m:
+        poner("WEIGHT_CAPACITY", f"{m.group(1).replace('.', '')} kg")
     # aditivos / hidrófugos / desmoldantes (Mapei, Weber): ML pide el formato
     poner("FORMAT", "Líquido" if re.search(r"litro|\bml\b|bid[oó]n|balde|tambor", tl) else
           "Pasta" if "pasta" in tl else "Polvo")
