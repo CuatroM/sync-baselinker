@@ -182,6 +182,15 @@ JOL_CAT = [   # JOLDEN (LACATUS/EKRON/AIRON): búsqueda guiada o categoría fija
     (r"^Bomba Trasvasadora", "bomba trasvasadora manual de combustible"),
     (r"^Clavos", "clavos para clavadora neumatica"),
     (r"^Acople para Herramientas Neum", "acople rapido neumatico"),
+    (r"^Rueda|^Cubierta", "rueda para carretilla"),
+    (r"^Sierra Copa", "sierra copa bimetalica"),
+    (r"^Prensa", "prensa sargento carpintero"),
+    (r"^Horquilla de", "horquilla de jardin"),
+    (r"^Pincel", "pincel artistico"),
+    (r"^Lanza Pistola", "lanza pistola de riego"),
+    (r"^Aspersor", "aspersor de riego"),
+    (r"^Plomada", "plomada de albañil"),
+    (r"^Numeros para|^Letras para", "MLA417020"),          # Punzones (marcar a golpe)
     (r"^Carreta", "MLA371994"),                        # Carros Zorra
     (r"^Engrapadora", "MLA424824"),                    # Engrapadoras y Clavadoras
     (r"^Mandril", "MLA399137"),                        # Mandriles
