@@ -182,6 +182,32 @@ JOL_CAT = [   # JOLDEN (LACATUS/EKRON/AIRON): búsqueda guiada o categoría fija
     (r"^Bomba Trasvasadora", "bomba trasvasadora manual de combustible"),
     (r"^Clavos", "clavos para clavadora neumatica"),
     (r"^Acople para Herramientas Neum", "acople rapido neumatico"),
+    (r"^Carreta", "MLA371994"),                        # Carros Zorra
+    (r"^Engrapadora", "MLA424824"),                    # Engrapadoras y Clavadoras
+    (r"^Mandril", "MLA399137"),                        # Mandriles
+    (r"^Maza", "MLA372004"),                           # Mazas
+    (r"^Form[oó]n", "MLA414196"),                      # Cinceles y Formones
+    (r"^Mosquet[oó]n", "MLA456052"),                   # Mosquetones
+    (r"^Chango de Compras", "MLA413676"),              # Carritos para Compras
+    (r"^Malacate", "MLA412672"),                       # Aparejos Manuales
+    (r"^Escofinas? Rotativa", "MLA372120"),            # Fresas
+    (r"^Escofina", "MLA30832"),                        # Limas
+    (r"^Guantes", "MLA48877"),                         # Guantes
+    (r"^Hojas de Sierra", "MLA414154"),                # Hojas para Sierras
+    (r"^Medidor de Presi", "MLA459151"),               # Manómetros para Neumáticos
+    (r"^Prolongaci", "arbol:MLA407134:Extensiones para Llaves|Extensiones para Bocallaves|Extensiones"),
+    (r"^Prolongaci", "MLA437783"),                     # Bocallaves
+    (r"^Linterna", "arbol:MLA407134:Linternas"),
+    (r"^Linterna", "linterna led de mano a pilas"),
+    (r"^Im[aá]n Tele|^Pesca Tornillos", "iman telescopico levanta tornillos"),
+    (r"^Horquilla", "horquilla de jardin para pasto"),
+    (r"^Machete|^Macheta", "machete de monte"),
+    (r"^Traba para Bici", "candado para bicicleta con cable"),
+    (r"^Crique Vertical", "crique vertical tipo hi lift"),
+    (r"^Cierrapuertas", "cierrapuertas hidraulico para puerta"),
+    (r"^Ingletadora", "ingletadora manual caja de ingletes"),
+    (r"^Grapas", "grapas para engrapadora"),
+    (r"^Filtro de (Aire|Aceite) para Herramientas", "filtro regulador para compresor de aire"),
 ]
 CAR_CAT = [   # CARISIO: búsqueda guiada en Mercado Libre
     (r"^Dobladora De Hierros", "arbol:MLA407134:Dobladoras de Hierro|Dobladora de Hierro|Estribera"),
