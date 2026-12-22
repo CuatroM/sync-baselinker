@@ -200,7 +200,7 @@ JOL_CAT = [   # JOLDEN (LACATUS/EKRON/AIRON): búsqueda guiada o categoría fija
     (r"^Clavos", "clavos para clavadora neumatica"),
     (r"^Acople para Herramientas Neum", "acople rapido neumatico"),
     (r"^Rueda de Corte", "MLA412694"),                       # Cortadoras de Cerámica
-    (r"^Destornillador.*(Juego|Set|x ?\d+ ?(Piezas|U))", "MLA372030"),  # Sets de Destornilladores
+    (r"^Destornillador .*(Juego|x \d+ |Set)", "MLA372030"),  # Sets de Destornilladores
     (r"^Destornillador", "arbol:MLA407134:Destornilladores"),
     (r"^Cepillo Descarbonizador", "MLA459716"),              # Cepillos
     (r"^(Capa|Conjunto) con Capucha", "arbol:MLA1430:Pilotos y Capas de Lluvia|Pilotos|Capas de Lluvia"),
