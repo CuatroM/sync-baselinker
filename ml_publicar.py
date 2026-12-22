@@ -80,6 +80,8 @@ CATEGORIAS = {   # categoría forzada por familia (si no, la sugiere Mercado Lib
 }
 # reglas por tipo de producto (sobre el título): (expresión, categoría fija o None, búsqueda para Mercado Libre)
 REGLAS_CAT = [
+    (r"^(Cabezal (Desmalezadora|para Bordeadora|Castel)|Mariposa para Cabezal)", "MLA413607", None),  # Carreteles
+    (r"^Trituradora .*(Nafta|Briggs)", "MLA413983", None),                                       # Chipeadoras a Combustión
     (r"^Pastina", "MLA413524", None),                                                            # Pastina
     (r"^Membrana Asf", "MLA372048", None),                                                       # Membrana Asfáltica
     (r"^Malla de (Refuerzo|Fibra)", None, "malla fibra de vidrio refuerzo revoque"),

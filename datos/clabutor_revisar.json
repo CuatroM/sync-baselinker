@@ -158,5 +158,25 @@
  {
   "sku": "69356810",
   "motivo": "ML sugiere una categoría equivocada"
+ },
+ {
+  "sku": "69359407",
+  "motivo": "ML pide un atributo que no tenemos"
+ },
+ {
+  "sku": "69359510",
+  "motivo": "ML pide un atributo que no tenemos"
+ },
+ {
+  "sku": "69420510",
+  "motivo": "ML pide un atributo que no tenemos"
+ },
+ {
+  "sku": "4180181",
+  "motivo": "ML pide un atributo que no tenemos"
+ },
+ {
+  "sku": "69379173",
+  "motivo": "ML la manda a Molinos para plástico"
  }
 ]
