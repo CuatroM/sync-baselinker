@@ -184,7 +184,15 @@ JOL_CAT = [   # JOLDEN (LACATUS/EKRON/AIRON): búsqueda guiada o categoría fija
     (r"^Clavos", "clavos para clavadora neumatica"),
     (r"^Acople para Herramientas Neum", "acople rapido neumatico"),
     (r"^Rueda|^Cubierta", "rueda para carretilla"),
+    (r"^Sierra Copa", "arbol:MLA407134:Sierras Copa|Sierras de Copa|Mechas Copa"),
     (r"^Sierra Copa", "sierra copa bimetalica"),
+    (r"^Pinza para Masa", "MLA416833"),                     # Porta Electrodos (accesorio de soldadura)
+    (r"^Morsa", "MLA371999"),                               # Morsas
+    (r"^Lanza", "MLA373534"),                               # Pistolas de Riego
+    (r"^Acople 3 V", "MLA413526"),                          # Cuplas y Codos (riego)
+    (r"^Tijera Sastre", "tijera de sastre para tela"),
+    (r"^Pistola para (Sopletear|Lavado)", "arbol:MLA407134:Pistolas de Aire|Pistolas Sopleteadoras|Pistolas de Limpieza"),
+    (r"^Pistola para (Sopletear|Lavado)", "pistola sopleteadora de aire para compresor"),
     (r"^Prensa", "prensa sargento carpintero"),
     (r"^Horquilla de", "horquilla de jardin"),
     (r"^Pincel", "pincel artistico"),
