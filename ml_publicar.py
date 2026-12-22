@@ -200,7 +200,18 @@ JOL_CAT = [   # JOLDEN (LACATUS/EKRON/AIRON): búsqueda guiada o categoría fija
     (r"^Bomba Trasvasadora", "bomba trasvasadora manual de combustible"),
     (r"^Clavos", "clavos para clavadora neumatica"),
     (r"^Acople para Herramientas Neum", "acople rapido neumatico"),
-    (r"^Rueda|^Cubierta", "rueda para carretilla"),
+    (r"^Rueda", "MLA399136"),                                # Ruedas para Carritos y Muebles
+    (r"^Cubierta|^Camara", "cubierta para carretilla"),
+    (r"^Tornillo|^Tirafondo", "MLA372054"),                  # Tornillos
+    (r"^Precinto", "precintos plasticos para cables"),
+    (r"^Cancamo|^Cáncamo", "cancamo de acero"),
+    (r"^Grillete", "grillete para cadena"),
+    (r"^Tensor", "tensor ojo gancho para cable de acero"),
+    (r"^Guardacabo", "guardacabo para cable de acero"),
+    (r"^Prensacable", "prensacable para cable de acero"),
+    (r"^Roldana", "roldana polea para soga"),
+    (r"^Candado", "MLA36552"),                               # Candados
+    (r"^Mosquet[oó]n", "MLA456052"),
     (r"^Sierra Copa", "arbol:MLA407134:Sierras Copa|Sierras de Copa|Mechas Copa"),
     (r"^Sierra Copa", "sierra copa bimetalica"),
     (r"^Pinza para Masa", "MLA416833"),                     # Porta Electrodos (accesorio de soldadura)
