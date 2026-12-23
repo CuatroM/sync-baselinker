@@ -199,6 +199,11 @@ JOL_CAT = [   # JOLDEN (LACATUS/EKRON/AIRON): búsqueda guiada o categoría fija
     (r"^Bomba Trasvasadora", "bomba trasvasadora manual de combustible"),
     (r"^Clavos", "clavos para clavadora neumatica"),
     (r"^Acople para Herramientas Neum", "acople rapido neumatico"),
+    (r"^Tuerca", "arbol:MLA407134:Tuercas"),
+    (r"^Tuerca", "arbol:MLA1500:Tuercas"),
+    (r"^Tuerca", "MLA372058"),                               # Otros Insumos
+    (r"^Trampera", "MLA417939"),                             # Trampas para Ratas
+    (r"^Terraja", "MLA431295"),                              # Porta Dados y Giramachos
     (r"^Lija", "MLA384753"),                                 # Lijas
     (r"^Puntas", "MLA417014"),                               # Puntas de Destornillador
     (r"^Reten", "MLA357158"),                                # Otros Herrajes
