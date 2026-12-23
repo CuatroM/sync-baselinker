@@ -369,7 +369,8 @@ def main():
         return
 
     resultado = []
-    cats = Categorias(wix)
+    from wix_arbol import Arbol   # mismo árbol que la web de FEMA (nombres prolijos)
+    cats = Arbol(wix)
     a_categoria = {}      # cat_id -> [product ids]
 
     def fotos_wix(p):
@@ -426,7 +427,8 @@ def main():
             resultado.append({"sku": p["sku"], "accion": "actualizar", "ok": bool(md.get("success")),
                               "detalle": json.dumps(md.get("error") or "", ensure_ascii=False)[:300], "product_id": p["product_id"]})
             if md.get("success"):
-                a_categoria.setdefault(cats.id(p["categoria"], p["subcategoria"] or None), []).append(p["product_id"])
+                for cid in {cats.id(p["categoria"]), cats.id(p["categoria"], p["subcategoria"] or None)}:
+                    a_categoria.setdefault(cid, []).append(p["product_id"])
         log(f"Actualizados: {min(k + 50, len(act))}/{len(act)}")
 
     # --- crear nuevos
@@ -468,7 +470,8 @@ def main():
             resultado.append({"sku": p["sku"], "accion": "crear", "ok": bool(md.get("success")),
                               "detalle": json.dumps(md.get("error") or "", ensure_ascii=False)[:300], "product_id": pid})
             if md.get("success") and pid:
-                a_categoria.setdefault(cats.id(p["categoria"], p["subcategoria"] or None), []).append(pid)
+                for cid in {cats.id(p["categoria"]), cats.id(p["categoria"], p["subcategoria"] or None)}:
+                    a_categoria.setdefault(cid, []).append(pid)
         log(f"Creados: {min(k + 25, len(nuevos))}/{len(nuevos)}")
 
     # --- categorías
