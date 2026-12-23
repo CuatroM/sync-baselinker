@@ -83,6 +83,10 @@ CATEGORIAS = {   # categoría forzada por familia (si no, la sugiere Mercado Lib
 }
 # reglas por tipo de producto (sobre el título): (expresión, categoría fija o None, búsqueda para Mercado Libre)
 REGLAS_CAT = [
+    (r"^Cortacerco", None, "cortacerco a nafta"),
+    (r"^Pico de Despacho", None, "pico surtidor combustible gasoil"),
+    (r"^Llave de Impacto Neum", None, "llave de impacto neumatica"),
+    (r"^Regla de Aluminio .*Vibradora", None, "regla vibradora hormigon"),
     (r"^Manguera De Riego Trenzada", "MLA11040", None),
     (r"^Manguera de Riego", "MLA11040", None),                                         # Mangueras
     (r"^Motor para Hormigonera", "MLA413673", None),                                             # Motores Eléctricos
@@ -877,8 +881,10 @@ def completar_obligatorios(attrs, cat_attrs, f, t):
     poner("MATERIAL", "Aluminio" if "aluminio" in tl else "Plástico")
     if re.search(r"tijera|serrucho|corta cerco", tl):
         poner("POWER_SUPPLY_TYPE", "manual")
-    if "motor el" in tl:
+    if "motor el" in tl or "taladro de" in tl:
         poner("POWER_SUPPLY_TYPE", "léctric")      # opción de ML que contenga "eléctrico/a"
+    if "neumática" in tl and ("pulidora" in tl or "lijadora" in tl):
+        poner("PNEUMATIC_SANDER_MACHINE_TYPE", "orbital")
     if "tablero" in tl:
         poner("ORGANIZER_TYPE", "tablero")
     if "sumergible" in tl:
