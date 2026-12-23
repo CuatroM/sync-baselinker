@@ -54,7 +54,11 @@ def candidatos_genericos(f, cat_attrs, ya=()):
         if aid in ya or t.get("read_only") or t.get("hidden") or t.get("fixed") or not nombre:
             continue
         valor = None
+        CALIF = ("bateria", "cargador", "carga", "salida", "entrada", "maxim", "minim", "nominal", "neto", "bruto",
+                 "embalaje", "paquete", "caja", "hoja", "cabezal", "mango", "cable", "rueda", "motor")
         for k, v in specs.items():
+            if any(q in nombre and q not in k for q in CALIF):   # "Voltaje de la batería" no es el voltaje del motor
+                continue
             claves = SIN.get(k, [k])
             exacto = k in ("material", "color", "modelo", "marca")   # evitar "material de las ruedas", etc.
             if any(c == nombre or (not exacto and len(c) > 4 and c in nombre and len(nombre) - len(c) <= 14) for c in claves):
