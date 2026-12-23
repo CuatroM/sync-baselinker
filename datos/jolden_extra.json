@@ -135,5 +135,17 @@
  },
  "1281010": {
   "STEEL_WIRE_MESH_MATERIAL": "galvanizado"
+ },
+ "9151611": {
+  "SECTION_WIDTH": "100 mm",
+  "RIM_DIAMETER": "8 \""
+ },
+ "9151612": {
+  "SECTION_WIDTH": "100 mm",
+  "RIM_DIAMETER": "8 \""
+ },
+ "9081602": {
+  "SECTION_WIDTH": "100 mm",
+  "RIM_DIAMETER": "8 \""
  }
 }
