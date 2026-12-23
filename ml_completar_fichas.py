@@ -101,6 +101,8 @@ def valor_permitido(a, texto):
 def pack_jolden(f):
     """JOLDEN: unidades que trae lo que se vende (caja x100, docena, par...). 1 = unidad suelta; 0 = juego/kit (no se cuenta)."""
     t = f.get("titulo") or ""
+    m = re.search(r"\(x\s*(\d[\d.]*)\s*(?:u\.?|un\.?|unid\.?|unidades)?\)", f.get("desc_lista") or "", re.I)   # la lista de precios manda
+    if m and int(m.group(1).replace(".", "")) > 1: return int(m.group(1).replace(".", ""))
     m = re.search(r"\(x\s*(\d[\d.]*)\s*(?:u\.?|un\.?|unid\.?|unidades)?\)", t, re.I)
     if m: return int(m.group(1).replace(".", ""))
     m = re.search(r"\(x\s*(\d+)\s*pares\)", t, re.I)
