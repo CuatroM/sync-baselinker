@@ -14,6 +14,7 @@ import sys
 
 from ml.cliente import ML, log, sku_de
 from ml.fichas_map import atributos_para, mismo
+from ml.fichas_generico import candidatos_genericos
 
 dry = os.environ.get("DRY_RUN", "1") != "0"
 solo_completar = os.environ.get("SOLO_COMPLETAR", "0") == "1"
@@ -56,7 +57,10 @@ for it in ml.publicaciones(ids, atributos="id,title,price,available_quantity,sta
     f = fichas.get(sku)
     if not f:
         continue
-    cand = atributos_para(f, attrs_cat(it["category_id"]))
+    ca = attrs_cat(it["category_id"])
+    cand = atributos_para(f, ca)
+    gen = candidatos_genericos(f, ca, ya=cand)   # mapeo por nombre (datos de ficha -> atributos de ML)
+    cand.update(gen)
     cur = {a["id"]: a.get("value_name") for a in it.get("attributes") or []}
     cambios = []
     for k, v in cand.items():
