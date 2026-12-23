@@ -869,6 +869,8 @@ def completar_obligatorios(attrs, cat_attrs, f, t):
         poner("PAINT_TYPE", "Impermeabilizante")
     poner("IS_FLAMMABLE", "Sí" if "solvente" in tl else "No")
     poner("MATERIAL", "Aluminio" if "aluminio" in tl else "Plástico")
+    if "motor el" in tl:
+        poner("POWER_SUPPLY_TYPE", "léctric")      # opción de ML que contenga "eléctrico/a"
     if "tablero" in tl:
         poner("ORGANIZER_TYPE", "tablero")
     if "sumergible" in tl:
