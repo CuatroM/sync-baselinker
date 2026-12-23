@@ -2,8 +2,8 @@
  {
   "sku": "W34548",
   "familia": "Motor Eléctrico",
-  "titulo": "Motor Eléctrico WEG Trifásico 5,5 HP 1500 rpm 380 V IP55",
-  "nombre": "Motor Eléctrico WEG Trifásico 5,5 HP 1500 rpm 380 V IP55",
+  "titulo": "Motor WEG Trifásico 5,5 HP 1500 rpm 380V 112 M",
+  "nombre": "Motor WEG Trifásico 5,5 HP 1500 rpm 380V 112 M",
   "marca": "WEG",
   "uso_pdf": "Motor eléctrico WEG trifásico de 5,5 HP a 1500 rpm, protección IP55. Ideal para accionar bombas, compresores, ventiladores, hormigoneras, cintas transportadoras y maquinaria industrial o agrícola.",
   "rubros": "industria, talleres, agro, construcción, metalmecánica y mantenimiento",
@@ -17,7 +17,8 @@
    "Grado de protección": "IP55",
    "Carcasa / cuerpo": "112 M",
    "Diámetro de eje": "24 mm",
-   "Largo de eje": "36 mm"
+   "Largo de eje": "36 mm",
+   "Línea": "MAT"
   },
   "seccion": "MOTORES > Motores eléctricos WEG",
   "excluir": ""
@@ -255,8 +256,8 @@
  {
   "sku": "W504564",
   "familia": "Motor Eléctrico",
-  "titulo": "Motor Eléctrico WEG Trifásico 75 HP 1500 rpm 380 V IP55",
-  "nombre": "Motor Eléctrico WEG Trifásico 75 HP 1500 rpm 380 V IP55",
+  "titulo": "Motor WEG Trifásico Antiexplosivo 75 HP 1500 rpm 250 S/M",
+  "nombre": "Motor WEG Trifásico Antiexplosivo 75 HP 1500 rpm 250 S/M",
   "marca": "WEG",
   "uso_pdf": "Motor eléctrico WEG trifásico de 75 HP a 1500 rpm, protección IP55. Ideal para accionar bombas, compresores, ventiladores, hormigoneras, cintas transportadoras y maquinaria industrial o agrícola.",
   "rubros": "industria, talleres, agro, construcción, metalmecánica y mantenimiento",
@@ -271,7 +272,8 @@
    "Carcasa / cuerpo": "250 S/M",
    "Diámetro de eje": "60 mm",
    "Largo de eje": "125 mm",
-   "Tipo": "A prueba de explosión (EExd)"
+   "Tipo": "A prueba de explosión (EExd)",
+   "Línea": "EExd"
   },
   "seccion": "MOTORES > Motores eléctricos WEG",
   "excluir": ""
@@ -279,8 +281,8 @@
  {
   "sku": "W504565",
   "familia": "Motor Eléctrico",
-  "titulo": "Motor Eléctrico WEG Trifásico 100 HP 1500 rpm 380 V IP55",
-  "nombre": "Motor Eléctrico WEG Trifásico 100 HP 1500 rpm 380 V IP55",
+  "titulo": "Motor WEG Trifásico Antiexplosivo 100 HP 1500 rpm 280 S/M",
+  "nombre": "Motor WEG Trifásico Antiexplosivo 100 HP 1500 rpm 280 S/M",
   "marca": "WEG",
   "uso_pdf": "Motor eléctrico WEG trifásico de 100 HP a 1500 rpm, protección IP55. Ideal para accionar bombas, compresores, ventiladores, hormigoneras, cintas transportadoras y maquinaria industrial o agrícola.",
   "rubros": "industria, talleres, agro, construcción, metalmecánica y mantenimiento",
@@ -295,7 +297,8 @@
    "Carcasa / cuerpo": "280 S/M",
    "Diámetro de eje": "60 mm",
    "Largo de eje": "125 mm",
-   "Tipo": "A prueba de explosión (EExd)"
+   "Tipo": "A prueba de explosión (EExd)",
+   "Línea": "EExd"
   },
   "seccion": "MOTORES > Motores eléctricos WEG",
   "excluir": ""
@@ -303,8 +306,8 @@
  {
   "sku": "W504576",
   "familia": "Motor Eléctrico",
-  "titulo": "Motor Eléctrico WEG Trifásico 50 HP 3000 rpm 380 V IP55",
-  "nombre": "Motor Eléctrico WEG Trifásico 50 HP 3000 rpm 380 V IP55",
+  "titulo": "Motor WEG Trifásico Antiexplosivo 50 HP 3000 rpm 200 L",
+  "nombre": "Motor WEG Trifásico Antiexplosivo 50 HP 3000 rpm 200 L",
   "marca": "WEG",
   "uso_pdf": "Motor eléctrico WEG trifásico de 50 HP a 3000 rpm, protección IP55. Ideal para accionar bombas, compresores, ventiladores, hormigoneras, cintas transportadoras y maquinaria industrial o agrícola.",
   "rubros": "industria, talleres, agro, construcción, metalmecánica y mantenimiento",
@@ -319,7 +322,8 @@
    "Carcasa / cuerpo": "200 L",
    "Diámetro de eje": "48 mm",
    "Largo de eje": "80 mm",
-   "Tipo": "A prueba de explosión (EExd)"
+   "Tipo": "A prueba de explosión (EExd)",
+   "Línea": "EExd"
   },
   "seccion": "MOTORES > Motores eléctricos WEG",
   "excluir": ""
@@ -327,8 +331,8 @@
  {
   "sku": "W504577",
   "familia": "Motor Eléctrico",
-  "titulo": "Motor Eléctrico WEG Trifásico 100 HP 3000 rpm 380 V IP55",
-  "nombre": "Motor Eléctrico WEG Trifásico 100 HP 3000 rpm 380 V IP55",
+  "titulo": "Motor WEG Trifásico Antiexplosivo 100 HP 3000 rpm 280 S/M",
+  "nombre": "Motor WEG Trifásico Antiexplosivo 100 HP 3000 rpm 280 S/M",
   "marca": "WEG",
   "uso_pdf": "Motor eléctrico WEG trifásico de 100 HP a 3000 rpm, protección IP55. Ideal para accionar bombas, compresores, ventiladores, hormigoneras, cintas transportadoras y maquinaria industrial o agrícola.",
   "rubros": "industria, talleres, agro, construcción, metalmecánica y mantenimiento",
@@ -343,7 +347,8 @@
    "Carcasa / cuerpo": "280 S/M",
    "Diámetro de eje": "60 mm",
    "Largo de eje": "125 mm",
-   "Tipo": "A prueba de explosión (EExd)"
+   "Tipo": "A prueba de explosión (EExd)",
+   "Línea": "EExd"
   },
   "seccion": "MOTORES > Motores eléctricos WEG",
   "excluir": ""
@@ -351,8 +356,8 @@
  {
   "sku": "W504583",
   "familia": "Motor Eléctrico",
-  "titulo": "Motor Eléctrico WEG Trifásico 5,5 HP 3000 rpm 380 V IP55",
-  "nombre": "Motor Eléctrico WEG Trifásico 5,5 HP 3000 rpm 380 V IP55",
+  "titulo": "Motor WEG Trifásico Antiexplosivo 5,5 HP 3000 rpm 112 M",
+  "nombre": "Motor WEG Trifásico Antiexplosivo 5,5 HP 3000 rpm 112 M",
   "marca": "WEG",
   "uso_pdf": "Motor eléctrico WEG trifásico de 5,5 HP a 3000 rpm, protección IP55. Ideal para accionar bombas, compresores, ventiladores, hormigoneras, cintas transportadoras y maquinaria industrial o agrícola.",
   "rubros": "industria, talleres, agro, construcción, metalmecánica y mantenimiento",
@@ -367,7 +372,8 @@
    "Carcasa / cuerpo": "112 M",
    "Diámetro de eje": "22 mm",
    "Largo de eje": "36 mm",
-   "Tipo": "A prueba de explosión (EExd)"
+   "Tipo": "A prueba de explosión (EExd)",
+   "Línea": "EExd"
   },
   "seccion": "MOTORES > Motores eléctricos WEG",
   "excluir": ""
@@ -375,8 +381,8 @@
  {
   "sku": "W504856",
   "familia": "Motor Eléctrico",
-  "titulo": "Motor Eléctrico WEG Trifásico 40 HP 1500 rpm 380 V IP55",
-  "nombre": "Motor Eléctrico WEG Trifásico 40 HP 1500 rpm 380 V IP55",
+  "titulo": "Motor WEG Trifásico Antiexplosivo 40 HP 1500 rpm 200 L",
+  "nombre": "Motor WEG Trifásico Antiexplosivo 40 HP 1500 rpm 200 L",
   "marca": "WEG",
   "uso_pdf": "Motor eléctrico WEG trifásico de 40 HP a 1500 rpm, protección IP55. Ideal para accionar bombas, compresores, ventiladores, hormigoneras, cintas transportadoras y maquinaria industrial o agrícola.",
   "rubros": "industria, talleres, agro, construcción, metalmecánica y mantenimiento",
@@ -391,7 +397,8 @@
    "Carcasa / cuerpo": "200 L",
    "Diámetro de eje": "48 mm",
    "Largo de eje": "80 mm",
-   "Tipo": "A prueba de explosión (EExd)"
+   "Tipo": "A prueba de explosión (EExd)",
+   "Línea": "EExd"
   },
   "seccion": "MOTORES > Motores eléctricos WEG",
   "excluir": ""
@@ -399,8 +406,8 @@
  {
   "sku": "W505301",
   "familia": "Motor Eléctrico",
-  "titulo": "Motor Eléctrico WEG Trifásico 0,75 HP 3000 rpm 380 V IP55",
-  "nombre": "Motor Eléctrico WEG Trifásico 0,75 HP 3000 rpm 380 V IP55",
+  "titulo": "Motor WEG Trifásico Antiexplosivo 0,75 HP 3000 rpm 90 S",
+  "nombre": "Motor WEG Trifásico Antiexplosivo 0,75 HP 3000 rpm 90 S",
   "marca": "WEG",
   "uso_pdf": "Motor eléctrico WEG trifásico de 0,75 HP a 3000 rpm, protección IP55. Ideal para accionar bombas, compresores, ventiladores, hormigoneras, cintas transportadoras y maquinaria industrial o agrícola.",
   "rubros": "industria, talleres, agro, construcción, metalmecánica y mantenimiento",
@@ -423,8 +430,8 @@
  {
   "sku": "W505303",
   "familia": "Motor Eléctrico",
-  "titulo": "Motor Eléctrico WEG Trifásico 75 HP 3000 rpm 380 V IP55",
-  "nombre": "Motor Eléctrico WEG Trifásico 75 HP 3000 rpm 380 V IP55",
+  "titulo": "Motor WEG Trifásico Antiexplosivo 75 HP 3000 rpm 250 S/M",
+  "nombre": "Motor WEG Trifásico Antiexplosivo 75 HP 3000 rpm 250 S/M",
   "marca": "WEG",
   "uso_pdf": "Motor eléctrico WEG trifásico de 75 HP a 3000 rpm, protección IP55. Ideal para accionar bombas, compresores, ventiladores, hormigoneras, cintas transportadoras y maquinaria industrial o agrícola.",
   "rubros": "industria, talleres, agro, construcción, metalmecánica y mantenimiento",
@@ -439,7 +446,8 @@
    "Carcasa / cuerpo": "250 S/M",
    "Diámetro de eje": "60 mm",
    "Largo de eje": "125 mm",
-   "Tipo": "A prueba de explosión (EExd)"
+   "Tipo": "A prueba de explosión (EExd)",
+   "Línea": "EExd"
   },
   "seccion": "MOTORES > Motores eléctricos WEG",
   "excluir": ""
@@ -447,8 +455,8 @@
  {
   "sku": "W505349",
   "familia": "Motor Eléctrico",
-  "titulo": "Motor Eléctrico WEG Trifásico 0,5 HP 3000 rpm 380 V IP55",
-  "nombre": "Motor Eléctrico WEG Trifásico 0,5 HP 3000 rpm 380 V IP55",
+  "titulo": "Motor WEG Trifásico Antiexplosivo 0,5 HP 3000 rpm 90 S",
+  "nombre": "Motor WEG Trifásico Antiexplosivo 0,5 HP 3000 rpm 90 S",
   "marca": "WEG",
   "uso_pdf": "Motor eléctrico WEG trifásico de 0,5 HP a 3000 rpm, protección IP55. Ideal para accionar bombas, compresores, ventiladores, hormigoneras, cintas transportadoras y maquinaria industrial o agrícola.",
   "rubros": "industria, talleres, agro, construcción, metalmecánica y mantenimiento",
@@ -471,8 +479,8 @@
  {
   "sku": "W506164",
   "familia": "Motor Eléctrico",
-  "titulo": "Motor Eléctrico WEG Trifásico 150 HP 3000 rpm 380 V IP55",
-  "nombre": "Motor Eléctrico WEG Trifásico 150 HP 3000 rpm 380 V IP55",
+  "titulo": "Motor WEG Trifásico Antiexplosivo 150 HP 3000 rpm 315 S/M",
+  "nombre": "Motor WEG Trifásico Antiexplosivo 150 HP 3000 rpm 315 S/M",
   "marca": "WEG",
   "uso_pdf": "Motor eléctrico WEG trifásico de 150 HP a 3000 rpm, protección IP55. Ideal para accionar bombas, compresores, ventiladores, hormigoneras, cintas transportadoras y maquinaria industrial o agrícola.",
   "rubros": "industria, talleres, agro, construcción, metalmecánica y mantenimiento",
@@ -493,8 +501,8 @@
  {
   "sku": "W506250",
   "familia": "Motor Eléctrico",
-  "titulo": "Motor Eléctrico WEG Trifásico 125 HP 3000 rpm 380 V IP55",
-  "nombre": "Motor Eléctrico WEG Trifásico 125 HP 3000 rpm 380 V IP55",
+  "titulo": "Motor WEG Trifásico Antiexplosivo 125 HP 3000 rpm 280 S/M",
+  "nombre": "Motor WEG Trifásico Antiexplosivo 125 HP 3000 rpm 280 S/M",
   "marca": "WEG",
   "uso_pdf": "Motor eléctrico WEG trifásico de 125 HP a 3000 rpm, protección IP55. Ideal para accionar bombas, compresores, ventiladores, hormigoneras, cintas transportadoras y maquinaria industrial o agrícola.",
   "rubros": "industria, talleres, agro, construcción, metalmecánica y mantenimiento",
@@ -509,7 +517,8 @@
    "Carcasa / cuerpo": "280 S/M",
    "Diámetro de eje": "60 mm",
    "Largo de eje": "125 mm",
-   "Tipo": "A prueba de explosión (EExd)"
+   "Tipo": "A prueba de explosión (EExd)",
+   "Línea": "EExd"
   },
   "seccion": "MOTORES > Motores eléctricos WEG",
   "excluir": ""
@@ -517,8 +526,8 @@
  {
   "sku": "W506535",
   "familia": "Motor Eléctrico",
-  "titulo": "Motor Eléctrico WEG Trifásico 0,33 HP 3000 rpm 380 V IP55",
-  "nombre": "Motor Eléctrico WEG Trifásico 0,33 HP 3000 rpm 380 V IP55",
+  "titulo": "Motor WEG Trifásico 0,33 HP 3000 rpm 380V 63",
+  "nombre": "Motor WEG Trifásico 0,33 HP 3000 rpm 380V 63",
   "marca": "WEG",
   "uso_pdf": "Motor eléctrico WEG trifásico de 0,33 HP a 3000 rpm, protección IP55. Ideal para accionar bombas, compresores, ventiladores, hormigoneras, cintas transportadoras y maquinaria industrial o agrícola.",
   "rubros": "industria, talleres, agro, construcción, metalmecánica y mantenimiento",
@@ -532,7 +541,8 @@
    "Grado de protección": "IP55",
    "Carcasa / cuerpo": "63",
    "Diámetro de eje": "9 mm",
-   "Largo de eje": "12 mm"
+   "Largo de eje": "12 mm",
+   "Línea": "MAT"
   },
   "seccion": "MOTORES > Motores eléctricos WEG",
   "excluir": ""
@@ -540,8 +550,8 @@
  {
   "sku": "W506536",
   "familia": "Motor Eléctrico",
-  "titulo": "Motor Eléctrico WEG Trifásico 0,33 HP 1500 rpm 380 V IP55",
-  "nombre": "Motor Eléctrico WEG Trifásico 0,33 HP 1500 rpm 380 V IP55",
+  "titulo": "Motor WEG Trifásico 0,33 HP 1500 rpm 380V 71",
+  "nombre": "Motor WEG Trifásico 0,33 HP 1500 rpm 380V 71",
   "marca": "WEG",
   "uso_pdf": "Motor eléctrico WEG trifásico de 0,33 HP a 1500 rpm, protección IP55. Ideal para accionar bombas, compresores, ventiladores, hormigoneras, cintas transportadoras y maquinaria industrial o agrícola.",
   "rubros": "industria, talleres, agro, construcción, metalmecánica y mantenimiento",
@@ -555,7 +565,8 @@
    "Grado de protección": "IP55",
    "Carcasa / cuerpo": "71",
    "Diámetro de eje": "11 mm",
-   "Largo de eje": "14 mm"
+   "Largo de eje": "14 mm",
+   "Línea": "MAT"
   },
   "seccion": "MOTORES > Motores eléctricos WEG",
   "excluir": ""
@@ -563,8 +574,8 @@
  {
   "sku": "W506539",
   "familia": "Motor Eléctrico",
-  "titulo": "Motor Eléctrico WEG Trifásico 0,5 HP 3000 rpm 380 V IP55",
-  "nombre": "Motor Eléctrico WEG Trifásico 0,5 HP 3000 rpm 380 V IP55",
+  "titulo": "Motor WEG Trifásico 0,5 HP 3000 rpm 380V 71",
+  "nombre": "Motor WEG Trifásico 0,5 HP 3000 rpm 380V 71",
   "marca": "WEG",
   "uso_pdf": "Motor eléctrico WEG trifásico de 0,5 HP a 3000 rpm, protección IP55. Ideal para accionar bombas, compresores, ventiladores, hormigoneras, cintas transportadoras y maquinaria industrial o agrícola.",
   "rubros": "industria, talleres, agro, construcción, metalmecánica y mantenimiento",
@@ -578,7 +589,8 @@
    "Grado de protección": "IP55",
    "Carcasa / cuerpo": "71",
    "Diámetro de eje": "11 mm",
-   "Largo de eje": "14 mm"
+   "Largo de eje": "14 mm",
+   "Línea": "MAT"
   },
   "seccion": "MOTORES > Motores eléctricos WEG",
   "excluir": ""
@@ -586,8 +598,8 @@
  {
   "sku": "W506546",
   "familia": "Motor Eléctrico",
-  "titulo": "Motor Eléctrico WEG Trifásico 1 HP 1500 rpm 380 V IP55",
-  "nombre": "Motor Eléctrico WEG Trifásico 1 HP 1500 rpm 380 V IP55",
+  "titulo": "Motor WEG Trifásico 1 HP 1500 rpm 380V 80",
+  "nombre": "Motor WEG Trifásico 1 HP 1500 rpm 380V 80",
   "marca": "WEG",
   "uso_pdf": "Motor eléctrico WEG trifásico de 1 HP a 1500 rpm, protección IP55. Ideal para accionar bombas, compresores, ventiladores, hormigoneras, cintas transportadoras y maquinaria industrial o agrícola.",
   "rubros": "industria, talleres, agro, construcción, metalmecánica y mantenimiento",
@@ -601,7 +613,8 @@
    "Grado de protección": "IP55",
    "Carcasa / cuerpo": "80",
    "Diámetro de eje": "14 mm",
-   "Largo de eje": "18 mm"
+   "Largo de eje": "18 mm",
+   "Línea": "MAT"
   },
   "seccion": "MOTORES > Motores eléctricos WEG",
   "excluir": ""
@@ -609,8 +622,8 @@
  {
   "sku": "W506548",
   "familia": "Motor Eléctrico",
-  "titulo": "Motor Eléctrico WEG Trifásico 1,5 HP 3000 rpm 380 V IP55",
-  "nombre": "Motor Eléctrico WEG Trifásico 1,5 HP 3000 rpm 380 V IP55",
+  "titulo": "Motor WEG Trifásico 1,5 HP 3000 rpm 380V 80",
+  "nombre": "Motor WEG Trifásico 1,5 HP 3000 rpm 380V 80",
   "marca": "WEG",
   "uso_pdf": "Motor eléctrico WEG trifásico de 1,5 HP a 3000 rpm, protección IP55. Ideal para accionar bombas, compresores, ventiladores, hormigoneras, cintas transportadoras y maquinaria industrial o agrícola.",
   "rubros": "industria, talleres, agro, construcción, metalmecánica y mantenimiento",
@@ -624,7 +637,8 @@
    "Grado de protección": "IP55",
    "Carcasa / cuerpo": "80",
    "Diámetro de eje": "14 mm",
-   "Largo de eje": "18 mm"
+   "Largo de eje": "18 mm",
+   "Línea": "MAT"
   },
   "seccion": "MOTORES > Motores eléctricos WEG",
   "excluir": ""
@@ -632,8 +646,8 @@
  {
   "sku": "W506549",
   "familia": "Motor Eléctrico",
-  "titulo": "Motor Eléctrico WEG Trifásico 1,5 HP 1500 rpm 380 V IP55",
-  "nombre": "Motor Eléctrico WEG Trifásico 1,5 HP 1500 rpm 380 V IP55",
+  "titulo": "Motor WEG Trifásico 1,5 HP 1500 rpm 380V IP55 Carcasa 90 S/L",
+  "nombre": "Motor WEG Trifásico 1,5 HP 1500 rpm 380V IP55 Carcasa 90 S/L",
   "marca": "WEG",
   "uso_pdf": "Motor eléctrico WEG trifásico de 1,5 HP a 1500 rpm, protección IP55. Ideal para accionar bombas, compresores, ventiladores, hormigoneras, cintas transportadoras y maquinaria industrial o agrícola.",
   "rubros": "industria, talleres, agro, construcción, metalmecánica y mantenimiento",
@@ -655,8 +669,8 @@
  {
   "sku": "W506555",
   "familia": "Motor Eléctrico",
-  "titulo": "Motor Eléctrico WEG Trifásico 3 HP 3000 rpm 380 V IP55",
-  "nombre": "Motor Eléctrico WEG Trifásico 3 HP 3000 rpm 380 V IP55",
+  "titulo": "Motor WEG Trifásico 3 HP 3000 rpm 380V 90 L",
+  "nombre": "Motor WEG Trifásico 3 HP 3000 rpm 380V 90 L",
   "marca": "WEG",
   "uso_pdf": "Motor eléctrico WEG trifásico de 3 HP a 3000 rpm, protección IP55. Ideal para accionar bombas, compresores, ventiladores, hormigoneras, cintas transportadoras y maquinaria industrial o agrícola.",
   "rubros": "industria, talleres, agro, construcción, metalmecánica y mantenimiento",
@@ -670,7 +684,8 @@
    "Grado de protección": "IP55",
    "Carcasa / cuerpo": "90 L",
    "Diámetro de eje": "16 mm",
-   "Largo de eje": "28 mm"
+   "Largo de eje": "28 mm",
+   "Línea": "MAT"
   },
   "seccion": "MOTORES > Motores eléctricos WEG",
   "excluir": ""
@@ -678,8 +693,8 @@
  {
   "sku": "W506557",
   "familia": "Motor Eléctrico",
-  "titulo": "Motor Eléctrico WEG Trifásico 3 HP 1500 rpm 380 V IP55",
-  "nombre": "Motor Eléctrico WEG Trifásico 3 HP 1500 rpm 380 V IP55",
+  "titulo": "Motor WEG Trifásico 3 HP 1500 rpm 380V 100 L",
+  "nombre": "Motor WEG Trifásico 3 HP 1500 rpm 380V 100 L",
   "marca": "WEG",
   "uso_pdf": "Motor eléctrico WEG trifásico de 3 HP a 1500 rpm, protección IP55. Ideal para accionar bombas, compresores, ventiladores, hormigoneras, cintas transportadoras y maquinaria industrial o agrícola.",
   "rubros": "industria, talleres, agro, construcción, metalmecánica y mantenimiento",
@@ -693,7 +708,8 @@
    "Grado de protección": "IP55",
    "Carcasa / cuerpo": "100 L",
    "Diámetro de eje": "22 mm",
-   "Largo de eje": "36 mm"
+   "Largo de eje": "36 mm",
+   "Línea": "MAT"
   },
   "seccion": "MOTORES > Motores eléctricos WEG",
   "excluir": ""
@@ -701,8 +717,8 @@
  {
   "sku": "W506560",
   "familia": "Motor Eléctrico",
-  "titulo": "Motor Eléctrico WEG Trifásico 4 HP 3000 rpm 380 V IP55",
-  "nombre": "Motor Eléctrico WEG Trifásico 4 HP 3000 rpm 380 V IP55",
+  "titulo": "Motor WEG Trifásico 4 HP 3000 rpm 380V 100 L",
+  "nombre": "Motor WEG Trifásico 4 HP 3000 rpm 380V 100 L",
   "marca": "WEG",
   "uso_pdf": "Motor eléctrico WEG trifásico de 4 HP a 3000 rpm, protección IP55. Ideal para accionar bombas, compresores, ventiladores, hormigoneras, cintas transportadoras y maquinaria industrial o agrícola.",
   "rubros": "industria, talleres, agro, construcción, metalmecánica y mantenimiento",
@@ -716,7 +732,8 @@
    "Grado de protección": "IP55",
    "Carcasa / cuerpo": "100 L",
    "Diámetro de eje": "22 mm",
-   "Largo de eje": "36 mm"
+   "Largo de eje": "36 mm",
+   "Línea": "MAT"
   },
   "seccion": "MOTORES > Motores eléctricos WEG",
   "excluir": ""
@@ -724,8 +741,8 @@
  {
   "sku": "W506561",
   "familia": "Motor Eléctrico",
-  "titulo": "Motor Eléctrico WEG Trifásico 4 HP 1500 rpm 380 V IP55",
-  "nombre": "Motor Eléctrico WEG Trifásico 4 HP 1500 rpm 380 V IP55",
+  "titulo": "Motor WEG Trifásico 4 HP 1500 rpm 380V 100 L",
+  "nombre": "Motor WEG Trifásico 4 HP 1500 rpm 380V 100 L",
   "marca": "WEG",
   "uso_pdf": "Motor eléctrico WEG trifásico de 4 HP a 1500 rpm, protección IP55. Ideal para accionar bombas, compresores, ventiladores, hormigoneras, cintas transportadoras y maquinaria industrial o agrícola.",
   "rubros": "industria, talleres, agro, construcción, metalmecánica y mantenimiento",
@@ -739,7 +756,8 @@
    "Grado de protección": "IP55",
    "Carcasa / cuerpo": "100 L",
    "Diámetro de eje": "22 mm",
-   "Largo de eje": "36 mm"
+   "Largo de eje": "36 mm",
+   "Línea": "MAT"
   },
   "seccion": "MOTORES > Motores eléctricos WEG",
   "excluir": ""
@@ -747,8 +765,8 @@
  {
   "sku": "W506580",
   "familia": "Motor Eléctrico",
-  "titulo": "Motor Eléctrico WEG Trifásico 200 HP 1500 rpm 380 V IP55",
-  "nombre": "Motor Eléctrico WEG Trifásico 200 HP 1500 rpm 380 V IP55",
+  "titulo": "Motor WEG Trifásico Antiexplosivo 200 HP 1500 rpm 315 S/M",
+  "nombre": "Motor WEG Trifásico Antiexplosivo 200 HP 1500 rpm 315 S/M",
   "marca": "WEG",
   "uso_pdf": "Motor eléctrico WEG trifásico de 200 HP a 1500 rpm, protección IP55. Ideal para accionar bombas, compresores, ventiladores, hormigoneras, cintas transportadoras y maquinaria industrial o agrícola.",
   "rubros": "industria, talleres, agro, construcción, metalmecánica y mantenimiento",
@@ -771,8 +789,8 @@
  {
   "sku": "W506590",
   "familia": "Motor Eléctrico",
-  "titulo": "Motor Eléctrico WEG Trifásico 200 HP 3000 rpm 380 V IP55",
-  "nombre": "Motor Eléctrico WEG Trifásico 200 HP 3000 rpm 380 V IP55",
+  "titulo": "Motor WEG Trifásico Antiexplosivo 200 HP 3000 rpm 315 S/M",
+  "nombre": "Motor WEG Trifásico Antiexplosivo 200 HP 3000 rpm 315 S/M",
   "marca": "WEG",
   "uso_pdf": "Motor eléctrico WEG trifásico de 200 HP a 3000 rpm, protección IP55. Ideal para accionar bombas, compresores, ventiladores, hormigoneras, cintas transportadoras y maquinaria industrial o agrícola.",
   "rubros": "industria, talleres, agro, construcción, metalmecánica y mantenimiento",
@@ -795,8 +813,8 @@
  {
   "sku": "W506605",
   "familia": "Motor Eléctrico",
-  "titulo": "Motor Eléctrico WEG Trifásico 0,33 HP 1000 rpm 380 V IP55",
-  "nombre": "Motor Eléctrico WEG Trifásico 0,33 HP 1000 rpm 380 V IP55",
+  "titulo": "Motor WEG Trifásico 0,33 HP 1000 rpm 380V IP55 Carcasa 71",
+  "nombre": "Motor WEG Trifásico 0,33 HP 1000 rpm 380V IP55 Carcasa 71",
   "marca": "WEG",
   "uso_pdf": "Motor eléctrico WEG trifásico de 0,33 HP a 1000 rpm, protección IP55. Ideal para accionar bombas, compresores, ventiladores, hormigoneras, cintas transportadoras y maquinaria industrial o agrícola.",
   "rubros": "industria, talleres, agro, construcción, metalmecánica y mantenimiento",
@@ -818,8 +836,8 @@
  {
   "sku": "W506606",
   "familia": "Motor Eléctrico",
-  "titulo": "Motor Eléctrico WEG Trifásico 0,5 HP 1000 rpm 380 V IP55",
-  "nombre": "Motor Eléctrico WEG Trifásico 0,5 HP 1000 rpm 380 V IP55",
+  "titulo": "Motor WEG Trifásico 0,5 HP 1000 rpm 380V IP55 Carcasa 80",
+  "nombre": "Motor WEG Trifásico 0,5 HP 1000 rpm 380V IP55 Carcasa 80",
   "marca": "WEG",
   "uso_pdf": "Motor eléctrico WEG trifásico de 0,5 HP a 1000 rpm, protección IP55. Ideal para accionar bombas, compresores, ventiladores, hormigoneras, cintas transportadoras y maquinaria industrial o agrícola.",
   "rubros": "industria, talleres, agro, construcción, metalmecánica y mantenimiento",
@@ -841,8 +859,8 @@
  {
   "sku": "W506607",
   "familia": "Motor Eléctrico",
-  "titulo": "Motor Eléctrico WEG Trifásico 0,75 HP 1000 rpm 380 V IP55",
-  "nombre": "Motor Eléctrico WEG Trifásico 0,75 HP 1000 rpm 380 V IP55",
+  "titulo": "Motor WEG Trifásico 0,75 HP 1000 rpm 380V IP55 Carcasa 80",
+  "nombre": "Motor WEG Trifásico 0,75 HP 1000 rpm 380V IP55 Carcasa 80",
   "marca": "WEG",
   "uso_pdf": "Motor eléctrico WEG trifásico de 0,75 HP a 1000 rpm, protección IP55. Ideal para accionar bombas, compresores, ventiladores, hormigoneras, cintas transportadoras y maquinaria industrial o agrícola.",
   "rubros": "industria, talleres, agro, construcción, metalmecánica y mantenimiento",
@@ -864,8 +882,8 @@
  {
   "sku": "W506609",
   "familia": "Motor Eléctrico",
-  "titulo": "Motor Eléctrico WEG Trifásico 1,5 HP 1000 rpm 380 V IP55",
-  "nombre": "Motor Eléctrico WEG Trifásico 1,5 HP 1000 rpm 380 V IP55",
+  "titulo": "Motor WEG Trifásico 1,5 HP 1000 rpm 380V IP55 Carcasa 90 L",
+  "nombre": "Motor WEG Trifásico 1,5 HP 1000 rpm 380V IP55 Carcasa 90 L",
   "marca": "WEG",
   "uso_pdf": "Motor eléctrico WEG trifásico de 1,5 HP a 1000 rpm, protección IP55. Ideal para accionar bombas, compresores, ventiladores, hormigoneras, cintas transportadoras y maquinaria industrial o agrícola.",
   "rubros": "industria, talleres, agro, construcción, metalmecánica y mantenimiento",
@@ -887,8 +905,8 @@
  {
   "sku": "W506613",
   "familia": "Motor Eléctrico",
-  "titulo": "Motor Eléctrico WEG Trifásico 2 HP 1000 rpm 380 V IP55",
-  "nombre": "Motor Eléctrico WEG Trifásico 2 HP 1000 rpm 380 V IP55",
+  "titulo": "Motor WEG Trifásico 2 HP 1000 rpm 380V IP55 Carcasa 100 L",
+  "nombre": "Motor WEG Trifásico 2 HP 1000 rpm 380V IP55 Carcasa 100 L",
   "marca": "WEG",
   "uso_pdf": "Motor eléctrico WEG trifásico de 2 HP a 1000 rpm, protección IP55. Ideal para accionar bombas, compresores, ventiladores, hormigoneras, cintas transportadoras y maquinaria industrial o agrícola.",
   "rubros": "industria, talleres, agro, construcción, metalmecánica y mantenimiento",
@@ -910,8 +928,8 @@
  {
   "sku": "W507009",
   "familia": "Motor Eléctrico",
-  "titulo": "Motor Eléctrico WEG Trifásico 0,25 HP 3000 rpm 380 V IP55",
-  "nombre": "Motor Eléctrico WEG Trifásico 0,25 HP 3000 rpm 380 V IP55",
+  "titulo": "Motor WEG Trifásico 0,25 HP 3000 rpm 380V 63",
+  "nombre": "Motor WEG Trifásico 0,25 HP 3000 rpm 380V 63",
   "marca": "WEG",
   "uso_pdf": "Motor eléctrico WEG trifásico de 0,25 HP a 3000 rpm, protección IP55. Ideal para accionar bombas, compresores, ventiladores, hormigoneras, cintas transportadoras y maquinaria industrial o agrícola.",
   "rubros": "industria, talleres, agro, construcción, metalmecánica y mantenimiento",
@@ -925,7 +943,8 @@
    "Grado de protección": "IP55",
    "Carcasa / cuerpo": "63",
    "Diámetro de eje": "9 mm",
-   "Largo de eje": "12 mm"
+   "Largo de eje": "12 mm",
+   "Línea": "MAT"
   },
   "seccion": "MOTORES > Motores eléctricos WEG",
   "excluir": ""
@@ -933,8 +952,8 @@
  {
   "sku": "W507309",
   "familia": "Motor Eléctrico",
-  "titulo": "Motor Eléctrico WEG Trifásico 175 HP 3000 rpm 380 V IP55",
-  "nombre": "Motor Eléctrico WEG Trifásico 175 HP 3000 rpm 380 V IP55",
+  "titulo": "Motor WEG Trifásico Antiexplosivo 175 HP 3000 rpm 315 S/M",
+  "nombre": "Motor WEG Trifásico Antiexplosivo 175 HP 3000 rpm 315 S/M",
   "marca": "WEG",
   "uso_pdf": "Motor eléctrico WEG trifásico de 175 HP a 3000 rpm, protección IP55. Ideal para accionar bombas, compresores, ventiladores, hormigoneras, cintas transportadoras y maquinaria industrial o agrícola.",
   "rubros": "industria, talleres, agro, construcción, metalmecánica y mantenimiento",
@@ -1047,8 +1066,8 @@
  {
   "sku": "W507546",
   "familia": "Motor Eléctrico",
-  "titulo": "Motor Eléctrico WEG Trifásico 3 HP 1500 rpm 380 V IP55",
-  "nombre": "Motor Eléctrico WEG Trifásico 3 HP 1500 rpm 380 V IP55",
+  "titulo": "Motor WEG Trifásico Antiexplosivo 3 HP 1500 rpm 100 L",
+  "nombre": "Motor WEG Trifásico Antiexplosivo 3 HP 1500 rpm 100 L",
   "marca": "WEG",
   "uso_pdf": "Motor eléctrico WEG trifásico de 3 HP a 1500 rpm, protección IP55. Ideal para accionar bombas, compresores, ventiladores, hormigoneras, cintas transportadoras y maquinaria industrial o agrícola.",
   "rubros": "industria, talleres, agro, construcción, metalmecánica y mantenimiento",
@@ -1063,7 +1082,8 @@
    "Carcasa / cuerpo": "100 L",
    "Diámetro de eje": "22 mm",
    "Largo de eje": "36 mm",
-   "Tipo": "A prueba de explosión (EExd)"
+   "Tipo": "A prueba de explosión (EExd)",
+   "Línea": "EExd"
   },
   "seccion": "MOTORES > Motores eléctricos WEG",
   "excluir": ""
@@ -1071,8 +1091,8 @@
  {
   "sku": "W507995",
   "familia": "Motor Eléctrico",
-  "titulo": "Motor Eléctrico WEG Trifásico 3 HP 1000 rpm 380 V IP55",
-  "nombre": "Motor Eléctrico WEG Trifásico 3 HP 1000 rpm 380 V IP55",
+  "titulo": "Motor WEG Trifásico 3 HP 1000 rpm 380V IP55 Carcasa 112 M",
+  "nombre": "Motor WEG Trifásico 3 HP 1000 rpm 380V IP55 Carcasa 112 M",
   "marca": "WEG",
   "uso_pdf": "Motor eléctrico WEG trifásico de 3 HP a 1000 rpm, protección IP55. Ideal para accionar bombas, compresores, ventiladores, hormigoneras, cintas transportadoras y maquinaria industrial o agrícola.",
   "rubros": "industria, talleres, agro, construcción, metalmecánica y mantenimiento",
@@ -1094,8 +1114,8 @@
  {
   "sku": "W508201",
   "familia": "Motor Eléctrico",
-  "titulo": "Motor Eléctrico WEG Trifásico 10 HP 1500 rpm 380 V IP55",
-  "nombre": "Motor Eléctrico WEG Trifásico 10 HP 1500 rpm 380 V IP55",
+  "titulo": "Motor WEG Trifásico 10 HP 1500 rpm 380V 132 M",
+  "nombre": "Motor WEG Trifásico 10 HP 1500 rpm 380V 132 M",
   "marca": "WEG",
   "uso_pdf": "Motor eléctrico WEG trifásico de 10 HP a 1500 rpm, protección IP55. Ideal para accionar bombas, compresores, ventiladores, hormigoneras, cintas transportadoras y maquinaria industrial o agrícola.",
   "rubros": "industria, talleres, agro, construcción, metalmecánica y mantenimiento",
@@ -1109,7 +1129,8 @@
    "Grado de protección": "IP55",
    "Carcasa / cuerpo": "132 M",
    "Diámetro de eje": "28 mm",
-   "Largo de eje": "45 mm"
+   "Largo de eje": "45 mm",
+   "Línea": "MAT"
   },
   "seccion": "MOTORES > Motores eléctricos WEG",
   "excluir": ""
@@ -1117,8 +1138,8 @@
  {
   "sku": "W508202",
   "familia": "Motor Eléctrico",
-  "titulo": "Motor Eléctrico WEG Trifásico 12,5 HP 3000 rpm 380 V IP55",
-  "nombre": "Motor Eléctrico WEG Trifásico 12,5 HP 3000 rpm 380 V IP55",
+  "titulo": "Motor WEG Trifásico 12,5 HP 3000 rpm 380V 132 M",
+  "nombre": "Motor WEG Trifásico 12,5 HP 3000 rpm 380V 132 M",
   "marca": "WEG",
   "uso_pdf": "Motor eléctrico WEG trifásico de 12,5 HP a 3000 rpm, protección IP55. Ideal para accionar bombas, compresores, ventiladores, hormigoneras, cintas transportadoras y maquinaria industrial o agrícola.",
   "rubros": "industria, talleres, agro, construcción, metalmecánica y mantenimiento",
@@ -1132,7 +1153,8 @@
    "Grado de protección": "IP55",
    "Carcasa / cuerpo": "132 M",
    "Diámetro de eje": "28 mm",
-   "Largo de eje": "45 mm"
+   "Largo de eje": "45 mm",
+   "Línea": "MAT"
   },
   "seccion": "MOTORES > Motores eléctricos WEG",
   "excluir": ""
@@ -1186,8 +1208,8 @@
  {
   "sku": "W510506",
   "familia": "Motor Eléctrico",
-  "titulo": "Motor Eléctrico WEG Trifásico 0,5 HP 1500 rpm 380 V IP55",
-  "nombre": "Motor Eléctrico WEG Trifásico 0,5 HP 1500 rpm 380 V IP55",
+  "titulo": "Motor WEG Trifásico 0,5 HP 1500 rpm 380V 71",
+  "nombre": "Motor WEG Trifásico 0,5 HP 1500 rpm 380V 71",
   "marca": "WEG",
   "uso_pdf": "Motor eléctrico WEG trifásico de 0,5 HP a 1500 rpm, protección IP55. Ideal para accionar bombas, compresores, ventiladores, hormigoneras, cintas transportadoras y maquinaria industrial o agrícola.",
   "rubros": "industria, talleres, agro, construcción, metalmecánica y mantenimiento",
@@ -1201,7 +1223,8 @@
    "Grado de protección": "IP55",
    "Carcasa / cuerpo": "71",
    "Diámetro de eje": "11 mm",
-   "Largo de eje": "14 mm"
+   "Largo de eje": "14 mm",
+   "Línea": "MAT"
   },
   "seccion": "MOTORES > Motores eléctricos WEG",
   "excluir": ""
@@ -1232,8 +1255,8 @@
  {
   "sku": "W510838",
   "familia": "Motor Eléctrico",
-  "titulo": "Motor Eléctrico WEG Trifásico 4 HP 1000 rpm 380 V IP55",
-  "nombre": "Motor Eléctrico WEG Trifásico 4 HP 1000 rpm 380 V IP55",
+  "titulo": "Motor WEG Trifásico 4 HP 1000 rpm 380V IP55 Carcasa 132 S",
+  "nombre": "Motor WEG Trifásico 4 HP 1000 rpm 380V IP55 Carcasa 132 S",
   "marca": "WEG",
   "uso_pdf": "Motor eléctrico WEG trifásico de 4 HP a 1000 rpm, protección IP55. Ideal para accionar bombas, compresores, ventiladores, hormigoneras, cintas transportadoras y maquinaria industrial o agrícola.",
   "rubros": "industria, talleres, agro, construcción, metalmecánica y mantenimiento",
@@ -1278,8 +1301,8 @@
  {
   "sku": "W510929",
   "familia": "Motor Eléctrico",
-  "titulo": "Motor Eléctrico WEG Trifásico 125 HP 1500 rpm 380 V IP55",
-  "nombre": "Motor Eléctrico WEG Trifásico 125 HP 1500 rpm 380 V IP55",
+  "titulo": "Motor WEG Trifásico Antiexplosivo 125 HP 1500 rpm 280 S/M",
+  "nombre": "Motor WEG Trifásico Antiexplosivo 125 HP 1500 rpm 280 S/M",
   "marca": "WEG",
   "uso_pdf": "Motor eléctrico WEG trifásico de 125 HP a 1500 rpm, protección IP55. Ideal para accionar bombas, compresores, ventiladores, hormigoneras, cintas transportadoras y maquinaria industrial o agrícola.",
   "rubros": "industria, talleres, agro, construcción, metalmecánica y mantenimiento",
@@ -1294,7 +1317,8 @@
    "Carcasa / cuerpo": "280 S/M",
    "Diámetro de eje": "60 mm",
    "Largo de eje": "125 mm",
-   "Tipo": "A prueba de explosión (EExd)"
+   "Tipo": "A prueba de explosión (EExd)",
+   "Línea": "EExd"
   },
   "seccion": "MOTORES > Motores eléctricos WEG",
   "excluir": ""
@@ -1302,8 +1326,8 @@
  {
   "sku": "W511035",
   "familia": "Motor Eléctrico",
-  "titulo": "Motor Eléctrico WEG Trifásico 175 HP 1500 rpm 380 V IP55",
-  "nombre": "Motor Eléctrico WEG Trifásico 175 HP 1500 rpm 380 V IP55",
+  "titulo": "Motor WEG Trifásico Antiexplosivo 175 HP 1500 rpm 315 S/M",
+  "nombre": "Motor WEG Trifásico Antiexplosivo 175 HP 1500 rpm 315 S/M",
   "marca": "WEG",
   "uso_pdf": "Motor eléctrico WEG trifásico de 175 HP a 1500 rpm, protección IP55. Ideal para accionar bombas, compresores, ventiladores, hormigoneras, cintas transportadoras y maquinaria industrial o agrícola.",
   "rubros": "industria, talleres, agro, construcción, metalmecánica y mantenimiento",
@@ -1326,8 +1350,8 @@
  {
   "sku": "W513306",
   "familia": "Motor Eléctrico",
-  "titulo": "Motor Eléctrico WEG Trifásico 150 HP 1500 rpm 380 V IP55",
-  "nombre": "Motor Eléctrico WEG Trifásico 150 HP 1500 rpm 380 V IP55",
+  "titulo": "Motor WEG Trifásico Antiexplosivo 150 HP 1500 rpm 315 S/M",
+  "nombre": "Motor WEG Trifásico Antiexplosivo 150 HP 1500 rpm 315 S/M",
   "marca": "WEG",
   "uso_pdf": "Motor eléctrico WEG trifásico de 150 HP a 1500 rpm, protección IP55. Ideal para accionar bombas, compresores, ventiladores, hormigoneras, cintas transportadoras y maquinaria industrial o agrícola.",
   "rubros": "industria, talleres, agro, construcción, metalmecánica y mantenimiento",
@@ -1350,8 +1374,8 @@
  {
   "sku": "W580048",
   "familia": "Motor Eléctrico",
-  "titulo": "Motor Eléctrico WEG Trifásico 1 HP 1500 rpm 380 V IP55",
-  "nombre": "Motor Eléctrico WEG Trifásico 1 HP 1500 rpm 380 V IP55",
+  "titulo": "Motor WEG Trifásico 1 HP 1500 rpm 380V 80 IE2 Aluminio",
+  "nombre": "Motor WEG Trifásico 1 HP 1500 rpm 380V 80 IE2 Aluminio",
   "marca": "WEG",
   "uso_pdf": "Motor eléctrico WEG trifásico de 1 HP a 1500 rpm, protección IP55. Ideal para accionar bombas, compresores, ventiladores, hormigoneras, cintas transportadoras y maquinaria industrial o agrícola.",
   "rubros": "industria, talleres, agro, construcción, metalmecánica y mantenimiento",
@@ -1366,7 +1390,9 @@
    "Carcasa / cuerpo": "80",
    "Material de carcasa": "Aluminio",
    "Diámetro de eje": "14 mm",
-   "Largo de eje": "18 mm"
+   "Largo de eje": "18 mm",
+   "Eficiencia": "IE2",
+   "Línea": "MAT"
   },
   "seccion": "MOTORES > Motores eléctricos WEG",
   "excluir": ""
@@ -1374,8 +1400,8 @@
  {
   "sku": "W580063",
   "familia": "Motor Eléctrico",
-  "titulo": "Motor Eléctrico WEG Trifásico 5,5 HP 1500 rpm 380 V IP55",
-  "nombre": "Motor Eléctrico WEG Trifásico 5,5 HP 1500 rpm 380 V IP55",
+  "titulo": "Motor WEG Trifásico 5,5 HP 1500 rpm 380V 112 M IE2 Aluminio",
+  "nombre": "Motor WEG Trifásico 5,5 HP 1500 rpm 380V 112 M IE2 Aluminio",
   "marca": "WEG",
   "uso_pdf": "Motor eléctrico WEG trifásico de 5,5 HP a 1500 rpm, protección IP55. Ideal para accionar bombas, compresores, ventiladores, hormigoneras, cintas transportadoras y maquinaria industrial o agrícola.",
   "rubros": "industria, talleres, agro, construcción, metalmecánica y mantenimiento",
@@ -1390,7 +1416,9 @@
    "Carcasa / cuerpo": "112 M",
    "Material de carcasa": "Aluminio",
    "Diámetro de eje": "24 mm",
-   "Largo de eje": "36 mm"
+   "Largo de eje": "36 mm",
+   "Eficiencia": "IE2",
+   "Línea": "MAT"
   },
   "seccion": "MOTORES > Motores eléctricos WEG",
   "excluir": ""
@@ -1398,8 +1426,8 @@
  {
   "sku": "W610000",
   "familia": "Motor Eléctrico",
-  "titulo": "Motor Eléctrico WEG Trifásico 0,25 HP 3000 rpm 380 V IP55",
-  "nombre": "Motor Eléctrico WEG Trifásico 0,25 HP 3000 rpm 380 V IP55",
+  "titulo": "Motor WEG Trifásico 0,25 HP 3000 rpm 380V 63 W22",
+  "nombre": "Motor WEG Trifásico 0,25 HP 3000 rpm 380V 63 W22",
   "marca": "WEG",
   "uso_pdf": "Motor eléctrico WEG trifásico de 0,25 HP a 3000 rpm, protección IP55. Ideal para accionar bombas, compresores, ventiladores, hormigoneras, cintas transportadoras y maquinaria industrial o agrícola.",
   "rubros": "industria, talleres, agro, construcción, metalmecánica y mantenimiento",
@@ -1413,7 +1441,8 @@
    "Grado de protección": "IP55",
    "Carcasa / cuerpo": "63",
    "Diámetro de eje": "9 mm",
-   "Largo de eje": "12 mm"
+   "Largo de eje": "12 mm",
+   "Línea": "W22"
   },
   "seccion": "MOTORES > Motores eléctricos WEG",
   "excluir": ""
@@ -1421,8 +1450,8 @@
  {
   "sku": "W610003",
   "familia": "Motor Eléctrico",
-  "titulo": "Motor Eléctrico WEG Trifásico 0,33 HP 3000 rpm 380 V IP55",
-  "nombre": "Motor Eléctrico WEG Trifásico 0,33 HP 3000 rpm 380 V IP55",
+  "titulo": "Motor WEG Trifásico 0,33 HP 3000 rpm 380V 63 W22",
+  "nombre": "Motor WEG Trifásico 0,33 HP 3000 rpm 380V 63 W22",
   "marca": "WEG",
   "uso_pdf": "Motor eléctrico WEG trifásico de 0,33 HP a 3000 rpm, protección IP55. Ideal para accionar bombas, compresores, ventiladores, hormigoneras, cintas transportadoras y maquinaria industrial o agrícola.",
   "rubros": "industria, talleres, agro, construcción, metalmecánica y mantenimiento",
@@ -1436,7 +1465,8 @@
    "Grado de protección": "IP55",
    "Carcasa / cuerpo": "63",
    "Diámetro de eje": "9 mm",
-   "Largo de eje": "12 mm"
+   "Largo de eje": "12 mm",
+   "Línea": "W22"
   },
   "seccion": "MOTORES > Motores eléctricos WEG",
   "excluir": ""
@@ -1444,8 +1474,8 @@
  {
   "sku": "W610006",
   "familia": "Motor Eléctrico",
-  "titulo": "Motor Eléctrico WEG Trifásico 0,5 HP 3000 rpm 380 V IP55",
-  "nombre": "Motor Eléctrico WEG Trifásico 0,5 HP 3000 rpm 380 V IP55",
+  "titulo": "Motor WEG Trifásico 0,5 HP 3000 rpm 380V 71 W22",
+  "nombre": "Motor WEG Trifásico 0,5 HP 3000 rpm 380V 71 W22",
   "marca": "WEG",
   "uso_pdf": "Motor eléctrico WEG trifásico de 0,5 HP a 3000 rpm, protección IP55. Ideal para accionar bombas, compresores, ventiladores, hormigoneras, cintas transportadoras y maquinaria industrial o agrícola.",
   "rubros": "industria, talleres, agro, construcción, metalmecánica y mantenimiento",
@@ -1459,7 +1489,8 @@
    "Grado de protección": "IP55",
    "Carcasa / cuerpo": "71",
    "Diámetro de eje": "11 mm",
-   "Largo de eje": "14 mm"
+   "Largo de eje": "14 mm",
+   "Línea": "W22"
   },
   "seccion": "MOTORES > Motores eléctricos WEG",
   "excluir": ""
@@ -1490,8 +1521,8 @@
  {
   "sku": "W610015",
   "familia": "Motor Eléctrico",
-  "titulo": "Motor Eléctrico WEG Trifásico 1,5 HP 3000 rpm 380 V IP55",
-  "nombre": "Motor Eléctrico WEG Trifásico 1,5 HP 3000 rpm 380 V IP55",
+  "titulo": "Motor WEG Trifásico 1,5 HP 3000 rpm 380V 80 W22",
+  "nombre": "Motor WEG Trifásico 1,5 HP 3000 rpm 380V 80 W22",
   "marca": "WEG",
   "uso_pdf": "Motor eléctrico WEG trifásico de 1,5 HP a 3000 rpm, protección IP55. Ideal para accionar bombas, compresores, ventiladores, hormigoneras, cintas transportadoras y maquinaria industrial o agrícola.",
   "rubros": "industria, talleres, agro, construcción, metalmecánica y mantenimiento",
@@ -1505,7 +1536,8 @@
    "Grado de protección": "IP55",
    "Carcasa / cuerpo": "80",
    "Diámetro de eje": "14 mm",
-   "Largo de eje": "18 mm"
+   "Largo de eje": "18 mm",
+   "Línea": "W22"
   },
   "seccion": "MOTORES > Motores eléctricos WEG",
   "excluir": ""
@@ -1536,8 +1568,8 @@
  {
   "sku": "W610021",
   "familia": "Motor Eléctrico",
-  "titulo": "Motor Eléctrico WEG Trifásico 3 HP 3000 rpm 380 V IP55",
-  "nombre": "Motor Eléctrico WEG Trifásico 3 HP 3000 rpm 380 V IP55",
+  "titulo": "Motor WEG Trifásico 3 HP 3000 rpm 380V 90 L W22",
+  "nombre": "Motor WEG Trifásico 3 HP 3000 rpm 380V 90 L W22",
   "marca": "WEG",
   "uso_pdf": "Motor eléctrico WEG trifásico de 3 HP a 3000 rpm, protección IP55. Ideal para accionar bombas, compresores, ventiladores, hormigoneras, cintas transportadoras y maquinaria industrial o agrícola.",
   "rubros": "industria, talleres, agro, construcción, metalmecánica y mantenimiento",
@@ -1551,7 +1583,8 @@
    "Grado de protección": "IP55",
    "Carcasa / cuerpo": "90 L",
    "Diámetro de eje": "16 mm",
-   "Largo de eje": "28 mm"
+   "Largo de eje": "28 mm",
+   "Línea": "W22"
   },
   "seccion": "MOTORES > Motores eléctricos WEG",
   "excluir": ""
@@ -1559,8 +1592,8 @@
  {
   "sku": "W610024",
   "familia": "Motor Eléctrico",
-  "titulo": "Motor Eléctrico WEG Trifásico 4 HP 3000 rpm 380 V IP55",
-  "nombre": "Motor Eléctrico WEG Trifásico 4 HP 3000 rpm 380 V IP55",
+  "titulo": "Motor WEG Trifásico 4 HP 3000 rpm 380V 100 L W22",
+  "nombre": "Motor WEG Trifásico 4 HP 3000 rpm 380V 100 L W22",
   "marca": "WEG",
   "uso_pdf": "Motor eléctrico WEG trifásico de 4 HP a 3000 rpm, protección IP55. Ideal para accionar bombas, compresores, ventiladores, hormigoneras, cintas transportadoras y maquinaria industrial o agrícola.",
   "rubros": "industria, talleres, agro, construcción, metalmecánica y mantenimiento",
@@ -1574,7 +1607,8 @@
    "Grado de protección": "IP55",
    "Carcasa / cuerpo": "100 L",
    "Diámetro de eje": "22 mm",
-   "Largo de eje": "36 mm"
+   "Largo de eje": "36 mm",
+   "Línea": "W22"
   },
   "seccion": "MOTORES > Motores eléctricos WEG",
   "excluir": ""
@@ -1582,8 +1616,8 @@
  {
   "sku": "W610027",
   "familia": "Motor Eléctrico",
-  "titulo": "Motor Eléctrico WEG Trifásico 5,5 HP 3000 rpm 380 V IP55",
-  "nombre": "Motor Eléctrico WEG Trifásico 5,5 HP 3000 rpm 380 V IP55",
+  "titulo": "Motor WEG Trifásico 5,5 HP 3000 rpm 380V 112 M W22",
+  "nombre": "Motor WEG Trifásico 5,5 HP 3000 rpm 380V 112 M W22",
   "marca": "WEG",
   "uso_pdf": "Motor eléctrico WEG trifásico de 5,5 HP a 3000 rpm, protección IP55. Ideal para accionar bombas, compresores, ventiladores, hormigoneras, cintas transportadoras y maquinaria industrial o agrícola.",
   "rubros": "industria, talleres, agro, construcción, metalmecánica y mantenimiento",
@@ -1597,7 +1631,8 @@
    "Grado de protección": "IP55",
    "Carcasa / cuerpo": "112 M",
    "Diámetro de eje": "24 mm",
-   "Largo de eje": "36 mm"
+   "Largo de eje": "36 mm",
+   "Línea": "W22"
   },
   "seccion": "MOTORES > Motores eléctricos WEG",
   "excluir": ""
@@ -1651,8 +1686,8 @@
  {
   "sku": "W610036",
   "familia": "Motor Eléctrico",
-  "titulo": "Motor Eléctrico WEG Trifásico 12,5 HP 3000 rpm 380 V IP55",
-  "nombre": "Motor Eléctrico WEG Trifásico 12,5 HP 3000 rpm 380 V IP55",
+  "titulo": "Motor WEG Trifásico 12,5 HP 3000 rpm 380V 132 M W22",
+  "nombre": "Motor WEG Trifásico 12,5 HP 3000 rpm 380V 132 M W22",
   "marca": "WEG",
   "uso_pdf": "Motor eléctrico WEG trifásico de 12,5 HP a 3000 rpm, protección IP55. Ideal para accionar bombas, compresores, ventiladores, hormigoneras, cintas transportadoras y maquinaria industrial o agrícola.",
   "rubros": "industria, talleres, agro, construcción, metalmecánica y mantenimiento",
@@ -1666,7 +1701,8 @@
    "Grado de protección": "IP55",
    "Carcasa / cuerpo": "132 M",
    "Diámetro de eje": "28 mm",
-   "Largo de eje": "45 mm"
+   "Largo de eje": "45 mm",
+   "Línea": "W22"
   },
   "seccion": "MOTORES > Motores eléctricos WEG",
   "excluir": ""
@@ -1766,8 +1802,8 @@
  {
   "sku": "W610054",
   "familia": "Motor Eléctrico",
-  "titulo": "Motor Eléctrico WEG Trifásico 50 HP 3000 rpm 380 V IP55",
-  "nombre": "Motor Eléctrico WEG Trifásico 50 HP 3000 rpm 380 V IP55",
+  "titulo": "Motor WEG Trifásico 50 HP 3000 rpm 380V 200 L W22",
+  "nombre": "Motor WEG Trifásico 50 HP 3000 rpm 380V 200 L W22",
   "marca": "WEG",
   "uso_pdf": "Motor eléctrico WEG trifásico de 50 HP a 3000 rpm, protección IP55. Ideal para accionar bombas, compresores, ventiladores, hormigoneras, cintas transportadoras y maquinaria industrial o agrícola.",
   "rubros": "industria, talleres, agro, construcción, metalmecánica y mantenimiento",
@@ -1781,7 +1817,8 @@
    "Grado de protección": "IP55",
    "Carcasa / cuerpo": "200 L",
    "Diámetro de eje": "48 mm",
-   "Largo de eje": "80 mm"
+   "Largo de eje": "80 mm",
+   "Línea": "W22"
   },
   "seccion": "MOTORES > Motores eléctricos WEG",
   "excluir": ""
@@ -1812,8 +1849,8 @@
  {
   "sku": "W610060",
   "familia": "Motor Eléctrico",
-  "titulo": "Motor Eléctrico WEG Trifásico 75 HP 3000 rpm 380 V IP55",
-  "nombre": "Motor Eléctrico WEG Trifásico 75 HP 3000 rpm 380 V IP55",
+  "titulo": "Motor WEG Trifásico 75 HP 3000 rpm 380V 250 S/M W22",
+  "nombre": "Motor WEG Trifásico 75 HP 3000 rpm 380V 250 S/M W22",
   "marca": "WEG",
   "uso_pdf": "Motor eléctrico WEG trifásico de 75 HP a 3000 rpm, protección IP55. Ideal para accionar bombas, compresores, ventiladores, hormigoneras, cintas transportadoras y maquinaria industrial o agrícola.",
   "rubros": "industria, talleres, agro, construcción, metalmecánica y mantenimiento",
@@ -1827,7 +1864,8 @@
    "Grado de protección": "IP55",
    "Carcasa / cuerpo": "250 S/M",
    "Diámetro de eje": "60 mm",
-   "Largo de eje": "125 mm"
+   "Largo de eje": "125 mm",
+   "Línea": "W22"
   },
   "seccion": "MOTORES > Motores eléctricos WEG",
   "excluir": ""
@@ -1835,8 +1873,8 @@
  {
   "sku": "W610063",
   "familia": "Motor Eléctrico",
-  "titulo": "Motor Eléctrico WEG Trifásico 100 HP 3000 rpm 380 V IP55",
-  "nombre": "Motor Eléctrico WEG Trifásico 100 HP 3000 rpm 380 V IP55",
+  "titulo": "Motor WEG Trifásico 100 HP 3000 rpm 380V 280 S/M W22",
+  "nombre": "Motor WEG Trifásico 100 HP 3000 rpm 380V 280 S/M W22",
   "marca": "WEG",
   "uso_pdf": "Motor eléctrico WEG trifásico de 100 HP a 3000 rpm, protección IP55. Ideal para accionar bombas, compresores, ventiladores, hormigoneras, cintas transportadoras y maquinaria industrial o agrícola.",
   "rubros": "industria, talleres, agro, construcción, metalmecánica y mantenimiento",
@@ -1850,7 +1888,8 @@
    "Grado de protección": "IP55",
    "Carcasa / cuerpo": "280 S/M",
    "Diámetro de eje": "60 mm",
-   "Largo de eje": "125 mm"
+   "Largo de eje": "125 mm",
+   "Línea": "W22"
   },
   "seccion": "MOTORES > Motores eléctricos WEG",
   "excluir": ""
@@ -1858,8 +1897,8 @@
  {
   "sku": "W610066",
   "familia": "Motor Eléctrico",
-  "titulo": "Motor Eléctrico WEG Trifásico 125 HP 3000 rpm 380 V IP55",
-  "nombre": "Motor Eléctrico WEG Trifásico 125 HP 3000 rpm 380 V IP55",
+  "titulo": "Motor WEG Trifásico 125 HP 3000 rpm 380V 280 S/M W22",
+  "nombre": "Motor WEG Trifásico 125 HP 3000 rpm 380V 280 S/M W22",
   "marca": "WEG",
   "uso_pdf": "Motor eléctrico WEG trifásico de 125 HP a 3000 rpm, protección IP55. Ideal para accionar bombas, compresores, ventiladores, hormigoneras, cintas transportadoras y maquinaria industrial o agrícola.",
   "rubros": "industria, talleres, agro, construcción, metalmecánica y mantenimiento",
@@ -1873,7 +1912,8 @@
    "Grado de protección": "IP55",
    "Carcasa / cuerpo": "280 S/M",
    "Diámetro de eje": "60 mm",
-   "Largo de eje": "125 mm"
+   "Largo de eje": "125 mm",
+   "Línea": "W22"
   },
   "seccion": "MOTORES > Motores eléctricos WEG",
   "excluir": ""
@@ -1881,8 +1921,8 @@
  {
   "sku": "W610099",
   "familia": "Motor Eléctrico",
-  "titulo": "Motor Eléctrico WEG Trifásico 0,33 HP 1500 rpm 380 V IP55",
-  "nombre": "Motor Eléctrico WEG Trifásico 0,33 HP 1500 rpm 380 V IP55",
+  "titulo": "Motor WEG Trifásico 0,33 HP 1500 rpm 380V 71 W22",
+  "nombre": "Motor WEG Trifásico 0,33 HP 1500 rpm 380V 71 W22",
   "marca": "WEG",
   "uso_pdf": "Motor eléctrico WEG trifásico de 0,33 HP a 1500 rpm, protección IP55. Ideal para accionar bombas, compresores, ventiladores, hormigoneras, cintas transportadoras y maquinaria industrial o agrícola.",
   "rubros": "industria, talleres, agro, construcción, metalmecánica y mantenimiento",
@@ -1896,7 +1936,8 @@
    "Grado de protección": "IP55",
    "Carcasa / cuerpo": "71",
    "Diámetro de eje": "11 mm",
-   "Largo de eje": "14 mm"
+   "Largo de eje": "14 mm",
+   "Línea": "W22"
   },
   "seccion": "MOTORES > Motores eléctricos WEG",
   "excluir": ""
@@ -1904,8 +1945,8 @@
  {
   "sku": "W610102",
   "familia": "Motor Eléctrico",
-  "titulo": "Motor Eléctrico WEG Trifásico 0,5 HP 1500 rpm 380 V IP55",
-  "nombre": "Motor Eléctrico WEG Trifásico 0,5 HP 1500 rpm 380 V IP55",
+  "titulo": "Motor WEG Trifásico 0,5 HP 1500 rpm 380V 71 W22",
+  "nombre": "Motor WEG Trifásico 0,5 HP 1500 rpm 380V 71 W22",
   "marca": "WEG",
   "uso_pdf": "Motor eléctrico WEG trifásico de 0,5 HP a 1500 rpm, protección IP55. Ideal para accionar bombas, compresores, ventiladores, hormigoneras, cintas transportadoras y maquinaria industrial o agrícola.",
   "rubros": "industria, talleres, agro, construcción, metalmecánica y mantenimiento",
@@ -1919,7 +1960,8 @@
    "Grado de protección": "IP55",
    "Carcasa / cuerpo": "71",
    "Diámetro de eje": "11 mm",
-   "Largo de eje": "14 mm"
+   "Largo de eje": "14 mm",
+   "Línea": "W22"
   },
   "seccion": "MOTORES > Motores eléctricos WEG",
   "excluir": ""
@@ -1950,8 +1992,8 @@
  {
   "sku": "W610111",
   "familia": "Motor Eléctrico",
-  "titulo": "Motor Eléctrico WEG Trifásico 1,5 HP 1500 rpm 380 V IP55",
-  "nombre": "Motor Eléctrico WEG Trifásico 1,5 HP 1500 rpm 380 V IP55",
+  "titulo": "Motor WEG Trifásico 1,5 HP 1500 rpm 380V IP55 Carcasa 90 S",
+  "nombre": "Motor WEG Trifásico 1,5 HP 1500 rpm 380V IP55 Carcasa 90 S",
   "marca": "WEG",
   "uso_pdf": "Motor eléctrico WEG trifásico de 1,5 HP a 1500 rpm, protección IP55. Ideal para accionar bombas, compresores, ventiladores, hormigoneras, cintas transportadoras y maquinaria industrial o agrícola.",
   "rubros": "industria, talleres, agro, construcción, metalmecánica y mantenimiento",
@@ -1973,8 +2015,8 @@
  {
   "sku": "W610117",
   "familia": "Motor Eléctrico",
-  "titulo": "Motor Eléctrico WEG Trifásico 3 HP 1500 rpm 380 V IP55",
-  "nombre": "Motor Eléctrico WEG Trifásico 3 HP 1500 rpm 380 V IP55",
+  "titulo": "Motor WEG Trifásico 3 HP 1500 rpm 380V 100 L W22",
+  "nombre": "Motor WEG Trifásico 3 HP 1500 rpm 380V 100 L W22",
   "marca": "WEG",
   "uso_pdf": "Motor eléctrico WEG trifásico de 3 HP a 1500 rpm, protección IP55. Ideal para accionar bombas, compresores, ventiladores, hormigoneras, cintas transportadoras y maquinaria industrial o agrícola.",
   "rubros": "industria, talleres, agro, construcción, metalmecánica y mantenimiento",
@@ -1988,7 +2030,8 @@
    "Grado de protección": "IP55",
    "Carcasa / cuerpo": "100 L",
    "Diámetro de eje": "22 mm",
-   "Largo de eje": "36 mm"
+   "Largo de eje": "36 mm",
+   "Línea": "W22"
   },
   "seccion": "MOTORES > Motores eléctricos WEG",
   "excluir": ""
@@ -1996,8 +2039,8 @@
  {
   "sku": "W610120",
   "familia": "Motor Eléctrico",
-  "titulo": "Motor Eléctrico WEG Trifásico 4 HP 1500 rpm 380 V IP55",
-  "nombre": "Motor Eléctrico WEG Trifásico 4 HP 1500 rpm 380 V IP55",
+  "titulo": "Motor WEG Trifásico 4 HP 1500 rpm 380V 100 L W22",
+  "nombre": "Motor WEG Trifásico 4 HP 1500 rpm 380V 100 L W22",
   "marca": "WEG",
   "uso_pdf": "Motor eléctrico WEG trifásico de 4 HP a 1500 rpm, protección IP55. Ideal para accionar bombas, compresores, ventiladores, hormigoneras, cintas transportadoras y maquinaria industrial o agrícola.",
   "rubros": "industria, talleres, agro, construcción, metalmecánica y mantenimiento",
@@ -2011,7 +2054,8 @@
    "Grado de protección": "IP55",
    "Carcasa / cuerpo": "100 L",
    "Diámetro de eje": "22 mm",
-   "Largo de eje": "36 mm"
+   "Largo de eje": "36 mm",
+   "Línea": "W22"
   },
   "seccion": "MOTORES > Motores eléctricos WEG",
   "excluir": ""
@@ -2019,8 +2063,8 @@
  {
   "sku": "W610123",
   "familia": "Motor Eléctrico",
-  "titulo": "Motor Eléctrico WEG Trifásico 5,5 HP 1500 rpm 380 V IP55",
-  "nombre": "Motor Eléctrico WEG Trifásico 5,5 HP 1500 rpm 380 V IP55",
+  "titulo": "Motor WEG Trifásico 5,5 HP 1500 rpm 380V 112 M W22",
+  "nombre": "Motor WEG Trifásico 5,5 HP 1500 rpm 380V 112 M W22",
   "marca": "WEG",
   "uso_pdf": "Motor eléctrico WEG trifásico de 5,5 HP a 1500 rpm, protección IP55. Ideal para accionar bombas, compresores, ventiladores, hormigoneras, cintas transportadoras y maquinaria industrial o agrícola.",
   "rubros": "industria, talleres, agro, construcción, metalmecánica y mantenimiento",
@@ -2034,7 +2078,8 @@
    "Grado de protección": "IP55",
    "Carcasa / cuerpo": "112 M",
    "Diámetro de eje": "24 mm",
-   "Largo de eje": "36 mm"
+   "Largo de eje": "36 mm",
+   "Línea": "W22"
   },
   "seccion": "MOTORES > Motores eléctricos WEG",
   "excluir": ""
@@ -2065,8 +2110,8 @@
  {
   "sku": "W610129",
   "familia": "Motor Eléctrico",
-  "titulo": "Motor Eléctrico WEG Trifásico 10 HP 1500 rpm 380 V IP55",
-  "nombre": "Motor Eléctrico WEG Trifásico 10 HP 1500 rpm 380 V IP55",
+  "titulo": "Motor WEG Trifásico 10 HP 1500 rpm 380V 132 M W22",
+  "nombre": "Motor WEG Trifásico 10 HP 1500 rpm 380V 132 M W22",
   "marca": "WEG",
   "uso_pdf": "Motor eléctrico WEG trifásico de 10 HP a 1500 rpm, protección IP55. Ideal para accionar bombas, compresores, ventiladores, hormigoneras, cintas transportadoras y maquinaria industrial o agrícola.",
   "rubros": "industria, talleres, agro, construcción, metalmecánica y mantenimiento",
@@ -2080,7 +2125,8 @@
    "Grado de protección": "IP55",
    "Carcasa / cuerpo": "132 M",
    "Diámetro de eje": "28 mm",
-   "Largo de eje": "45 mm"
+   "Largo de eje": "45 mm",
+   "Línea": "W22"
   },
   "seccion": "MOTORES > Motores eléctricos WEG",
   "excluir": ""
@@ -2180,8 +2226,8 @@
  {
   "sku": "W610147",
   "familia": "Motor Eléctrico",
-  "titulo": "Motor Eléctrico WEG Trifásico 40 HP 1500 rpm 380 V IP55",
-  "nombre": "Motor Eléctrico WEG Trifásico 40 HP 1500 rpm 380 V IP55",
+  "titulo": "Motor WEG Trifásico 40 HP 1500 rpm 380V 200 L W22",
+  "nombre": "Motor WEG Trifásico 40 HP 1500 rpm 380V 200 L W22",
   "marca": "WEG",
   "uso_pdf": "Motor eléctrico WEG trifásico de 40 HP a 1500 rpm, protección IP55. Ideal para accionar bombas, compresores, ventiladores, hormigoneras, cintas transportadoras y maquinaria industrial o agrícola.",
   "rubros": "industria, talleres, agro, construcción, metalmecánica y mantenimiento",
@@ -2195,7 +2241,8 @@
    "Grado de protección": "IP55",
    "Carcasa / cuerpo": "200 L",
    "Diámetro de eje": "48 mm",
-   "Largo de eje": "80 mm"
+   "Largo de eje": "80 mm",
+   "Línea": "W22"
   },
   "seccion": "MOTORES > Motores eléctricos WEG",
   "excluir": ""
@@ -2249,8 +2296,8 @@
  {
   "sku": "W610156",
   "familia": "Motor Eléctrico",
-  "titulo": "Motor Eléctrico WEG Trifásico 75 HP 1500 rpm 380 V IP55",
-  "nombre": "Motor Eléctrico WEG Trifásico 75 HP 1500 rpm 380 V IP55",
+  "titulo": "Motor WEG Trifásico 75 HP 1500 rpm 380V 250 S/M W22",
+  "nombre": "Motor WEG Trifásico 75 HP 1500 rpm 380V 250 S/M W22",
   "marca": "WEG",
   "uso_pdf": "Motor eléctrico WEG trifásico de 75 HP a 1500 rpm, protección IP55. Ideal para accionar bombas, compresores, ventiladores, hormigoneras, cintas transportadoras y maquinaria industrial o agrícola.",
   "rubros": "industria, talleres, agro, construcción, metalmecánica y mantenimiento",
@@ -2264,7 +2311,8 @@
    "Grado de protección": "IP55",
    "Carcasa / cuerpo": "250 S/M",
    "Diámetro de eje": "60 mm",
-   "Largo de eje": "125 mm"
+   "Largo de eje": "125 mm",
+   "Línea": "W22"
   },
   "seccion": "MOTORES > Motores eléctricos WEG",
   "excluir": ""
@@ -2272,8 +2320,8 @@
  {
   "sku": "W610159",
   "familia": "Motor Eléctrico",
-  "titulo": "Motor Eléctrico WEG Trifásico 100 HP 1500 rpm 380 V IP55",
-  "nombre": "Motor Eléctrico WEG Trifásico 100 HP 1500 rpm 380 V IP55",
+  "titulo": "Motor WEG Trifásico 100 HP 1500 rpm 380V 280 S/M W22",
+  "nombre": "Motor WEG Trifásico 100 HP 1500 rpm 380V 280 S/M W22",
   "marca": "WEG",
   "uso_pdf": "Motor eléctrico WEG trifásico de 100 HP a 1500 rpm, protección IP55. Ideal para accionar bombas, compresores, ventiladores, hormigoneras, cintas transportadoras y maquinaria industrial o agrícola.",
   "rubros": "industria, talleres, agro, construcción, metalmecánica y mantenimiento",
@@ -2287,7 +2335,8 @@
    "Grado de protección": "IP55",
    "Carcasa / cuerpo": "280 S/M",
    "Diámetro de eje": "60 mm",
-   "Largo de eje": "125 mm"
+   "Largo de eje": "125 mm",
+   "Línea": "W22"
   },
   "seccion": "MOTORES > Motores eléctricos WEG",
   "excluir": ""
@@ -2295,8 +2344,8 @@
  {
   "sku": "W610162",
   "familia": "Motor Eléctrico",
-  "titulo": "Motor Eléctrico WEG Trifásico 125 HP 1500 rpm 380 V IP55",
-  "nombre": "Motor Eléctrico WEG Trifásico 125 HP 1500 rpm 380 V IP55",
+  "titulo": "Motor WEG Trifásico 125 HP 1500 rpm 380V 280 S/M W22",
+  "nombre": "Motor WEG Trifásico 125 HP 1500 rpm 380V 280 S/M W22",
   "marca": "WEG",
   "uso_pdf": "Motor eléctrico WEG trifásico de 125 HP a 1500 rpm, protección IP55. Ideal para accionar bombas, compresores, ventiladores, hormigoneras, cintas transportadoras y maquinaria industrial o agrícola.",
   "rubros": "industria, talleres, agro, construcción, metalmecánica y mantenimiento",
@@ -2310,7 +2359,8 @@
    "Grado de protección": "IP55",
    "Carcasa / cuerpo": "280 S/M",
    "Diámetro de eje": "60 mm",
-   "Largo de eje": "125 mm"
+   "Largo de eje": "125 mm",
+   "Línea": "W22"
   },
   "seccion": "MOTORES > Motores eléctricos WEG",
   "excluir": ""
@@ -2342,8 +2392,8 @@
  {
   "sku": "W610198",
   "familia": "Motor Eléctrico",
-  "titulo": "Motor Eléctrico WEG Trifásico 0,33 HP 1000 rpm 380 V IP55",
-  "nombre": "Motor Eléctrico WEG Trifásico 0,33 HP 1000 rpm 380 V IP55",
+  "titulo": "Motor WEG Trifásico 0,33 HP 1000 rpm 380V IP55 Fundición Car",
+  "nombre": "Motor WEG Trifásico 0,33 HP 1000 rpm 380V IP55 Fundición Car",
   "marca": "WEG",
   "uso_pdf": "Motor eléctrico WEG trifásico de 0,33 HP a 1000 rpm, protección IP55. Ideal para accionar bombas, compresores, ventiladores, hormigoneras, cintas transportadoras y maquinaria industrial o agrícola.",
   "rubros": "industria, talleres, agro, construcción, metalmecánica y mantenimiento",
@@ -2366,8 +2416,8 @@
  {
   "sku": "W610201",
   "familia": "Motor Eléctrico",
-  "titulo": "Motor Eléctrico WEG Trifásico 0,5 HP 1000 rpm 380 V IP55",
-  "nombre": "Motor Eléctrico WEG Trifásico 0,5 HP 1000 rpm 380 V IP55",
+  "titulo": "Motor WEG Trifásico 0,5 HP 1000 rpm 380V IP55 Fundición Carc",
+  "nombre": "Motor WEG Trifásico 0,5 HP 1000 rpm 380V IP55 Fundición Carc",
   "marca": "WEG",
   "uso_pdf": "Motor eléctrico WEG trifásico de 0,5 HP a 1000 rpm, protección IP55. Ideal para accionar bombas, compresores, ventiladores, hormigoneras, cintas transportadoras y maquinaria industrial o agrícola.",
   "rubros": "industria, talleres, agro, construcción, metalmecánica y mantenimiento",
@@ -2390,8 +2440,8 @@
  {
   "sku": "W610204",
   "familia": "Motor Eléctrico",
-  "titulo": "Motor Eléctrico WEG Trifásico 0,75 HP 1000 rpm 380 V IP55",
-  "nombre": "Motor Eléctrico WEG Trifásico 0,75 HP 1000 rpm 380 V IP55",
+  "titulo": "Motor WEG Trifásico 0,75 HP 1000 rpm 380V IP55 Fundición Car",
+  "nombre": "Motor WEG Trifásico 0,75 HP 1000 rpm 380V IP55 Fundición Car",
   "marca": "WEG",
   "uso_pdf": "Motor eléctrico WEG trifásico de 0,75 HP a 1000 rpm, protección IP55. Ideal para accionar bombas, compresores, ventiladores, hormigoneras, cintas transportadoras y maquinaria industrial o agrícola.",
   "rubros": "industria, talleres, agro, construcción, metalmecánica y mantenimiento",
@@ -2414,8 +2464,8 @@
  {
   "sku": "W610210",
   "familia": "Motor Eléctrico",
-  "titulo": "Motor Eléctrico WEG Trifásico 1,5 HP 1000 rpm 380 V IP55",
-  "nombre": "Motor Eléctrico WEG Trifásico 1,5 HP 1000 rpm 380 V IP55",
+  "titulo": "Motor WEG Trifásico 1,5 HP 1000 rpm 380V IP55 Fundición Carc",
+  "nombre": "Motor WEG Trifásico 1,5 HP 1000 rpm 380V IP55 Fundición Carc",
   "marca": "WEG",
   "uso_pdf": "Motor eléctrico WEG trifásico de 1,5 HP a 1000 rpm, protección IP55. Ideal para accionar bombas, compresores, ventiladores, hormigoneras, cintas transportadoras y maquinaria industrial o agrícola.",
   "rubros": "industria, talleres, agro, construcción, metalmecánica y mantenimiento",
@@ -2438,8 +2488,8 @@
  {
   "sku": "W610213",
   "familia": "Motor Eléctrico",
-  "titulo": "Motor Eléctrico WEG Trifásico 2 HP 1000 rpm 380 V IP55",
-  "nombre": "Motor Eléctrico WEG Trifásico 2 HP 1000 rpm 380 V IP55",
+  "titulo": "Motor WEG Trifásico 2 HP 1000 rpm 380V IP55 Fundición Carcas",
+  "nombre": "Motor WEG Trifásico 2 HP 1000 rpm 380V IP55 Fundición Carcas",
   "marca": "WEG",
   "uso_pdf": "Motor eléctrico WEG trifásico de 2 HP a 1000 rpm, protección IP55. Ideal para accionar bombas, compresores, ventiladores, hormigoneras, cintas transportadoras y maquinaria industrial o agrícola.",
   "rubros": "industria, talleres, agro, construcción, metalmecánica y mantenimiento",
@@ -2462,8 +2512,8 @@
  {
   "sku": "W610216",
   "familia": "Motor Eléctrico",
-  "titulo": "Motor Eléctrico WEG Trifásico 3 HP 1000 rpm 380 V IP55",
-  "nombre": "Motor Eléctrico WEG Trifásico 3 HP 1000 rpm 380 V IP55",
+  "titulo": "Motor WEG Trifásico 3 HP 1000 rpm 380V IP55 Fundición Carcas",
+  "nombre": "Motor WEG Trifásico 3 HP 1000 rpm 380V IP55 Fundición Carcas",
   "marca": "WEG",
   "uso_pdf": "Motor eléctrico WEG trifásico de 3 HP a 1000 rpm, protección IP55. Ideal para accionar bombas, compresores, ventiladores, hormigoneras, cintas transportadoras y maquinaria industrial o agrícola.",
   "rubros": "industria, talleres, agro, construcción, metalmecánica y mantenimiento",
@@ -2486,8 +2536,8 @@
  {
   "sku": "W610219",
   "familia": "Motor Eléctrico",
-  "titulo": "Motor Eléctrico WEG Trifásico 4 HP 1000 rpm 380 V IP55",
-  "nombre": "Motor Eléctrico WEG Trifásico 4 HP 1000 rpm 380 V IP55",
+  "titulo": "Motor WEG Trifásico 4 HP 1000 rpm 380V IP55 Fundición Carcas",
+  "nombre": "Motor WEG Trifásico 4 HP 1000 rpm 380V IP55 Fundición Carcas",
   "marca": "WEG",
   "uso_pdf": "Motor eléctrico WEG trifásico de 4 HP a 1000 rpm, protección IP55. Ideal para accionar bombas, compresores, ventiladores, hormigoneras, cintas transportadoras y maquinaria industrial o agrícola.",
   "rubros": "industria, talleres, agro, construcción, metalmecánica y mantenimiento",
@@ -4467,8 +4517,8 @@
  {
   "sku": "69346024",
   "familia": "Cadena para Motosierra",
-  "titulo": "Cadena Motosierra Castel Garden Rollo 30,5 m 0,325 Calibre 0,50",
-  "nombre": "Cadena Motosierra Castel Garden Rollo 30,5 m 0,325 Calibre 0,50",
+  "titulo": "Cadena Motosierra Castel Garden Rollo 30,5 m 0,325 0,50 mm",
+  "nombre": "Cadena Motosierra Castel Garden Rollo 30,5 m 0,325 0,50 mm",
   "marca": "Castel Garden",
   "uso_pdf": "Cadena en rollo para armar cadenas de motosierra a medida, ideal para talleres y service de equipos forestales.",
   "rubros": "talleres de service, forestal, poda y jardinería",
@@ -4484,8 +4534,8 @@
  {
   "sku": "69346025",
   "familia": "Cadena para Motosierra",
-  "titulo": "Cadena Motosierra Castel Garden Rollo 30,5 m 0,325 Calibre 0,58",
-  "nombre": "Cadena Motosierra Castel Garden Rollo 30,5 m 0,325 Calibre 0,58",
+  "titulo": "Cadena Motosierra Castel Garden Rollo 30,5 m 0,325 0,58 mm",
+  "nombre": "Cadena Motosierra Castel Garden Rollo 30,5 m 0,325 0,58 mm",
   "marca": "Castel Garden",
   "uso_pdf": "Cadena en rollo para armar cadenas de motosierra a medida, ideal para talleres y service de equipos forestales.",
   "rubros": "talleres de service, forestal, poda y jardinería",
@@ -4660,8 +4710,8 @@
  {
   "sku": "69358460",
   "familia": "Cabezal para Desmalezadora",
-  "titulo": "Cabezal Chico Desmalezadora Rosca 5/16 x 18 Echo GT 2150 Robin",
-  "nombre": "Cabezal Chico Desmalezadora Rosca 5/16 x 18 Echo GT 2150 Robin",
+  "titulo": "Cabezal Chico Desmalezadora 5/16 x 18 Echo GT 2150 Robin",
+  "nombre": "Cabezal Chico Desmalezadora 5/16 x 18 Echo GT 2150 Robin",
   "marca": "FEMA",
   "uso_pdf": "Cabezal de tanza para desmalezadora y bordeadora, rosca 5/16\" x 18 derecha. Compatible con Echo GT 2150 - Robin - Shizen 26 cc.",
   "rubros": "jardinería, paisajismo, viveros, quintas y mantenimiento de espacios verdes",
@@ -4677,8 +4727,8 @@
  {
   "sku": "69358462",
   "familia": "Cabezal para Desmalezadora",
-  "titulo": "Cabezal Chico Desmalezadora Rosca 5/16 x 18 Echo GT 200 GT 22",
-  "nombre": "Cabezal Chico Desmalezadora Rosca 5/16 x 18 Echo GT 200 GT 22",
+  "titulo": "Cabezal Chico Desmalezadora 5/16 x 18 Echo GT 200 GT 22",
+  "nombre": "Cabezal Chico Desmalezadora 5/16 x 18 Echo GT 200 GT 22",
   "marca": "FEMA",
   "uso_pdf": "Cabezal de tanza para desmalezadora y bordeadora, rosca 5/16\" x 18 derecha. Compatible con Echo GT 200 / GT 22 - Husqvarna Mondo 26 LC - Oleo-Mac GT 21.",
   "rubros": "jardinería, paisajismo, viveros, quintas y mantenimiento de espacios verdes",
@@ -4742,8 +4792,8 @@
  {
   "sku": "69358590",
   "familia": "Cabezal para Desmalezadora",
-  "titulo": "Cabezal Desmalezadora FEMA Rosca 10 x 1,50 Hembra Perfil Alto",
-  "nombre": "Cabezal Desmalezadora FEMA Rosca 10 x 1,50 Hembra Perfil Alto",
+  "titulo": "Cabezal Desmalezadora FEMA 10 x 1,50 Hembra Perfil Alto",
+  "nombre": "Cabezal Desmalezadora FEMA 10 x 1,50 Hembra Perfil Alto",
   "marca": "FEMA",
   "uso_pdf": "Cabezal de tanza FEMA para desmalezadora y bordeadora, rosca 10 x 1,50 hembra, perfil alto. Recambio rápido de tanza.",
   "rubros": "jardinería, paisajismo, viveros, quintas y mantenimiento de espacios verdes",
@@ -4758,8 +4808,8 @@
  {
   "sku": "69358595",
   "familia": "Cabezal para Desmalezadora",
-  "titulo": "Cabezal Desmalezadora FEMA Rosca 10 x 1,50 Hembra Perfil Bajo",
-  "nombre": "Cabezal Desmalezadora FEMA Rosca 10 x 1,50 Hembra Perfil Bajo",
+  "titulo": "Cabezal Desmalezadora FEMA 10 x 1,50 Hembra Perfil Bajo",
+  "nombre": "Cabezal Desmalezadora FEMA 10 x 1,50 Hembra Perfil Bajo",
   "marca": "FEMA",
   "uso_pdf": "Cabezal de tanza FEMA para desmalezadora y bordeadora, rosca 10 x 1,50 hembra, perfil bajo. Recambio rápido de tanza.",
   "rubros": "jardinería, paisajismo, viveros, quintas y mantenimiento de espacios verdes",
@@ -4790,8 +4840,8 @@
  {
   "sku": "69358610",
   "familia": "Cabezal para Desmalezadora",
-  "titulo": "Cabezal Desmalezadora FEMA Rosca 12 x 1,25 Hembra Perfil Alto",
-  "nombre": "Cabezal Desmalezadora FEMA Rosca 12 x 1,25 Hembra Perfil Alto",
+  "titulo": "Cabezal Desmalezadora FEMA 12 x 1,25 Hembra Perfil Alto",
+  "nombre": "Cabezal Desmalezadora FEMA 12 x 1,25 Hembra Perfil Alto",
   "marca": "FEMA",
   "uso_pdf": "Cabezal de tanza FEMA para desmalezadora y bordeadora, rosca 12 x 1,25 hembra, perfil alto. Recambio rápido de tanza.",
   "rubros": "jardinería, paisajismo, viveros, quintas y mantenimiento de espacios verdes",
