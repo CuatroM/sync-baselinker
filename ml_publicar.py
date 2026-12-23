@@ -98,7 +98,7 @@ REGLAS_CAT = [
     (r"^Criquet Tipo Hi-Lift", None, "crique hi lift"),
     (r"^Trituradora .*Eléctrico", None, "chipeadora electrica trituradora de ramas"),
     (r"^Mascara Descartable", None, "barbijo descartable"),
-    (r"^(Cabezal (Desmalezadora|para Bordeadora|Castel)|Mariposa para Cabezal)", "MLA413607", None),  # Carreteles
+    (r"^(Cabezal (Chico|Desmalezadora|para Bordeadora|Castel)|Mariposa para Cabezal)", "MLA413607", None),  # Carreteles
     (r"^Trituradora .*(Nafta|Briggs)", "MLA413983", None),                                       # Chipeadoras a Combustión
     (r"^Transpalet", None, "transpaleta zorra hidraulica pallet"),
     (r"^Pastina", "MLA413524", None),                                                            # Pastina
