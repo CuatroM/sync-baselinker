@@ -5219,5 +5219,532 @@
   },
   "seccion": "JARDINERIA > Tanzas",
   "excluir": ""
+ },
+ {
+  "sku": "7660707383",
+  "familia": "Interfaz para Lija",
+  "titulo": "Reductor de Impacto Interfaz Norton 152 mm 6 Agujeros para",
+  "nombre": "Reductor de Impacto Interfaz Norton 152 mm 6 Agujeros para",
+  "marca": "Norton",
+  "uso_pdf": "Interfaz reductora de impacto de 152 mm con 6 agujeros para colocar entre el plato y la lija: protege el soporte, mejora la terminación y prolonga la vida de los discos.",
+  "rubros": "carrocería, pintura automotor, carpintería y metalurgia",
+  "specs": {
+   "Marca": "Norton",
+   "Tipo": "Interfaz / reductor de impacto",
+   "Diámetro": "152 mm",
+   "Espesor": "6 mm",
+   "Agujeros": "6"
+  },
+  "seccion": "ABRASIVOS > Accesorios",
+  "excluir": ""
+ },
+ {
+  "sku": "367235",
+  "familia": "Pistola para Sellador",
+  "titulo": "Pistola Aplicadora de Selladores Tekbond 2 Hastes Negra",
+  "nombre": "Pistola Aplicadora de Selladores Tekbond 2 Hastes Negra",
+  "marca": "Tekbond",
+  "uso_pdf": "Pistola aplicadora para cartuchos de selladores, siliconas, adhesivos de montaje y poliuretanos. Permite una aplicación pareja y controlada.",
+  "rubros": "construcción, plomería, carpintería, vidriería y hogar",
+  "specs": {
+   "Marca": "Tekbond",
+   "Tipo": "Pistola para cartucho",
+   "Modelo": "2 hastes",
+   "Color": "Negro",
+   "Presentación": "Unitaria"
+  },
+  "seccion": "ADHESIVOS > Accesorios",
+  "excluir": ""
+ },
+ {
+  "sku": "060158H0H0-000",
+  "familia": "Sierra Caladora",
+  "titulo": "Sierra Caladora Bosch GST 75 E Profesional Velocidad",
+  "nombre": "Sierra Caladora Bosch GST 75 E Profesional Velocidad",
+  "marca": "Bosch",
+  "uso_pdf": "Sierra caladora Bosch Professional GST 75 E para cortes rectos y curvos en madera, metal y plástico.",
+  "rubros": "carpintería, construcción, instalaciones y mantenimiento",
+  "specs": {
+   "Marca": "Bosch",
+   "Modelo": "GST 75 E",
+   "Línea": "Profesional (azul)"
+  },
+  "seccion": "BOSCH > Sierras",
+  "excluir": ""
+ },
+ {
+  "sku": "06112673H0-000",
+  "familia": "Martillo Perforador",
+  "titulo": "Martillo Perforador Bosch GBH 2-28 D Profesional SDS Plus",
+  "nombre": "Martillo Perforador Bosch GBH 2-28 D Profesional SDS Plus",
+  "marca": "Bosch",
+  "uso_pdf": "Martillo perforador Bosch Professional GBH 2-28 D para perforar hormigón, mampostería y piedra, con función de cincelado.",
+  "rubros": "construcción, electricistas, plomeros e instaladores",
+  "specs": {
+   "Marca": "Bosch",
+   "Modelo": "GBH 2-28 D",
+   "Línea": "Profesional (azul)",
+   "Encastre": "SDS Plus"
+  },
+  "seccion": "BOSCH > Martillos",
+  "excluir": ""
+ },
+ {
+  "sku": "69370930",
+  "familia": "Compresor",
+  "titulo": "Motocompresor a Correa FEMA 3 HP 220 V Kit Base Horizontal",
+  "nombre": "Motocompresor a Correa FEMA 3 HP 220 V Kit Base Horizontal",
+  "marca": "FEMA",
+  "uso_pdf": "Kit motocompresor a correa FEMA de 3 HP 220 V con base horizontal para montar sobre tanques de 180 a 280 litros. Ideal para armar o reparar compresores de taller.",
+  "rubros": "talleres, gomerías, carpintería y pintura",
+  "specs": {
+   "Marca": "FEMA",
+   "Tipo": "Motocompresor a correa (kit)",
+   "Potencia": "3 HP",
+   "Tensión": "220 V",
+   "Base": "Horizontal para tanque de 180/280 L",
+   "Medidas": "68 x 41 x 45 cm",
+   "Peso": "53 kg"
+  },
+  "seccion": "COMPRESORES > Motocompresores",
+  "excluir": ""
+ },
+ {
+  "sku": "W1001220",
+  "familia": "Revoque",
+  "titulo": "Revoque Proyectable Weber Promex E Bolsa 30 kg Gris Exterior",
+  "nombre": "Revoque Proyectable Weber Promex E Bolsa 30 kg Gris Exterior",
+  "marca": "Weber",
+  "uso_pdf": "Revoque proyectable Weber Promex E para aplicación mecánica o manual: rápido, parejo y de gran rendimiento en paredes.",
+  "rubros": "construcción, albañilería y obras",
+  "specs": {
+   "Marca": "Weber",
+   "Producto": "weber Promex E",
+   "Presentación": "Bolsa 30 kg",
+   "Color": "Gris",
+   "Tipo": "Revoque proyectable"
+  },
+  "seccion": "CONSTRUCCION > Revoques",
+  "excluir": ""
+ },
+ {
+  "sku": "69501058",
+  "familia": "Escalera",
+  "titulo": "Escalera Extensible Aluminio 2 x 12 Peldaños 3,14 a 5,28 m",
+  "nombre": "Escalera Extensible Aluminio 2 x 12 Peldaños 3,14 a 5,28 m",
+  "marca": "FEMA",
+  "uso_pdf": "Escalera extensible de 2 tramos de 12 peldaños, alcanza de 3,14 a 5,28 m con capacidad de 120 kg. Para trabajos en altura en obra, hogar y mantenimiento.",
+  "rubros": "construcción, pintura, electricistas y mantenimiento",
+  "specs": {
+   "Marca": "FEMA",
+   "Tipo": "Extensible",
+   "Peldaños": "2 x 12",
+   "Altura": "314 / 528 cm",
+   "Capacidad": "120 kg"
+  },
+  "seccion": "ESCALERAS > Extensibles",
+  "excluir": ""
+ },
+ {
+  "sku": "69364042",
+  "familia": "Maceta",
+  "titulo": "Maceta Cónica Estilo Prisma Cemento 41 cm Diámetro x 59 cm",
+  "nombre": "Maceta Cónica Estilo Prisma Cemento 41 cm Diámetro x 59 cm",
+  "marca": "FEMA",
+  "uso_pdf": "Maceta cónica de diseño estilo prisma, liviana y resistente, para interior y exterior.",
+  "rubros": "jardinería, decoración, viveros y paisajismo",
+  "specs": {
+   "Marca": "FEMA",
+   "Modelo": "Cónica estilo prisma",
+   "Color": "Cemento",
+   "Diámetro": "41 cm",
+   "Altura": "59 cm",
+   "Peso": "1,9 kg"
+  },
+  "seccion": "JARDINERIA > Macetas",
+  "excluir": ""
+ },
+ {
+  "sku": "69364065",
+  "familia": "Maceta",
+  "titulo": "Combo 6 Macetas Alta Flute Grafito Dos Tamaños Interior",
+  "nombre": "Combo 6 Macetas Alta Flute Grafito Dos Tamaños Interior",
+  "marca": "FEMA",
+  "uso_pdf": "Combo de macetas altas Flute color grafito en dos tamaños, para decorar interiores, balcones y jardines.",
+  "rubros": "jardinería, decoración, viveros y paisajismo",
+  "specs": {
+   "Marca": "FEMA",
+   "Modelo": "Alta Flute",
+   "Color": "Grafito",
+   "Contenido": "3 macetas 69364058 + 3 macetas 69364062"
+  },
+  "seccion": "JARDINERIA > Macetas",
+  "excluir": ""
+ },
+ {
+  "sku": "69387280",
+  "familia": "Acople Rápido",
+  "titulo": "Acople Rápido Unión Doble Macho Aluminio 3\" 75 mm Motobomba",
+  "nombre": "Acople Rápido Unión Doble Macho Aluminio 3\" 75 mm Motobomba",
+  "marca": "FEMA",
+  "uso_pdf": "Acople rápido para conectar mangueras a motobombas, electrobombas y sistemas de riego de forma rápida y segura.",
+  "rubros": "agro, riego, construcción, motobombas y drenaje",
+  "specs": {
+   "Marca": "FEMA",
+   "Tipo": "Unión doble macho",
+   "Material": "Aluminio",
+   "Medida": "3\" (75 mm)"
+  },
+  "seccion": "MOTOBOMBAS > Acoples rápidos",
+  "excluir": ""
+ },
+ {
+  "sku": "69387320",
+  "familia": "Acople Rápido",
+  "titulo": "Tapa para Acople Rápido Macho Tipo DC Aluminio 2\" 50 mm",
+  "nombre": "Tapa para Acople Rápido Macho Tipo DC Aluminio 2\" 50 mm",
+  "marca": "FEMA",
+  "uso_pdf": "Acople rápido para conectar mangueras a motobombas, electrobombas y sistemas de riego de forma rápida y segura.",
+  "rubros": "agro, riego, construcción, motobombas y drenaje",
+  "specs": {
+   "Marca": "FEMA",
+   "Tipo": "Tapa para macho tipo DC",
+   "Material": "Aluminio",
+   "Medida": "2\" (50 mm)"
+  },
+  "seccion": "MOTOBOMBAS > Acoples rápidos",
+  "excluir": ""
+ },
+ {
+  "sku": "69387416",
+  "familia": "Acople Rápido",
+  "titulo": "Acople Rápido Hembra Conector Manguera PPP 1\" 25 mm Riego",
+  "nombre": "Acople Rápido Hembra Conector Manguera PPP 1\" 25 mm Riego",
+  "marca": "FEMA",
+  "uso_pdf": "Acople rápido para conectar mangueras a motobombas, electrobombas y sistemas de riego de forma rápida y segura.",
+  "rubros": "agro, riego, construcción, motobombas y drenaje",
+  "specs": {
+   "Marca": "FEMA",
+   "Tipo": "Hembra conector manguera",
+   "Material": "Polipropileno (PPP)",
+   "Medida": "1\" (25 mm)"
+  },
+  "seccion": "MOTOBOMBAS > Acoples rápidos",
+  "excluir": ""
+ },
+ {
+  "sku": "69387420",
+  "familia": "Acople Rápido",
+  "titulo": "Acople Rápido Hembra Conector Manguera PPP 1 1/2\" 38 mm",
+  "nombre": "Acople Rápido Hembra Conector Manguera PPP 1 1/2\" 38 mm",
+  "marca": "FEMA",
+  "uso_pdf": "Acople rápido para conectar mangueras a motobombas, electrobombas y sistemas de riego de forma rápida y segura.",
+  "rubros": "agro, riego, construcción, motobombas y drenaje",
+  "specs": {
+   "Marca": "FEMA",
+   "Tipo": "Hembra conector manguera",
+   "Material": "Polipropileno (PPP)",
+   "Medida": "1 1/2\" (38 mm)"
+  },
+  "seccion": "MOTOBOMBAS > Acoples rápidos",
+  "excluir": ""
+ },
+ {
+  "sku": "69387443",
+  "familia": "Acople Rápido",
+  "titulo": "Acople Rápido Macho Rosca Hembra PPP 1/2\" a 3/4\" Riego",
+  "nombre": "Acople Rápido Macho Rosca Hembra PPP 1/2\" a 3/4\" Riego",
+  "marca": "FEMA",
+  "uso_pdf": "Acople rápido para conectar mangueras a motobombas, electrobombas y sistemas de riego de forma rápida y segura.",
+  "rubros": "agro, riego, construcción, motobombas y drenaje",
+  "specs": {
+   "Marca": "FEMA",
+   "Tipo": "Macho con rosca hembra",
+   "Material": "Polipropileno (PPP)",
+   "Medida": "Entrada 1/2\" (13 mm) - salida 3/4\" (19 mm)"
+  },
+  "seccion": "MOTOBOMBAS > Acoples rápidos",
+  "excluir": ""
+ },
+ {
+  "sku": "69387460",
+  "familia": "Acople Rápido",
+  "titulo": "Acople Rápido Macho Rosca Hembra PPP 1\" 25 mm Riego Manguera",
+  "nombre": "Acople Rápido Macho Rosca Hembra PPP 1\" 25 mm Riego Manguera",
+  "marca": "FEMA",
+  "uso_pdf": "Acople rápido para conectar mangueras a motobombas, electrobombas y sistemas de riego de forma rápida y segura.",
+  "rubros": "agro, riego, construcción, motobombas y drenaje",
+  "specs": {
+   "Marca": "FEMA",
+   "Tipo": "Macho con rosca hembra",
+   "Material": "Polipropileno (PPP)",
+   "Medida": "1\" (25 mm)"
+  },
+  "seccion": "MOTOBOMBAS > Acoples rápidos",
+  "excluir": ""
+ },
+ {
+  "sku": "69387464",
+  "familia": "Acople Rápido",
+  "titulo": "Acople Rápido Macho Rosca Hembra PPP 1 1/2\" 38 mm Riego",
+  "nombre": "Acople Rápido Macho Rosca Hembra PPP 1 1/2\" 38 mm Riego",
+  "marca": "FEMA",
+  "uso_pdf": "Acople rápido para conectar mangueras a motobombas, electrobombas y sistemas de riego de forma rápida y segura.",
+  "rubros": "agro, riego, construcción, motobombas y drenaje",
+  "specs": {
+   "Marca": "FEMA",
+   "Tipo": "Macho con rosca hembra",
+   "Material": "Polipropileno (PPP)",
+   "Medida": "1 1/2\" (38 mm)"
+  },
+  "seccion": "MOTOBOMBAS > Acoples rápidos",
+  "excluir": ""
+ },
+ {
+  "sku": "69387514",
+  "familia": "Acople Rápido",
+  "titulo": "Acople Rápido Macho Rosca Macho PPP 1\" 25 mm Riego Manguera",
+  "nombre": "Acople Rápido Macho Rosca Macho PPP 1\" 25 mm Riego Manguera",
+  "marca": "FEMA",
+  "uso_pdf": "Acople rápido para conectar mangueras a motobombas, electrobombas y sistemas de riego de forma rápida y segura.",
+  "rubros": "agro, riego, construcción, motobombas y drenaje",
+  "specs": {
+   "Marca": "FEMA",
+   "Tipo": "Macho con rosca macho",
+   "Material": "Polipropileno (PPP)",
+   "Medida": "1\" (25 mm)"
+  },
+  "seccion": "MOTOBOMBAS > Acoples rápidos",
+  "excluir": ""
+ },
+ {
+  "sku": "69502122",
+  "familia": "Carretilla",
+  "titulo": "Carretilla Plegable de Aluminio 90 kg 2 Ruedas Macizas Carro",
+  "nombre": "Carretilla Plegable de Aluminio 90 kg 2 Ruedas Macizas Carro",
+  "marca": "FEMA",
+  "uso_pdf": "Carretilla plegable de aluminio de 90 kg de capacidad, liviana y compacta para trasladar cajas, bultos y mercadería.",
+  "rubros": "comercios, depósitos, mudanzas, logística y hogar",
+  "specs": {
+   "Marca": "FEMA",
+   "Tipo": "Carretilla plegable",
+   "Material": "Aluminio",
+   "Capacidad": "90 kg",
+   "Ruedas": "2 macizas",
+   "Medidas": "49 x 28 x 108 cm"
+  },
+  "seccion": "MOVIMIENTO DE CARGA > Carretillas",
+  "excluir": ""
+ },
+ {
+  "sku": "56101013",
+  "familia": "Candado",
+  "titulo": "Candado Italiano 30 mm Arco Normal 4 Pines Bronce con Llaves",
+  "nombre": "Candado Italiano 30 mm Arco Normal 4 Pines Bronce con Llaves",
+  "marca": "Genérico",
+  "uso_pdf": "Candado italiano de 30 mm con cilindro de 4 pines, para portones, lockers, cajas y armarios.",
+  "rubros": "seguridad de hogares, comercios, depósitos y obras",
+  "specs": {
+   "Marca": "Genérico",
+   "Tipo": "Arco normal",
+   "Ancho": "30 mm",
+   "Pines": "4",
+   "Origen": "Calidad italiana"
+  },
+  "seccion": "SEGURIDAD > Candados",
+  "excluir": ""
+ },
+ {
+  "sku": "56101053",
+  "familia": "Candado",
+  "titulo": "Candado Italiano Arco Largo 30 mm 4 Pines con 3 Llaves",
+  "nombre": "Candado Italiano Arco Largo 30 mm 4 Pines con 3 Llaves",
+  "marca": "Genérico",
+  "uso_pdf": "Candado italiano de arco largo de 30 mm, ideal para rejas y portones donde se necesita mayor alcance.",
+  "rubros": "seguridad de hogares, comercios, depósitos y obras",
+  "specs": {
+   "Marca": "Genérico",
+   "Tipo": "Arco largo",
+   "Ancho": "30 mm",
+   "Largo del arco": "40 mm",
+   "Pines": "4",
+   "Llaves": "3"
+  },
+  "seccion": "SEGURIDAD > Candados",
+  "excluir": ""
+ },
+ {
+  "sku": "56101054",
+  "familia": "Candado",
+  "titulo": "Candado Italiano Arco Largo 50 mm 6 Pines con 3 Llaves",
+  "nombre": "Candado Italiano Arco Largo 50 mm 6 Pines con 3 Llaves",
+  "marca": "Genérico",
+  "uso_pdf": "Candado italiano de arco largo de 50 mm con cilindro de 6 pines, para portones, rejas y cadenas.",
+  "rubros": "seguridad de hogares, comercios, depósitos y obras",
+  "specs": {
+   "Marca": "Genérico",
+   "Tipo": "Arco largo",
+   "Ancho": "50 mm",
+   "Largo del arco": "89 mm",
+   "Pines": "6",
+   "Llaves": "3"
+  },
+  "seccion": "SEGURIDAD > Candados",
+  "excluir": ""
+ },
+ {
+  "sku": "56111140",
+  "familia": "Candado",
+  "titulo": "Candado Olaen 40 mm Doble Traba Acero Alta Seguridad",
+  "nombre": "Candado Olaen 40 mm Doble Traba Acero Alta Seguridad",
+  "marca": "Olaen",
+  "uso_pdf": "Candado Olaen de 40 mm doble traba, marca argentina de alta seguridad para portones, rejas, cadenas y depósitos.",
+  "rubros": "seguridad de hogares, comercios, depósitos y obras",
+  "specs": {
+   "Marca": "Olaen",
+   "Tipo": "Doble Traba",
+   "Ancho": "40 mm"
+  },
+  "seccion": "SEGURIDAD > Candados",
+  "excluir": ""
+ },
+ {
+  "sku": "56111146",
+  "familia": "Candado",
+  "titulo": "Candado Olaen 40 mm Simple Traba Caja x 6 Unidades",
+  "nombre": "Candado Olaen 40 mm Simple Traba Caja x 6 Unidades",
+  "marca": "Olaen",
+  "uso_pdf": "Candado Olaen de 40 mm simple traba, marca argentina de alta seguridad para portones, rejas, cadenas y depósitos.",
+  "rubros": "seguridad de hogares, comercios, depósitos y obras",
+  "specs": {
+   "Marca": "Olaen",
+   "Tipo": "Simple Traba",
+   "Ancho": "40 mm",
+   "Presentación": "Caja x 6 unidades"
+  },
+  "seccion": "SEGURIDAD > Candados",
+  "excluir": ""
+ },
+ {
+  "sku": "56111150",
+  "familia": "Candado",
+  "titulo": "Candado Olaen 50 mm Doble Traba Acero Alta Seguridad",
+  "nombre": "Candado Olaen 50 mm Doble Traba Acero Alta Seguridad",
+  "marca": "Olaen",
+  "uso_pdf": "Candado Olaen de 50 mm doble traba, marca argentina de alta seguridad para portones, rejas, cadenas y depósitos.",
+  "rubros": "seguridad de hogares, comercios, depósitos y obras",
+  "specs": {
+   "Marca": "Olaen",
+   "Tipo": "Doble Traba",
+   "Ancho": "50 mm"
+  },
+  "seccion": "SEGURIDAD > Candados",
+  "excluir": ""
+ },
+ {
+  "sku": "56111156",
+  "familia": "Candado",
+  "titulo": "Candado Olaen 50 mm Simple Traba Caja x 6 Unidades",
+  "nombre": "Candado Olaen 50 mm Simple Traba Caja x 6 Unidades",
+  "marca": "Olaen",
+  "uso_pdf": "Candado Olaen de 50 mm simple traba, marca argentina de alta seguridad para portones, rejas, cadenas y depósitos.",
+  "rubros": "seguridad de hogares, comercios, depósitos y obras",
+  "specs": {
+   "Marca": "Olaen",
+   "Tipo": "Simple Traba",
+   "Ancho": "50 mm",
+   "Presentación": "Caja x 6 unidades"
+  },
+  "seccion": "SEGURIDAD > Candados",
+  "excluir": ""
+ },
+ {
+  "sku": "56111160",
+  "familia": "Candado",
+  "titulo": "Candado Olaen 60 mm Doble Traba Acero con 4 Llaves Seguridad",
+  "nombre": "Candado Olaen 60 mm Doble Traba Acero con 4 Llaves Seguridad",
+  "marca": "Olaen",
+  "uso_pdf": "Candado Olaen de 60 mm doble traba, marca argentina de alta seguridad para portones, rejas, cadenas y depósitos.",
+  "rubros": "seguridad de hogares, comercios, depósitos y obras",
+  "specs": {
+   "Marca": "Olaen",
+   "Tipo": "Doble Traba",
+   "Ancho": "60 mm",
+   "Presentación": "Con 4 llaves"
+  },
+  "seccion": "SEGURIDAD > Candados",
+  "excluir": ""
+ },
+ {
+  "sku": "56101476",
+  "familia": "Cerradura",
+  "titulo": "Cerradura Mecánica de Seguridad para Puerta 410 FPK Embutir",
+  "nombre": "Cerradura Mecánica de Seguridad para Puerta 410 FPK Embutir",
+  "marca": "Genérico",
+  "uso_pdf": "Cerradura mecánica para puertas de madera o metálicas, resistente y de fácil instalación.",
+  "rubros": "seguridad de hogares, comercios, depósitos y obras",
+  "specs": {
+   "Marca": "Genérico",
+   "Modelo": "410 FPK",
+   "Tipo": "Mecánica",
+   "Medidas": "65 x 20 x 125 x 180 mm"
+  },
+  "seccion": "SEGURIDAD > Cerraduras",
+  "excluir": ""
+ },
+ {
+  "sku": "69435111",
+  "familia": "Pinza para Soldar",
+  "titulo": "Pinza Porta Electrodo Soldador Mango Ergonómico Forrado",
+  "nombre": "Pinza Porta Electrodo Soldador Mango Ergonómico Forrado",
+  "marca": "FEMA",
+  "uso_pdf": "Pinza porta electrodo con mango ergonómico forrado y máximo agarre, para soldadoras inverter, MIG y TIG.",
+  "rubros": "herrería, metalurgia, talleres y mantenimiento",
+  "specs": {
+   "Marca": "FEMA",
+   "Tipo": "Pinza porta electrodo",
+   "Mango": "Ergonómico forrado",
+   "Compatible con": "Soldadoras MIG, TIG e inverter"
+  },
+  "seccion": "SOLDADORAS > Accesorios",
+  "excluir": ""
+ },
+ {
+  "sku": "69335714",
+  "familia": "Electrodo",
+  "titulo": "Electrodos DUCA E-7018 3,2 mm x 350 mm Caja 20 kg Bajo",
+  "nombre": "Electrodos DUCA E-7018 3,2 mm x 350 mm Caja 20 kg Bajo",
+  "marca": "DUCA",
+  "uso_pdf": "Electrodos DUCA E-7018 de bajo hidrógeno para soldaduras de alta resistencia en aceros de baja aleación, estructuras y piezas sometidas a esfuerzo.",
+  "rubros": "herrería, metalurgia, estructuras y mantenimiento",
+  "specs": {
+   "Marca": "DUCA",
+   "Norma": "E-7018",
+   "Diámetro": "3,2 mm",
+   "Largo": "350 mm",
+   "Presentación": "Caja 20 kg",
+   "Uso": "Acero de baja aleación"
+  },
+  "seccion": "SOLDADORAS > Electrodos",
+  "excluir": ""
+ },
+ {
+  "sku": "69335756",
+  "familia": "Electrodo",
+  "titulo": "Electrodos DUCA E-308L 2,5 mm x 300 mm Caja 2 kg Acero",
+  "nombre": "Electrodos DUCA E-308L 2,5 mm x 300 mm Caja 2 kg Acero",
+  "marca": "DUCA",
+  "uso_pdf": "Electrodos DUCA E-308L para soldar acero inoxidable AISI 304L y 308L en industria alimenticia, gastronómica y metalúrgica.",
+  "rubros": "metalurgia, industria alimenticia, gastronomía y mantenimiento",
+  "specs": {
+   "Marca": "DUCA",
+   "Norma": "E-308L",
+   "Diámetro": "2,5 mm",
+   "Largo": "300 mm",
+   "Presentación": "Caja 2 kg",
+   "Uso": "Acero inoxidable AISI 304L y 308L"
+  },
+  "seccion": "SOLDADORAS > Electrodos",
+  "excluir": ""
  }
 ]
