@@ -1,0 +1,80 @@
+name: JOLDEN - Imágenes informativas (ficha técnica + usos) en Mercado Libre
+
+on:
+  workflow_dispatch:
+    inputs:
+      codigo:
+        description: "Código TG-... (o la dirección completa) de una autorización recién hecha"
+        required: true
+      dry_run:
+        description: "1 = simulación (dibuja 12 de muestra y no cambia nada), 0 = dibujar y subir"
+        default: "1"
+      desde:
+        description: "Saltear las primeras N pendientes (0 = desde el principio)"
+        default: "0"
+      limite:
+        description: "Procesar como máximo N publicaciones (0 = todas las pendientes)"
+        default: "0"
+
+concurrency:
+  group: mercadolibre
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  infografias:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: |
+          pip install -r requirements.txt playwright pillow
+          python -m playwright install --with-deps chromium
+          sudo apt-get install -y -qq fonts-inter >/dev/null || true
+      - name: Dibujar imágenes
+        env:
+          DRY_RUN: ${{ github.event.inputs.dry_run }}
+          DESDE: ${{ github.event.inputs.desde }}
+          LIMITE: ${{ github.event.inputs.limite }}
+        run: |
+          set -o pipefail
+          python jolden_infografias.py 2>&1 | tee resultado.txt
+      - name: Subir a Mercado Libre
+        env:
+          ML_CODIGO: ${{ github.event.inputs.codigo }}
+          DRY_RUN: ${{ github.event.inputs.dry_run }}
+          LISTA: lista_jolden.json
+          DESDE: "0"
+          LIMITE: "0"
+          ML_CLIENT_ID: ${{ secrets.ML_CLIENT_ID }}
+          ML_CLIENT_SECRET: ${{ secrets.ML_CLIENT_SECRET }}
+        run: |
+          set -o pipefail
+          python ml_infografias.py 2>&1 | tee -a resultado.txt
+      - name: Guardar el registro de imágenes subidas
+        if: always()
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          if [ -n "$(git status --porcelain datos/infografias_subidas.json)" ]; then
+            git add datos/infografias_subidas.json
+            git commit -qm "Registro de imágenes informativas JOLDEN"
+            git pull -q --rebase && git push -q
+          fi
+      - name: Guardar resultado en la rama "diagnostico"
+        if: always()
+        run: |
+          mkdir -p /tmp/out && cp resultado.txt /tmp/out/diagnostico.txt && cp salida/* /tmp/out/ 2>/dev/null || true
+          rm -rf infografias fotos_jolden
+          git checkout -q --orphan diagnostico
+          git rm -rfq .
+          rm -rf salida
+          cp /tmp/out/* .
+          git add -A
+          git commit -qm "Imágenes informativas JOLDEN"
+          git push -qf origin diagnostico

@@ -7,7 +7,7 @@ on:
         description: "Código TG-... (o la dirección completa) de una autorización recién hecha"
         required: true
       proveedor:
-        description: "FEMA | DELFABRO"
+        description: "FEMA | DELFABRO | JOLDEN"
         default: "FEMA"
       dry_run:
         description: "1 = solo informar, 0 = cargar los datos"

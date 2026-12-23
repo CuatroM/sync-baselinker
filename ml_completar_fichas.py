@@ -30,6 +30,10 @@ if PROV == "DELFABRO":   # solo sus publicaciones, y los datos técnicos de la w
     import json
     ids = sorted(json.load(open("datos/delfabro_publicadas.json")).values())
     FICHAS = {f["sku"]: f for f in json.load(open("datos/delfabro_fichas.json", encoding="utf-8"))}
+elif PROV == "JOLDEN":   # sus publicaciones y los datos de la web de JOLDEN (fichas)
+    import json
+    ids = sorted(json.load(open("datos/jolden_publicadas.json")).values())
+    FICHAS = {f["sku"]: f for f in json.load(open("datos/jolden_fichas.json", encoding="utf-8"))}
 else:
     ids = sorted(ml.ids_publicaciones(status="active") + ml.ids_publicaciones(status="paused"))
 log(f"{len(ids)} publicaciones en la cuenta")
@@ -205,7 +209,67 @@ def _lista(a, *opciones):
     return None
 
 
+MAT_J = [(r"inoxidable", "Acero inoxidable"), (r"galvaniz", "Acero galvanizado"), (r"cromo ?vanadio", "Cromo vanadio"), (r"bronce", "Bronce"),
+         (r"alumin", "Aluminio"), (r"poliuret", "Poliuretano"), (r"polipropileno|\bpp\b", "Polipropileno"), (r"nylon", "Nylon"),
+         (r"\bgoma\b", "Goma"), (r"l[aá]tex", "Látex"), (r"pl[aá]stic", "Plástico"), (r"\bacero\b|fundid|forjad", "Acero")]
+COLOR_J = r"\b(negr|blanc|amarill|roj|azul|verde|gris|naranja|plateado|dorado)"
+
+
+def desde_ficha_jolden(a, nombre, f, tl):
+    """JOLDEN: datos de la web (specs) y del título. Solo valores escritos, nada inventado."""
+    n = nombre.lower()
+    t = tl.lower()
+    es_rueda = re.match(r"rueda", tl, re.I)
+    if a.get("value_type") in ("number_unit", "number"):
+        if n in ("peso máximo soportado", "capacidad de carga", "capacidad máxima", "capacidad", "carga máxima"):
+            return _num(a, f, tl, [r"peso m[aá]x", r"capacidad", r"carga"]) or _num(a, f, tl, [], capacidad=True)
+        if n in ("diámetro", "diámetro de la rueda", "diámetro externo", "diámetro total"):
+            v = _num(a, f, tl, [r"^di[aá]metro$", r"di[aá]metro externo", r"^externo$"])
+            if not v and es_rueda:
+                m = re.search(r"(\d+(?:[.,]\d+)?)\s*mm\b", tl)
+                v = _a_unidad(a, float(m.group(1).replace(",", ".")), "mm") if m else None
+            return v
+        if n in ("ancho", "ancho de la rueda", "ancho total", "ancho de banda"):
+            return _num(a, f, tl, [r"ancho rueda", r"^ancho$"])
+        if n in ("altura", "altura total"):
+            return _num(a, f, tl, [r"altura con base", r"altura total", r"^altura$"])
+        if n in ("largo", "largo total", "longitud"):
+            return _num(a, f, tl, [r"^largo$", r"^longitud$"])
+        if n == "peso":
+            return _num(a, f, tl, [r"^peso$"])
+        if n in ("máxima altura levantada", "altura máxima", "elevación máxima"):
+            return _num(a, f, tl, [r"altura m[aá]x"])
+        if n in ("mínima altura levantada", "altura mínima"):
+            return _num(a, f, tl, [r"altura m[ií]n"])
+        if n in ("velocidad máxima", "velocidad máxima de rotación", "rpm máximas"):
+            m = re.search(r"(\d[\d.]*)\s*r\.?p\.?m", _spec(f, r"r\.?p\.?m\.? m[aá]x", r"^m[aá]ximo$") or "", re.I)
+            return num_unidad(a, m.group(1).replace(".", ""), "rpm") if m else None
+        if n == "cantidad de ruedas" and es_rueda:
+            return _a_unidad(a, 1, "u") or "1"
+        return None
+    if n in ("material", "material de la rueda", "material de la banda", "material principal"):
+        mat = _spec(f, r"^material") or next((v for rx, v in MAT_J if re.search(rx, t)), None)
+        if not mat:
+            return None
+        if a.get("values"):
+            return next((v["name"] for v in a["values"] if v["name"].lower() in mat.lower() or mat.lower() in v["name"].lower()), None)
+        return mat[:60].capitalize()
+    if n == "color" and a.get("values"):
+        m = re.search(COLOR_J, t)
+        return next((v["name"] for v in a["values"] if m and v["name"].lower().startswith(m.group(1))), None)
+    if n in ("con freno", "tiene freno"):
+        return _lista(a, "Sí") if re.search(r"con freno|c/freno", t) else None
+    if n in ("tipo de base", "tipo de montaje", "es giratoria", "con base giratoria"):
+        if re.search(r"base giratoria|b/g\b", t):
+            return _lista(a, "Giratoria", "Sí")
+        if re.search(r"base fija|b/f\b", t):
+            return _lista(a, "Fija", "No")
+    return None
+
+
 def desde_ficha(a, nombre, f, tl):
+    if PROV == "JOLDEN":
+        return desde_ficha_jolden(a, nombre, f, tl)
     n = nombre.lower()
     if re.match(r"rueda|equipo|cadena", tl, re.I) and n in ("peso máximo soportado", "con ruedas"):
         return None                        # repuestos: la capacidad del título es la del guinche, no la de la pieza
