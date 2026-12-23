@@ -62,6 +62,9 @@ for it in ml.publicaciones(ids, atributos="id,title,price,available_quantity,sta
     curados = set(cand)   # solo estos (mapeo revisado por familia) pueden corregir; el genérico solo completa vacíos
     gen = candidatos_genericos(f, ca, ya=cand)   # mapeo por nombre (datos de ficha -> atributos de ML)
     cand.update(gen)
+    tipos = {a["id"]: a.get("value_type") for a in ca}
+    cand = {k: v for k, v in cand.items()            # un número con unidad tiene que tener un número ("Incluida" no sirve)
+            if tipos.get(k) not in ("number_unit", "number") or any(ch.isdigit() for ch in str(v))}
     cur = {a["id"]: a.get("value_name") for a in it.get("attributes") or []}
     cambios = []
     for k, v in cand.items():
