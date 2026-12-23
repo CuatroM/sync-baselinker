@@ -117,7 +117,7 @@ class ML:
                     if r.status_code == 200:
                         lote = [x["body"] for x in r.json() if x.get("code") == 200]
                         break
-                    if r.status_code == 403 and "deprecated" in r.text.lower():
+                    if r.status_code == 410 or (r.status_code == 403 and "deprecated" in r.text.lower()):
                         log("   Mercado Libre ya no permite el pedido múltiple (/items?ids=) en esta cuenta: "
                             "se leen las publicaciones de a una")
                         self.multiget = False
