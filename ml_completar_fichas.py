@@ -98,8 +98,26 @@ def valor_permitido(a, texto):
     return next((v["name"] for v in vals if v["name"].lower() == texto.lower()), None)
 
 
+def pack_jolden(f):
+    """JOLDEN: unidades que trae lo que se vende (caja x100, docena, par...). 1 = unidad suelta; 0 = juego/kit (no se cuenta)."""
+    t = f.get("titulo") or ""
+    m = re.search(r"\(x\s*(\d[\d.]*)\s*(?:u\.?|un\.?|unid\.?|unidades)?\)", t, re.I)
+    if m: return int(m.group(1).replace(".", ""))
+    m = re.search(r"\(x\s*(\d+)\s*pares\)", t, re.I)
+    if m: return 2 * int(m.group(1))
+    if re.search(r"\(x\s*doc(ena)?\.?\)", t, re.I): return 12
+    if re.search(r"\(x\s*par\)", t, re.I): return 2
+    caj = next((v for k, v in (f.get("specs") or {}).items() if k.lower().startswith("cajita")), "")
+    m = re.search(r"(\d[\d.]*)", str(caj))
+    if m and int(m.group(1).replace(".", "")) > 1: return int(m.group(1).replace(".", ""))
+    if re.search(r"\b(juego|kit|set)\b|\bx\s?\d+\s*(piezas|pzs)", t, re.I): return 0
+    return 1
+
+
 def propuestas(it, sku, ca):
     tl = it.get("title") or ""
+    fj = FICHAS.get(sku) if PROV == "JOLDEN" else None
+    pk = pack_jolden(fj) if fj else None
     cargados = {x["id"] for x in it.get("attributes") or [] if (x.get("value_name") or x.get("value_id"))
                 and str(x.get("value_id")) != "-1"}
     out = {}
@@ -109,13 +127,18 @@ def propuestas(it, sku, ca):
             continue
         nombre = (a.get("name") or "").strip()
         v = None
-        if aid == "SALE_FORMAT" or nombre == "Formato de venta":
+        if pk is not None and (aid == "SALE_FORMAT" or nombre == "Formato de venta"):   # JOLDEN: unidad, pack o kit según la ficha
+            v = valor_permitido(a, "Unidad") if pk == 1 else valor_permitido(a, "Pack") if pk > 1 else valor_permitido(a, "Kit")
+        elif pk is not None and re.match(r"^(Cantidad de |Unidades por )", nombre) and a.get("value_type") in ("number", "number_unit"):
+            if pk >= 1 and es_cantidad_de_venta(nombre, cat_nombre):
+                v = num_unidad(a, str(pk), "u") if a.get("value_type") == "number_unit" else str(pk)
+        elif aid == "SALE_FORMAT" or nombre == "Formato de venta":
             v = valor_permitido(a, "Unidad")
         elif re.match(r"^(Cantidad de |Unidades por )", nombre) and a.get("value_type") in ("number", "number_unit"):
             if es_cantidad_de_venta(nombre, cat_nombre) and not VARIOS.search(tl):
                 v = num_unidad(a, "1", "u") if a.get("value_type") == "number_unit" else "1"
         elif aid == "OEM" or nombre in ("Código OEM", "Número de pieza", "Código de pieza"):
-            v = sku
+            v = (fj["specs"].get("Modelo") if fj else None) or sku
         elif aid == "VOLTAGE" or nombre == "Voltaje":
             m = re.search(r"\b(\d{2,3})\s?v\b", tl, re.I)
             v = num_unidad(a, m.group(1), "V") if m else None
