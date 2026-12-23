@@ -55,7 +55,8 @@ def candidatos_genericos(f, cat_attrs, ya=()):
             continue
         valor = None
         CALIF = ("bateria", "cargador", "carga", "salida", "entrada", "maxim", "minim", "nominal", "neto", "bruto",
-                 "embalaje", "paquete", "caja", "hoja", "cabezal", "mango", "cable", "rueda", "motor")
+                 "embalaje", "paquete", "caja", "hoja", "cabezal", "mango", "cable", "rueda", "motor",
+                 "base", "extern", "exterior", "boca de salida", "entrada")
         for k, v in specs.items():
             if any(q in nombre and q not in k for q in CALIF):   # "Voltaje de la batería" no es el voltaje del motor
                 continue
