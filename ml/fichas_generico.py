@@ -56,9 +56,11 @@ def candidatos_genericos(f, cat_attrs, ya=()):
         valor = None
         CALIF = ("bateria", "cargador", "carga", "salida", "entrada", "maxim", "minim", "nominal", "neto", "bruto",
                  "embalaje", "paquete", "caja", "hoja", "cabezal", "mango", "cable", "rueda", "motor",
-                 "base", "extern", "exterior", "boca de salida", "entrada")
+                 "base", "extern", "exterior", "boca de salida", "entrada", "arranque", "pico", "circuito")
         for k, v in specs.items():
             if any(q in nombre and q not in k for q in CALIF):   # "Voltaje de la batería" no es el voltaje del motor
+                continue
+            if nombre.startswith("tipo") and "tipo" not in k:     # "Tipo de salida" no es "Salida"
                 continue
             claves = SIN.get(k, [k])
             exacto = k in ("material", "color", "modelo", "marca")   # evitar "material de las ruedas", etc.
@@ -80,6 +82,10 @@ def candidatos_genericos(f, cat_attrs, ya=()):
                 v = {"si": ops.get("si"), "no": ops.get("no")}.get(norm(valor))
         else:   # string
             v = str(valor).strip() if len(str(valor)) <= 60 else None
+        MEDIDA = ("voltaje", "tension", "peso", "potencia", "capacidad", "presion", "altura", "distancia", "diametro",
+                  "largo", "ancho", "caudal", "velocidad", "cilindrada")
+        if v and any(m in nombre for m in MEDIDA) and not any(ch.isdigit() for ch in str(v)):
+            v = None                                              # "SI" no es un voltaje
         if v:
             out[aid] = v
     return out
