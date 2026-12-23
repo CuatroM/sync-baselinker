@@ -199,6 +199,11 @@ JOL_CAT = [   # JOLDEN (LACATUS/EKRON/AIRON): búsqueda guiada o categoría fija
     (r"^Bomba Trasvasadora", "bomba trasvasadora manual de combustible"),
     (r"^Clavos", "clavos para clavadora neumatica"),
     (r"^Acople para Herramientas Neum", "acople rapido neumatico"),
+    (r"^Lija", "MLA384753"),                                 # Lijas
+    (r"^Puntas", "MLA417014"),                               # Puntas de Destornillador
+    (r"^Reten", "MLA357158"),                                # Otros Herrajes
+    (r"^Pinza para Cerámica", "MLA412694"),                  # Cortadoras de Cerámica
+    (r"^Movimiento/junta Universal", "MLA437783"),           # Bocallaves
     (r"^Rueda de Corte", "MLA412694"),                       # Cortadoras de Cerámica
     (r"^Destornillador.*(Juego|Set|x ?\d+ ?(Piezas|U))", "MLA372030"),  # Sets de Destornilladores
     (r"^Destornillador", "arbol:MLA407134:Destornilladores"),
