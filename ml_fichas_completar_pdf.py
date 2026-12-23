@@ -59,6 +59,7 @@ for it in ml.publicaciones(ids, atributos="id,title,price,available_quantity,sta
         continue
     ca = attrs_cat(it["category_id"])
     cand = atributos_para(f, ca)
+    curados = set(cand)   # solo estos (mapeo revisado por familia) pueden corregir; el genérico solo completa vacíos
     gen = candidatos_genericos(f, ca, ya=cand)   # mapeo por nombre (datos de ficha -> atributos de ML)
     cand.update(gen)
     cur = {a["id"]: a.get("value_name") for a in it.get("attributes") or []}
@@ -69,7 +70,7 @@ for it in ml.publicaciones(ids, atributos="id,title,price,available_quantity,sta
         antes = cur.get(k)
         if not antes:
             cambios.append((k, "", v, "COMPLETAR"))
-        elif not solo_completar and not mismo(antes, v):
+        elif not solo_completar and k in curados and k not in ("BRAND",) and not mismo(antes, v):
             cambios.append((k, antes, v, "CORREGIR"))
     if not cambios:
         continue

@@ -17,7 +17,7 @@ SIN = {   # sinónimos: dato de la ficha -> palabras del nombre del atributo en 
     "modelo": ["modelo"], "presion": ["presion"], "caudal": ["caudal"], "polos": ["polos"],
     "grado de proteccion": ["grado de proteccion", "proteccion ip"], "tanque": ["capacidad del tanque", "tanque"],
     "contenido": ["volumen", "contenido", "peso neto"], "frecuencia": ["frecuencia"], "fases": ["fases"],
-    "peldanos": ["peldanos", "escalones"], "watts": ["potencia"], "cajones": ["cajones"], "ruedas": ["ruedas"],
+    "peldanos": ["peldanos", "escalones"], "watts": ["potencia"], "cajones": ["cajones"],
 }
 UNIDADES = {"kg": "kg", "kgs": "kg", "g": "g", "gr": "g", "grs": "g", "mm": "mm", "cm": "cm", "m": "m", "mts": "m",
             "metros": "m", "w": "W", "watts": "W", "kw": "kW", "hp": "hp", "cv": "hp", "v": "V", "volts": "V",
@@ -56,7 +56,8 @@ def candidatos_genericos(f, cat_attrs, ya=()):
         valor = None
         for k, v in specs.items():
             claves = SIN.get(k, [k])
-            if any(c == nombre or (len(c) > 4 and c in nombre and len(nombre) - len(c) <= 14) for c in claves):
+            exacto = k in ("material", "color", "modelo", "marca")   # evitar "material de las ruedas", etc.
+            if any(c == nombre or (not exacto and len(c) > 4 and c in nombre and len(nombre) - len(c) <= 14) for c in claves):
                 valor = v
                 break
         if valor is None:
