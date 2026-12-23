@@ -1,10 +1,8 @@
-[2026-12-22 19:34:36] 142 productos CARISIO | REAL
-[2026-12-22 19:36:04] Web: 106 páginas leídas, 0 con error
-[2026-12-22 19:36:04] Catálogo BaseLinker: 142 productos
-[2026-12-22 19:36:04] 142 productos en BaseLinker | depósito: bl_75994
-[2026-12-22 19:36:04] Web: {'con stock': 125, 'en 0': 17} | cambios de stock: 3 | no están en BaseLinker: 0
-[2026-12-22 19:36:04]   CONCC-MANA2-05#CARISIO stock: 0 -> 3 (web 5 − 2)
-[2026-12-22 19:36:04]   PIMIGM6X25-0.9X20#CARISIO stock: 44 -> 39 (web 41 − 2)
-[2026-12-22 19:36:04]   PIMIGM6X25-1.2X20#CARISIO stock: 2893 -> 2843 (web 2845 − 2)
-[2026-12-22 19:36:05] updateInventoryProductsStock: 3 actualizados
-[2026-12-22 19:36:05] Listo.
+[2026-12-23 00:40:39] 142 productos CARISIO | REAL
+[2026-12-23 00:42:14] Web: 106 páginas leídas, 0 con error
+[2026-12-23 00:42:15] Catálogo BaseLinker: 142 productos
+[2026-12-23 00:42:15] 142 productos en BaseLinker | depósito: bl_75994
+[2026-12-23 00:42:15] Web: {'con stock': 125, 'en 0': 17} | cambios de stock: 1 | no están en BaseLinker: 0
+[2026-12-23 00:42:15]   COL-MANA2-06#CARISIO stock: 15 -> 14 (web 16 − 2)
+[2026-12-23 00:42:16] updateInventoryProductsStock: 1 actualizados
+[2026-12-23 00:42:17] Listo.
