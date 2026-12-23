@@ -1,8 +1,8 @@
-[2026-12-23 00:40:39] 142 productos CARISIO | REAL
-[2026-12-23 00:42:14] Web: 106 páginas leídas, 0 con error
-[2026-12-23 00:42:15] Catálogo BaseLinker: 142 productos
-[2026-12-23 00:42:15] 142 productos en BaseLinker | depósito: bl_75994
-[2026-12-23 00:42:15] Web: {'con stock': 125, 'en 0': 17} | cambios de stock: 1 | no están en BaseLinker: 0
-[2026-12-23 00:42:15]   COL-MANA2-06#CARISIO stock: 15 -> 14 (web 16 − 2)
-[2026-12-23 00:42:16] updateInventoryProductsStock: 1 actualizados
-[2026-12-23 00:42:17] Listo.
+[2026-12-23 11:45:26] 142 productos CARISIO | REAL
+[2026-12-23 11:47:22] Web: 106 páginas leídas, 0 con error
+[2026-12-23 11:47:22] Catálogo BaseLinker: 142 productos
+[2026-12-23 11:47:22] 142 productos en BaseLinker | depósito: bl_75994
+[2026-12-23 11:47:22] Web: {'con stock': 125, 'en 0': 17} | cambios de stock: 1 | no están en BaseLinker: 0
+[2026-12-23 11:47:22]   CONCC-MANA2-06-NOD#CARISIO stock: 4 -> 3 (web 5 − 2)
+[2026-12-23 11:47:24] updateInventoryProductsStock: 1 actualizados
+[2026-12-23 11:47:24] Listo.
