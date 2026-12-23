@@ -30,8 +30,9 @@ print(f"{len(L)} publicaciones JOLDEN sin imágenes informativas", flush=True)
 L = L[desde:]
 if limite:
     L = L[:limite]
-if dry:
-    L = L[:MUESTRA]
+if dry and len(L) > MUESTRA:   # muestra variada: productos repartidos en toda la lista
+    paso = len(L) / MUESTRA
+    L = [L[int(i * paso)] for i in range(MUESTRA)]
 
 os.makedirs("fotos_jolden", exist_ok=True)
 S = requests.Session()
@@ -48,6 +49,16 @@ def bajar(p):
             im = im.convert("RGBA")
             bg = Image.new("RGB", im.size, "white")
             bg.paste(im, mask=im.split()[3])
+            # recorta el blanco sobrante y agranda las fotos chicas de la web (para que el producto se vea grande)
+            gris = bg.convert("L").point(lambda v: 255 if v < 245 else 0)
+            caja = gris.getbbox()
+            if caja:
+                x0, y0, x1, y1 = caja
+                m = int(max(x1 - x0, y1 - y0) * 0.04)
+                bg = bg.crop((max(0, x0 - m), max(0, y0 - m), min(bg.width, x1 + m), min(bg.height, y1 + m)))
+            if max(bg.size) < 900:
+                k = 900 / max(bg.size)
+                bg = bg.resize((round(bg.width * k), round(bg.height * k)), Image.LANCZOS)
             bg.save(dst)
             p["foto"] = os.path.basename(dst)
             return p

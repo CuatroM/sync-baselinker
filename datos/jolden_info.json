@@ -18,8 +18,13 @@
 ],
 [
 "medida",
+"Rango de ajuste",
+"12-19 mm"
+],
+[
+"medida",
 "Medida",
-"19 mm"
+"12 - 19 mm"
 ],
 [
 "tipo",
@@ -34,20 +39,20 @@
 ],
 "usos": [
 [
+"auto",
+"Automotor"
+],
+[
+"gota",
+"Mangueras y caños"
+],
+[
 "casa",
-"Hogar"
+"Hogar y jardín"
 ],
 [
 "fabrica",
 "Industria"
-],
-[
-"casco",
-"Obra"
-],
-[
-"check",
-"Ferretería"
 ]
 ],
 "fotos": [
@@ -74,8 +79,13 @@
 ],
 [
 "medida",
+"Rango de ajuste",
+"14-27 mm"
+],
+[
+"medida",
 "Medida",
-"27 mm"
+"14 - 27 mm"
 ],
 [
 "tipo",
@@ -90,20 +100,20 @@
 ],
 "usos": [
 [
+"auto",
+"Automotor"
+],
+[
+"gota",
+"Mangueras y caños"
+],
+[
 "casa",
-"Hogar"
+"Hogar y jardín"
 ],
 [
 "fabrica",
 "Industria"
-],
-[
-"casco",
-"Obra"
-],
-[
-"check",
-"Ferretería"
 ]
 ],
 "fotos": [
@@ -130,8 +140,13 @@
 ],
 [
 "medida",
+"Rango de ajuste",
+"21-38 mm"
+],
+[
+"medida",
 "Medida",
-"38 mm"
+"21 - 38 mm"
 ],
 [
 "tipo",
@@ -146,20 +161,20 @@
 ],
 "usos": [
 [
+"auto",
+"Automotor"
+],
+[
+"gota",
+"Mangueras y caños"
+],
+[
 "casa",
-"Hogar"
+"Hogar y jardín"
 ],
 [
 "fabrica",
 "Industria"
-],
-[
-"casco",
-"Obra"
-],
-[
-"check",
-"Ferretería"
 ]
 ],
 "fotos": [
@@ -186,8 +201,13 @@
 ],
 [
 "medida",
+"Rango de ajuste",
+"32-51 mm"
+],
+[
+"medida",
 "Medida",
-"51 mm"
+"32 - 51 mm"
 ],
 [
 "tipo",
@@ -202,20 +222,20 @@
 ],
 "usos": [
 [
+"auto",
+"Automotor"
+],
+[
+"gota",
+"Mangueras y caños"
+],
+[
 "casa",
-"Hogar"
+"Hogar y jardín"
 ],
 [
 "fabrica",
 "Industria"
-],
-[
-"casco",
-"Obra"
-],
-[
-"check",
-"Ferretería"
 ]
 ],
 "fotos": [
@@ -242,8 +262,13 @@
 ],
 [
 "medida",
+"Rango de ajuste",
+"38-57 mm"
+],
+[
+"medida",
 "Medida",
-"57 mm"
+"38 - 57 mm"
 ],
 [
 "tipo",
@@ -258,20 +283,20 @@
 ],
 "usos": [
 [
+"auto",
+"Automotor"
+],
+[
+"gota",
+"Mangueras y caños"
+],
+[
 "casa",
-"Hogar"
+"Hogar y jardín"
 ],
 [
 "fabrica",
 "Industria"
-],
-[
-"casco",
-"Obra"
-],
-[
-"check",
-"Ferretería"
 ]
 ],
 "fotos": [
@@ -298,8 +323,13 @@
 ],
 [
 "medida",
+"Rango de ajuste",
+"51-76 mm"
+],
+[
+"medida",
 "Medida",
-"76 mm"
+"51 - 76 mm"
 ],
 [
 "tipo",
@@ -314,20 +344,20 @@
 ],
 "usos": [
 [
+"auto",
+"Automotor"
+],
+[
+"gota",
+"Mangueras y caños"
+],
+[
 "casa",
-"Hogar"
+"Hogar y jardín"
 ],
 [
 "fabrica",
 "Industria"
-],
-[
-"casco",
-"Obra"
-],
-[
-"check",
-"Ferretería"
 ]
 ],
 "fotos": [
@@ -354,8 +384,13 @@
 ],
 [
 "medida",
+"Rango de ajuste",
+"76-102 mm"
+],
+[
+"medida",
 "Medida",
-"102 mm"
+"76 - 102 mm"
 ],
 [
 "tipo",
@@ -370,20 +405,20 @@
 ],
 "usos": [
 [
+"auto",
+"Automotor"
+],
+[
+"gota",
+"Mangueras y caños"
+],
+[
 "casa",
-"Hogar"
+"Hogar y jardín"
 ],
 [
 "fabrica",
 "Industria"
-],
-[
-"casco",
-"Obra"
-],
-[
-"check",
-"Ferretería"
 ]
 ],
 "fotos": [
@@ -410,8 +445,8 @@
 ],
 [
 "medida",
-"Medida",
-"16 mm"
+"Rango de ajuste",
+"8-16 mm"
 ],
 [
 "capas",
@@ -419,32 +454,32 @@
 "Acero inoxidable"
 ],
 [
+"medida",
+"Medida",
+"8 - 19 mm"
+],
+[
 "tipo",
 "Código",
 "104-6710"
-],
-[
-"escudo",
-"Marca",
-"Ekron original"
 ]
 ],
 "usos": [
 [
+"auto",
+"Automotor"
+],
+[
+"gota",
+"Mangueras y caños"
+],
+[
 "casa",
-"Hogar"
+"Hogar y jardín"
 ],
 [
 "fabrica",
 "Industria"
-],
-[
-"casco",
-"Obra"
-],
-[
-"check",
-"Ferretería"
 ]
 ],
 "fotos": [
@@ -471,8 +506,8 @@
 ],
 [
 "medida",
-"Medida",
-"22 mm"
+"Rango de ajuste",
+"12-22 mm"
 ],
 [
 "capas",
@@ -480,32 +515,32 @@
 "Acero inoxidable"
 ],
 [
+"medida",
+"Medida",
+"12 - 22 mm"
+],
+[
 "tipo",
 "Código",
 "104-6720"
-],
-[
-"escudo",
-"Marca",
-"Ekron original"
 ]
 ],
 "usos": [
 [
+"auto",
+"Automotor"
+],
+[
+"gota",
+"Mangueras y caños"
+],
+[
 "casa",
-"Hogar"
+"Hogar y jardín"
 ],
 [
 "fabrica",
 "Industria"
-],
-[
-"casco",
-"Obra"
-],
-[
-"check",
-"Ferretería"
 ]
 ],
 "fotos": [
@@ -532,8 +567,8 @@
 ],
 [
 "medida",
-"Medida",
-"27 mm"
+"Rango de ajuste",
+"16-27 mm"
 ],
 [
 "capas",
@@ -541,32 +576,32 @@
 "Acero inoxidable"
 ],
 [
+"medida",
+"Medida",
+"16 - 27 mm"
+],
+[
 "tipo",
 "Código",
 "104-6730"
-],
-[
-"escudo",
-"Marca",
-"Ekron original"
 ]
 ],
 "usos": [
 [
+"auto",
+"Automotor"
+],
+[
+"gota",
+"Mangueras y caños"
+],
+[
 "casa",
-"Hogar"
+"Hogar y jardín"
 ],
 [
 "fabrica",
 "Industria"
-],
-[
-"casco",
-"Obra"
-],
-[
-"check",
-"Ferretería"
 ]
 ],
 "fotos": [
@@ -588,13 +623,13 @@
 "ficha": [
 [
 "medida",
-"20 - 32 mm ancho",
+"Ancho",
 "9 mm"
 ],
 [
 "medida",
-"Medida",
-"32 mm"
+"Rango de ajuste",
+"20-32 mm"
 ],
 [
 "capas",
@@ -614,20 +649,20 @@
 ],
 "usos": [
 [
+"auto",
+"Automotor"
+],
+[
+"gota",
+"Mangueras y caños"
+],
+[
 "casa",
-"Hogar"
+"Hogar y jardín"
 ],
 [
 "fabrica",
 "Industria"
-],
-[
-"casco",
-"Obra"
-],
-[
-"check",
-"Ferretería"
 ]
 ],
 "fotos": [
@@ -654,8 +689,8 @@
 ],
 [
 "medida",
-"Medida",
-"45 mm"
+"Rango de ajuste",
+"30-45 mm"
 ],
 [
 "capas",
@@ -663,32 +698,32 @@
 "Acero inoxidable"
 ],
 [
+"medida",
+"Medida",
+"30 - 45 mm"
+],
+[
 "tipo",
 "Código",
 "104-6745"
-],
-[
-"escudo",
-"Marca",
-"Ekron original"
 ]
 ],
 "usos": [
 [
+"auto",
+"Automotor"
+],
+[
+"gota",
+"Mangueras y caños"
+],
+[
 "casa",
-"Hogar"
+"Hogar y jardín"
 ],
 [
 "fabrica",
 "Industria"
-],
-[
-"casco",
-"Obra"
-],
-[
-"check",
-"Ferretería"
 ]
 ],
 "fotos": [
@@ -715,8 +750,8 @@
 ],
 [
 "medida",
-"Medida",
-"50 mm"
+"Rango de ajuste",
+"32-50 mm"
 ],
 [
 "capas",
@@ -724,32 +759,32 @@
 "Acero inoxidable"
 ],
 [
+"medida",
+"Medida",
+"32 - 50 mm"
+],
+[
 "tipo",
 "Código",
 "104-6750"
-],
-[
-"escudo",
-"Marca",
-"Ekron original"
 ]
 ],
 "usos": [
 [
+"auto",
+"Automotor"
+],
+[
+"gota",
+"Mangueras y caños"
+],
+[
 "casa",
-"Hogar"
+"Hogar y jardín"
 ],
 [
 "fabrica",
 "Industria"
-],
-[
-"casco",
-"Obra"
-],
-[
-"check",
-"Ferretería"
 ]
 ],
 "fotos": [
@@ -776,8 +811,8 @@
 ],
 [
 "medida",
-"Medida",
-"60 mm"
+"Rango de ajuste",
+"40-60 mm"
 ],
 [
 "capas",
@@ -785,32 +820,32 @@
 "Acero inoxidable"
 ],
 [
+"medida",
+"Medida",
+"40 - 60 mm"
+],
+[
 "tipo",
 "Código",
 "104-6760"
-],
-[
-"escudo",
-"Marca",
-"Ekron original"
 ]
 ],
 "usos": [
 [
+"auto",
+"Automotor"
+],
+[
+"gota",
+"Mangueras y caños"
+],
+[
 "casa",
-"Hogar"
+"Hogar y jardín"
 ],
 [
 "fabrica",
 "Industria"
-],
-[
-"casco",
-"Obra"
-],
-[
-"check",
-"Ferretería"
 ]
 ],
 "fotos": [
@@ -837,8 +872,8 @@
 ],
 [
 "medida",
-"Medida",
-"70 mm"
+"Rango de ajuste",
+"50-70 mm"
 ],
 [
 "capas",
@@ -846,32 +881,32 @@
 "Acero inoxidable"
 ],
 [
+"medida",
+"Medida",
+"50 - 70 mm"
+],
+[
 "tipo",
 "Código",
 "104-6770"
-],
-[
-"escudo",
-"Marca",
-"Ekron original"
 ]
 ],
 "usos": [
 [
+"auto",
+"Automotor"
+],
+[
+"gota",
+"Mangueras y caños"
+],
+[
 "casa",
-"Hogar"
+"Hogar y jardín"
 ],
 [
 "fabrica",
 "Industria"
-],
-[
-"casco",
-"Obra"
-],
-[
-"check",
-"Ferretería"
 ]
 ],
 "fotos": [
@@ -898,8 +933,8 @@
 ],
 [
 "medida",
-"Medida",
-"80 mm"
+"Rango de ajuste",
+"60-80 mm"
 ],
 [
 "capas",
@@ -907,32 +942,32 @@
 "Acero inoxidable"
 ],
 [
+"medida",
+"Medida",
+"60 - 80 mm"
+],
+[
 "tipo",
 "Código",
 "104-6780"
-],
-[
-"escudo",
-"Marca",
-"Ekron original"
 ]
 ],
 "usos": [
 [
+"auto",
+"Automotor"
+],
+[
+"gota",
+"Mangueras y caños"
+],
+[
 "casa",
-"Hogar"
+"Hogar y jardín"
 ],
 [
 "fabrica",
 "Industria"
-],
-[
-"casco",
-"Obra"
-],
-[
-"check",
-"Ferretería"
 ]
 ],
 "fotos": [
@@ -959,8 +994,8 @@
 ],
 [
 "medida",
-"Medida",
-"90 mm"
+"Rango de ajuste",
+"70-90 mm"
 ],
 [
 "capas",
@@ -968,32 +1003,32 @@
 "Acero inoxidable"
 ],
 [
+"medida",
+"Medida",
+"70 - 90 mm"
+],
+[
 "tipo",
 "Código",
 "104-6790"
-],
-[
-"escudo",
-"Marca",
-"Ekron original"
 ]
 ],
 "usos": [
 [
+"auto",
+"Automotor"
+],
+[
+"gota",
+"Mangueras y caños"
+],
+[
 "casa",
-"Hogar"
+"Hogar y jardín"
 ],
 [
 "fabrica",
 "Industria"
-],
-[
-"casco",
-"Obra"
-],
-[
-"check",
-"Ferretería"
 ]
 ],
 "fotos": [
@@ -1020,8 +1055,8 @@
 ],
 [
 "medida",
-"Medida",
-"100 mm"
+"Rango de ajuste",
+"80-100 mm"
 ],
 [
 "capas",
@@ -1029,32 +1064,32 @@
 "Acero inoxidable"
 ],
 [
+"medida",
+"Medida",
+"80 - 100 mm"
+],
+[
 "tipo",
 "Código",
 "104-6799"
-],
-[
-"escudo",
-"Marca",
-"Ekron original"
 ]
 ],
 "usos": [
 [
+"auto",
+"Automotor"
+],
+[
+"gota",
+"Mangueras y caños"
+],
+[
 "casa",
-"Hogar"
+"Hogar y jardín"
 ],
 [
 "fabrica",
 "Industria"
-],
-[
-"casco",
-"Obra"
-],
-[
-"check",
-"Ferretería"
 ]
 ],
 "fotos": [
@@ -1240,7 +1275,7 @@
 [
 "medida",
 "Medida",
-"0,8 mm"
+"6-0,8 mm"
 ],
 [
 "peso",
@@ -1296,7 +1331,7 @@
 [
 "medida",
 "Medida",
-"0,9 mm"
+"6-0,9 mm"
 ],
 [
 "peso",
@@ -1352,7 +1387,7 @@
 [
 "medida",
 "Medida",
-"0,9 mm"
+"6-0,9 mm"
 ],
 [
 "peso",
@@ -1408,7 +1443,7 @@
 [
 "medida",
 "Medida",
-"1,2 mm"
+"6-1,2 mm"
 ],
 [
 "peso",
@@ -1464,7 +1499,7 @@
 [
 "medida",
 "Medida",
-"0,8 mm"
+"11-0,8 mm"
 ],
 [
 "peso",
@@ -1520,7 +1555,7 @@
 [
 "medida",
 "Medida",
-"0,8 mm"
+"11-0,8 mm"
 ],
 [
 "peso",
@@ -1576,7 +1611,7 @@
 [
 "medida",
 "Medida",
-"0,9 mm"
+"11-0,9 mm"
 ],
 [
 "peso",
@@ -1632,7 +1667,7 @@
 [
 "medida",
 "Medida",
-"0,9 mm"
+"11-0,9 mm"
 ],
 [
 "peso",
@@ -16683,7 +16718,7 @@
 [
 "medida",
 "Medida",
-"22 mm"
+"3 a 22 mm"
 ],
 [
 "rayo",
@@ -16739,7 +16774,7 @@
 [
 "medida",
 "Medida",
-"30 mm"
+"3 a 30 mm"
 ],
 [
 "rayo",
@@ -39434,7 +39469,7 @@
 [
 "medida",
 "Medida",
-"46 mm"
+"10-46 mm"
 ],
 [
 "tipo",
@@ -42333,23 +42368,23 @@
 ],
 [
 "check",
-"6 tubos 1/2” estriados",
+"Tubos 1/2” estriados",
 "10, 12, 14, 15, 17, 19 mm"
 ],
 [
 "check",
-"2 extensiones 1/2”",
+"Tubos sacabujías de 1/2“",
+"16 y 21 mm"
+],
+[
+"check",
+"Extensiones 1/2”",
 "5\" y 10\""
 ],
 [
 "medida",
 "Medida",
 "1/2\""
-],
-[
-"check",
-"Característica",
-"1 ADAPTADOR 3/8” x 1/2”"
 ]
 ],
 "usos": [
@@ -45394,7 +45429,7 @@
 [
 "medida",
 "Medida",
-"25 mm"
+"0-25 mm"
 ],
 [
 "tipo",
@@ -45445,7 +45480,7 @@
 [
 "medida",
 "Medida",
-"50 mm"
+"25-50 mm"
 ],
 [
 "tipo",
@@ -45496,7 +45531,7 @@
 [
 "medida",
 "Medida",
-"75 mm"
+"50-75 mm"
 ],
 [
 "tipo",
@@ -45547,7 +45582,7 @@
 [
 "medida",
 "Medida",
-"100 mm"
+"75-100 mm"
 ],
 [
 "tipo",
@@ -46006,7 +46041,7 @@
 [
 "medida",
 "Medida",
-"60 mm"
+"10-60 mm"
 ],
 [
 "tipo",
@@ -46062,7 +46097,7 @@
 [
 "medida",
 "Medida",
-"85 mm"
+"10-85 mm"
 ],
 [
 "tipo",
@@ -57355,6 +57390,11 @@
 "Juego de 40 piezas"
 ],
 [
+"check",
+"Multiestria 30 y 75 mm",
+"M5, m6, m8, m10, m12"
+],
+[
 "capas",
 "Material",
 "Cromo vanadio"
@@ -57591,7 +57631,7 @@
 [
 "medida",
 "Medida",
-"50 mm"
+"2-50 mm"
 ],
 [
 "capas",

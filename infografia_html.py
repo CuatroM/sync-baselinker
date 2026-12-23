@@ -57,7 +57,7 @@ def ficha_html(p, foto):
                     for i, (ic, lab, val) in enumerate(filas))
     return f"""<html><head><style>{CSS}</style></head><body>
 <div class="top"><div class="kick">FICHA TÉCNICA</div><div class="tit" style="font-size:{46 if len(p['titulo'])<=26 else 40 if len(p['titulo'])<=31 else 34}px">{esc(p['titulo'])}</div><div class="pill">{esc(p['marca'])}</div></div>
-<div style="position:absolute;left:40px;top:180px;width:560px;height:860px;display:flex;align-items:center;justify-content:center"><img src="{foto}" style="max-width:540px;max-height:760px;object-fit:contain"></div>
+<div style="position:absolute;left:40px;top:180px;width:560px;height:860px;display:flex;align-items:center;justify-content:center"><img src="{foto}" style="width:540px;height:760px;object-fit:contain"></div>
 {cards}
 <div class="foot">{esc(p['pie'])}</div></body></html>"""
 
@@ -69,7 +69,7 @@ def usos_html(p, foto):
                     for i, (ic, t) in enumerate(us))
     return f"""<html><head><style>{CSS}</style></head><body>
 <div class="top"><div class="kick">USOS RECOMENDADOS</div><div class="tit" style="font-size:{46 if len(p['titulo2'])<=26 else 40 if len(p['titulo2'])<=31 else 34}px">{esc(p['titulo2'])}</div><div class="pill">{esc(p['marca'])}</div></div>
-<div style="position:absolute;left:0;top:175px;width:1200px;height:530px;display:flex;align-items:center;justify-content:center"><img src="{foto}" style="max-width:820px;max-height:500px;object-fit:contain"></div>
+<div style="position:absolute;left:0;top:175px;width:1200px;height:530px;display:flex;align-items:center;justify-content:center"><img src="{foto}" style="width:820px;height:500px;object-fit:contain"></div>
 {cards}
 <div class="foot">{esc(p['pie'])}</div></body></html>"""
 
