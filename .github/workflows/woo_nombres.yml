@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   nombres:
@@ -19,8 +19,13 @@ jobs:
       - run: python woo_nombres.py
         env:
           BL_TOKEN: ${{ secrets.BL_TOKEN }}
-      - uses: actions/upload-artifact@v4
-        with:
-          name: nombres
-          path: salida/nombres.csv
-          retention-days: 3
+      - name: Guardar en la rama "web-nombres"
+        run: |
+          cp salida/nombres.csv /tmp/nombres.csv
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git checkout -q --orphan web-nombres
+          git rm -rfq .
+          rm -rf salida __pycache__ drive/__pycache__
+          cp /tmp/nombres.csv .
+          git add nombres.csv && git commit -qm "Nombres de Base" && git push -qf origin web-nombres
