@@ -150,9 +150,9 @@ def titulo(f):
 
 def expandir(t):
     """Abreviaturas de los títulos ya redactados: "C/horno" -> "con Horno", "Cad." -> "Cadena"."""
-    t = re.sub(r"\b[cC]/\s*([A-Za-zÁ-ú])", lambda m: "con " + m[1].upper(), t)
-    t = re.sub(r"\b[pP]/\s*([A-Za-zÁ-ú])", lambda m: "para " + m[1].upper(), t)
-    for a, b in ((r"\bCad\.", "Cadena"), (r"\bPcs\b\.?", "Piezas"), (r"\bInox\b\.?", "Inoxidable"), (r"\bAutoad\b\.?", "Autoadhesivo"), (r"\bFotosen\b\.?", "Fotosensible"), (r"\bElect\b\.?", "Eléctrico"), (r"\bAlum\.", "Aluminio"), (r"(?<=\d) ?[tT]n\b", " Tn")):
+    t = re.sub(r"\b[cC]/\s*([A-Za-zÁ-ú])(?=[a-zá-ú]{2})", lambda m: "con " + m[1].upper(), t)
+    t = re.sub(r"\b[pP]/\s*([A-Za-zÁ-ú])(?=[a-zá-ú]{2})", lambda m: "para " + m[1].upper(), t)
+    for a, b in ((r"([cs])iónes\b", r"\1iones"), (r"(?<=\d) ?[lL]ts\b\.?", " Litros"), (r"(?<=\d) ?[mM]ts\b\.?", " Metros"), (r"\bExt\.", "Extensible"), (r"\bCaja Met\.", "Caja Metálica"), (r"\bPrecision\b", "Precisión"), (r"\bRefrigeracion\b", "Refrigeración"), (r"\bLiquida\b", "Líquida"), (r"\bLatex\b", "Látex"), (r"\bCad\.", "Cadena"), (r"\bPcs\b\.?", "Piezas"), (r"\bInox\b\.?", "Inoxidable"), (r"\bAutoad\b\.?", "Autoadhesivo"), (r"\bFotosen\b\.?", "Fotosensible"), (r"\bElect\b\.?", "Eléctrico"), (r"\bAlum\.", "Aluminio"), (r"(?<=\d) ?[tT]n\b", " Tn")):
         t = re.sub(a, b, t)
     return re.sub(r"\s+", " ", t).strip()
 
