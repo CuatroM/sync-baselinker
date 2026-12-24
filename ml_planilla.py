@@ -17,6 +17,7 @@ DRY_RUN=1: escribe la planilla con lo que haría, sin tocar Mercado Libre. LIMIT
 import json
 import os
 import time
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone, timedelta
 
 import requests
@@ -177,6 +178,9 @@ filas, cambios, n_cambios = [], {"mayorista": 0, "envios": 0, "errores": 0}, 0
 ATR = "id,title,status,price,currency_id,shipping,seller_custom_field,attributes,tags"
 
 
+MULTI = [True]   # pasa a False si ML rechaza el pedido múltiple (410 ResourceDeprecated)
+
+
 def publicaciones(ids):
     """Como ml.publicaciones, pero si ML corta un pedido (403/429 pasajero) espera y reintenta; si sigue, las pide de a una."""
     for i in range(0, len(ids), 20):
@@ -188,20 +192,27 @@ def publicaciones(ids):
         if i and i % 1000 == 0:
             log(f"  revisadas {i} de {len(ids)}")
         lote = ids[i:i + 20]
-        for espera in (0, 30, 90):
-            if espera:
-                log(f"ML respondió {r.status_code} al pedir publicaciones: espero {espera} s y reintento")
-                time.sleep(espera)
-            r = ml.pedir("GET", "/items", params={"ids": ",".join(lote), "attributes": ATR})
-            if r.status_code == 200:
-                break
-        if r.status_code == 200:
+        r = None
+        if MULTI[0]:
+            for espera in (0, 30, 90):
+                if espera:
+                    log(f"ML respondió {r.status_code} al pedir publicaciones: espero {espera} s y reintento")
+                    time.sleep(espera)
+                r = ml.pedir("GET", "/items", params={"ids": ",".join(lote), "attributes": ATR})
+                if r.status_code == 200:
+                    break
+                if r.status_code == 410 or (r.status_code == 403 and "deprecated" in r.text.lower()):
+                    log("ML ya no permite el pedido múltiple (/items?ids=): se leen las publicaciones de a una, en paralelo")
+                    MULTI[0] = False
+                    break
+        if r is not None and r.status_code == 200:
             for x in r.json():
                 if x.get("code") == 200:
                     yield x["body"]
             continue
-        for iid in lote:
-            r1 = ml.pedir("GET", f"/items/{iid}", params={"attributes": ATR})
+        with ThreadPoolExecutor(max_workers=5) as ex:
+            res = list(ex.map(lambda iid: (iid, ml.pedir("GET", f"/items/{iid}", params={"attributes": ATR})), lote))
+        for iid, r1 in res:
             if r1.status_code == 200:
                 yield r1.json()
             else:
