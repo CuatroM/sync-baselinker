@@ -1,4 +1,4 @@
-name: Web ABASTO TOOLS - Exportar nombres de Base
+name: Web Abasto Market - Exportar nombres de Base
 
 on:
   workflow_dispatch:

@@ -1,5 +1,5 @@
 """
-Actualiza precio y stock de la web de ABASTO TOOLS (WooCommerce) con los datos de BaseLinker.
+Actualiza precio y stock de la web de Abasto Market (WooCommerce) con los datos de BaseLinker.
 
 - Solo toca productos que YA están en la web, vinculados por SKU (con sufijo #FEMA). No crea ni borra.
 - Precio web = costo con IVA + MARGEN (35 %). El costo FEMA de BaseLinker ya incluye IVA.

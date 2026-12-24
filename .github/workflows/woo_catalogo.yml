@@ -1,4 +1,4 @@
-name: Web ABASTO TOOLS - Cargar productos (todas las marcas)
+name: Web Abasto Market - Cargar productos (todas las marcas)
 
 on:
   workflow_dispatch:

@@ -1,4 +1,4 @@
-name: Web ABASTO TOOLS - Precios y stock
+name: Web Abasto Market - Precios y stock
 
 on:
   workflow_dispatch:

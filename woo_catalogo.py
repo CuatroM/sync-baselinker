@@ -1,5 +1,5 @@
 """
-Carga en la web de ABASTO TOOLS (WooCommerce) los productos de todos los proveedores, SIN precio ni stock:
+Carga en la web de Abasto Market (WooCommerce) los productos de todos los proveedores, SIN precio ni stock:
 eso lo completa después la sincronización de Base, por SKU (con sufijo #FEMA, #JYA, etc.).
 
 - Solo productos con ficha y foto que además existan en su inventario de BaseLinker.
@@ -38,7 +38,7 @@ FICHAS = {"EXTRAPOWER": ["xp_fichas"], "JYA": ["jya_fichas", "jya_fichas_1611"],
           "ADV3": ["adv3_fichas"], "CARISIO": ["carisio_fichas"], "JOLDEN": ["jolden_fichas"], "DELFABRO": ["delfabro_fichas"]}
 
 # ------------------------------------------------------------------ rubros
-# Categoría de la web de FEMA -> (rubro de ABASTO TOOLS, subrubro). None = usa la subcategoría de FEMA.
+# Categoría de la web de FEMA -> (rubro de Abasto Market, subrubro). None = usa la subcategoría de FEMA.
 FEMA_RUBRO = {
     "REPUESTOS": ("Repuestos", None), "CONSTRUCCION": ("Construcción", None), "JARDINERIA": ("Campo y jardín", None),
     "ABRASIVOS": ("Abrasivos y corte", None), "HERRAMIENTAS MANUALES": ("Herramientas manuales", None),
