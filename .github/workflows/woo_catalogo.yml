@@ -10,7 +10,7 @@ on:
         description: "todos | FEMA | JYA | EXTRAPOWER | JOLDEN | DELFABRO | TORREON | ADV3 | CARISIO"
         default: "todos"
       limite:
-        description: "Cantidad máxima (0 = todos los que falten)"
+        description: "Cantidad máxima por proveedor (0 = todos los que falten)"
         default: "0"
       hilos:
         description: "Productos en paralelo"

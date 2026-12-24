@@ -6,7 +6,7 @@ eso lo completa después la sincronización de Base, por SKU (con sufijo #FEMA, 
 - Solo crea los que faltan (por SKU): se puede cortar y volver a correr. No modifica ni borra los que ya están.
 - Primero equipos y herramientas; los repuestos de FEMA van al final.
 
-Variables: BL_TOKEN, WOO_KEY, WOO_SECRET, WOO_URL | PROVEEDOR = todos | FEMA | JYA | ... | LIMITE (0 = todos)
+Variables: BL_TOKEN, WOO_KEY, WOO_SECRET, WOO_URL | PROVEEDOR = todos | FEMA | JYA | ... | LIMITE por proveedor (0 = todos)
            MINUTOS = corta prolijo al llegar a ese tiempo | HILOS | DRY_RUN=1 (por defecto) solo muestra el plan.
 """
 import collections
@@ -64,7 +64,8 @@ REGLAS = [(re.compile(p), r, s) for p, r, s in [
     (r"^(insecticida|cebo|raticida|hormigui|trampa|podador)", "Campo y jardín", None),
     (r"^pistolas? .*(silicon|sellador|encolar|adhesiv|cartucho|espuma)|^(calafateador|aplicador)", "Adhesivos y pinturas", None),
     (r"^(acoples?|conexion|conex|tapon|receptaculo|lavatorio|desagote)", "Plomería y gas", None),
-    (r"^(sierras?|cepilladora|osciladora|pistola|torno)\b", "Herramientas eléctricas", None),
+    (r"^pistolas?\b(?!.*(caliente|calor|electric|recargable|bateria|20v))", "Compresores", "Herramientas neumáticas"),
+    (r"^(sierras?(?! (copa|de copa|para))|cepilladora|osciladora|pistolas?|torno)\b", "Herramientas eléctricas", None),
     (r"^(aparejo|carreta|zorra|transpalet|malacate|rueda|horquilla|carretilla|carro|chango|roldana|linga|eslinga|tecle|cinta (con|de|para) (crique|amarre|sujet))", "Movimiento de carga", None),
     (r"^(bomba|electrobomba|presurizador)", "Bombas de agua", None),
     (r"^(disco|discos|lija|lijas|lija-disco|piedra|piedras|mecha|mechas|broca|fresa|fresas|sierra copa|hoja|hojas|muela|copa diamant|rueda (flap|de lija)|esponja abras|set de (discos|mechas|fresas|lijas)|juego de (mechas|sierra)|corona|mandril|tela esmeril)", "Abrasivos y corte", None),
@@ -290,12 +291,10 @@ def main():
         for k in nuevos:
             cand[k]["sku"] = inv[k][1]     # el SKU tal cual figura en Base
         log(f"{prov}: {len(cand)} con ficha | {len(en_base)} están en Base ({len(inv)} en el inventario) | {len(ok)} con foto | {len(nuevos)} por cargar")
-        plan += [cand[k] for k in nuevos]
+        plan += [cand[k] for k in (nuevos[:limite] if limite else nuevos)]
     plan.sort(key=lambda p: p["rubro"] == "Repuestos")     # orden estable: repuestos al final
     for r, n in collections.Counter(p["rubro"] for p in plan).most_common():
         log(f"   {r}: {n}")
-    if limite:
-        plan = plan[:limite]
     log(f"A cargar en esta corrida: {len(plan)}")
     if dry:
         log("Simulación: no se escribió nada en la web.")
