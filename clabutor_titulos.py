@@ -32,7 +32,7 @@ for sku in lista:
     for iid in ids:
         it = ml.get(f"/items/{iid}")
         viejo = it.get("title")
-        if viejo == nuevo:
+        if viejo == nuevo or (viejo or "").lower() == nuevo.lower():
             res = "YA ESTABA"
         elif it.get("sold_quantity"):
             res = "TIENE VENTAS: no se puede cambiar"
@@ -40,7 +40,24 @@ for sku in lista:
             res = "SIMULADO"
         else:
             r = ml.put(f"/items/{iid}", {"title": nuevo})
-            res = "OK" if r.status_code == 200 else f"ERROR {r.status_code}: {r.text[:200]}"
+            if r.status_code == 400 and "family_name" in r.text:
+                # "producto de usuario": ML arma el título desde el family_name (+ datos de variante); se cambia ese nombre
+                import re as _re, time as _t
+                fam_actual = (it.get("family_name") or "").strip()
+                agregado = viejo[len(fam_actual):].strip() if fam_actual and viejo.lower().startswith(fam_actual.lower()) else ""
+                fam = nuevo
+                for pedazo in sorted(agregado.split(), key=len, reverse=True):
+                    fam = _re.sub(rf"(?i)(^|\s){_re.escape(pedazo)}(?=\s|$)", " ", fam, count=1)
+                fam = _re.sub(r"\s+", " ", fam).strip()
+                r = ml.put(f"/items/{iid}/family_name", {"family_name": fam})
+                if r.status_code in (200, 201):
+                    _t.sleep(1)
+                    nuevo_ml = ml.get(f"/items/{iid}").get("title")
+                    res = f"OK (ML armó: {nuevo_ml})"
+                else:
+                    res = f"ERROR {r.status_code}: {r.text[:200]}"
+            else:
+                res = "OK" if r.status_code == 200 else f"ERROR {r.status_code}: {r.text[:200]}"
         filas.append([sku, iid, viejo, nuevo, res])
 os.makedirs("salida", exist_ok=True)
 with open("salida/clabutor-titulos.csv", "w", newline="", encoding="utf-8-sig") as fh:
