@@ -21,6 +21,13 @@ def log(msg):
 
 
 def access_token(codigo):
+    # ML_TOKEN_FILE: para que varios pasos de un mismo workflow usen una sola autorización (el código es de un solo uso)
+    archivo = os.environ.get("ML_TOKEN_FILE")
+    if archivo and os.path.exists(archivo):
+        import json
+        t = json.load(open(archivo))
+        log(f"Conectado a Mercado Libre (usuario {t['user_id']}, autorización del paso anterior)")
+        return t["access_token"], t["user_id"]
     codigo = (codigo or "").strip()
     if "code=" in codigo:                      # por si pegan la dirección completa
         codigo = codigo.split("code=", 1)[1].split("&", 1)[0]
@@ -47,6 +54,10 @@ def access_token(codigo):
                          f"proceso es para el usuario {esperado}. No se tocó nada. Autorizá de "
                          "nuevo iniciando sesión con la cuenta correcta (ventana de incógnito).")
     log(f"Conectado a Mercado Libre (usuario {t.get('user_id')})")
+    if archivo:
+        import json
+        json.dump({"access_token": t["access_token"], "user_id": t["user_id"]}, open(archivo, "w"))
+        os.chmod(archivo, 0o600)
     return t["access_token"], t["user_id"]
 
 

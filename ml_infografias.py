@@ -24,7 +24,7 @@ lista_f = (os.environ.get("LISTA") or "todas").strip()
 desde = int(os.environ.get("DESDE") or 0)
 limite = int(os.environ.get("LIMITE") or 0)
 CARPETA = "infografias"
-REG = "datos/infografias_subidas.json"
+REG = os.environ.get("INFO_REG") or "datos/infografias_subidas.json"
 
 if lista_f.lower() in ("", "todas"):
     lista = [p for f in sorted(glob.glob("datos/infografias_t*.json")) for p in json.load(open(f, encoding="utf-8"))]

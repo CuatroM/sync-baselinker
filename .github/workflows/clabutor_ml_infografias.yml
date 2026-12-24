@@ -1,0 +1,84 @@
+name: CLABUTOR - Imágenes informativas (ficha técnica + usos) en Mercado Libre
+
+on:
+  workflow_dispatch:
+    inputs:
+      ml_codigo:
+        description: "Código TG-... (o la dirección completa) de una autorización recién hecha con la cuenta CLABUTOR"
+        required: true
+      dry_run:
+        description: "1 = simulación (dibuja 12 de muestra y no cambia nada), 0 = dibujar y subir"
+        default: "1"
+      desde:
+        description: "Saltear los primeros N productos pendientes (0 = desde el principio)"
+        default: "0"
+      limite:
+        description: "Procesar como máximo N productos (0 = todos los pendientes)"
+        default: "0"
+
+concurrency:
+  group: mercadolibre-clabutor
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  infografias:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    env:
+      ML_CODIGO: ${{ github.event.inputs.ml_codigo }}
+      ML_CLIENT_ID: ${{ secrets.CLABUTOR_ML_CLIENT_ID || secrets.ML_CLIENT_ID }}
+      ML_CLIENT_SECRET: ${{ secrets.CLABUTOR_ML_CLIENT_SECRET || secrets.ML_CLIENT_SECRET }}
+      ML_USER_ESPERADO: ${{ secrets.CLABUTOR_ML_USER_ID }}
+      ML_TOKEN_FILE: /tmp/ml_token_clabutor.json
+      INFO_REG: datos/clabutor_infografias_subidas.json
+      DRY_RUN: ${{ github.event.inputs.dry_run }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: |
+          pip install -r requirements.txt playwright pillow
+          python -m playwright install --with-deps chromium
+          sudo apt-get install -y -qq fonts-inter >/dev/null || true
+      - name: Dibujar imágenes
+        env:
+          DESDE: ${{ github.event.inputs.desde }}
+          LIMITE: ${{ github.event.inputs.limite }}
+        run: |
+          set -o pipefail
+          python clabutor_infografias.py 2>&1 | tee resultado.txt
+      - name: Subir a Mercado Libre
+        env:
+          LISTA: lista_clabutor.json
+          DESDE: "0"
+          LIMITE: "0"
+        run: |
+          set -o pipefail
+          python ml_infografias.py 2>&1 | tee -a resultado.txt
+      - name: Guardar el registro de imágenes subidas
+        if: always()
+        run: |
+          rm -f /tmp/ml_token_clabutor.json
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          if [ -f datos/clabutor_infografias_subidas.json ] && [ -n "$(git status --porcelain datos/clabutor_infografias_subidas.json)" ]; then
+            git add datos/clabutor_infografias_subidas.json
+            git commit -qm "Registro de imágenes informativas CLABUTOR"
+            git pull -q --rebase && git push -q
+          fi
+      - name: Guardar resultado en la rama "diagnostico-clabutor"
+        if: always()
+        run: |
+          mkdir -p /tmp/out && cp resultado.txt /tmp/out/diagnostico.txt && cp salida/* /tmp/out/ 2>/dev/null || true
+          rm -rf infografias fotos_clabutor
+          git checkout -q --orphan diagnostico-clabutor
+          git rm -rfq .
+          rm -rf salida
+          cp /tmp/out/* .
+          git add -A
+          git commit -qm "Imágenes informativas CLABUTOR"
+          git push -qf origin diagnostico-clabutor
