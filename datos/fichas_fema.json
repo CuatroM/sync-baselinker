@@ -2660,5 +2660,109 @@
   "fuente": [
    "PDF de FEMA Carretillas (dic 2026) + confirmación del usuario"
   ]
+ },
+ {
+  "sku": "69500613",
+  "familia": "Escalera Multifunción",
+  "nombre": "Escalera Articulada Multifunción 3x4 Acero - Aluminio",
+  "specs": {
+   "Marca": "FEMA",
+   "Tipo": "Escalera articulada multifunción",
+   "Material": "Acero y aluminio",
+   "Tramos y peldaños": "3 x 4 (12 peldaños)",
+   "Altura extendida": "347 cm",
+   "Medidas cerrada": "96,5 x 36 x 26,5 cm",
+   "Peso": "14,3 kg",
+   "Carga máxima": "150 kg"
+  },
+  "dudas_confirmadas": [],
+  "dudas": [],
+  "notas": [],
+  "fotos": [
+   "https://raw.githubusercontent.com/CuatroM/sync-baselinker/infografias/fema_fotos/69500613-1.jpg",
+   "https://raw.githubusercontent.com/CuatroM/sync-baselinker/infografias/fema_fotos/69500613-2.jpg",
+   "https://raw.githubusercontent.com/CuatroM/sync-baselinker/infografias/fema_fotos/69500613-3.jpg"
+  ],
+  "fuente": [
+   "PDF FEMA Nuevos Ingresos - Escaleras articuladas multifunción (dic 2026)"
+  ]
+ },
+ {
+  "sku": "69500622",
+  "familia": "Escalera Multifunción",
+  "nombre": "Escalera Articulada Multifunción 4x4 Acero - Aluminio",
+  "specs": {
+   "Marca": "FEMA",
+   "Tipo": "Escalera articulada multifunción",
+   "Material": "Acero y aluminio",
+   "Tramos y peldaños": "4 x 4 (16 peldaños)",
+   "Altura extendida": "455 cm",
+   "Medidas cerrada": "123,5 x 36 x 26,5 cm",
+   "Peso": "16,75 kg",
+   "Carga máxima": "150 kg"
+  },
+  "dudas_confirmadas": [],
+  "dudas": [],
+  "notas": [],
+  "fotos": [
+   "https://raw.githubusercontent.com/CuatroM/sync-baselinker/infografias/fema_fotos/69500622-1.jpg",
+   "https://raw.githubusercontent.com/CuatroM/sync-baselinker/infografias/fema_fotos/69500622-2.jpg",
+   "https://raw.githubusercontent.com/CuatroM/sync-baselinker/infografias/fema_fotos/69500622-3.jpg"
+  ],
+  "fuente": [
+   "PDF FEMA Nuevos Ingresos - Escaleras articuladas multifunción (dic 2026)"
+  ]
+ },
+ {
+  "sku": "69500639",
+  "familia": "Escalera Multifunción",
+  "nombre": "Escalera Articulada Multifunción 3x4 Fibra de Vidrio",
+  "specs": {
+   "Marca": "FEMA",
+   "Tipo": "Escalera articulada multifunción",
+   "Material": "Fibra de vidrio",
+   "Tramos y peldaños": "3 x 4 (12 peldaños)",
+   "Altura extendida": "350 cm",
+   "Medidas cerrada": "94 x 37,5 x 26 cm",
+   "Peso": "13 kg",
+   "Carga máxima": "150 kg"
+  },
+  "dudas_confirmadas": [],
+  "dudas": [],
+  "notas": [],
+  "fotos": [
+   "https://raw.githubusercontent.com/CuatroM/sync-baselinker/infografias/fema_fotos/69500639-1.jpg",
+   "https://raw.githubusercontent.com/CuatroM/sync-baselinker/infografias/fema_fotos/69500639-2.jpg",
+   "https://raw.githubusercontent.com/CuatroM/sync-baselinker/infografias/fema_fotos/69500639-3.jpg"
+  ],
+  "fuente": [
+   "PDF FEMA Nuevos Ingresos - Escaleras articuladas multifunción (dic 2026)"
+  ]
+ },
+ {
+  "sku": "69500642",
+  "familia": "Escalera Multifunción",
+  "nombre": "Escalera Articulada Multifunción 4x4 Fibra de Vidrio",
+  "specs": {
+   "Marca": "FEMA",
+   "Tipo": "Escalera articulada multifunción",
+   "Material": "Fibra de vidrio",
+   "Tramos y peldaños": "4 x 4 (16 peldaños)",
+   "Altura extendida": "462 cm",
+   "Medidas cerrada": "122 x 37,5 x 26 cm",
+   "Peso": "14,7 kg",
+   "Carga máxima": "150 kg"
+  },
+  "dudas_confirmadas": [],
+  "dudas": [],
+  "notas": [],
+  "fotos": [
+   "https://raw.githubusercontent.com/CuatroM/sync-baselinker/infografias/fema_fotos/69500642-1.jpg",
+   "https://raw.githubusercontent.com/CuatroM/sync-baselinker/infografias/fema_fotos/69500642-2.jpg",
+   "https://raw.githubusercontent.com/CuatroM/sync-baselinker/infografias/fema_fotos/69500642-3.jpg"
+  ],
+  "fuente": [
+   "PDF FEMA Nuevos Ingresos - Escaleras articuladas multifunción (dic 2026)"
+  ]
  }
 ]

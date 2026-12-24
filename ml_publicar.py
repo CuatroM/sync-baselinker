@@ -76,6 +76,10 @@ TITULOS = {   # títulos cuidados (máx. 60 caracteres); si no hay, se arma desd
     "9950054": "Gazebo Plegable 3x3 Fema Acero Con 3 Laterales Lona Verde",
     "9950056": "Gazebo 3x3 Fema Aluminio Hexagonal 3 Laterales Lona Azul",
     "9950058": "Gazebo 3x3 Fema Aluminio Hexagonal 3 Laterales Lona Verde",
+    "69500613": "Escalera Articulada Multifunción 3x4 Acero Aluminio Fema",
+    "69500622": "Escalera Articulada Multifunción 4x4 Acero Aluminio Fema",
+    "69500639": "Escalera Articulada Multifunción 3x4 Fibra De Vidrio Fema",
+    "69500642": "Escalera Articulada Multifunción 4x4 Fibra De Vidrio Fema",
 }
 CATEGORIAS = {   # categoría forzada por familia (si no, la sugiere Mercado Libre)
     "Aspiradora Polvo y Líquido": "MLA371973",
