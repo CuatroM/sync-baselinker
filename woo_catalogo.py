@@ -29,6 +29,7 @@ from woo_titulos import titulo_base
 
 log = sync.log
 MAX_FOTOS = 2
+RECUPERAR = {"W504144", "W500045", "W500035", "W500026", "W500030", "W49253", "W34548", "W500024"}
 RELLENO = ("logotienda", "dd384e37ae555d1816f5bd310cccd48dfe041b7c600a78cd5f1eb4a79c695465")   # logo de la tienda en lugar de la foto
 INVENTARIOS = {"FEMA": 61608, "EXTRAPOWER": 65209, "JYA": 65457, "TORREON": 66973, "ADV3": 67093,
                "CARISIO": 67146, "JOLDEN": 67524, "DELFABRO": None}   # None = se busca por nombre
@@ -394,10 +395,10 @@ class Woo:
             return r
         return r
 
-    def todos(self, ruta, campos):
+    def todos(self, ruta, campos, **filtros):
         out, pag = [], 1
         while True:
-            r = self.pedir("GET", ruta, params={"per_page": 100, "page": pag, "_fields": campos})
+            r = self.pedir("GET", ruta, params={"per_page": 100, "page": pag, "_fields": campos, **filtros})
             if r is None or r.status_code >= 400:
                 raise SystemExit(f"WooCommerce {ruta}: {r.status_code if r is not None else 'sin respuesta'}")
             out += r.json()
@@ -491,10 +492,17 @@ def main():
         top = categoria(p["rubro"])
         p["cats"] = [{"id": top}] + ([{"id": categoria(p["sub"], top)}] if p["sub"] else [])
 
+    # Motores que el 24/12 se retiraron por tener el logo de la tienda como foto: se recuperan de la papelera
+    recuperar = {p["sku"].upper(): p["id"] for p in woo.todos("/products", "id,sku", status="trash") if p.get("sku", "").split("#")[0] in RECUPERAR}
+
+    def guardar(p, cuerpo):
+        pid = recuperar.get(p["sku"].upper())
+        return woo.pedir("PUT", f"/products/{pid}", json=cuerpo) if pid else woo.pedir("POST", "/products", json=cuerpo)
+
     # La Caja FEMA se sube una sola vez y la comparten todos los productos sin foto propia
     if not id_caja and any(p.get("generica") for p in plan):
         p = next(p for p in plan if p.get("generica"))
-        r = woo.pedir("POST", "/products", json={"name": p["titulo"], "type": "simple", "status": "publish", "sku": p["sku"], "description": p["descripcion"], "categories": p["cats"],
+        r = guardar(p, {"name": p["titulo"], "slug": slug(p["titulo"]), "type": "simple", "status": "publish", "sku": p["sku"], "description": p["descripcion"], "categories": p["cats"],
                                                  "menu_order": 50, "images": [{"src": caja, "name": "Caja_FEMA", "alt": "Producto FEMA"}]})
         if r is None or r.status_code not in (200, 201):
             raise SystemExit(f"No pude subir la Caja FEMA: {r.text[:300] if r is not None else 'sin respuesta'}")
@@ -515,7 +523,7 @@ def main():
         intentos = [[{"src": u, "alt": p["titulo"]} for u in fs] for fs in ([p["fotos"]] + ([p["fotos"][:1]] if len(p["fotos"]) > 1 else [])) if fs]   # si falla una foto, prueba solo con la primera
         intentos += [[{"id": id_caja}] if p["sku"].upper().endswith("#FEMA") and id_caja else []] if p.get("completo") else []
         for imagenes in intentos:
-            r = woo.pedir("POST", "/products", json={**cuerpo, "images": imagenes})
+            r = guardar(p, {**cuerpo, "images": imagenes})
             if r is None:
                 res = "sin respuesta"
                 break
