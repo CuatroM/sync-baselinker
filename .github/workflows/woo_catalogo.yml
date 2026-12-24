@@ -44,7 +44,7 @@ jobs:
           BL_TOKEN: ${{ secrets.BL_TOKEN }}
           WOO_KEY: ${{ secrets.WOO_KEY }}
           WOO_SECRET: ${{ secrets.WOO_SECRET }}
-          WOO_URL: ${{ vars.WOO_URL || 'https://inner-paleturquoise-horse-01.hostingersite.com' }}
+          WOO_URL: ${{ vars.WOO_URL || 'https://abastomarket.com.ar' }}
           DRY_RUN: ${{ github.event.inputs.simulacion }}
           PROVEEDOR: ${{ github.event.inputs.proveedor }}
           LIMITE: ${{ github.event.inputs.limite }}
