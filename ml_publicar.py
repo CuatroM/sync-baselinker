@@ -686,6 +686,9 @@ if TOR and os.path.exists("datos/torreon_extra.json"):   # datos que exige ML (t
 if ADV and os.path.exists("datos/adv3_extra.json"):   # datos obligatorios que ML pide en algunas categorías
     for _k, _v in json.load(open("datos/adv3_extra.json", encoding="utf-8")).items():
         EXTRA.setdefault(_k, {}).update(_v)
+if PROVEEDOR == "FEMA" and os.path.exists("datos/fema_extra.json"):   # datos obligatorios de ML que no trae la lista de FEMA
+    for _k, _v in json.load(open("datos/fema_extra.json", encoding="utf-8")).items():
+        EXTRA.setdefault(_k, {}).update(_v)
 if JOL and os.path.exists("datos/jolden_extra.json"):   # datos obligatorios de ML (capacidad de criques, etc.)
     for _k, _v in json.load(open("datos/jolden_extra.json", encoding="utf-8")).items():
         EXTRA.setdefault(_k, {}).update(_v)
