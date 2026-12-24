@@ -49,5 +49,6 @@ jobs:
           PROVEEDOR: ${{ github.event.inputs.proveedor }}
           LIMITE: ${{ github.event.inputs.limite }}
           HILOS: ${{ github.event.inputs.hilos }}
+          VER_TITULOS: ${{ github.event.inputs.simulacion }}
           MINUTOS: "330"
         run: python woo_catalogo.py

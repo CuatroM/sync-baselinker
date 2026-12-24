@@ -184,9 +184,77 @@ def url_limpia(u):
 
 
 # ------------------------------------------------------------------ datos
+URLS = {}
 def leer(f):
     d = json.load(open(f, encoding="utf-8"))
     return [x for x in d if isinstance(x, dict) and x.get("sku")] if isinstance(d, list) else []
+
+
+def slug(t):
+    return re.sub(r"[^a-z0-9]+", "-", plano(t)).strip("-")
+
+
+def titulos_viejos():
+    """SKU cuya única ficha es de fichas_clabutor_viejos.json: tienen el nombre cortado ("a Batería", "FEMA")."""
+    k = lambda x: re.sub(r"#.*$", "", str(x["sku"]).strip()).upper()
+    buenas = {k(x) for f in glob.glob("datos/fichas_*.json") if "viejos" not in f for x in leer(f)}
+    return {k(x) for x in leer("datos/fichas_clabutor_viejos.json")} - buenas
+
+
+def titulos_ml():
+    out = {}
+    for n in ("titulos_fema", "clabutor_titulos_weg"):
+        if os.path.exists(f"datos/{n}.json"):
+            for x in leer(f"datos/{n}.json"):
+                out[re.sub(r"#.*$", "", str(x["sku"]).strip()).upper()] = x.get("titulo") or ""
+    return out
+
+
+def titulo_web(url):
+    """Título completo de la página del producto: el texto de la página que coincide con su dirección."""
+    clave = slug(url.rsplit("/", 1)[-1].rsplit(".", 1)[0])
+    for i in range(3):
+        try:
+            r = requests.get(url, timeout=40, headers={"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/126.0 Safari/537.36"})
+            if r.ok:
+                for x in re.findall(r">([^<>]{6,200})<", r.text) + re.findall(r'(?:content|title|alt)="([^"]{6,200})"', r.text):
+                    x = re.sub(r"\s+", " ", html.unescape(x)).strip()
+                    if slug(x) == clave:
+                        return x
+                return ""
+        except requests.RequestException:
+            pass
+        time.sleep(3 * (i + 1))
+    return ""
+
+
+def acomodar(t):
+    letras = [c for c in t if c.isalpha()]
+    if letras and sum(c.isupper() for c in letras) / len(letras) > 0.7:
+        t = " ".join(p if any(c.isdigit() for c in p) or len(p) <= 2 else p.capitalize() for p in t.split())
+        t = re.sub(r"\b(De|Del|Con|Sin|Para|Por|Y|A|O|En|El|La|X)\b", lambda m: m.group().lower(), t)
+    t = re.sub(r"\b(fema|weg)\b", lambda m: m.group().upper(), t, flags=re.I)
+    return t[:1].upper() + t[1:]
+
+
+def corregir_titulos(cand, urls):
+    """Reemplaza los títulos cortados: el de Mercado Libre (ya revisado) o el de la web de FEMA. Sin título bueno, no se carga."""
+    viejos, ml = titulos_viejos(), titulos_ml()
+    base = lambda k: k.split("#")[0]
+    malos = [k for k in cand if base(k) in viejos and cand[k]["fotos"]]
+    with concurrent.futures.ThreadPoolExecutor(6) as ex:
+        web = dict(ex.map(lambda k: (k, "" if ml.get(base(k)) else titulo_web(urls[k]) if urls.get(k) else ""), malos))
+    sin = 0
+    for k in malos:
+        t = ml.get(base(k)) or acomodar(web[k])
+        t = titulo({"sku": base(k), "titulo": t})
+        if len(t) < 8:
+            cand[k]["fotos"], sin = [], sin + 1
+            continue
+        cand[k]["titulo"] = t
+        if (os.environ.get("VER_TITULOS") or "") == "1":
+            log(f"T {cand[k]['sku']} | {t} | {'ML' if ml.get(base(k)) else 'web'}")
+    log(f"   títulos corregidos: {len(malos) - sin} | sin título completo (no se cargan): {sin}")
 
 
 def candidatos(prov):
@@ -208,6 +276,7 @@ def candidatos(prov):
             continue
         r, s = rubro(prov, f, w)
         base = re.sub(r"#.*$", "", str(f["sku"]).strip())
+        URLS[(base + suf).upper()] = (w or {}).get("url")
         out[(base + suf).upper()] = {"sku": base + suf, "titulo": t, "rubro": r, "sub": s, "fotos": [url_limpia(u) for u in fotos if str(u).startswith("http") and not any(x in u for x in RELLENO)][:MAX_FOTOS],
                                      "descripcion": descripcion(prov, f, t)}
     return out
@@ -291,8 +360,13 @@ def main():
     fin = time.time() + minutos * 60
     provs = ORDEN if pedido == "TODOS" else [pedido]
     woo, bl = Woo(), sync.BaseLinker(os.environ["BL_TOKEN"])
-    existentes = set()
-    for p in woo.todos("/products", "id,sku,images"):
+    existentes, cargado = set(), {}
+    for p in woo.todos("/products", "id,sku,name,images"):
+        if not p.get("sku"):
+            if not dry:
+                woo.pedir("DELETE", f"/products/{p['id']}")      # quedó a medio crear por un corte
+            continue
+        cargado[p["sku"].upper()] = p
         if any(x in (i.get("src") or "") for i in p.get("images") or [] for x in RELLENO):
             log(f"{p['sku']}: tenía una imagen de relleno, " + ("se rehace" if not dry else "se rehará"))
             if not dry:
@@ -301,7 +375,7 @@ def main():
         existentes.add((p.get("sku") or "").upper())
     log(f"Productos ya cargados en la web: {len(existentes)}")
 
-    plan = []
+    plan, arreglos = [], []
     for prov in provs:
         cand, (inv, inv_id) = candidatos(prov), inventario_bl(bl, prov)
         en_base = [k for k in cand if k in inv]
@@ -310,8 +384,16 @@ def main():
             for k, v in fotos_bl(bl, inv_id, [inv[k][0] for k in sin_foto]).items():
                 if k in cand:
                     cand[k]["fotos"] = v
+        if prov == "FEMA":
+            corregir_titulos(cand, URLS)
         ok = [k for k in en_base if cand[k]["fotos"]]
         nuevos = [k for k in ok if k not in existentes]
+        if prov == "FEMA":
+            for k in titulos_viejos():
+                k += "#FEMA"
+                c, p = cand.get(k), cargado.get(k)
+                if c and p and html.unescape(p["name"]) != c["titulo"]:
+                    arreglos.append({"id": p["id"], "name": c["titulo"], "slug": slug(c["titulo"])} if c["fotos"] else {"id": p["id"], "status": "draft"})
         for k in nuevos:
             cand[k]["sku"] = inv[k][1]     # el SKU tal cual figura en Base
         log(f"{prov}: {len(cand)} con ficha | {len(en_base)} están en Base ({len(inv)} en el inventario) | {len(ok)} con foto | {len(nuevos)} por cargar")
@@ -319,10 +401,13 @@ def main():
     plan.sort(key=lambda p: p["rubro"] == "Repuestos")     # orden estable: repuestos al final
     for r, n in collections.Counter(p["rubro"] for p in plan).most_common():
         log(f"   {r}: {n}")
-    log(f"A cargar en esta corrida: {len(plan)}")
+    log(f"A cargar en esta corrida: {len(plan)} | títulos a corregir en la web: {len(arreglos)}")
     if dry:
         log("Simulación: no se escribió nada en la web.")
         return
+
+    for k in range(0, len(arreglos), 25):
+        woo.pedir("POST", "/products/batch", json={"update": arreglos[k:k + 25]})
 
     # Rubros y subrubros que falten
     cats = {(c["parent"], plano(html.unescape(c["name"]))): c["id"] for c in woo.todos("/products/categories", "id,name,parent")}
