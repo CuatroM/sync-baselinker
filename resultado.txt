@@ -1,0 +1,59 @@
+[2026-12-24 20:54:31] Conectado a Mercado Libre (usuario 272895589)
+[2026-12-24 20:54:31] Cuenta: CLABUTOR | fichas: 7293 | REAL
+[2026-12-24 20:54:45] 10134 publicaciones activas y pausadas
+[2026-12-24 20:54:45]    Mercado Libre ya no permite el pedido múltiple (/items?ids=) en esta cuenta: se leen las publicaciones de a una
+[2026-12-24 20:57:11] #FEMA con ficha y sin imágenes informativas: 1259 publicaciones (1212 productos) | sin ficha: 7731 | de catálogo: 232 | ya tenían: 752 | otras: 160
+[2026-12-24 20:57:11] Con datos suficientes para la placa: 252 productos | ficha con menos de 3 datos: 960
+[2026-12-24 20:57:24]   foto repetida en 246 productos de 16 familias (genérica): adhesivos y selladores, aislantes, cadena para motosierra, cajas de herramientas, candado, cerradura, clavos y grampas neumáticas, compresores, construcción en seco, generador, motor a explosión, moto
+[2026-12-24 20:57:24] fotos bajadas: 252 de 252 | portada genérica (Caja FEMA u otra repetida), sin placas: 246 | para dibujar: 6
+[2026-12-24 20:57:24]   portada genérica: 321925#FEMA Sellador Adhesivo Poliuretano PU40 360
+[2026-12-24 20:57:24]   portada genérica: 56101476#FEMA Cerradura Mecánica de Seguridad
+[2026-12-24 20:57:24]   portada genérica: 56111146#FEMA Candado 40 mm Simple Traba Caja
+[2026-12-24 20:57:24]   portada genérica: 56111156#FEMA Candado 50 mm Simple Traba Caja
+[2026-12-24 20:57:24]   portada genérica: 56111160#FEMA Candado 60 mm Doble Traba Acero
+[2026-12-24 20:57:24]   portada genérica: 57100040#FEMA Perfil PGC Steel Framing 40 x 38
+[2026-12-24 20:57:24]   portada genérica: 57100043#FEMA Perfil PGC Steel Framing 60 x 38
+[2026-12-24 20:57:24]   portada genérica: 57100047#FEMA Perfil PGC Steel Framing 70 x 40
+[2026-12-24 20:57:24]   portada genérica: 57100051#FEMA Perfil PGC Steel Framing 90 x 38
+[2026-12-24 20:57:24]   portada genérica: 57100054#FEMA Perfil PGC Steel Framing 100 x 40
+[2026-12-24 20:57:24]   portada genérica: 57100057#FEMA Perfil PGC Steel Framing 100 x 40
+[2026-12-24 20:57:24]   portada genérica: 57100061#FEMA Perfil PGC Steel Framing 100 x 40
+[2026-12-24 20:57:24]   portada genérica: 57100064#FEMA Perfil PGC Steel Framing 150 x 40
+[2026-12-24 20:57:24]   portada genérica: 57100067#FEMA Perfil PGC Steel Framing 150 x 40
+[2026-12-24 20:57:24]   portada genérica: 57100071#FEMA Perfil PGC Steel Framing 150 x 40
+[2026-12-24 20:57:24]   portada genérica: 57100074#FEMA Perfil PGC Steel Framing 150 x 40
+[2026-12-24 20:57:24]   portada genérica: 57100077#FEMA Perfil PGC Steel Framing 200 x 40
+[2026-12-24 20:57:24]   portada genérica: 57100081#FEMA Perfil PGC Steel Framing 200 x 40
+[2026-12-24 20:57:24]   portada genérica: 57100087#FEMA Perfil PGC Steel Framing 200 x 40
+[2026-12-24 20:57:24]   portada genérica: 57100091#FEMA Perfil PGC Steel Framing 250 x 40
+[2026-12-24 20:57:24]   portada genérica: 57100094#FEMA Perfil PGC Steel Framing 250 x 40
+[2026-12-24 20:57:24]   portada genérica: 57100210#FEMA Perfil PGU Steel Framing 42 x 25
+[2026-12-24 20:57:24]   portada genérica: 57100213#FEMA Perfil PGU Steel Framing 62 x 25
+[2026-12-24 20:57:24]   portada genérica: 57100217#FEMA Perfil PGU Steel Framing 72 x 30
+[2026-12-24 20:57:24]   portada genérica: 57100221#FEMA Perfil PGU Steel Framing 92 x 30
+[2026-12-24 20:57:24]   portada genérica: 57100224#FEMA Perfil PGU Steel Framing 103 x 30
+[2026-12-24 20:57:24]   portada genérica: 57100227#FEMA Perfil PGU Steel Framing 103 x 30
+[2026-12-24 20:57:24]   portada genérica: 57100229#FEMA Perfil PGU Steel Framing 103 x 30
+[2026-12-24 20:57:24]   portada genérica: 57100231#FEMA Perfil PGU Steel Framing 153 x 30
+[2026-12-24 20:57:24]   portada genérica: 57100234#FEMA Perfil PGU Steel Framing 153 x 30
+[2026-12-24 20:57:24]   portada genérica: 57100237#FEMA Perfil PGU Steel Framing 153 x 30
+[2026-12-24 20:57:24]   portada genérica: 57100241#FEMA Perfil PGU Steel Framing 203 x 30
+[2026-12-24 20:57:24]   portada genérica: 57100244#FEMA Perfil PGU Steel Framing 203 x 30
+[2026-12-24 20:57:24]   portada genérica: 57100247#FEMA Perfil PGU Steel Framing 204 x 30
+[2026-12-24 20:57:24]   portada genérica: 57100251#FEMA Perfil PGU Steel Framing 255 x 35
+[2026-12-24 20:57:24]   portada genérica: 57100254#FEMA Perfil PGU Steel Framing 255 x 35
+[2026-12-24 20:57:24]   portada genérica: 57100510#FEMA Montante Construcción en Seco 34 mm
+[2026-12-24 20:57:24]   portada genérica: 57100514#FEMA Montante Construcción en Seco 69 mm
+[2026-12-24 20:57:24]   portada genérica: 57100519#FEMA Montante Construcción en Seco 69 mm
+[2026-12-24 20:57:24]   portada genérica: 57100522#FEMA Montante Construcción en Seco 99 mm
+[2026-12-24 20:57:25] imágenes dibujadas: 6 productos (7 publicaciones)
+[2026-12-24 20:57:25] Conectado a Mercado Libre (usuario 272895589, autorización del paso anterior)
+[2026-12-24 20:57:25] 7 publicaciones (desde 0) | REAL
+[2026-12-24 20:57:25] [1] MLA3804699072 69381415#FEMA | paused/out_of_stock,paused_by_seller | fotos 11 ->  | OMITIDA: no hay lugar para las 2 imágenes sin sacar 1 fotos tuyas (la categoría admite 12)
+[2026-12-24 20:57:25] [2] MLA3804698968 69381415#FEMA | paused/out_of_stock,paused_by_seller | fotos 11 ->  | OMITIDA: no hay lugar para las 2 imágenes sin sacar 1 fotos tuyas (la categoría admite 12)
+[2026-12-24 20:57:26] [3] MLA2001443513 69381506#FEMA | paused/out_of_stock | fotos 12 ->  | OMITIDA: no hay lugar para las 2 imágenes sin sacar 2 fotos tuyas (la categoría admite 12)
+[2026-12-24 20:57:27] [4] MLA4378947388 69500613#FEMA | paused/paused_by_seller | fotos 3 -> 5 | AGREGADAS como fotos 2 y 3
+[2026-12-24 20:57:28] [5] MLA4379348288 69500622#FEMA | paused/paused_by_seller | fotos 3 -> 5 | AGREGADAS como fotos 2 y 3
+[2026-12-24 20:57:29] [6] MLA4379451648 69500639#FEMA | paused/paused_by_seller | fotos 3 -> 5 | AGREGADAS como fotos 2 y 3
+[2026-12-24 20:57:31] [7] MLA4378947400 69500642#FEMA | paused/paused_by_seller | fotos 3 -> 5 | AGREGADAS como fotos 2 y 3
+[2026-12-24 20:57:31] Resumen: Counter({'AGREGADAS como fotos 2 y 3': 4, 'OMITIDA': 3})
