@@ -148,6 +148,15 @@ def titulo(f):
     return t
 
 
+def expandir(t):
+    """Abreviaturas de los títulos ya redactados: "C/horno" -> "con Horno", "Cad." -> "Cadena"."""
+    t = re.sub(r"\b[cC]/\s*([A-Za-zÁ-ú])", lambda m: "con " + m[1].upper(), t)
+    t = re.sub(r"\b[pP]/\s*([A-Za-zÁ-ú])", lambda m: "para " + m[1].upper(), t)
+    for a, b in ((r"\bCad\.", "Cadena"), (r"\bPcs\b\.?", "Piezas"), (r"\bInox\b\.?", "Inoxidable"), (r"\bAutoad\b\.?", "Autoadhesivo"), (r"\bFotosen\b\.?", "Fotosensible"), (r"\bElect\b\.?", "Eléctrico"), (r"\bAlum\.", "Aluminio"), (r"(?<=\d) ?[tT]n\b", " Tn")):
+        t = re.sub(a, b, t)
+    return re.sub(r"\s+", " ", t).strip()
+
+
 NO_SPEC = {"producto", "descripcion", "codigo", "presentacion de venta", "codigo de repuesto"}
 BOSCH = re.compile(r"\bbosch\b", re.I)
 
@@ -451,6 +460,12 @@ def main():
         if malos:
             log(f"   renglones de Base que no son productos válidos: {malos}")
         nuevos = [k for k in ok if k not in existentes]
+        if prov == "EXTRAPOWER":
+            for k in ok:
+                antes, c, p = cand[k]["titulo"], cand[k], cargado.get(k)
+                c["titulo"] = expandir(antes)
+                if p and c["titulo"] != antes and html.unescape(p["name"]) == antes:      # solo si nadie lo cambió a mano
+                    arreglos.append({"id": p["id"], "name": c["titulo"], "slug": slug(c["titulo"])})
         if prov == "FEMA":
             for k in titulos_viejos():
                 k += "#FEMA"
