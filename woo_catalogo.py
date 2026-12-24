@@ -237,7 +237,7 @@ def acomodar(t):
     return t[:1].upper() + t[1:]
 
 
-def corregir_titulos(cand, urls):
+def corregir_titulos(cand, urls, nombres):
     """Reemplaza los títulos cortados: el de Mercado Libre (ya revisado) o el de la web de FEMA. Sin título bueno, no se carga."""
     viejos, ml = titulos_viejos(), titulos_ml()
     base = lambda k: k.split("#")[0]
@@ -246,14 +246,14 @@ def corregir_titulos(cand, urls):
         web = dict(ex.map(lambda k: (k, "" if ml.get(base(k)) else titulo_web(urls[k]) if urls.get(k) else ""), malos))
     sin = 0
     for k in malos:
-        t = ml.get(base(k)) or acomodar(web[k])
+        t = ml.get(base(k)) or acomodar(web[k] or re.sub(r"\s+", " ", nombres.get(k) or "").strip())
         t = titulo({"sku": base(k), "titulo": t})
         if len(t) < 8:
             cand[k]["fotos"], sin = [], sin + 1
             continue
         cand[k]["titulo"] = t
         if (os.environ.get("VER_TITULOS") or "") == "1":
-            log(f"T {cand[k]['sku']} | {t} | {'ML' if ml.get(base(k)) else 'web'}")
+            log(f"T {cand[k]['sku']} | {t} | {'ML' if ml.get(base(k)) else 'web' if web[k] else 'Base'}")
     log(f"   títulos corregidos: {len(malos) - sin} | sin título completo (no se cargan): {sin}")
 
 
@@ -289,7 +289,7 @@ def inventario_bl(bl, prov):
         if not inv:
             log(f"{prov}: no encontré su inventario en BaseLinker")
             return {}, None
-    return {(p.get("sku") or "").strip().upper(): (pid, p.get("sku").strip()) for pid, p in bl.catalogo(inv).items() if p.get("sku")}, inv
+    return {(p.get("sku") or "").strip().upper(): (pid, p.get("sku").strip(), p.get("name") or "") for pid, p in bl.catalogo(inv).items() if p.get("sku")}, inv
 
 
 def fotos_bl(bl, inv, ids):
@@ -385,7 +385,7 @@ def main():
                 if k in cand:
                     cand[k]["fotos"] = v
         if prov == "FEMA":
-            corregir_titulos(cand, URLS)
+            corregir_titulos(cand, URLS, {k: v[2] for k, v in inv.items()})
         ok = [k for k in en_base if cand[k]["fotos"]]
         nuevos = [k for k in ok if k not in existentes]
         if prov == "FEMA":
