@@ -261,9 +261,9 @@ class Woo:
         r = None
         for i in range(1, intentos + 1):
             try:
-                r = self.local.s.request(metodo, self.base + ruta, auth=self.auth, timeout=180, **kw)
+                r = self.local.s.request(metodo, self.base + ruta, auth=self.auth, timeout=(20, 180), **kw)
             except requests.RequestException as ex:
-                log(f"WooCommerce {metodo} {ruta}: {type(ex).__name__}, intento {i}")
+                log(f"WooCommerce {metodo} {ruta}: {type(ex).__name__}, intento {i}: {str(ex)[:120]}")
                 time.sleep(10 * i)
                 continue
             if r.status_code == 429 or r.status_code >= 500:
@@ -340,11 +340,11 @@ def main():
         top = categoria(p["rubro"])
         p["cats"] = [{"id": top}] + ([{"id": categoria(p["sub"], top)}] if p["sub"] else [])
 
-    cuenta, traba = collections.Counter(), threading.Lock()
+    cuenta, traba, caidas = collections.Counter(), threading.Lock(), [0]
 
     def crear(p):
-        if time.time() > fin:
-            cuenta["pendientes por tiempo"] += 1
+        if time.time() > fin or caidas[0] >= 6:
+            cuenta["pendientes (sin conexión con el hosting)" if caidas[0] >= 6 else "pendientes por tiempo"] += 1
             return
         cuerpo = {"name": p["titulo"], "type": "simple", "status": "publish", "sku": p["sku"], "description": p["descripcion"], "categories": p["cats"]}
         res = "sin foto disponible"
@@ -365,6 +365,7 @@ def main():
                 break
         with traba:
             cuenta[res] += 1
+            caidas[0] = caidas[0] + 1 if res == "sin respuesta" else 0
             if res not in ("cargados", "ya estaba"):
                 log(f"{p['sku']}: {res} | {p['fotos'][:1]}")
             n = sum(cuenta.values())
