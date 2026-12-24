@@ -1,0 +1,53 @@
+name: Web ABASTO TOOLS - Cargar productos (todas las marcas)
+
+on:
+  workflow_dispatch:
+    inputs:
+      simulacion:
+        description: "1 = solo muestra cuántos cargaría | 0 = cargar"
+        default: "1"
+      proveedor:
+        description: "todos | FEMA | JYA | EXTRAPOWER | JOLDEN | DELFABRO | TORREON | ADV3 | CARISIO"
+        default: "todos"
+      limite:
+        description: "Cantidad máxima (0 = todos los que falten)"
+        default: "0"
+      hilos:
+        description: "Productos en paralelo"
+        default: "3"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: woo-catalogo
+  cancel-in-progress: false
+
+jobs:
+  cargar:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Categorías y fotos de la web de FEMA (rama wix-datos)
+        run: |
+          mkdir -p datos_wix
+          git fetch -q --depth 1 origin wix-datos
+          git show FETCH_HEAD:fema_web_categorias.json > datos_wix/fema_web_categorias.json
+          git show FETCH_HEAD:fema_web_menu.json > datos_wix/fema_web_menu.json
+      - name: Cargar productos en la web
+        env:
+          BL_TOKEN: ${{ secrets.BL_TOKEN }}
+          WOO_KEY: ${{ secrets.WOO_KEY }}
+          WOO_SECRET: ${{ secrets.WOO_SECRET }}
+          WOO_URL: ${{ vars.WOO_URL || 'https://inner-paleturquoise-horse-01.hostingersite.com' }}
+          DRY_RUN: ${{ github.event.inputs.simulacion }}
+          PROVEEDOR: ${{ github.event.inputs.proveedor }}
+          LIMITE: ${{ github.event.inputs.limite }}
+          HILOS: ${{ github.event.inputs.hilos }}
+          MINUTOS: "330"
+        run: python woo_catalogo.py
