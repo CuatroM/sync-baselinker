@@ -25,6 +25,7 @@ from urllib.parse import quote, urlsplit, urlunsplit
 import requests
 
 import sync
+from woo_titulos import titulo_base
 
 log = sync.log
 MAX_FOTOS = 2
@@ -81,7 +82,7 @@ REGLAS = [(re.compile(p), r, s) for p, r, s in [
     (r"^(pincel|pinceleta|rodillo|bandeja|espatula|latex|esmalte|pintura|membrana|enduido|sellador|silicona|pegamento|adhesivo|cinta|aerosol|barniz|cola|poxi|masilla|diluyente|thinner|removedor|lapiz corrector|pastina|espuma)", "Adhesivos y pinturas", None),
     (r"^(tijera (de )?(pod|cerc|cort)|rastrillo|pala|azada|azadon|machete|macheta|hacha|hachuela|regador|aspersor|pulverizador|manguera|bordeadora|desmalezadora|motosierra|cortadora de ces|cortacesped|podadora|carretel|carrete|lanza|pico|barrehoja|trampera|motoguadana|fumigador|escoba (de|para) jard|serrucho (de )?poda|cloro|sacabicho|sacahoja|barrefondo|boya|cobertor|alguicida|clarificador|maceta|horquilla de jard|hortiquilla)", "Campo y jardín", None),
     (r"^(escalera|andamio|balde|fratacho|llana|cuchara|cortadora (de )?ceram|cortaceram|plomada|carretilla|hormigonera|cortahierro|punta y|nivel|regla|tanque|zaranda|mezcladora|separadores|cuna|cunas|grinfa|tiralinea|chocla)", "Construcción", None),
-    (r"^(ventilador|estufa|caloventor|tender|carpa|reposera|parrilla|pava|heladera|cooler|conservadora|escobillon|secador|mopa|plumero|cesto|tacho|broche|cepillo (de|para) (ropa|bano|inodoro|piso)|gavetero de|repasador|organizador|estante|percha|picadora|sombrilla|termo|botella|vaso|mate|banqueta|silla|mesa|zocalo|burlete|regaton|felpa|deslizador|pata|escoba|grasa|aceite)", "Hogar y aire libre", None),
+    (r"^(mosquitero|calefactor|ventilador|estufa|caloventor|tender|carpa|reposera|parrilla|pava|heladera|cooler|conservadora|escobillon|secador|mopa|plumero|cesto|tacho|broche|cepillo (de|para) (ropa|bano|inodoro|piso)|gavetero de|repasador|organizador|estante|percha|picadora|sombrilla|termo|botella|vaso|mate|banqueta|silla|mesa|zocalo|burlete|regaton|felpa|deslizador|pata|escoba|grasa|aceite)", "Hogar y aire libre", None),
     (r"^(llave|llaves|pinza|pinzas|destornillador|destorn|martillo|maza|tenaza|alicate|serrucho|formon|gubia|lima|limas|escofina|nivel|escuadra|sargento|cutter|arco|corta|cortadora|cortavidrio|tubo|tubos|bocallave|puntas?|set|juego|kit|remachadora|engrapadora|calibre|micrometro|medidor|metro|cinta metrica|ruleta|barreta|sacabocado|numeros|letras|crique|cepillo|cepillos|caja|gavetero|portaherramienta|cinturon|mango|iman|pesca|compas|tijera|tijeras|lapiz|plantilla|cortante|espejo|berbiqui|macho|vaso)", "Herramientas manuales", None),
 ]]
 JYA_REGLAS = [(re.compile(p), s) for p, s in [
@@ -210,59 +211,68 @@ def titulos_ml():
     return out
 
 
-def titulo_web(url):
-    """Título completo de la página del producto: el texto de la página que coincide con su dirección."""
-    clave = slug(url.rsplit("/", 1)[-1].rsplit(".", 1)[0])
-    for i in range(3):
-        try:
-            r = requests.get(url, timeout=40, headers={"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/126.0 Safari/537.36"})
-            if r.ok:
-                for x in re.findall(r">([^<>]{6,200})<", r.text) + re.findall(r'(?:content|title|alt)="([^"]{6,200})"', r.text):
-                    x = re.sub(r"\s+", " ", html.unescape(x)).strip()
-                    if slug(x) == clave:
-                        return x
-                return ""
-        except requests.RequestException:
-            pass
-        time.sleep(3 * (i + 1))
-    return ""
-
-
-def acomodar(t):
-    t = re.sub(r"\s*-{2,}\s*|\s+-\s*|\s*-\s+", " ", " " + t + " ")
-    t = re.sub(r"(?<=\s)[cC]/\s*(?=[A-Za-z])", "con ", t)
-    t = re.sub(r"(?<=\s)[pP]/\s*(?=[A-Za-z])", "para ", t)
-    t = re.sub(r"\s+", " ", t).strip(" -.,*")
-    if len(t) > 80:
-        t = t[:80].rsplit(" ", 1)[0].strip(" -.,*(")
-        t = re.sub(r"\s+(de|en|con|para|y|a|x)$", "", t, flags=re.I)
-    letras = [c for c in t if c.isalpha()]
-    if letras and sum(c.isupper() for c in letras) / len(letras) > 0.7:
-        t = " ".join(p if any(c.isdigit() for c in p) or len(p) <= 2 else p.capitalize() for p in t.split())
-        t = re.sub(r"\b(De|Del|Con|Sin|Para|Por|Y|A|O|En|El|La|X)\b", lambda m: m.group().lower(), t)
-    t = re.sub(r"(?<=\s)(DE|EN|EL|LA|CON|SIN|PARA)(?=\s)", lambda m: m.group().lower(), t)
-    t = re.sub(r"\b(fema|weg)\b", lambda m: m.group().upper(), t, flags=re.I)
-    return t[:1].upper() + t[1:]
-
-
-def corregir_titulos(cand, urls, nombres):
-    """Reemplaza los títulos cortados: el de Mercado Libre (ya revisado) o el de la web de FEMA. Sin título bueno, no se carga."""
+def corregir_titulos(cand, nombres):
+    """Títulos cortados de las fichas viejas: el de Mercado Libre (ya revisado) o el nombre de Base, emprolijado."""
     viejos, ml = titulos_viejos(), titulos_ml()
-    base = lambda k: k.split("#")[0]
-    malos = [k for k in cand if base(k) in viejos and cand[k]["fotos"]]
-    with concurrent.futures.ThreadPoolExecutor(6) as ex:
-        web = dict(ex.map(lambda k: (k, "" if ml.get(base(k)) else titulo_web(urls[k]) if urls.get(k) else ""), malos))
-    sin = 0
-    for k in malos:
-        t = ml.get(base(k)) or acomodar(web[k] or re.sub(r"\s+", " ", nombres.get(k) or "").strip())
-        t = titulo({"sku": base(k), "titulo": t})
-        if len(t) < 8:
-            cand[k]["fotos"], sin = [], sin + 1
-            continue
-        cand[k]["titulo"] = t
-        if (os.environ.get("VER_TITULOS") or "") == "1":
-            log(f"T {cand[k]['sku']} | {t} | {'ML' if ml.get(base(k)) else 'web' if web[k] else 'Base'}")
-    log(f"   títulos corregidos: {len(malos) - sin} | sin título completo (no se cargan): {sin}")
+    for k in cand:
+        b = k.split("#")[0]
+        if b in viejos and (ml.get(b) or nombres.get(k)):
+            cand[k]["titulo"] = titulo({"sku": b, "titulo": ml.get(b) or titulo_base(nombres[k])})
+
+
+MAQUINA = [(re.compile(p), s) for p, s in [
+    (r"desmale|motoguad|bordead", "Para desmalezadoras y bordeadoras"), (r"motosierra", "Para motosierras"), (r"soplador|pulveriz|cortacerco|trituradora|motohoy|motocul", "Para equipos de jardín"),
+    (r"cortacesped", "Para cortacéspedes y tractores"), (r"hidrolav", "Para hidrolavadoras"), (r"compresor", "Para compresores"), (r"generador", "Para generadores"),
+    (r"motosierra|\bcadena\b|\bcad\b|espada|stihl|husqvarna|\bhuter\b|poulan|echo|oleo", "Para motosierras"), (r"compres|\bcabezal\b.*\bhp\b", "Para compresores"),
+    (r"hidrola|\bdpw", "Para hidrolavadoras"), (r"desmale|motoguad|bordead|\bbc ?\d{3}|\bdbc|nylon|trimmer|brushcutter", "Para desmalezadoras y bordeadoras"),
+    (r"cortac|cesped|tractor|castor|stiga|castel|\btr ?1000|giro (0|zero|cero)|z-beast|ariens|ayp|murray|tornado", "Para cortacéspedes y tractores"),
+    (r"solda|plasma|torcha|inverter duca|igbt|\bmig\b|\btig\b", "Para soldadoras"), (r"generad|alternador|\bgen\b|\bavr\b|carbones", "Para generadores"),
+    (r"electrobo|bomba|motobomba|\bcpm|sumer|impulsor", "Para bombas"), (r"autoelev|transpal|apilador|plataforma|aparejo|malacate|elevador", "Para elevación y carga"),
+    (r"pison|placa|vibrador|hormigon|corta ?piso|alisador|\bjpc", "Para equipos de construcción"), (r"soplador|sopladora|pulveriz|atomiz|motocul|hoyad|motohor|triturad|chipead|cortacerco|podadora", "Para equipos de jardín"),
+    (r"motor|\bgxv?\b|\bgcv?\b|honda|b&s|briggs|kohler|loncin|\bohv\b|\b1[5-9]\d ?f\b|carburador|ciguenal|biela|aros|piston|cilindro|leva|\d ?hp", "Para motores"),
+    (r"pistola|clavadora|engrampadora|neumatic|grasera", "Para herramientas neumáticas")]]
+PIEZA = re.compile(r"^(abrazadera p|adaptador|aguja|alternador|anillo|antivib|arandela|arbol|aro|aros|arranque|asiento|balancin|base|biela|bobina|bolilla|boquilla|botador|brida|bridge|buje|bujia|bulon|bulones|cable|cabezal|campana|caja (?!fuerte|de herr|plast)|cano|capacitor|capuchon|carbon|carburador|carcasa|carter|chain|chaveta|cigu|cilindro|clavija|clutch|cobertor|codo|comando|conector|copa arran|corona|correa|cubeta|cubre|cuchilla|culata|deflector|diafragma|diodo|disipador|eje|electrovalvula|embrague|engranaje|escape|escobilla|espaciador|esparrago|estator|filtro|flap|flotante|fuelle|fusible|gabinete|gatillo|gobernador|guia|impulsor|inducido|inserto|interruptor|juego de junta|junta|juntas|kit|leva|llave de corte|manguera|manija|manillar|manubrio|mariposa|maza|motor (arran|elect.*(compres|hidrol))|multiple|niple|oring|o-ring|palanca|panel|perilla|perno|pata|patin|picos?|pinon|piston|placa (?!compact|vibr)|plaqueta|plato|polea|porta|presostato|prensaestopa|protector|pulsador|racord|radiador|rectificador|regulador|resorte|reten|retenes|rodamiento|rotor|rotula|rotula|rueda|screw|seguro|sello|selector|sensor|shock|silenciador|solenoide|solinoide|soporte|starter|tablero|tacho|tambor|tapa|tapon|tanque(?! combus.*surt)|tensor|tornillo (?!autop)|traba|transferencia|trinquete|tubo|tuerca|turbina|valvula|varilla|ventilador|visor|volante|voltimetro|zapata|washer|bolt|spring|gasket|spacer|nut|seal|repuesto|repuestos)")
+
+
+def rubro_sin_ficha(sku, t):
+    """Productos de FEMA que solo tienen nombre en Base."""
+    p, s = plano(t), sku.upper().split("#")[0]
+    if re.match(r"weber|pastina", p) or "pegamento" in p:
+        return "Adhesivos y pinturas", "Pastinas y adhesivos Weber" if "weber" in p else None
+    if re.match(r"(\d+x? |paquete con \d+ |caja con \d+ |juego (con|de) (\d+ )?(unidades de )?)?(unidades |hojas? de |discos? de |cinta de )?lijas?\b", p):
+        return "Abrasivos y corte", "Discos y lijas"
+    if re.match(r"0?6(01|11|12|13|15|0)\w{5,}", s) and re.search(r"amoladora|taladro|martillo|atornill|sierra|lijadora|caladora|fresadora|cepillo|soplador|medidor|nivel|laser|bateria|kit|aspiradora|pulidora|tupi|router|llave|ingletadora|multi|cortadora", p):
+        return "Herramientas eléctricas", None
+    if re.match(r"26\d{8}|1600|F016|2607|2608", s):
+        if re.search(r"punta|bateria|cargador|adaptador|vaso|dado|maletin", p) and not re.search(r"mecha|broca|cincel|fresa|lija", p):
+            return "Herramientas eléctricas", "Accesorios y puntas"
+        return "Abrasivos y corte", "Mechas, coronas y hojas" if re.search(r"mecha|broca|corona|sierra|copa|hoja|cincel|fresa|cuchilla", p) else "Discos y lijas"
+    if re.match(r"66\d{8}|699\d{8}", s) or re.match(r"(disco|hoja lija|lija|rollo lija|piedra|cepillo circ|esponja|flap)", p) and not re.search(r"embrague|freno", p):
+        return "Abrasivos y corte", "Discos y lijas"
+    if re.match(r"motor (eexd|electrico|trif|monof|weg|w22)", p) or (re.match(r"W\d{5,}", s) and "motor" in p and not re.search(r"weber|pegam", p)):
+        return "Energía y generadores", "Motores eléctricos"
+    if re.match(r"tornillo autop", p):
+        return "Ferretería", "Tornillos y fijaciones"
+    if re.match(r"cerrojo|cerradura|candado", p):
+        return "Ferretería", "Candados y cerraduras"
+    if re.match(r"weber", p):
+        return "Adhesivos y pinturas", "Pastinas y adhesivos Weber"
+    if re.match(r"maceta", p):
+        return "Campo y jardín", "Macetas"
+    equipo = [(r"(motosierra|desmalezadora|cortacesped|tractor|bordeadora|soplador|motocultivador|motohoyadora|podadora|trituradora|pulverizador|cortacerco)", "Campo y jardín"), (r"generador|motor ", "Energía y generadores"), (r"compresor", "Compresores"),
+              (r"hidrolavadora", "Hogar y aire libre"), (r"electrobomba|motobomba|bomba (sumer|perif|centr|autoc|combus)", "Bombas de agua"), (r"soldadora|electrodo|alambre|torcha|mascara|careta|cortadora plasma", "Soldadura"),
+              (r"transpalet|autoelevador|aparejo|malacate|plataforma|apilador|carretilla|grillete|eslinga|linga|zorra", "Movimiento de carga"), (r"escalera|hormigonera|vibrador|pison comp|pisonador|placa comp|corta ?piso|cortadora|alisadora|zanjeadora|andamio", "Construcción")]
+    if not PIEZA.match(p):
+        for rx, r in equipo:
+            if re.match(rx, p):
+                return r, None
+        for rx, r, sub in REGLAS:
+            if r != "Repuestos" and rx.search(p):
+                return r, sub
+    for rx, sub in MAQUINA:
+        if rx.search(p):
+            return "Repuestos", sub
+    return "Repuestos", "Otros repuestos"
 
 
 def candidatos(prov):
@@ -277,8 +287,6 @@ def candidatos(prov):
     else:
         lista = [(f, None, f.get("fotos") or []) for n in FICHAS[prov] for f in leer(f"datos/{n}.json")]
     for f, w, fotos in lista:
-        if f.get("excluir") in ("nombre sin descripción", "sin fotos en la web"):
-            continue
         t = titulo(f)
         if len(t) < 4:
             continue
@@ -288,6 +296,43 @@ def candidatos(prov):
         out[(base + suf).upper()] = {"sku": base + suf, "titulo": t, "rubro": r, "sub": s, "fotos": [url_limpia(u) for u in fotos if str(u).startswith("http") and not any(x in u for x in RELLENO)][:MAX_FOTOS],
                                      "descripcion": descripcion(prov, f, t)}
     return out
+
+
+def completar(prov, cand, inv):
+    """FEMA y EXTRAPOWER van completos: agrega los productos de Base que no tienen ficha, con su nombre emprolijado."""
+    titulares = {plano(x) for x in list(FEMA_RUBRO) + ["repuestos", "herramientas a bateria"]}
+    malos = 0
+    for k, (_, sku, nombre) in inv.items():
+        if k in cand:
+            continue
+        if not k.endswith("#" + prov) or "E+" in k:
+            malos += 1        # código roto por Excel (3,50E+04): no se podría sincronizar
+            continue
+        t = titulo({"sku": k.split("#")[0], "titulo": titulo_base(nombre)})
+        if len(re.sub(r"[^A-Za-zÁ-ú]", "", t)) < 3 or plano(nombre) in titulares:
+            malos += 1        # renglones sin nombre o títulos de sección de la lista
+            continue
+        r, s = rubro_sin_ficha(sku, t) if prov == "FEMA" else rubro(prov, {"titulo": t}, None)
+        cand[k] = {"sku": sku, "titulo": t, "rubro": r, "sub": s, "fotos": [], "descripcion": ""}
+    return malos
+
+
+def fotos_drive():
+    """{SKU: [direcciones]} de la carpeta pública de fotos de FEMA, y la foto genérica Caja_FEMA."""
+    from drive.carpeta import listar
+    dire = lambda x: f"https://drive.usercontent.google.com/download?id={x['id']}&export=download"
+    out, caja = collections.defaultdict(list), None
+    for x in sorted((x for x in listar(os.environ["DRIVE_FOTOS"]) if not x["carpeta"]), key=lambda x: x["nombre"]):
+        n, ext = os.path.splitext(x["nombre"])
+        if ext.lower() not in (".jpg", ".jpeg", ".png", ".webp") or "ficha" in n.lower():
+            continue
+        if n.lower() == "caja_fema":
+            caja = dire(x)
+            continue
+        n = n.strip().upper()
+        for c in {n, re.sub(r"(_\w{1,2}| ?\(\d+\)|_PRODUCTO\d?|-\d)$", "", n)}:
+            out[c].append(dire(x))
+    return out, caja
 
 
 def inventario_bl(bl, prov):
@@ -368,43 +413,56 @@ def main():
     fin = time.time() + minutos * 60
     provs = ORDEN if pedido == "TODOS" else [pedido]
     woo, bl = Woo(), sync.BaseLinker(os.environ["BL_TOKEN"])
-    existentes, cargado = set(), {}
+    existentes, cargado, id_caja = set(), {}, None
     for p in woo.todos("/products", "id,sku,name,images"):
-        if not p.get("sku"):
-            if not dry:
-                woo.pedir("DELETE", f"/products/{p['id']}")      # quedó a medio crear por un corte
-            continue
-        cargado[p["sku"].upper()] = p
-        if any(x in (i.get("src") or "") for i in p.get("images") or [] for x in RELLENO):
-            log(f"{p['sku']}: tenía una imagen de relleno, " + ("se rehace" if not dry else "se rehará"))
-            if not dry:
-                woo.pedir("DELETE", f"/products/{p['id']}")      # va a la papelera
-            continue
-        existentes.add((p.get("sku") or "").upper())
+        if p.get("sku"):
+            existentes.add(p["sku"].upper())
+            cargado[p["sku"].upper()] = p
+        for i in p.get("images") or []:
+            if i.get("name") == "Caja_FEMA":
+                id_caja = i["id"]
     log(f"Productos ya cargados en la web: {len(existentes)}")
 
     plan, arreglos = [], []
     for prov in provs:
         cand, (inv, inv_id) = candidatos(prov), inventario_bl(bl, prov)
-        en_base = [k for k in cand if k in inv]
-        sin_foto = [k for k in en_base if not cand[k]["fotos"] and k not in existentes]
-        if sin_foto and inv_id:
-            for k, v in fotos_bl(bl, inv_id, [inv[k][0] for k in sin_foto]).items():
-                if k in cand:
-                    cand[k]["fotos"] = v
+        completo, malos = prov in ("FEMA", "EXTRAPOWER"), 0
         if prov == "FEMA":
-            corregir_titulos(cand, URLS, {k: v[2] for k, v in inv.items()})
-        ok = [k for k in en_base if cand[k]["fotos"]]
+            corregir_titulos(cand, {k: v[2] for k, v in inv.items()})
+        if completo:
+            malos = completar(prov, cand, inv)
+        en_base = [k for k in cand if k in inv]
+        if completo:                           # nombres de una sola palabra: el de Base, o al menos con su código
+            for k in en_base:
+                if len(cand[k]["titulo"]) < 9:
+                    b = titulo_base(inv[k][2])
+                    cand[k]["titulo"] = b if len(b) >= 9 else f"{b or cand[k]['titulo']} {k.split('#')[0]}"
+        if prov == "FEMA":
+            drive, caja = fotos_drive()
+            for k in en_base:
+                if not cand[k]["fotos"]:
+                    cand[k]["fotos"] = drive.get(k.split("#")[0], [])[:MAX_FOTOS]
+                    cand[k]["generica"] = not cand[k]["fotos"]
+            log(f"   fotos encontradas en Drive: {sum(1 for k in en_base if any('drive.' in u for u in cand[k]['fotos']))} productos | Caja_FEMA: {'sí' if caja else 'NO ENCONTRADA'}")
+            if not caja:
+                raise SystemExit("No encontré Caja_FEMA en Drive.")
+        ok = en_base if completo else [k for k in en_base if cand[k]["fotos"]]
+        if malos:
+            log(f"   renglones de Base que no son productos válidos: {malos}")
         nuevos = [k for k in ok if k not in existentes]
         if prov == "FEMA":
             for k in titulos_viejos():
                 k += "#FEMA"
                 c, p = cand.get(k), cargado.get(k)
                 if c and p and html.unescape(p["name"]) != c["titulo"]:
-                    arreglos.append({"id": p["id"], "name": c["titulo"], "slug": slug(c["titulo"])} if c["fotos"] else {"id": p["id"], "status": "draft"})
+                    arreglos.append({"id": p["id"], "name": c["titulo"], "slug": slug(c["titulo"])})
         for k in nuevos:
             cand[k]["sku"] = inv[k][1]     # el SKU tal cual figura en Base
-        log(f"{prov}: {len(cand)} con ficha | {len(en_base)} están en Base ({len(inv)} en el inventario) | {len(ok)} con foto | {len(nuevos)} por cargar")
+            cand[k]["completo"] = completo
+        log(f"{prov}: {len(cand)} con ficha | {len(en_base)} están en Base ({len(inv)} en el inventario) | {sum(1 for k in ok if cand[k]['fotos'])} con foto | {len(nuevos)} por cargar")
+        if (os.environ.get("VER_TITULOS") or "") == "1" and completo:
+            for k in nuevos[::25]:
+                log(f"T {cand[k]['titulo']} | {cand[k]['rubro']} > {cand[k]['sub']}")
         plan += [cand[k] for k in (nuevos[:limite] if limite else nuevos)]
     plan.sort(key=lambda p: p["rubro"] == "Repuestos")     # orden estable: repuestos al final
     for r, n in collections.Counter(p["rubro"] for p in plan).most_common():
@@ -433,6 +491,17 @@ def main():
         top = categoria(p["rubro"])
         p["cats"] = [{"id": top}] + ([{"id": categoria(p["sub"], top)}] if p["sub"] else [])
 
+    # La Caja FEMA se sube una sola vez y la comparten todos los productos sin foto propia
+    if not id_caja and any(p.get("generica") for p in plan):
+        p = next(p for p in plan if p.get("generica"))
+        r = woo.pedir("POST", "/products", json={"name": p["titulo"], "type": "simple", "status": "publish", "sku": p["sku"], "description": p["descripcion"], "categories": p["cats"],
+                                                 "menu_order": 50, "images": [{"src": caja, "name": "Caja_FEMA", "alt": "Producto FEMA"}]})
+        if r is None or r.status_code not in (200, 201):
+            raise SystemExit(f"No pude subir la Caja FEMA: {r.text[:300] if r is not None else 'sin respuesta'}")
+        id_caja = r.json()["images"][0]["id"]
+        plan.remove(p)
+        log(f"Caja_FEMA subida (imagen {id_caja})")
+
     cuenta, traba, caidas = collections.Counter(), threading.Lock(), [0]
 
     def crear(p):
@@ -440,9 +509,13 @@ def main():
             cuenta["pendientes (sin conexión con el hosting)" if caidas[0] >= 6 else "pendientes por tiempo"] += 1
             return
         cuerpo = {"name": p["titulo"], "type": "simple", "status": "publish", "sku": p["sku"], "description": p["descripcion"], "categories": p["cats"]}
+        if not p["fotos"]:
+            cuerpo["menu_order"] = 50          # los que no tienen foto propia van después
         res = "sin foto disponible"
-        for fotos in ([p["fotos"]] + ([p["fotos"][:1]] if len(p["fotos"]) > 1 else [])):   # si falla una foto, prueba solo con la primera
-            r = woo.pedir("POST", "/products", json={**cuerpo, "images": [{"src": u, "alt": p["titulo"]} for u in fotos]})
+        intentos = [[{"src": u, "alt": p["titulo"]} for u in fs] for fs in ([p["fotos"]] + ([p["fotos"][:1]] if len(p["fotos"]) > 1 else [])) if fs]   # si falla una foto, prueba solo con la primera
+        intentos += [[{"id": id_caja}] if p["sku"].upper().endswith("#FEMA") and id_caja else []] if p.get("completo") else []
+        for imagenes in intentos:
+            r = woo.pedir("POST", "/products", json={**cuerpo, "images": imagenes})
             if r is None:
                 res = "sin respuesta"
                 break

@@ -50,5 +50,6 @@ jobs:
           LIMITE: ${{ github.event.inputs.limite }}
           HILOS: ${{ github.event.inputs.hilos }}
           VER_TITULOS: ${{ github.event.inputs.simulacion }}
+          DRIVE_FOTOS: "https://drive.google.com/drive/folders/1n-pnG6JIS5q1TBEWn3jS0BYY9I36xlra"
           MINUTOS: "330"
         run: python woo_catalogo.py
