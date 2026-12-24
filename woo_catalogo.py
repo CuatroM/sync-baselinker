@@ -12,6 +12,7 @@ Variables: BL_TOKEN, WOO_KEY, WOO_SECRET, WOO_URL | PROVEEDOR = todos | FEMA | J
 import collections
 import concurrent.futures
 import glob
+import hashlib
 import html
 import json
 import os
@@ -27,6 +28,7 @@ import sync
 
 log = sync.log
 MAX_FOTOS = 2
+RELLENO = ("logotienda", "dd384e37ae555d1816f5bd310cccd48dfe041b7c600a78cd5f1eb4a79c695465")   # logo de la tienda en lugar de la foto
 INVENTARIOS = {"FEMA": 61608, "EXTRAPOWER": 65209, "JYA": 65457, "TORREON": 66973, "ADV3": 67093,
                "CARISIO": 67146, "JOLDEN": 67524, "DELFABRO": None}   # None = se busca por nombre
 ORDEN = ["FEMA", "DELFABRO", "TORREON", "ADV3", "CARISIO", "EXTRAPOWER", "JOLDEN", "JYA"]
@@ -195,7 +197,7 @@ def candidatos(prov):
         fichas = wix_fema.cargar_fichas()
         web = {k.upper(): v for k, v in json.load(open("datos_wix/fema_web_categorias.json", encoding="utf-8")).items()}
         mas = {k.upper(): v for k, v in json.load(open("datos/fema_web_fotos.json", encoding="utf-8")).items()}
-        lista = [(f, web.get(k), (web.get(k) or {}).get("fotos") or mas.get(k) or []) for k, f in fichas.items()]
+        lista = [(f, web.get(k), list((web.get(k) or {}).get("fotos") or []) + (mas.get(k) or [])) for k, f in fichas.items()]
     else:
         lista = [(f, None, f.get("fotos") or []) for n in FICHAS[prov] for f in leer(f"datos/{n}.json")]
     for f, w, fotos in lista:
@@ -206,7 +208,7 @@ def candidatos(prov):
             continue
         r, s = rubro(prov, f, w)
         base = re.sub(r"#.*$", "", str(f["sku"]).strip())
-        out[(base + suf).upper()] = {"sku": base + suf, "titulo": t, "rubro": r, "sub": s, "fotos": [url_limpia(u) for u in fotos if str(u).startswith("http")][:MAX_FOTOS],
+        out[(base + suf).upper()] = {"sku": base + suf, "titulo": t, "rubro": r, "sub": s, "fotos": [url_limpia(u) for u in fotos if str(u).startswith("http") and not any(x in u for x in RELLENO)][:MAX_FOTOS],
                                      "descripcion": descripcion(prov, f, t)}
     return out
 
@@ -222,12 +224,27 @@ def inventario_bl(bl, prov):
 
 
 def fotos_bl(bl, inv, ids):
+    """Fotos cargadas en Base, sin las genéricas: la misma imagen repetida en varios productos (caja, logo) no sirve."""
     out = {}
     for k in range(0, len(ids), 100):
         d = bl.llamar("getInventoryProductsData", {"inventory_id": inv, "products": [int(x) for x in ids[k:k + 100]]})
         for p in (d.get("products") or {}).values():
-            out[(p.get("sku") or "").strip().upper()] = [url_limpia(u) for _, u in sorted((p.get("images") or {}).items(), key=lambda x: int(x[0]))][:MAX_FOTOS]
-    return out
+            u = [url_limpia(u) for _, u in sorted((p.get("images") or {}).items(), key=lambda x: int(x[0]))][:MAX_FOTOS]
+            if u:
+                out[(p.get("sku") or "").strip().upper()] = u
+
+    def huella(u):
+        try:
+            r = requests.get(u, timeout=40)
+            return u, hashlib.md5(r.content).hexdigest() if r.ok and len(r.content) > 1500 else None
+        except requests.RequestException:
+            return u, None
+    with concurrent.futures.ThreadPoolExecutor(12) as ex:
+        h = dict(ex.map(huella, {u for v in out.values() for u in v}))
+    veces = collections.Counter(x for v in out.values() for x in {h[u] for u in v if h[u]})
+    limpio = {k: [u for u in v if h[u] and veces[h[u]] <= 5] for k, v in out.items()}
+    log(f"   fotos en Base: {len(out)} productos, {sum(1 for v in limpio.values() if v)} con foto propia; genéricas descartadas: {[n for _, n in veces.most_common(6) if n > 5]}")
+    return limpio
 
 
 # ------------------------------------------------------------------ WooCommerce
@@ -274,7 +291,14 @@ def main():
     fin = time.time() + minutos * 60
     provs = ORDEN if pedido == "TODOS" else [pedido]
     woo, bl = Woo(), sync.BaseLinker(os.environ["BL_TOKEN"])
-    existentes = {(p.get("sku") or "").upper() for p in woo.todos("/products", "id,sku")}
+    existentes = set()
+    for p in woo.todos("/products", "id,sku,images"):
+        if any(x in (i.get("src") or "") for i in p.get("images") or [] for x in RELLENO):
+            log(f"{p['sku']}: tenía una imagen de relleno, " + ("se rehace" if not dry else "se rehará"))
+            if not dry:
+                woo.pedir("DELETE", f"/products/{p['id']}")      # va a la papelera
+            continue
+        existentes.add((p.get("sku") or "").upper())
     log(f"Productos ya cargados en la web: {len(existentes)}")
 
     plan = []
