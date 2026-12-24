@@ -1,0 +1,2 @@
+fichas 1072 {'jpg': 1036, 'png': 31, 'gif': 3, 'psd': 2}
+fotos 2828 {'jpg': 2436, 'png': 252, 'jpeg': 130, 'gif': 5, 'webp': 3, 'ds_store': 1, 'tif': 1}
