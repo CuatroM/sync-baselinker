@@ -15,6 +15,7 @@ from ml.desc_clabutor import descripcion_clabutor
 
 dry = os.environ.get("DRY_RUN", "1") != "0"
 limite = int(os.environ.get("LIMITE") or 0)
+SOLO = {x.strip().upper().split("#")[0] for x in (os.environ.get("SKUS") or "").replace(";", ",").split(",") if x.strip()}
 F = {}
 for a in sorted(glob.glob("datos/fichas_*.json")):
     if a.endswith("fichas_clabutor_viejos.json"):
@@ -30,7 +31,7 @@ for est in ("active", "paused"):
 filas, ejemplos, n = [], {}, 0
 for it in ml.publicaciones(ids, atributos="id,title,seller_custom_field,attributes"):
     sku = (sku_de(it) or "").upper()
-    if not sku.endswith("#FEMA") or sku[:-5] not in F:
+    if not sku.endswith("#FEMA") or sku[:-5] not in F or (SOLO and sku[:-5] not in SOLO):
         continue
     n += 1
     if limite and n > limite:

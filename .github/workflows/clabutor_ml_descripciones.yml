@@ -12,6 +12,9 @@ on:
       limite:
         description: "Cantidad máxima de publicaciones (vacío = todas)"
         default: ""
+      skus:
+        description: "Solo estos SKU, separados por coma (vacío = todos)"
+        default: ""
 
 concurrency:
   group: mercadolibre-clabutor
@@ -38,6 +41,7 @@ jobs:
           ML_USER_ESPERADO: ${{ secrets.CLABUTOR_ML_USER_ID }}
           DRY_RUN: ${{ github.event.inputs.dry_run }}
           LIMITE: ${{ github.event.inputs.limite }}
+          SKUS: ${{ github.event.inputs.skus }}
         run: |
           set -o pipefail
           python clabutor_descripciones.py 2>&1 | tee resultado.txt

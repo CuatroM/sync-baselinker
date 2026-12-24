@@ -52,4 +52,16 @@ def descripcion_clabutor(f):
                "", "¿POR QUÉ COMPRARNOS?",
                "Somos distribuidores oficiales FEMA, con más de 70 años en el rubro. Atención personalizada antes y después de la compra.",
                gancho, "", "¡Consultanos antes de comprar, respondemos rápido!"]
-    return "\n".join(lineas)
+    return texto_plano("\n".join(lineas))
+
+
+# Mercado Libre rechaza la descripción ("must be in plain text") con algunos símbolos, como ≤ o ≥
+REEMPLAZOS = {"≤": "hasta", "≥": "desde", "±": "+/-", "×": "x", "²": "2", "³": "3", "–": "-", "—": "-", "“": '"', "”": '"',
+              "‘": "'", "’": "'", "…": "...", "µ": "u", "Ø": "diámetro", "ø": "diámetro", "Ω": "ohm", "≈": "aprox.", "½": "1/2",
+              "¼": "1/4", "¾": "3/4", "\u00a0": " "}
+
+
+def texto_plano(t):
+    for a, b in REEMPLAZOS.items():
+        t = t.replace(a, b)
+    return "".join(c for c in t if c in "•\n" or (ord(c) < 256 and c.isprintable()))
