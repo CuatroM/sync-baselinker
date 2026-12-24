@@ -92,7 +92,7 @@ S.headers["User-Agent"] = "Mozilla/5.0"
 def huella(im):
     """Huella de la imagen (8x8 en grises): igual para la misma foto aunque ML la haya vuelto a comprimir."""
     g = im.convert("L").resize((9, 8), Image.LANCZOS)
-    px = list(g.getdata())
+    px = list(g.tobytes())
     bits = "".join("1" if px[r * 9 + c] > px[r * 9 + c + 1] else "0" for r in range(8) for c in range(8))
     return hashlib.md5(bits.encode()).hexdigest()[:12]
 
@@ -129,8 +129,17 @@ def bajar(p):
 
 with ThreadPoolExecutor(8) as ex:
     listos = [p for p in ex.map(bajar, L) if p]
-cuenta = Counter(p["huella"] for p in listos)
-genericas = {h for h, n in cuenta.items() if n >= 4}
+# genérica = la misma foto en 4 o más productos de familias distintas (la Caja FEMA). Una misma foto en varios
+# productos de la misma familia (colores de aerosol, medidas de perfiles o mangueras) es una foto real: se usa.
+grupos = defaultdict(list)
+for p in listos:
+    grupos[p["huella"]].append(p)
+genericas = set()
+for h, ps in grupos.items():
+    fams = {(F[p["sku"][:-5]].get("familia") or p["titulo"].split(" ")[0]).lower() for p in ps}
+    if len(ps) >= 4 and len(fams) >= 3:
+        genericas.add(h)
+        log(f"  foto repetida en {len(ps)} productos de {len(fams)} familias (genérica): {', '.join(sorted(fams))[:200]}")
 saltear = [p for p in listos if p["huella"] in genericas]
 listos = [p for p in listos if p["huella"] not in genericas]
 log(f"fotos bajadas: {len(listos) + len(saltear)} de {len(L)} | portada genérica (Caja FEMA u otra repetida), "

@@ -60,6 +60,8 @@ def titulo_corto(f, maximo=40):
         sacadas.insert(0, pal.pop())
     if sacadas and UNID.match(sacadas[0]) and pal and re.match(r"^[\d.,/x-]+$", pal[-1]):
         pal.pop()   # no dejar un número sin su unidad
+    if len(pal) > 3 and re.match(r"^[\d.,/x-]+$", pal[-1]) and pal[-2].lower() in CONECTORES:
+        pal = pal[:-2]   # "... Acero Con 3" -> "... Acero"
     while len(pal) > 2 and pal[-1].lower().strip(",.") in CONECTORES:
         pal.pop()
     return " ".join(pal).rstrip(",.-·/")
@@ -80,6 +82,8 @@ def filas_ficha(f, maximo=6):
         if val.lower() in ("si", "sí"):
             val = "Sí"
         elif val.lower() == "no":
+            continue
+        if re.search(r"embalaje|caja master|bulto", et, re.I):
             continue
         if not et or len(et) > 26 or len(val) > 30 or et.lower() in vistos:
             continue
@@ -124,5 +128,6 @@ def info_de(f, minimo=3):
     if len(filas) < minimo:
         return None
     t = titulo_corto(f)
-    return {"sku": f["sku"], "marca": (f.get("marca") or "FEMA").strip().upper()[:12], "titulo": t, "titulo2": t,
+    return {"sku": f["sku"], "marca": ("FEMA" if (f.get("marca") or "").strip().lower() in ("", "genérica", "generica", "genérico", "generico")
+                                         else f["marca"].strip().upper()[:12]), "titulo": t, "titulo2": t,
             "pie": PIE, "ficha": filas, "usos": usos(f)}
