@@ -35,6 +35,11 @@ def descripcion_clabutor(f):
     for k, v in sorted(specs, key=lambda kv: _orden(kv[0])):
         et = ETIQUETAS.get(k.lower().strip(), k.strip())
         val = fm.fmt_valor(v)
+        m = re.match(r"^(.*?)\s*\(([^)]+)\)$", et)
+        if m and not re.search(r"[A-Za-zµ°]", str(val)):   # "Capacidad (kg): 2000" -> "Capacidad: 2000 kg"
+            et, val = m.group(1), f"{val} {m.group(2)}"
+        elif m and re.search(r"\d", str(val)) and "/" in str(val) and not re.search(r"[A-Za-z]", str(val)):
+            et, val = m.group(1), f"{val} {m.group(2)}"
         if str(val).strip().lower() in ("si", "sí"):
             lineas.append(f"• {et}: sí")
         else:
