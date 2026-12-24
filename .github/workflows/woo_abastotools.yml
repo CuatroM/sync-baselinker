@@ -1,0 +1,42 @@
+name: Web ABASTO TOOLS - Precios y stock
+
+on:
+  workflow_dispatch:
+    inputs:
+      simulacion:
+        description: "1 = solo muestra los precios, no escribe en la web | 0 = aplicar"
+        default: "1"
+      margen:
+        description: "Porcentaje sobre el costo con IVA"
+        default: "35"
+      redondeo:
+        description: "1 = redondear (843.315 -> 843.500) | 0 = precio exacto"
+        default: "1"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: woo-abastotools
+  cancel-in-progress: false
+
+jobs:
+  precios:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Precios y stock de BaseLinker a la web
+        env:
+          BL_TOKEN: ${{ secrets.BL_TOKEN }}
+          WOO_KEY: ${{ secrets.WOO_KEY }}
+          WOO_SECRET: ${{ secrets.WOO_SECRET }}
+          WOO_URL: ${{ vars.WOO_URL || 'https://inner-paleturquoise-horse-01.hostingersite.com' }}
+          DRY_RUN: ${{ github.event.inputs.simulacion }}
+          MARGEN: ${{ github.event.inputs.margen }}
+          REDONDEO: ${{ github.event.inputs.redondeo }}
+        run: python woo_abastotools.py
