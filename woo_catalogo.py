@@ -229,10 +229,18 @@ def titulo_web(url):
 
 
 def acomodar(t):
+    t = re.sub(r"\s*-{2,}\s*|\s+-\s*|\s*-\s+", " ", " " + t + " ")
+    t = re.sub(r"(?<=\s)[cC]/\s*(?=[A-Za-z])", "con ", t)
+    t = re.sub(r"(?<=\s)[pP]/\s*(?=[A-Za-z])", "para ", t)
+    t = re.sub(r"\s+", " ", t).strip(" -.,*")
+    if len(t) > 80:
+        t = t[:80].rsplit(" ", 1)[0].strip(" -.,*(")
+        t = re.sub(r"\s+(de|en|con|para|y|a|x)$", "", t, flags=re.I)
     letras = [c for c in t if c.isalpha()]
     if letras and sum(c.isupper() for c in letras) / len(letras) > 0.7:
         t = " ".join(p if any(c.isdigit() for c in p) or len(p) <= 2 else p.capitalize() for p in t.split())
         t = re.sub(r"\b(De|Del|Con|Sin|Para|Por|Y|A|O|En|El|La|X)\b", lambda m: m.group().lower(), t)
+    t = re.sub(r"(?<=\s)(DE|EN|EL|LA|CON|SIN|PARA)(?=\s)", lambda m: m.group().lower(), t)
     t = re.sub(r"\b(fema|weg)\b", lambda m: m.group().upper(), t, flags=re.I)
     return t[:1].upper() + t[1:]
 
