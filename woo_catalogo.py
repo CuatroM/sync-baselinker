@@ -29,6 +29,7 @@ from woo_titulos import titulo_base
 
 log = sync.log
 MAX_FOTOS = 2
+FOTO_AJENA = {"131", "133", "139", "142"}     # la ficha de FEMA trae la foto de otro producto: van con la Caja FEMA
 RECUPERAR = {"W504144", "W500045", "W500035", "W500026", "W500030", "W49253", "W34548", "W500024"}
 RELLENO = ("logotienda", "dd384e37ae555d1816f5bd310cccd48dfe041b7c600a78cd5f1eb4a79c695465")   # logo de la tienda en lugar de la foto
 INVENTARIOS = {"FEMA": 61608, "EXTRAPOWER": 65209, "JYA": 65457, "TORREON": 66973, "ADV3": 67093,
@@ -526,6 +527,12 @@ def main():
         log(f"Caja_FEMA subida (imagen {id_caja})")
 
     cuenta, traba, caidas = collections.Counter(), threading.Lock(), [0]
+
+    for c in FOTO_AJENA if id_caja and not dry else ():
+        p = (woo.pedir("GET", "/products", params={"sku": c + "#FEMA", "_fields": "id,images"}).json() or [None])[0]
+        if p and [i["id"] for i in p["images"]] != [id_caja]:
+            r = woo.pedir("PUT", f"/products/{p['id']}", json={"images": [{"id": id_caja}], "menu_order": 50})
+            log(f"{c}#FEMA: foto de otro producto reemplazada ({r.status_code if r is not None else 'sin respuesta'})")
 
     def crear(p):
         if time.time() > fin or caidas[0] >= 6:
