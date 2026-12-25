@@ -537,6 +537,9 @@ def main():
         res = "sin foto disponible"
         intentos = [[{"src": u, "alt": p["titulo"]} for u in fs] for fs in ([p["fotos"]] + ([p["fotos"][:1]] if len(p["fotos"]) > 1 else [])) if fs]   # si falla una foto, prueba solo con la primera
         intentos += [[{"id": id_caja}] if p["sku"].upper().endswith("#FEMA") and id_caja else []] if p.get("completo") else []
+        drive = re.search(r"usercontent\.google\.com/download\?id=([\w-]+)", (p["fotos"] or [""])[0])
+        if drive:                              # foto muy pesada para el hosting: la versión de 1200 px del mismo Drive
+            intentos.insert(1, [{"src": f"https://drive.google.com/thumbnail?id={drive[1]}&sz=w1200", "alt": p["titulo"]}])
         for imagenes in intentos:
             r = guardar(p, {**cuerpo, "images": imagenes})
             if r is None:
@@ -549,9 +552,10 @@ def main():
             if "sku" in cod:
                 res = "ya estaba"
                 break
-            if "image" not in cod:
+            if "image" not in cod and not (cod in ("500", "502", "503", "504") and drive):
                 res = "error " + cod
                 break
+            res = "sin foto disponible"
         with traba:
             cuenta[res] += 1
             caidas[0] = caidas[0] + 1 if res == "sin respuesta" else 0
