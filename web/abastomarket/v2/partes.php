@@ -45,7 +45,7 @@ function abt2_rubro($slug) { $l = get_term_link($slug, 'product_cat'); return is
 
 /** Marca que figura en el título. Las de compatibilidad de repuestos (Honda, Stihl...) no se toman como marca. */
 function abt2_marca($titulo) {
-    return preg_match('/(?<![\p{L}\d])(FEMA|DUCA|Bosch|WEG|Norton|Versa Max|Versa|Black Jack|Tekbond|Weber|Mapei|Delfabro|Carisio|Torreon|VTB|Adv3|Lacatus|Ekron|Tacsa|Pampero|Vanguard|Pruner|Isolant|Airon|Power)(?![\p{L}\d])/u', $titulo, $m) ? $m[1] : '';
+    return preg_match('/(?<![\p{L}\d])(FEMA|DUCA|Bosch|WEG|Norton|Versa Max|Versa|Black Jack|Tekbond|Weber|Mapei|Delfabro|Carisio|Torreon|VTB|Adv3|Lacatus|Ekron|Tacsa|Pampero|Vanguard|Pruner|Isolant|Airon|Power)(?![\p{L}\d])/u', $titulo, $m) ? str_replace('Adv3', 'ADV3', $m[1]) : '';
 }
 
 function abt2_tarjeta($p) {

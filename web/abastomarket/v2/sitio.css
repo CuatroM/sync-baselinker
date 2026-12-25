@@ -139,7 +139,7 @@ main{padding-block:24px 64px;display:flex;flex-direction:column;gap:64px}
 
 /* Ficha */
 .ficha{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px}
-.ficha-foto{background:#fff;border-radius:28px;padding:clamp(16px,3vw,36px);display:grid;place-items:center;min-width:0}
+.ficha-foto{background:#fff;border-radius:28px;padding:clamp(16px,3vw,36px);display:grid;grid-template-columns:minmax(0,1fr);place-items:center;min-width:0;overflow:hidden}
 .woocommerce-product-gallery{position:relative;opacity:1!important;width:100%;max-width:560px}
 .woocommerce-product-gallery__wrapper{margin:0}
 .woocommerce-product-gallery__image img{width:100%;aspect-ratio:1;object-fit:contain}
