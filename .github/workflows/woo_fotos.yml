@@ -1,0 +1,33 @@
+name: Web Abasto Market - Exportar fotos para el diseño
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  fotos:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt pillow
+      - run: python woo_fotos.py
+        env:
+          WOO_KEY: ${{ secrets.WOO_KEY }}
+          WOO_SECRET: ${{ secrets.WOO_SECRET }}
+          WOO_URL: https://abastomarket.com.ar
+      - name: Guardar en la rama "web-fotos"
+        run: |
+          cp -r salida /tmp/fotos
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git checkout -q --orphan web-fotos
+          git rm -rfq .
+          rm -rf salida __pycache__ drive/__pycache__
+          cp -r /tmp/fotos/. .
+          git add *.jpg fotos.json && git commit -qm "Fotos" && git push -qf origin web-fotos
