@@ -28,6 +28,8 @@ import sync
 from woo_titulos import titulo_base
 
 log = sync.log
+from woo_clases import orden
+
 MAX_FOTOS = 2
 FOTO_AJENA = {"131", "133", "139", "142"}     # la ficha de FEMA trae la foto de otro producto: van con la Caja FEMA
 RECUPERAR = {"W504144", "W500045", "W500035", "W500026", "W500030", "W49253", "W34548", "W500024"}
@@ -539,8 +541,7 @@ def main():
             cuenta["pendientes (sin conexión con el hosting)" if caidas[0] >= 6 else "pendientes por tiempo"] += 1
             return
         cuerpo = {"name": p["titulo"], "type": "simple", "status": "publish", "sku": p["sku"], "description": p["descripcion"], "categories": p["cats"]}
-        if not p["fotos"]:
-            cuerpo["menu_order"] = 50          # los que no tienen foto propia van después
+        cuerpo["menu_order"] = orden(p["titulo"], p["rubro"], p["sub"], bool(p["fotos"]), False)[1]      # máquinas primero, repuestos al final
         res = "sin foto disponible"
         intentos = [[{"src": u, "alt": p["titulo"]} for u in fs] for fs in ([p["fotos"]] + ([p["fotos"][:1]] if len(p["fotos"]) > 1 else [])) if fs]   # si falla una foto, prueba solo con la primera
         intentos += [[{"id": id_caja}] if p["sku"].upper().endswith("#FEMA") and id_caja else []] if p.get("completo") else []
