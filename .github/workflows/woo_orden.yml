@@ -1,0 +1,40 @@
+name: Web Abasto Market - Ordenar listados
+
+on:
+  workflow_dispatch:
+    inputs:
+      simulacion:
+        description: "1 = solo muestra el plan, 0 = aplica"
+        default: "1"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: woo-abastotools
+
+jobs:
+  orden:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - run: python woo_orden.py
+        env:
+          WOO_KEY: ${{ secrets.WOO_KEY }}
+          WOO_SECRET: ${{ secrets.WOO_SECRET }}
+          WOO_URL: https://abastomarket.com.ar
+          DRY_RUN: ${{ inputs.simulacion }}
+      - name: Guardar el plan en la rama "web-orden"
+        run: |
+          cp salida/orden.csv /tmp/orden.csv
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git checkout -q --orphan web-orden
+          git rm -rfq .
+          cp /tmp/orden.csv .
+          git add orden.csv && git commit -qm "Orden" && git push -qf origin web-orden
