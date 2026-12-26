@@ -1,0 +1,134 @@
+"""
+Campaña propia del vendedor "DSTO 10% OFF" (SELLER_CAMPAIGN, porcentaje flexible) para las publicaciones
+marcadas SI en «Promos - Decidir» que NO quedaron adheridas a ninguna promoción de ML.
+- Precio en la campaña = precio actual de la publicación − 10 % (si ML informa un rango para el ítem, se respeta).
+- Fechas: DESDE (por defecto, lo antes posible respetando HASTA y los 14 días) hasta HASTA (por defecto 2027-01-10). ML permite como máximo 14 días:
+  si se pasa, se acorta el final y se avisa.
+- Solo publicaciones activas (ML no acepta pausadas en campañas del vendedor).
+- DRY_RUN=1 (por defecto): no crea la campaña ni cambia nada; solo cuenta.
+"""
+import datetime as dt
+import os
+import time
+
+import yaml
+
+from ml.cliente import ML, log
+from promos_sheet import Hoja, T_DEC
+
+DRY = os.environ.get("DRY_RUN", "1").strip() != "0"
+NOMBRE = (os.environ.get("NOMBRE") or "DSTO 10% OFF").strip()
+PCT = float(os.environ.get("PORCENTAJE") or 10)
+hoy = dt.date.today()
+HASTA = dt.date.fromisoformat(os.environ.get("HASTA") or "2027-01-10")
+# sin fecha de inicio: lo antes posible sin pasar los 14 días que permite ML, respetando la fecha de fin
+DESDE = dt.date.fromisoformat(os.environ.get("DESDE") or str(max(hoy + dt.timedelta(days=1), HASTA - dt.timedelta(days=13))))
+if (HASTA - DESDE).days + 1 > 14:
+    nuevo = DESDE + dt.timedelta(days=13)
+    log(f"ML permite como máximo 14 días: el final pasa de {HASTA} a {nuevo}")
+    HASTA = nuevo
+
+cfg = yaml.safe_load(open("config.yaml", encoding="utf-8"))
+h = Hoja(cfg["planilla_ml"]["sheet_id"])
+ml = ML(os.environ.get("ML_CODIGO"))
+
+# ---------------- publicaciones marcadas SI
+val = h.leer(f"'{T_DEC}'")
+enc = val[0]
+iM, iD, iS, iT = (enc.index(k) for k in ("MLA", "DECISIÓN (SI/NO)", "SKU", "TÍTULO"))
+si = {}
+for r in val[1:]:
+    r = r + [""] * (len(enc) - len(r))
+    if str(r[iD]).strip().upper() == "SI" and r[iM]:
+        si[r[iM]] = (r[iS], r[iT])
+log(f"Planilla: {len(si)} publicaciones marcadas SI")
+
+# ---------------- cuáles ya están adheridas a alguna promoción
+promos = ml.pedir("GET", f"/seller-promotions/users/{ml.user_id}", reintentos=2, params={"app_version": "v2"}).json().get("results") or []
+
+
+def items_de(pid, tipo, estado=None):
+    out, sa = {}, None
+    while True:
+        params = {"promotion_type": tipo, "app_version": "v2", "limit": 50}
+        if estado:
+            params["status"] = estado
+        if sa:
+            params["search_after"] = sa
+        r = ml.pedir("GET", f"/seller-promotions/promotions/{pid}/items", reintentos=3, params=params)
+        if r.status_code != 200:
+            break
+        d = r.json()
+        for i in d.get("results") or []:
+            out[i["id"]] = i
+        sa = (d.get("paging") or {}).get("searchAfter")
+        if not d.get("results") or not sa:
+            break
+    return out
+
+
+adheridas = set()
+campana = None
+for p in promos:
+    if p.get("type") == "SELLER_CAMPAIGN" and p.get("name") == NOMBRE:
+        campana = p
+    if p.get("type") in ("SELLER_COUPON_CAMPAIGN",):
+        continue
+    for est in ("started", "pending"):
+        adheridas |= {i for i in items_de(p["id"], p["type"], est) if i in si}
+obj = [m for m in si if m not in adheridas]
+log(f"Ya adheridas a alguna promoción: {len(adheridas)} | para la campaña «{NOMBRE}»: {len(obj)}")
+
+# ---------------- campaña
+if not campana and not DRY:
+    cuerpo = {"promotion_type": "SELLER_CAMPAIGN", "name": NOMBRE, "sub_type": "FLEXIBLE_PERCENTAGE",
+              "start_date": f"{DESDE}T00:00:00", "finish_date": f"{HASTA}T00:00:00"}
+    r = ml.pedir("POST", "/seller-promotions/promotions", params={"app_version": "v2"}, json=cuerpo)
+    if r.status_code not in (200, 201):
+        log(f"ERROR al crear la campaña: {r.status_code} {r.text[:300]}")
+        raise SystemExit(1)
+    campana = r.json()
+    log(f"Campaña creada: {campana.get('id')} «{NOMBRE}» del {DESDE} al {HASTA}")
+elif campana:
+    log(f"Campaña existente: {campana['id']} «{NOMBRE}» ({campana.get('status')}, {campana.get('start_date')} a {campana.get('finish_date')})")
+else:
+    log(f"Prueba: se crearía la campaña «{NOMBRE}» del {DESDE} al {HASTA} (−{PCT:g} %)")
+
+cand = items_de(campana["id"], "SELLER_CAMPAIGN") if campana else {}
+n = {"ok": 0, "pausada": 0, "error": 0, "fuera": 0}
+motivos = {}
+for k, mla in enumerate(obj, 1):
+    sku, tit = si[mla]
+    it = ml.pedir("GET", f"/items/{mla}", params={"attributes": "id,price,status"})
+    if it.status_code != 200:
+        n["error"] += 1; motivos["no se pudo leer"] = motivos.get("no se pudo leer", 0) + 1; continue
+    it = it.json()
+    if it.get("status") != "active":
+        n["pausada"] += 1; continue
+    precio = round(float(it["price"]) * (1 - PCT / 100), 2)
+    c = cand.get(mla) or {}
+    mn, mx = c.get("min_discounted_price"), c.get("max_discounted_price")
+    if mx and precio > mx:
+        precio = mx
+    if mn and precio < mn:
+        n["fuera"] += 1; motivos["precio por debajo del mínimo de ML"] = motivos.get("precio por debajo del mínimo de ML", 0) + 1; continue
+    if DRY:
+        n["ok"] += 1
+        if k <= 5:
+            log(f"   {mla} {sku} | ${it['price']} -> ${precio}")
+        continue
+    r = ml.pedir("POST", f"/seller-promotions/items/{mla}", params={"app_version": "v2"},
+                 json={"promotion_id": campana["id"], "promotion_type": "SELLER_CAMPAIGN", "deal_price": precio})
+    if r.status_code in (200, 201):
+        n["ok"] += 1
+    else:
+        n["error"] += 1
+        m = r.text[:140]
+        motivos[m] = motivos.get(m, 0) + 1
+    time.sleep(0.2)
+    if k % 200 == 0:
+        log(f"   {k}/{len(obj)} ...")
+log(f"Resultado: {'se sumarían' if DRY else 'sumadas'} {n['ok']} | pausadas (no entran) {n['pausada']} | "
+    f"fuera de rango {n['fuera']} | errores {n['error']}")
+for m, c in sorted(motivos.items(), key=lambda x: -x[1])[:10]:
+    log(f"   {c} × {m}")
