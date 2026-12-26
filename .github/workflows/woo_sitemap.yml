@@ -1,0 +1,19 @@
+name: Web - revisar sitemap
+on: workflow_dispatch
+jobs:
+  ver:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - run: |
+          D=abastomarket.com.ar
+          for t in A AAAA NS CAA DS; do for r in 8.8.8.8 1.1.1.1; do echo "DNS $r $t: $(dig +short @$r $D $t | tr '\n' ' ')"; done; done
+          echo "status: $(dig @8.8.8.8 $D A | grep status)"
+          for n in $(dig +short @8.8.8.8 $D NS); do echo "NS $n -> $(dig +short @$n $D A | tr '\n' ' ')"; done
+          G='Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)'
+          for ua in "$G" "Mozilla/5.0 Chrome/140"; do for p in robots.txt wp-sitemap.xml sitemap.xml; do
+            echo "== $p | $ua"; curl -s -A "$ua" -D h -o b -w '%{http_code} %{content_type} %{size_download}b %{time_total}s\n' https://$D/$p || echo FALLA
+            grep -iE '^(location|x-robots|server|cf-|x-litespeed|retry|content-enc|x-hcdn)' h; head -c 150 b; echo; done; done
+          curl -s -A "$G" https://$D/wp-sitemap.xml | grep -o 'https://[^<]*\.xml' | while read u; do
+            curl -s -A "$G" -o b -w "%{http_code} %{time_total}s " "$u"; echo "$(grep -o '<loc>' b | wc -l) urls $(xmllint --noout b 2>&1 | head -1) $u"; done
+          for h in http://$D/wp-sitemap.xml https://www.$D/wp-sitemap.xml; do curl -s -A "$G" -o /dev/null -w "%{http_code} %{redirect_url} $h\n" $h; done
