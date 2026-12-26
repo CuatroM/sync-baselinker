@@ -8,7 +8,7 @@
 <body <?php body_class('v2'); ?>>
 <?php wp_body_open(); ?>
 <a class="saltar" href="#contenido">Ir al contenido</a>
-<div class="franja"><div class="caja"><span>Precios con IVA incluido</span><span class="solo-pc">Más de <?php echo esc_html(number_format_i18n(floor((int) wp_count_posts('product')->publish / 500) * 500)); ?> productos</span><span class="solo-pc">Envíos coordinados por WhatsApp</span></div></div>
+<div class="franja"><div class="caja"><span>Envíos a todo el país</span><span class="solo-pc">Precios con IVA incluido</span><span class="solo-pc">Más de <?php echo esc_html(number_format_i18n(floor((int) wp_count_posts('product')->publish / 500) * 500)); ?> productos</span><?php if (abt2_promo_vigente()) echo '<span>Hasta 6 cuotas fijas</span>'; ?></div></div>
 <header class="cab">
   <div class="caja cab-fila">
     <a class="logo" href="<?php echo esc_url(home_url('/')); ?>"><img src="<?php echo esc_url(get_template_directory_uri()); ?>/img/logo.svg" width="338" height="400" alt=""><span>ABASTO<br>MARKET</span></a>
