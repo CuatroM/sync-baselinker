@@ -18,4 +18,4 @@ jobs:
             curl -s -A "Mozilla/5.0 Chrome/140" -o b -w "%{http_code} %{time_total}s " "$u"; echo "$(grep -o '<loc>' b | wc -l) urls $(xmllint --noout b 2>&1 | head -1) $u"; done
           for h in http://$D/wp-sitemap.xml https://www.$D/wp-sitemap.xml; do curl -s -A "Mozilla/5.0 Chrome/140" -o /dev/null -w "%{http_code} %{redirect_url} $h\n" $h; done
           echo "== icono"; curl -s -A "Mozilla/5.0 Chrome/140" "https://$D/?i=$RANDOM" | grep -oE '<link rel="(icon|apple-touch-icon)"[^>]*>'
-          for u in favicon.ico wp-content/themes/abastotools/img/icono-192.png wp-content/themes/abastotools/img/icono-180.png; do curl -s -A "Mozilla/5.0 Chrome/140" -o b -w "icono %{http_code} %{content_type} %{size_download}b $u\n" https://$D/$u; file b; done
+          for u in favicon.ico wp-content/themes/abastotools/img/icono.svg wp-content/themes/abastotools/img/icono-180.png; do curl -s -A "Mozilla/5.0 Chrome/140" -o b -w "icono %{http_code} %{content_type} %{size_download}b $u\n" https://$D/$u; sha256sum b | cut -c1-12; done
