@@ -244,7 +244,7 @@ for it in publicaciones(ids):
         estado.append("mayorista: no se revisó (solo envíos)")
     elif pm and str(p.get("MAYORISTA APLICADO", "")) != firma_m:
         if dry or not tocar:
-            estado.append("mayorista: se aplicaría")
+            estado.append("mayorista: se aplicaría"); cambios["mayorista (simulación)"] = cambios.get("mayorista (simulación)", 0) + 1
         else:
             r = ml.pedir("POST", f"/items/{iid}/prices/standard/quantity", json={"prices": [{
                 "amount": pm, "currency_id": it.get("currency_id", "ARS"),
@@ -279,7 +279,7 @@ for it in publicaciones(ids):
             estado.append("envíos: sin costo en BaseLinker")
         elif firma_e != str(p.get("ENVÍOS APLICADOS", "")):
             if dry or not tocar:
-                estado.append("envíos: se aplicaría")
+                estado.append("envíos: se aplicaría"); cambios["envíos (simulación)"] = cambios.get("envíos (simulación)", 0) + 1
             else:
                 cuerpo = {"shipping": {"mode": "custom", "local_pick_up": bool((it.get("shipping") or {}).get("local_pick_up")),
                                        "free_shipping": False, "methods": [], "costs": costos}} if costos else \
