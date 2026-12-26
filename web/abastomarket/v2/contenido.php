@@ -6,7 +6,7 @@
 if (!defined('ABSPATH')) exit;
 
 const ABT2_ML = 'https://www.mercadolibre.com.ar/pagina/abastotools';
-const ABT2_PROMO_HASTA = '2027-03-20';   // último día de la promo de verano: después se deja de mostrar sola
+const ABT2_PROMO = true;   // promo permanente: poner false para sacarla del banner y de la franja de arriba
 
 /** rubro => [título del banner principal, bajada, [productos del banner principal: SKU => nombre corto]] */
 function abt2_banner_rubros() {
@@ -45,4 +45,4 @@ function abt2_opiniones() {
     return is_array($o) ? $o : [];
 }
 
-function abt2_promo_vigente() { return current_time('Y-m-d') <= ABT2_PROMO_HASTA; }
+function abt2_promo_vigente() { return ABT2_PROMO; }

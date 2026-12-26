@@ -60,9 +60,9 @@ foreach (abt2_banner_rubros() as $slug => $r) {
 
 <?php $abt2_rep = get_term_by('slug', 'repuestos', 'product_cat'); ?>
 <section class="respaldo">
-  <div class="respaldo-principal"><h2>Servicio técnico y repuestos</h2><p>¿No arranca, pierde fuerza o hace ruido? Mandanos el modelo y un video por WhatsApp. Te decimos cómo seguir y qué repuesto lleva.</p>
+  <div class="respaldo-principal"><h2>Servicio técnico y repuestos</h2><p>¿No arranca, pierde fuerza o hace ruido? Mandanos el modelo y un video por WhatsApp. Nosotros gestionamos la reparación con el servicio técnico y te avisamos cada paso.</p>
     <div class="acciones"><?php echo abt2_wa('boton', 'Consultar una reparación', null, false, false); ?><a class="boton claro" href="<?php echo esc_url(abt2_rubro('repuestos')); ?>">Ver <?php echo esc_html($abt2_rep ? number_format_i18n($abt2_rep->count) : ''); ?> repuestos</a></div></div>
-  <div class="respaldo-garantia"><b>6</b><h2>meses de garantía</h2><p>En equipos nuevos, por fallas de fabricación. Guardá la factura: es tu comprobante.</p></div>
+  <div class="respaldo-garantia"><b>6</b><h2>meses de garantía</h2><p>En equipos nuevos de todas las marcas, por fallas de fabricación. Guardá la factura: es tu comprobante.</p></div>
 </section>
 
 <?php echo abt2_seccion_rubro('taller', 'naranja', 'derecha'); ?>
