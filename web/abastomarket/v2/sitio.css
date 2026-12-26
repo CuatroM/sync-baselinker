@@ -129,7 +129,7 @@ main{padding-block:24px 64px;display:flex;flex-direction:column;gap:64px}
 .arcos{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:24px 16px}
 .arcos a{display:flex;flex-direction:column;text-align:center;text-decoration:none;color:#000}
 .arcos a:hover strong{text-decoration:underline}
-.arco{background:#fff;border-radius:999px 999px 20px 20px;padding:30px 14px 14px;aspect-ratio:5/6;margin-bottom:12px}
+.arco{overflow:hidden;background:#fff;border-radius:999px 999px 20px 20px;padding:30px 14px 14px;aspect-ratio:5/6;margin-bottom:12px}
 .arco img{width:100%;height:100%;object-fit:contain}
 .arcos strong{line-height:1.2}.arcos small{font-size:14px;color:var(--suave);font-weight:500}
 .flechas{display:flex;gap:8px}
