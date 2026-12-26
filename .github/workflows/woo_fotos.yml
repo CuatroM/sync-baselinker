@@ -2,6 +2,12 @@ name: Web Abasto Market - Exportar fotos para el diseño
 
 on:
   workflow_dispatch:
+    inputs:
+      script:
+        description: "woo_fotos (muestra por rubro) o woo_vistos (los más vistos)"
+        default: "woo_fotos"
+        type: choice
+        options: [woo_fotos, woo_vistos]
 
 permissions:
   contents: write
@@ -16,7 +22,7 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install -r requirements.txt pillow
-      - run: python woo_fotos.py
+      - run: python ${{ inputs.script }}.py
         env:
           WOO_KEY: ${{ secrets.WOO_KEY }}
           WOO_SECRET: ${{ secrets.WOO_SECRET }}
