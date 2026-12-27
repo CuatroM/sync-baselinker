@@ -73,8 +73,8 @@ export const Structure = () => (
 <InternalContainer className="ctg-ic">
 <BoxContainer className="ct1" children={
 <InternalContainer className="ct1-ic" backgroundLayer={[<Background className="ct1-bg" />]}>
-<Image id="ct1-img" className="ct1-img" displayMode={"fit"} image={{ name: "d93d2d_241c9cdf83a44df8ad780e704ddc63de~mv2.jpg", uri: "https://static.wixstatic.com/media/d93d2d_241c9cdf83a44df8ad780e704ddc63de~mv2.jpg", width: 1200, height: 1200, alt: "Generadores", type: "Builder.Image" }} />
-<WRichText className="ct1-t" richText={{ html: "<p><strong>Generadores</strong></p>", id: "dataItem-ct1-t", type: "Builder.RichText" }} />
+<Image id="ct1-img" className="ct1-img" displayMode={"fit"} image={{ name: "d93d2d_eb2107675feb444891ffa62276cf310a~mv2.jpg", uri: "https://static.wixstatic.com/media/d93d2d_eb2107675feb444891ffa62276cf310a~mv2.jpg", width: 1200, height: 1200, alt: "Construcción", type: "Builder.Image" }} />
+<WRichText className="ct1-t" richText={{ html: "<p><strong>Construcción</strong></p>", id: "dataItem-ct1-t", type: "Builder.RichText" }} />
 </InternalContainer>
 } />
 <BoxContainer className="ct2" children={
@@ -85,38 +85,38 @@ export const Structure = () => (
 } />
 <BoxContainer className="ct3" children={
 <InternalContainer className="ct3-ic" backgroundLayer={[<Background className="ct3-bg" />]}>
-<Image id="ct3-img" className="ct3-img" displayMode={"fit"} image={{ name: "d93d2d_b09f4d293d6d4a77a7d62484420b25bb~mv2.jpg", uri: "https://static.wixstatic.com/media/d93d2d_b09f4d293d6d4a77a7d62484420b25bb~mv2.jpg", width: 1200, height: 1200, alt: "Hidrolavadoras", type: "Builder.Image" }} />
-<WRichText className="ct3-t" richText={{ html: "<p><strong>Hidrolavadoras</strong></p>", id: "dataItem-ct3-t", type: "Builder.RichText" }} />
+<Image id="ct3-img" className="ct3-img" displayMode={"fit"} image={{ name: "d93d2d_9e391d5bf3514783b0ea98b75b775dfc~mv2.jpg", uri: "https://static.wixstatic.com/media/d93d2d_9e391d5bf3514783b0ea98b75b775dfc~mv2.jpg", width: 1200, height: 1200, alt: "Jardinería", type: "Builder.Image" }} />
+<WRichText className="ct3-t" richText={{ html: "<p><strong>Jardinería</strong></p>", id: "dataItem-ct3-t", type: "Builder.RichText" }} />
 </InternalContainer>
 } />
 <BoxContainer className="ct4" children={
 <InternalContainer className="ct4-ic" backgroundLayer={[<Background className="ct4-bg" />]}>
-<Image id="ct4-img" className="ct4-img" displayMode={"fit"} image={{ name: "d93d2d_9e391d5bf3514783b0ea98b75b775dfc~mv2.jpg", uri: "https://static.wixstatic.com/media/d93d2d_9e391d5bf3514783b0ea98b75b775dfc~mv2.jpg", width: 1200, height: 1200, alt: "Motosierras y jardín", type: "Builder.Image" }} />
-<WRichText className="ct4-t" richText={{ html: "<p><strong>Motosierras y jardín</strong></p>", id: "dataItem-ct4-t", type: "Builder.RichText" }} />
+<Image id="ct4-img" className="ct4-img" displayMode={"fit"} image={{ name: "d93d2d_241c9cdf83a44df8ad780e704ddc63de~mv2.jpg", uri: "https://static.wixstatic.com/media/d93d2d_241c9cdf83a44df8ad780e704ddc63de~mv2.jpg", width: 1200, height: 1200, alt: "Generadores", type: "Builder.Image" }} />
+<WRichText className="ct4-t" richText={{ html: "<p><strong>Generadores</strong></p>", id: "dataItem-ct4-t", type: "Builder.RichText" }} />
 </InternalContainer>
 } />
 <BoxContainer className="ct5" children={
 <InternalContainer className="ct5-ic" backgroundLayer={[<Background className="ct5-bg" />]}>
-<Image id="ct5-img" className="ct5-img" displayMode={"fit"} image={{ name: "d93d2d_a0c68ec448014ef09a5327ffbc502bc6~mv2.jpg", uri: "https://static.wixstatic.com/media/d93d2d_a0c68ec448014ef09a5327ffbc502bc6~mv2.jpg", width: 1200, height: 1200, alt: "Soldadoras", type: "Builder.Image" }} />
-<WRichText className="ct5-t" richText={{ html: "<p><strong>Soldadoras</strong></p>", id: "dataItem-ct5-t", type: "Builder.RichText" }} />
+<Image id="ct5-img" className="ct5-img" displayMode={"fit"} image={{ name: "d93d2d_797d066e4c6d4e899c25f0f80aeb0240~mv2.jpg", uri: "https://static.wixstatic.com/media/d93d2d_797d066e4c6d4e899c25f0f80aeb0240~mv2.jpg", width: 1200, height: 1200, alt: "Motobombas", type: "Builder.Image" }} />
+<WRichText className="ct5-t" richText={{ html: "<p><strong>Motobombas</strong></p>", id: "dataItem-ct5-t", type: "Builder.RichText" }} />
 </InternalContainer>
 } />
 <BoxContainer className="ct6" children={
 <InternalContainer className="ct6-ic" backgroundLayer={[<Background className="ct6-bg" />]}>
-<Image id="ct6-img" className="ct6-img" displayMode={"fit"} image={{ name: "d93d2d_3b46249077784aa28e02e7b8cc9b5653~mv2.jpg", uri: "https://static.wixstatic.com/media/d93d2d_3b46249077784aa28e02e7b8cc9b5653~mv2.jpg", width: 1200, height: 1200, alt: "Herramientas eléctricas", type: "Builder.Image" }} />
-<WRichText className="ct6-t" richText={{ html: "<p><strong>Herramientas eléctricas</strong></p>", id: "dataItem-ct6-t", type: "Builder.RichText" }} />
+<Image id="ct6-img" className="ct6-img" displayMode={"fit"} image={{ name: "d93d2d_a439e407037845c5afb85e907d1d2294~mv2.jpg", uri: "https://static.wixstatic.com/media/d93d2d_a439e407037845c5afb85e907d1d2294~mv2.jpg", width: 1200, height: 1200, alt: "Electrobombas", type: "Builder.Image" }} />
+<WRichText className="ct6-t" richText={{ html: "<p><strong>Electrobombas</strong></p>", id: "dataItem-ct6-t", type: "Builder.RichText" }} />
 </InternalContainer>
 } />
 <BoxContainer className="ct7" children={
 <InternalContainer className="ct7-ic" backgroundLayer={[<Background className="ct7-bg" />]}>
-<Image id="ct7-img" className="ct7-img" displayMode={"fit"} image={{ name: "d93d2d_a439e407037845c5afb85e907d1d2294~mv2.jpg", uri: "https://static.wixstatic.com/media/d93d2d_a439e407037845c5afb85e907d1d2294~mv2.jpg", width: 1200, height: 1200, alt: "Bombas", type: "Builder.Image" }} />
-<WRichText className="ct7-t" richText={{ html: "<p><strong>Bombas</strong></p>", id: "dataItem-ct7-t", type: "Builder.RichText" }} />
+<Image id="ct7-img" className="ct7-img" displayMode={"fit"} image={{ name: "d93d2d_a0c68ec448014ef09a5327ffbc502bc6~mv2.jpg", uri: "https://static.wixstatic.com/media/d93d2d_a0c68ec448014ef09a5327ffbc502bc6~mv2.jpg", width: 1200, height: 1200, alt: "Soldadoras", type: "Builder.Image" }} />
+<WRichText className="ct7-t" richText={{ html: "<p><strong>Soldadoras</strong></p>", id: "dataItem-ct7-t", type: "Builder.RichText" }} />
 </InternalContainer>
 } />
 <BoxContainer className="ct8" children={
 <InternalContainer className="ct8-ic" backgroundLayer={[<Background className="ct8-bg" />]}>
-<Image id="ct8-img" className="ct8-img" displayMode={"fit"} image={{ name: "d93d2d_eb2107675feb444891ffa62276cf310a~mv2.jpg", uri: "https://static.wixstatic.com/media/d93d2d_eb2107675feb444891ffa62276cf310a~mv2.jpg", width: 1200, height: 1200, alt: "Construcción", type: "Builder.Image" }} />
-<WRichText className="ct8-t" richText={{ html: "<p><strong>Construcción</strong></p>", id: "dataItem-ct8-t", type: "Builder.RichText" }} />
+<Image id="ct8-img" className="ct8-img" displayMode={"fit"} image={{ name: "d93d2d_b09f4d293d6d4a77a7d62484420b25bb~mv2.jpg", uri: "https://static.wixstatic.com/media/d93d2d_b09f4d293d6d4a77a7d62484420b25bb~mv2.jpg", width: 1200, height: 1200, alt: "Hidrolavadoras", type: "Builder.Image" }} />
+<WRichText className="ct8-t" richText={{ html: "<p><strong>Hidrolavadoras</strong></p>", id: "dataItem-ct8-t", type: "Builder.RichText" }} />
 </InternalContainer>
 } />
 </InternalContainer>
@@ -239,6 +239,55 @@ export const Structure = () => (
 } />
 </InternalContainer>
 </Section>
+<Section id="servicios" className="servicios">
+<InternalContainer className="servicios-ic" backgroundLayer={[<Background className="servicios-bg" />]}>
+<BoxContainer className="stg" children={
+<InternalContainer className="stg-ic">
+<BoxContainer className="st-left" children={
+<InternalContainer className="st-left-ic">
+<WRichText className="st-e" richText={{ html: "<p>Servicio técnico</p>", id: "dataItem-st-e", type: "Builder.RichText" }} />
+<WRichText className="st-t" richText={{ html: "<h2>Reparamos y mantenemos<br><span style=\"color:#FF8C00\">tus equipos FEMA</span></h2>", id: "dataItem-st-t", type: "Builder.RichText" }} />
+<WRichText className="st-x" richText={{ html: "<p>Diagnóstico claro, presupuesto antes de reparar y repuestos originales FEMA. Trabajamos con:</p>", id: "dataItem-st-x", type: "Builder.RichText" }} />
+<WRichText className="st-l" richText={{ html: "<ul><li><p>Generadores y motores</p></li><li><p>Compresores</p></li><li><p>Hidrolavadoras</p></li><li><p>Motobombas y electrobombas</p></li><li><p>Motosierras, desmalezadoras y equipos de jardín</p></li><li><p>Soldadoras y herramientas eléctricas</p></li></ul>", id: "dataItem-st-l", type: "Builder.RichText" }} />
+<Button className="st-b" label="Pedir turno por WhatsApp" link={{ type: "ExternalLink", id: "dataItem-st-b", url: "https://wa.me/5493515478486?text=Hola%21%20Necesito%20servicio%20t%C3%A9cnico%20para%20un%20equipo.", target: "_blank" }} />
+</InternalContainer>
+} />
+<BoxContainer className="st-steps" children={
+<InternalContainer className="st-steps-ic">
+<BoxContainer className="sp1" children={
+<InternalContainer className="sp1-ic" backgroundLayer={[<Background className="sp1-bg" />]}>
+<WRichText className="sp1-n" richText={{ html: "<p>01</p>", id: "dataItem-sp1-n", type: "Builder.RichText" }} />
+<WRichText className="sp1-t" richText={{ html: "<p><strong>Contanos el problema</strong></p>", id: "dataItem-sp1-t", type: "Builder.RichText" }} />
+<WRichText className="sp1-x" richText={{ html: "<p>Escribinos por WhatsApp con el equipo, el modelo y qué le pasa.</p>", id: "dataItem-sp1-x", type: "Builder.RichText" }} />
+</InternalContainer>
+} />
+<BoxContainer className="sp2" children={
+<InternalContainer className="sp2-ic" backgroundLayer={[<Background className="sp2-bg" />]}>
+<WRichText className="sp2-n" richText={{ html: "<p>02</p>", id: "dataItem-sp2-n", type: "Builder.RichText" }} />
+<WRichText className="sp2-t" richText={{ html: "<p><strong>Diagnóstico y presupuesto</strong></p>", id: "dataItem-sp2-t", type: "Builder.RichText" }} />
+<WRichText className="sp2-x" richText={{ html: "<p>Revisamos el equipo y te pasamos el presupuesto antes de reparar.</p>", id: "dataItem-sp2-x", type: "Builder.RichText" }} />
+</InternalContainer>
+} />
+<BoxContainer className="sp3" children={
+<InternalContainer className="sp3-ic" backgroundLayer={[<Background className="sp3-bg" />]}>
+<WRichText className="sp3-n" richText={{ html: "<p>03</p>", id: "dataItem-sp3-n", type: "Builder.RichText" }} />
+<WRichText className="sp3-t" richText={{ html: "<p><strong>Reparación</strong></p>", id: "dataItem-sp3-t", type: "Builder.RichText" }} />
+<WRichText className="sp3-x" richText={{ html: "<p>Lo reparamos con repuestos originales FEMA.</p>", id: "dataItem-sp3-x", type: "Builder.RichText" }} />
+</InternalContainer>
+} />
+<BoxContainer className="sp4" children={
+<InternalContainer className="sp4-ic" backgroundLayer={[<Background className="sp4-bg" />]}>
+<WRichText className="sp4-n" richText={{ html: "<p>04</p>", id: "dataItem-sp4-n", type: "Builder.RichText" }} />
+<WRichText className="sp4-t" richText={{ html: "<p><strong>Retirás tu equipo</strong></p>", id: "dataItem-sp4-t", type: "Builder.RichText" }} />
+<WRichText className="sp4-x" richText={{ html: "<p>Te avisamos cuando está listo y probado.</p>", id: "dataItem-sp4-x", type: "Builder.RichText" }} />
+</InternalContainer>
+} />
+</InternalContainer>
+} />
+</InternalContainer>
+} />
+</InternalContainer>
+</Section>
 <Section id="banner" className="banner">
 <InternalContainer className="banner-ic" backgroundLayer={[<Background className="banner-bg" />]}>
 <BoxContainer className="bn" children={
@@ -260,8 +309,8 @@ export const Structure = () => (
 } />
 </InternalContainer>
 </Section>
-<Section id="servicios" className="servicios">
-<InternalContainer className="servicios-ic" backgroundLayer={[<Background className="servicios-bg" />]}>
+<Section id="beneficios" className="beneficios">
+<InternalContainer className="beneficios-ic" backgroundLayer={[<Background className="beneficios-bg" />]}>
 <BoxContainer className="beg" children={
 <InternalContainer className="beg-ic">
 <BoxContainer className="be1" children={

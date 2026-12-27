@@ -74,16 +74,16 @@ hero = gridbox("hero-box", gridbox("hero-txt", txt, ["grid-row: 1 / 2", "grid-co
 sec("hero", 2, hero, pads=((24, 16, 64), (16, 8, 12)))
 
 # ===== CATEGORIAS (tira de 8) =====
-cats = [("Generadores", "gen8000"), ("Compresores", "comp4"), ("Hidrolavadoras", "hidro160"), ("Motosierras y jardín", "moto"),
-        ("Soldadoras", "sold"), ("Herramientas eléctricas", "amol"), ("Bombas", "bombasum"), ("Construcción", "horm7")]
+cats = [("Construcción", "horm7"), ("Compresores", "comp4"), ("Jardinería", "moto"), ("Generadores", "gen8000"),
+        ("Motobombas", "mbomba33"), ("Electrobombas", "bombasum"), ("Soldadoras", "sold"), ("Hidrolavadoras", "hidro160")]
 tints = ["#FFF1E0", "#F3F0EB"]
 tiles = []
 for i, (n, k) in enumerate(cats):
     c = f"ct{i+1}"
-    inner = picture(f"{c}-img", IMG_ID[k], n, (R(1), C1), (R(1), C1), 104, 60) + "\n" + text(f"{c}-t", f"<p><strong>{n}</strong></p>", "paragraph-3", (R(2), C1), (R(2), C1), mt=(10, 6), extra=["text-align: center"])
-    tiles.append(gridbox(c, inner, [f"grid-row: 1 / 2", f"grid-column: {i+1} / {i+2}"], [f"grid-row: {i//4+1} / {i//4+2}", f"grid-column: {i%4+1} / {i%4+2}"],
+    inner = picture(f"{c}-img", IMG_ID[k], n, (R(1), C1), (R(1), C1), 104, 80) + "\n" + text(f"{c}-t", f"<p><strong>{n}</strong></p>", "paragraph-3", (R(2), C1), (R(2), C1), mt=(10, 6), extra=["text-align: center", "text-transform: uppercase"])
+    tiles.append(gridbox(c, inner, [f"grid-row: 1 / 2", f"grid-column: {i+1} / {i+2}"], [f"grid-row: {i//2+1} / {i//2+2}", f"grid-column: {i%2+1} / {i%2+2}"],
                          "minmax(0px, 1fr)", "minmax(0px, 1fr)", "min-content 1fr", "min-content 1fr", (14,10,14,10), (8,4,8,4), al="stretch", js="stretch", paint=tints[i % 2]))
-strip = gridbox("ctg", "\n".join(tiles), [f"grid-row: {R(2)}", f"grid-column: {C1}"], [f"grid-row: {R(2)}", f"grid-column: {C1}"], cols(8), cols(4), "auto", "auto auto", gap_d=14, gap_m=8, mt_d=20, mt_m=14)
+strip = gridbox("ctg", "\n".join(tiles), [f"grid-row: {R(2)}", f"grid-column: {C1}"], [f"grid-row: {R(2)}", f"grid-column: {C1}"], cols(8), cols(2), "auto", "auto auto auto auto", gap_d=14, gap_m=8, mt_d=20, mt_m=14)
 sec("categorias", 3, title_row("cat", "Comprá por categoría") + "\n" + strip, nrows=2)
 
 # ===== PROMOS (3 banners) =====
@@ -125,6 +125,29 @@ for i, (cat, n, k) in enumerate(feat):
 grid = gridbox("fdg", "\n".join(fcs), [f"grid-row: {R(2)}", f"grid-column: {C1}"], [f"grid-row: {R(2)}", f"grid-column: {C1}"], cols(4), cols(2), "auto", "auto auto", gap_d=20, gap_m=10, mt_d=20, mt_m=14)
 sec("destacados", 5, title_row("fe", "Equipos más consultados") + "\n" + grid, nrows=2)
 
+# ===== SERVICIO TECNICO =====
+left = "\n".join([
+    text("st-e", "<p>Servicio técnico</p>", "paragraph-3", (R(1), C1), (R(1), C1), mb=(12, 8), color="var(--wst-accent-2-color)", extra=["text-transform: uppercase", "letter-spacing: 0.14em"]),
+    text("st-t", f"<h2>Reparamos y mantenemos<br>{ORANGE.format('tus equipos FEMA')}</h2>", "heading-2", (R(2), C1), (R(2), C1), mb=(16, 12)),
+    text("st-x", "<p>Diagnóstico claro, presupuesto antes de reparar y repuestos originales FEMA. Trabajamos con:</p>", "paragraph-2", (R(3), C1), (R(3), C1), mb=(12, 10), color="var(--wst-shade-3-color)"),
+    text("st-l", "<ul><li><p>Generadores y motores</p></li><li><p>Compresores</p></li><li><p>Hidrolavadoras</p></li><li><p>Motobombas y electrobombas</p></li><li><p>Motosierras, desmalezadoras y equipos de jardín</p></li><li><p>Soldadoras y herramientas eléctricas</p></li></ul>", "paragraph-2", (R(4), C1), (R(4), C1), mb=(24, 18)),
+    button("st-b", "Pedir turno por WhatsApp", wa("Hola! Necesito servicio técnico para un equipo."), "primary", (R(5), C1), (R(5), C1), 260)])
+steps = [("Contanos el problema", "Escribinos por WhatsApp con el equipo, el modelo y qué le pasa."), ("Diagnóstico y presupuesto", "Revisamos el equipo y te pasamos el presupuesto antes de reparar."),
+         ("Reparación", "Lo reparamos con repuestos originales FEMA."), ("Retirás tu equipo", "Te avisamos cuando está listo y probado.")]
+scs = []
+for i, (t, tx) in enumerate(steps):
+    c = f"sp{i+1}"
+    inner = "\n".join([text(f"{c}-n", f"<p>0{i+1}</p>", "heading-3", (R(1), C1), (R(1), C1), mb=(8, 6), color="var(--wst-accent-1-color)"),
+                       text(f"{c}-t", f"<p><strong>{t}</strong></p>", "paragraph-1", (R(2), C1), (R(2), C1), mb=(6, 4)),
+                       text(f"{c}-x", f"<p>{tx}</p>", "paragraph-3", (R(3), C1), (R(3), C1), color="var(--wst-shade-3-color)")])
+    scs.append(gridbox(c, inner, [f"grid-row: {i//2+1} / {i//2+2}", f"grid-column: {i%2+1} / {i%2+2}"], [f"grid-row: {i+1} / {i+2}", "grid-column: 1 / 2"],
+                       "minmax(0px, 1fr)", "minmax(0px, 1fr)", "min-content min-content 1fr", "min-content min-content 1fr", (24,22,24,22), (18,16,18,16), al="stretch", js="stretch", paint="slot", slot="secondary"))
+lbox = gridbox("st-left", left, ["grid-row: 1 / 2", "grid-column: 1 / 2"], ["grid-row: 1 / 2", "grid-column: 1 / 2"], "minmax(0px, 1fr)", "minmax(0px, 1fr)",
+               "min-content min-content min-content min-content 1fr", "min-content min-content min-content min-content 1fr", al="center")
+rbox = gridbox("st-steps", "\n".join(scs), ["grid-row: 1 / 2", "grid-column: 2 / 3"], ["grid-row: 2 / 3", "grid-column: 1 / 2"], cols(2), cols(1), "auto auto", "auto auto auto auto", gap_d=16, gap_m=10, al="center")
+sec("servicios", 6, gridbox("stg", lbox + "\n" + rbox, [f"grid-row: {R(1)}", f"grid-column: {C1}"], [f"grid-row: {R(1)}", f"grid-column: {C1}"], "minmax(0px, 1fr) minmax(0px, 1.1fr)", "minmax(0px, 1fr)", "1fr", "min-content 1fr", gap_d=48, gap_m=24),
+    pads=((56, 56, 64), (40, 40, 16)), bg="var(--wst-shade-1-color)")
+
 # ===== BANNER OSCURO =====
 left = "\n".join([
     text("bn-e", "<p>Trabajo pesado</p>", "paragraph-3", (R(1), C1), (R(1), C1), mb=(14, 10), color="var(--wst-accent-3-color)", extra=["text-transform: uppercase", "letter-spacing: 0.14em"]),
@@ -134,7 +157,7 @@ left = "\n".join([
 bl = gridbox("bn-l", left, ["grid-row: 1 / 2", "grid-column: 1 / 2"], ["grid-row: 1 / 2", "grid-column: 1 / 2"], "minmax(0px, 1fr)", "minmax(0px, 1fr)", "min-content min-content min-content 1fr", "min-content min-content min-content 1fr", al="center")
 bp = gridbox("bn-p", picture("bn-img", IMG_ID["horm10"], "Hormigonera FEMA 400 litros", (R(1), C1), (R(1), C1), 300, 200), ["grid-row: 1 / 2", "grid-column: 2 / 3"], ["grid-row: 2 / 3", "grid-column: 1 / 2"],
              "minmax(0px, 1fr)", "minmax(0px, 1fr)", "1fr", "1fr", (16,16,16,16), (10,10,10,10), al="center", paint="#FFFFFF")
-sec("banner", 6, gridbox("bn", bl + "\n" + bp, [f"grid-row: {R(1)}", f"grid-column: {C1}"], [f"grid-row: {R(1)}", f"grid-column: {C1}"], "minmax(0px, 1.2fr) minmax(0px, 1fr)", "minmax(0px, 1fr)", "1fr", "min-content 1fr",
+sec("banner", 7, gridbox("bn", bl + "\n" + bp, [f"grid-row: {R(1)}", f"grid-column: {C1}"], [f"grid-row: {R(1)}", f"grid-column: {C1}"], "minmax(0px, 1.2fr) minmax(0px, 1fr)", "minmax(0px, 1fr)", "1fr", "min-content 1fr",
                         (48, 48, 48, 56), (28, 20, 20, 20), 40, 20, paint="#161412"), pads=((16, 32, 64), (8, 24, 16)))
 
 # ===== BENEFICIOS (servicios) =====
@@ -148,7 +171,7 @@ for i, (t, tx) in enumerate(bens):
                        text(f"{c}-x", f"<p>{tx}</p>", "paragraph-3", (R(3), C1), (R(3), C1), color="var(--wst-shade-3-color)")])
     bcs.append(gridbox(c, inner, ["grid-row: 1 / 2", f"grid-column: {i+1} / {i+2}"], [f"grid-row: {i//2+1} / {i//2+2}", f"grid-column: {i%2+1} / {i%2+2}"],
                        "minmax(0px, 1fr)", "minmax(0px, 1fr)", "min-content min-content 1fr", "min-content min-content 1fr", (20,20,20,20), (14,12,14,12), al="stretch", js="stretch", paint="slot", slot="primary"))
-sec("servicios", 7, gridbox("beg", "\n".join(bcs), [f"grid-row: {R(1)}", f"grid-column: {C1}"], [f"grid-row: {R(1)}", f"grid-column: {C1}"], cols(4), cols(2), "auto", "auto auto", gap_d=16, gap_m=10),
+sec("beneficios", 8, gridbox("beg", "\n".join(bcs), [f"grid-row: {R(1)}", f"grid-column: {C1}"], [f"grid-row: {R(1)}", f"grid-column: {C1}"], cols(4), cols(2), "auto", "auto auto", gap_d=16, gap_m=10),
     pads=((16, 32, 64), (8, 24, 16)))
 
 # ===== NOTICIAS =====
@@ -162,20 +185,20 @@ for i, (t, tx) in enumerate(news):
     ncs.append(gridbox(c, inner, ["grid-row: 1 / 2", f"grid-column: {i+1} / {i+2}"], [f"grid-row: {i+1} / {i+2}", "grid-column: 1 / 2"],
                        "minmax(0px, 1fr)", "minmax(0px, 1fr)", "min-content 1fr", "min-content 1fr", (22,22,22,22), (16,16,16,16), al="stretch", js="stretch", paint="slot", slot="secondary"))
 grid = gridbox("nwg", "\n".join(ncs), [f"grid-row: {R(2)}", f"grid-column: {C1}"], [f"grid-row: {R(2)}", f"grid-column: {C1}"], cols(3), cols(1), "auto", "auto auto auto", gap_d=20, gap_m=10, mt_d=20, mt_m=14)
-sec("noticias", 8, title_row("nwh", "Consejos y novedades") + "\n" + grid, nrows=2, pads=((24, 32, 64), (16, 24, 16)))
+sec("noticias", 9, title_row("nwh", "Consejos y novedades") + "\n" + grid, nrows=2, pads=((24, 32, 64), (16, 24, 16)))
 
 # ===== CONTACTO (caja tipo newsletter) =====
 inner = "\n".join([
     text("ct-t", "<h4>¿Necesitás un presupuesto?</h4>", "heading-4", (R(1), C1), (R(1), C1), mb=(6, 6), color="var(--wst-base-1-color)"),
     text("ct-x", "<p>Contanos qué equipo buscás y te respondemos por WhatsApp con precio y disponibilidad.</p>", "paragraph-2", (R(2), C1), (R(2), C1), color="#CFC8BF"),
     button("ct-b", "Escribinos por WhatsApp", wa(CONSULTA), "primary", ("1 / 3", "2 / 3"), (R(3), C1), 260, js="end", al="center", mt=(0, 18))])
-sec("contacto", 9, gridbox("ctb", inner, [f"grid-row: {R(1)}", f"grid-column: {C1}"], [f"grid-row: {R(1)}", f"grid-column: {C1}"], "minmax(0px, 1.6fr) minmax(0px, 1fr)", "minmax(0px, 1fr)",
+sec("contacto", 10, gridbox("ctb", inner, [f"grid-row: {R(1)}", f"grid-column: {C1}"], [f"grid-row: {R(1)}", f"grid-column: {C1}"], "minmax(0px, 1.6fr) minmax(0px, 1fr)", "minmax(0px, 1fr)",
                            "min-content 1fr", "min-content min-content 1fr", (36, 40, 36, 40), (24, 20, 24, 20), 0, 0, paint="#161412"), pads=((16, 56, 64), (8, 40, 16)))
 
 # ===== escribir =====
 jsx = open("out/pages/(home)/structure.jsx").read().split("    >\n")[0] + "    >\n" + "\n".join(sections) + "\n    </Page>\n)\n"
 open("out/pages/(home)/structure.jsx", "w").write(jsx)
-pl = open("page_layout.css").read().replace("grid-template-rows: auto auto auto auto auto auto auto auto;", "grid-template-rows: auto auto auto auto auto auto auto auto auto auto;").replace("grid-row: 8 / 9;", "grid-row: 10 / 11;")
+pl = open("page_layout.css").read().replace("grid-template-rows: auto auto auto auto auto auto auto auto;", "grid-template-rows: auto auto auto auto auto auto auto auto auto auto auto;").replace("grid-row: 8 / 9;", "grid-row: 11 / 12;")
 open("out/pages/(home)/layout.css", "w").write(pl + "\n" + "\n".join(L) + "\n@media (--variants-mqxfr2bo1) {\n" + "\n".join(LM) + "\n}\n")
 SMf = [b for b in SM if b.count("\n") > 3]
 open("out/pages/(home)/style.css", "w").write(open("page_style.css").read() + "\n" + "\n".join(S) + "\n@media (--variants-mqxfr2bo1) {\n" + "\n".join(SMf) + "\n}\n")

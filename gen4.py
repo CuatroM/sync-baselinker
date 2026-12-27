@@ -7,7 +7,7 @@ def R(i): return f"{i} / {i+1}"
 L.clear(); LM.clear(); S.clear(); SM.clear()
 cols_txt = [
   ("ft-brand", '<p><strong>ALEXIS NALBANDIAN</strong></p><p>Distribuidor de productos FEMA. Equipos, herramientas y repuestos con asesoramiento real.</p>'),
-  ("ft-cat", "<p><strong>Categorías</strong></p><p>Generadores</p><p>Compresores</p><p>Hidrolavadoras</p><p>Bombas y motobombas</p><p>Herramientas eléctricas</p>"),
+  ("ft-cat", "<p><strong>Categorías</strong></p><p>Construcción</p><p>Compresores</p><p>Jardinería</p><p>Generadores</p><p>Motobombas y electrobombas</p>"),
   ("ft-serv", "<p><strong>Servicios</strong></p><p>Servicio técnico</p><p>Repuestos</p><p>Asesoramiento</p><p>Presupuestos</p>"),
   ("ft-cont", '<p><strong>Contacto</strong></p><p>WhatsApp: <a href="https://wa.me/5493515478486" target="_blank" rel="noreferrer noopener">351 547 8486</a></p>'),
 ]
