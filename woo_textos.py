@@ -202,6 +202,7 @@ def armar(p, fema=None):
     # --- resumen para Google
     base = plano(n)
     r = n + ". " + (" ".join(x for x in re.split(r"(?<=\.) ", intro) if plano(x).rstrip(".") != base and not x.startswith("Pasanos")))
+    if propia and plano(intro).split()[:2] == plano(n).split()[:2]: r = intro
     if len(r) < 120: r += " Envíos a todo el país."
     if len(r) < 135 and rep: r += f" Código {cod}."
     resumen = corta(r, 158)
