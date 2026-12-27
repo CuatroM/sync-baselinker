@@ -18,6 +18,9 @@ on:
       si_reporte:
         description: "1 = volver a sumar a la campaña las marcadas SI en «Reporte DSTO» que hoy no estén (no toca las demás)"
         default: "0"
+      recrear:
+        description: "1 = BORRAR la campaña y crearla de nuevo con las marcadas SI en «Reporte DSTO» (no se puede deshacer)"
+        default: "0"
       hasta:
         description: "Fecha de fin (AAAA-MM-DD). ML permite como máximo 14 días"
         default: "2027-01-10"
@@ -49,6 +52,7 @@ jobs:
           TODAS: ${{ github.event.inputs.todas }}
           QUITAR_NO: ${{ github.event.inputs.quitar_no }}
           SI_REPORTE: ${{ github.event.inputs.si_reporte }}
+          RECREAR: ${{ github.event.inputs.recrear }}
           HASTA: ${{ github.event.inputs.hasta }}
           DESDE: ${{ github.event.inputs.desde }}
           GOOGLE_SA_JSON: ${{ secrets.GOOGLE_SA_JSON }}

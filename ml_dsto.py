@@ -20,7 +20,10 @@ from promos_sheet import Hoja, T_DEC
 DRY = os.environ.get("DRY_RUN", "1").strip() != "0"
 TODAS = os.environ.get("TODAS", "0").strip() == "1"
 QUITAR_NO = os.environ.get("QUITAR_NO", "0").strip() == "1"
-SI_REPORTE = os.environ.get("SI_REPORTE", "0").strip() == "1"   # 1 = volver a sumar las marcadas SI en «Reporte DSTO» que no estén en la campaña   # 1 = sacar de la campaña las marcadas NO en «Reporte DSTO»   # 1 = todas las publicaciones activas, no solo las marcadas SI
+SI_REPORTE = os.environ.get("SI_REPORTE", "0").strip() == "1"
+RECREAR = os.environ.get("RECREAR", "0").strip() == "1"   # 1 = borrar la campaña con ese nombre, crearla de nuevo y sumar las SI de «Reporte DSTO»
+if RECREAR:
+    SI_REPORTE = True   # 1 = volver a sumar las marcadas SI en «Reporte DSTO» que no estén en la campaña   # 1 = sacar de la campaña las marcadas NO en «Reporte DSTO»   # 1 = todas las publicaciones activas, no solo las marcadas SI
 NOMBRE = (os.environ.get("NOMBRE") or "DSTO 10% OFF").strip()
 PCT = float(os.environ.get("PORCENTAJE") or 10)
 hoy = dt.date.today()
@@ -124,6 +127,27 @@ if campana:
     ya_en_campana = set(items_de(campana["id"], "SELLER_CAMPAIGN", "started")) | set(items_de(campana["id"], "SELLER_CAMPAIGN", "pending"))
 obj = [m for m in si if m not in adheridas]
 log(f"Ya adheridas a alguna promoción: {len(adheridas)} | para la campaña «{NOMBRE}»: {len(obj)}")
+
+# ---------------- recrear: se borra la campaña actual (todas sus publicaciones pierden el descuento) y se crea de nuevo
+if RECREAR and campana:
+    if DRY:
+        log(f"Prueba: se borraría la campaña {campana['id']} «{NOMBRE}» y se crearía de nuevo")
+    else:
+        r = ml.pedir("DELETE", f"/seller-promotions/promotions/{campana['id']}",
+                     params={"promotion_type": "SELLER_CAMPAIGN", "app_version": "v2"})
+        if r.status_code not in (200, 204):
+            log(f"ERROR al borrar la campaña: {r.status_code} {r.text[:300]}"); raise SystemExit(1)
+        log(f"Campaña {campana['id']} borrada")
+        time.sleep(5)
+    campana = None
+    adheridas = set()
+    for p in promos:   # sin la campaña borrada: solo cuentan las promociones de ML
+        if p.get("type") in ("SELLER_COUPON_CAMPAIGN",) or (p.get("type") == "SELLER_CAMPAIGN" and p.get("name") == NOMBRE):
+            continue
+        for est in ("started", "pending"):
+            adheridas |= {i for i in items_de(p["id"], p["type"], est) if i in si}
+    obj = [m for m in si if m not in adheridas]
+    log(f"Después de recrear: ya en promociones de ML {len(adheridas)} | para la campaña nueva: {len(obj)}")
 
 # ---------------- campaña
 if not campana and not DRY:
