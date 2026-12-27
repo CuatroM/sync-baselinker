@@ -2,6 +2,10 @@ name: FEMA - Leer fichas de la web para Abasto Market (solo lectura)
 
 on:
   workflow_dispatch:
+    inputs:
+      limite:
+        description: "Cantidad de páginas de prueba (vacío = todas)"
+        required: false
 
 permissions:
   contents: write
@@ -28,11 +32,13 @@ jobs:
             git show origin/fema-web-lineas:fema_web_lineas.json > salida/fema_web_lineas.json 2>/dev/null || rm -f salida/fema_web_lineas.json
           fi
       - name: Leer la web de FEMA
+        env:
+          LIMITE: ${{ github.event.inputs.limite }}
         run: |
           set -o pipefail
           python fema_web_lineas.py 2>&1 | tee web.txt
       - name: Guardar en la rama "fema-web-lineas"
-        if: always()
+        if: always() && github.event.inputs.limite == ''
         run: |
           mkdir -p /tmp/out
           cp salida/fema_web_lineas.json web.txt /tmp/out/ 2>/dev/null || true

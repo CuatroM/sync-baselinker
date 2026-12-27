@@ -1,0 +1,52 @@
+name: Web Abasto Market - Cargar descripciones, fichas y SEO
+
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "1 = solo simula, 0 = carga"
+        default: "1"
+      grupo:
+        description: "listos | todos"
+        default: "listos"
+      limite:
+        description: "Cantidad de productos (vacío = todos)"
+        required: false
+
+concurrency:
+  group: woo-textos
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  textos:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Datos
+        run: |
+          mkdir -p datos_wix
+          git fetch -q --depth 1 origin web-textos-original && git show FETCH_HEAD:web_textos.json > web_textos.json
+          git fetch -q --depth 1 origin wix-datos && git show FETCH_HEAD:fema_web_categorias.json > datos_wix/fema_web_categorias.json
+          git fetch -q --depth 1 origin fema-web-lineas && git show FETCH_HEAD:fema_web_lineas.json > fema_web_lineas.json
+          python - <<'P'
+          import json, woo_catalogo as w
+          c = w.candidatos("FEMA")
+          web = {k.upper(): v for k, v in json.load(open("datos_wix/fema_web_categorias.json", encoding="utf-8")).items()}
+          json.dump([k for k, v in web.items() if v.get("url") and (k + "#FEMA" not in c or c[k + "#FEMA"]["descripcion"].count("<tr") < 3)], open("pendientes_fema.json", "w"))
+          P
+      - run: python woo_textos_aplicar.py
+        env:
+          WOO_KEY: ${{ secrets.WOO_KEY }}
+          WOO_SECRET: ${{ secrets.WOO_SECRET }}
+          WOO_URL: https://abastomarket.com.ar
+          DRY_RUN: ${{ github.event.inputs.dry_run }}
+          GRUPO: ${{ github.event.inputs.grupo }}
+          LIMITE: ${{ github.event.inputs.limite }}
