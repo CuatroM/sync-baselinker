@@ -41,78 +41,141 @@ export const Structure = () => (
     >
 <Section id="hero" className="hero">
 <InternalContainer className="hero-ic" backgroundLayer={[<Background className="hero-bg" />]}>
-<BoxContainer className="hero-c1" children={
-<InternalContainer className="hero-c1-ic">
-<WRichText className="hero-eye" richText={{ html: "<p>Distribuidor de productos FEMA</p>", id: "dataItem-hero-eye", type: "Builder.RichText" }} />
-<WRichText className="hero-tt" richText={{ html: "<h1>Que el trabajo no se detenga.</h1>", id: "dataItem-hero-tt", type: "Builder.RichText" }} />
-<WRichText className="hero-tx" richText={{ html: "<p>Generadores, compresores, hidrolavadoras, bombas, herramientas y repuestos FEMA. Te asesoramos para que elijas el equipo justo para tu trabajo.</p>", id: "dataItem-hero-tx", type: "Builder.RichText" }} />
+<BoxContainer className="hero-box" children={
+<InternalContainer className="hero-box-ic" backgroundLayer={[<Background className="hero-box-bg" />]}>
+<BoxContainer className="hero-txt" children={
+<InternalContainer className="hero-txt-ic">
+<WRichText className="hero-chip" richText={{ html: "<p>Distribuidor de productos FEMA</p>", id: "dataItem-hero-chip", type: "Builder.RichText" }} />
+<WRichText className="hero-tt" richText={{ html: "<h1>Que el trabajo<br><span style=\"color:#FF8C00\">no se detenga.</span></h1>", id: "dataItem-hero-tt", type: "Builder.RichText" }} />
+<WRichText className="hero-tx" richText={{ html: "<p>Generadores, compresores, hidrolavadoras, bombas, herramientas y repuestos FEMA. Te asesoramos para que elijas el equipo justo.</p>", id: "dataItem-hero-tx", type: "Builder.RichText" }} />
 <BoxContainer className="hero-btns" children={
 <InternalContainer className="hero-btns-ic">
 <Button className="hero-b1" label="Pedir presupuesto" link={{ type: "ExternalLink", id: "dataItem-hero-b1", url: "https://wa.me/5493515478486?text=Hola%21%20Quiero%20pedir%20un%20presupuesto.", target: "_blank" }} />
-<Button className="hero-b2" label="Escribinos por WhatsApp" link={{ type: "ExternalLink", id: "dataItem-hero-b2", url: "https://wa.me/5493515478486", target: "_blank" }} />
+<Button className="hero-b2" label="Ver categorías" link={{ type: "ExternalLink", id: "dataItem-hero-b2", url: "https://wa.me/5493515478486", target: "_blank" }} />
 </InternalContainer>
 } />
+<WRichText className="hero-ben" richText={{ html: "<p>✓ Asesoramiento real&nbsp;&nbsp;&nbsp;&nbsp;✓ Servicio técnico&nbsp;&nbsp;&nbsp;&nbsp;✓ Repuestos originales</p>", id: "dataItem-hero-ben", type: "Builder.RichText" }} />
 </InternalContainer>
 } />
-<BoxContainer className="hero-c2" children={
-<InternalContainer className="hero-c2-ic" backgroundLayer={[<Background className="hero-c2-bg" />]}>
+<BoxContainer className="hero-pic" children={
+<InternalContainer className="hero-pic-ic" backgroundLayer={[<Background className="hero-pic-bg" />]}>
 <Image id="hero-img" className="hero-img" displayMode={"fit"} image={{ name: "d93d2d_001d1bd37e4f4db682c7bb02cebedc13~mv2.jpg", uri: "https://static.wixstatic.com/media/d93d2d_001d1bd37e4f4db682c7bb02cebedc13~mv2.jpg", width: 1200, height: 1200, alt: "Generador diésel insonorizado FEMA", type: "Builder.Image" }} />
+</InternalContainer>
+} />
 </InternalContainer>
 } />
 </InternalContainer>
 </Section>
 <Section id="categorias" className="categorias">
 <InternalContainer className="categorias-ic" backgroundLayer={[<Background className="categorias-bg" />]}>
-<WRichText className="cat-eye" richText={{ html: "<p>Catálogo</p>", id: "dataItem-cat-eye", type: "Builder.RichText" }} />
-<WRichText className="cat-tt" richText={{ html: "<h2>Comprá por categoría</h2>", id: "dataItem-cat-tt", type: "Builder.RichText" }} />
-<BoxContainer className="cg" children={
-<InternalContainer className="cg-ic">
-<BoxContainer className="cg1" children={
-<InternalContainer className="cg1-ic" backgroundLayer={[<Background className="cg1-bg" />]}>
-<Image id="cg1-img" className="cg1-img" displayMode={"fit"} image={{ name: "d93d2d_241c9cdf83a44df8ad780e704ddc63de~mv2.jpg", uri: "https://static.wixstatic.com/media/d93d2d_241c9cdf83a44df8ad780e704ddc63de~mv2.jpg", width: 1200, height: 1200, alt: "Generadores", type: "Builder.Image" }} />
-<WRichText className="cg1-t" richText={{ html: "<h6>Generadores</h6>", id: "dataItem-cg1-t", type: "Builder.RichText" }} />
+<WRichText className="cat-tt" richText={{ html: "<h3>Comprá por categoría</h3>", id: "dataItem-cat-tt", type: "Builder.RichText" }} />
+<BoxContainer className="ctg" children={
+<InternalContainer className="ctg-ic">
+<BoxContainer className="ct1" children={
+<InternalContainer className="ct1-ic" backgroundLayer={[<Background className="ct1-bg" />]}>
+<Image id="ct1-img" className="ct1-img" displayMode={"fit"} image={{ name: "d93d2d_241c9cdf83a44df8ad780e704ddc63de~mv2.jpg", uri: "https://static.wixstatic.com/media/d93d2d_241c9cdf83a44df8ad780e704ddc63de~mv2.jpg", width: 1200, height: 1200, alt: "Generadores", type: "Builder.Image" }} />
+<WRichText className="ct1-t" richText={{ html: "<p><strong>Generadores</strong></p>", id: "dataItem-ct1-t", type: "Builder.RichText" }} />
 </InternalContainer>
 } />
-<BoxContainer className="cg2" children={
-<InternalContainer className="cg2-ic" backgroundLayer={[<Background className="cg2-bg" />]}>
-<Image id="cg2-img" className="cg2-img" displayMode={"fit"} image={{ name: "d93d2d_248e2f801cb14920a352355fae8ea620~mv2.jpg", uri: "https://static.wixstatic.com/media/d93d2d_248e2f801cb14920a352355fae8ea620~mv2.jpg", width: 1200, height: 1200, alt: "Compresores", type: "Builder.Image" }} />
-<WRichText className="cg2-t" richText={{ html: "<h6>Compresores</h6>", id: "dataItem-cg2-t", type: "Builder.RichText" }} />
+<BoxContainer className="ct2" children={
+<InternalContainer className="ct2-ic" backgroundLayer={[<Background className="ct2-bg" />]}>
+<Image id="ct2-img" className="ct2-img" displayMode={"fit"} image={{ name: "d93d2d_248e2f801cb14920a352355fae8ea620~mv2.jpg", uri: "https://static.wixstatic.com/media/d93d2d_248e2f801cb14920a352355fae8ea620~mv2.jpg", width: 1200, height: 1200, alt: "Compresores", type: "Builder.Image" }} />
+<WRichText className="ct2-t" richText={{ html: "<p><strong>Compresores</strong></p>", id: "dataItem-ct2-t", type: "Builder.RichText" }} />
 </InternalContainer>
 } />
-<BoxContainer className="cg3" children={
-<InternalContainer className="cg3-ic" backgroundLayer={[<Background className="cg3-bg" />]}>
-<Image id="cg3-img" className="cg3-img" displayMode={"fit"} image={{ name: "d93d2d_b09f4d293d6d4a77a7d62484420b25bb~mv2.jpg", uri: "https://static.wixstatic.com/media/d93d2d_b09f4d293d6d4a77a7d62484420b25bb~mv2.jpg", width: 1200, height: 1200, alt: "Hidrolavadoras", type: "Builder.Image" }} />
-<WRichText className="cg3-t" richText={{ html: "<h6>Hidrolavadoras</h6>", id: "dataItem-cg3-t", type: "Builder.RichText" }} />
+<BoxContainer className="ct3" children={
+<InternalContainer className="ct3-ic" backgroundLayer={[<Background className="ct3-bg" />]}>
+<Image id="ct3-img" className="ct3-img" displayMode={"fit"} image={{ name: "d93d2d_b09f4d293d6d4a77a7d62484420b25bb~mv2.jpg", uri: "https://static.wixstatic.com/media/d93d2d_b09f4d293d6d4a77a7d62484420b25bb~mv2.jpg", width: 1200, height: 1200, alt: "Hidrolavadoras", type: "Builder.Image" }} />
+<WRichText className="ct3-t" richText={{ html: "<p><strong>Hidrolavadoras</strong></p>", id: "dataItem-ct3-t", type: "Builder.RichText" }} />
 </InternalContainer>
 } />
-<BoxContainer className="cg4" children={
-<InternalContainer className="cg4-ic" backgroundLayer={[<Background className="cg4-bg" />]}>
-<Image id="cg4-img" className="cg4-img" displayMode={"fit"} image={{ name: "d93d2d_9e391d5bf3514783b0ea98b75b775dfc~mv2.jpg", uri: "https://static.wixstatic.com/media/d93d2d_9e391d5bf3514783b0ea98b75b775dfc~mv2.jpg", width: 1200, height: 1200, alt: "Motosierras y jardín", type: "Builder.Image" }} />
-<WRichText className="cg4-t" richText={{ html: "<h6>Motosierras y jardín</h6>", id: "dataItem-cg4-t", type: "Builder.RichText" }} />
+<BoxContainer className="ct4" children={
+<InternalContainer className="ct4-ic" backgroundLayer={[<Background className="ct4-bg" />]}>
+<Image id="ct4-img" className="ct4-img" displayMode={"fit"} image={{ name: "d93d2d_9e391d5bf3514783b0ea98b75b775dfc~mv2.jpg", uri: "https://static.wixstatic.com/media/d93d2d_9e391d5bf3514783b0ea98b75b775dfc~mv2.jpg", width: 1200, height: 1200, alt: "Motosierras y jardín", type: "Builder.Image" }} />
+<WRichText className="ct4-t" richText={{ html: "<p><strong>Motosierras y jardín</strong></p>", id: "dataItem-ct4-t", type: "Builder.RichText" }} />
 </InternalContainer>
 } />
-<BoxContainer className="cg5" children={
-<InternalContainer className="cg5-ic" backgroundLayer={[<Background className="cg5-bg" />]}>
-<Image id="cg5-img" className="cg5-img" displayMode={"fit"} image={{ name: "d93d2d_a0c68ec448014ef09a5327ffbc502bc6~mv2.jpg", uri: "https://static.wixstatic.com/media/d93d2d_a0c68ec448014ef09a5327ffbc502bc6~mv2.jpg", width: 1200, height: 1200, alt: "Soldadoras", type: "Builder.Image" }} />
-<WRichText className="cg5-t" richText={{ html: "<h6>Soldadoras</h6>", id: "dataItem-cg5-t", type: "Builder.RichText" }} />
+<BoxContainer className="ct5" children={
+<InternalContainer className="ct5-ic" backgroundLayer={[<Background className="ct5-bg" />]}>
+<Image id="ct5-img" className="ct5-img" displayMode={"fit"} image={{ name: "d93d2d_a0c68ec448014ef09a5327ffbc502bc6~mv2.jpg", uri: "https://static.wixstatic.com/media/d93d2d_a0c68ec448014ef09a5327ffbc502bc6~mv2.jpg", width: 1200, height: 1200, alt: "Soldadoras", type: "Builder.Image" }} />
+<WRichText className="ct5-t" richText={{ html: "<p><strong>Soldadoras</strong></p>", id: "dataItem-ct5-t", type: "Builder.RichText" }} />
 </InternalContainer>
 } />
-<BoxContainer className="cg6" children={
-<InternalContainer className="cg6-ic" backgroundLayer={[<Background className="cg6-bg" />]}>
-<Image id="cg6-img" className="cg6-img" displayMode={"fit"} image={{ name: "d93d2d_3b46249077784aa28e02e7b8cc9b5653~mv2.jpg", uri: "https://static.wixstatic.com/media/d93d2d_3b46249077784aa28e02e7b8cc9b5653~mv2.jpg", width: 1200, height: 1200, alt: "Herramientas eléctricas", type: "Builder.Image" }} />
-<WRichText className="cg6-t" richText={{ html: "<h6>Herramientas eléctricas</h6>", id: "dataItem-cg6-t", type: "Builder.RichText" }} />
+<BoxContainer className="ct6" children={
+<InternalContainer className="ct6-ic" backgroundLayer={[<Background className="ct6-bg" />]}>
+<Image id="ct6-img" className="ct6-img" displayMode={"fit"} image={{ name: "d93d2d_3b46249077784aa28e02e7b8cc9b5653~mv2.jpg", uri: "https://static.wixstatic.com/media/d93d2d_3b46249077784aa28e02e7b8cc9b5653~mv2.jpg", width: 1200, height: 1200, alt: "Herramientas eléctricas", type: "Builder.Image" }} />
+<WRichText className="ct6-t" richText={{ html: "<p><strong>Herramientas eléctricas</strong></p>", id: "dataItem-ct6-t", type: "Builder.RichText" }} />
 </InternalContainer>
 } />
-<BoxContainer className="cg7" children={
-<InternalContainer className="cg7-ic" backgroundLayer={[<Background className="cg7-bg" />]}>
-<Image id="cg7-img" className="cg7-img" displayMode={"fit"} image={{ name: "d93d2d_ff8459ccfd054eb6a828074af20700aa~mv2.jpg", uri: "https://static.wixstatic.com/media/d93d2d_ff8459ccfd054eb6a828074af20700aa~mv2.jpg", width: 1200, height: 1200, alt: "Bombas y motobombas", type: "Builder.Image" }} />
-<WRichText className="cg7-t" richText={{ html: "<h6>Bombas y motobombas</h6>", id: "dataItem-cg7-t", type: "Builder.RichText" }} />
+<BoxContainer className="ct7" children={
+<InternalContainer className="ct7-ic" backgroundLayer={[<Background className="ct7-bg" />]}>
+<Image id="ct7-img" className="ct7-img" displayMode={"fit"} image={{ name: "d93d2d_a439e407037845c5afb85e907d1d2294~mv2.jpg", uri: "https://static.wixstatic.com/media/d93d2d_a439e407037845c5afb85e907d1d2294~mv2.jpg", width: 1200, height: 1200, alt: "Bombas", type: "Builder.Image" }} />
+<WRichText className="ct7-t" richText={{ html: "<p><strong>Bombas</strong></p>", id: "dataItem-ct7-t", type: "Builder.RichText" }} />
 </InternalContainer>
 } />
-<BoxContainer className="cg8" children={
-<InternalContainer className="cg8-ic" backgroundLayer={[<Background className="cg8-bg" />]}>
-<Image id="cg8-img" className="cg8-img" displayMode={"fit"} image={{ name: "d93d2d_11dc0f57e03446e6a411087700330816~mv2.jpg", uri: "https://static.wixstatic.com/media/d93d2d_11dc0f57e03446e6a411087700330816~mv2.jpg", width: 1200, height: 1200, alt: "Construcción", type: "Builder.Image" }} />
-<WRichText className="cg8-t" richText={{ html: "<h6>Construcción</h6>", id: "dataItem-cg8-t", type: "Builder.RichText" }} />
+<BoxContainer className="ct8" children={
+<InternalContainer className="ct8-ic" backgroundLayer={[<Background className="ct8-bg" />]}>
+<Image id="ct8-img" className="ct8-img" displayMode={"fit"} image={{ name: "d93d2d_eb2107675feb444891ffa62276cf310a~mv2.jpg", uri: "https://static.wixstatic.com/media/d93d2d_eb2107675feb444891ffa62276cf310a~mv2.jpg", width: 1200, height: 1200, alt: "Construcción", type: "Builder.Image" }} />
+<WRichText className="ct8-t" richText={{ html: "<p><strong>Construcción</strong></p>", id: "dataItem-ct8-t", type: "Builder.RichText" }} />
+</InternalContainer>
+} />
+</InternalContainer>
+} />
+</InternalContainer>
+</Section>
+<Section id="promos" className="promos">
+<InternalContainer className="promos-ic" backgroundLayer={[<Background className="promos-bg" />]}>
+<BoxContainer className="prg" children={
+<InternalContainer className="prg-ic">
+<BoxContainer className="pr1" children={
+<InternalContainer className="pr1-ic" backgroundLayer={[<Background className="pr1-bg" />]}>
+<BoxContainer className="pr1-l" children={
+<InternalContainer className="pr1-l-ic">
+<WRichText className="pr1-e" richText={{ html: "<p>Generadores</p>", id: "dataItem-pr1-e", type: "Builder.RichText" }} />
+<WRichText className="pr1-t" richText={{ html: "<h4>Energía para tu obra</h4>", id: "dataItem-pr1-t", type: "Builder.RichText" }} />
+<WRichText className="pr1-x" richText={{ html: "<p>Generadores nafta, diésel e inverter.</p>", id: "dataItem-pr1-x", type: "Builder.RichText" }} />
+<Button className="pr1-b" label="Consultar" link={{ type: "ExternalLink", id: "dataItem-pr1-b", url: "https://wa.me/5493515478486?text=Hola%21%20Quiero%20consultar%20por%20generadores.", target: "_blank" }} />
+</InternalContainer>
+} />
+<BoxContainer className="pr1-p" children={
+<InternalContainer className="pr1-p-ic" backgroundLayer={[<Background className="pr1-p-bg" />]}>
+<Image id="pr1-img" className="pr1-img" displayMode={"fit"} image={{ name: "d93d2d_723f7c48e30848a0b175093ad97af677~mv2.jpg", uri: "https://static.wixstatic.com/media/d93d2d_723f7c48e30848a0b175093ad97af677~mv2.jpg", width: 1200, height: 1200, alt: "Generadores", type: "Builder.Image" }} />
+</InternalContainer>
+} />
+</InternalContainer>
+} />
+<BoxContainer className="pr2" children={
+<InternalContainer className="pr2-ic" backgroundLayer={[<Background className="pr2-bg" />]}>
+<BoxContainer className="pr2-l" children={
+<InternalContainer className="pr2-l-ic">
+<WRichText className="pr2-e" richText={{ html: "<p>Hidrolavadoras</p>", id: "dataItem-pr2-e", type: "Builder.RichText" }} />
+<WRichText className="pr2-t" richText={{ html: "<h4>Limpieza a presión</h4>", id: "dataItem-pr2-t", type: "Builder.RichText" }} />
+<WRichText className="pr2-x" richText={{ html: "<p>Para el hogar, el taller o la industria.</p>", id: "dataItem-pr2-x", type: "Builder.RichText" }} />
+<Button className="pr2-b" label="Consultar" link={{ type: "ExternalLink", id: "dataItem-pr2-b", url: "https://wa.me/5493515478486?text=Hola%21%20Quiero%20consultar%20por%20hidrolavadoras.", target: "_blank" }} />
+</InternalContainer>
+} />
+<BoxContainer className="pr2-p" children={
+<InternalContainer className="pr2-p-ic" backgroundLayer={[<Background className="pr2-p-bg" />]}>
+<Image id="pr2-img" className="pr2-img" displayMode={"fit"} image={{ name: "d93d2d_d179e691ac8541a28aa804346f7920d2~mv2.jpg", uri: "https://static.wixstatic.com/media/d93d2d_d179e691ac8541a28aa804346f7920d2~mv2.jpg", width: 1200, height: 1200, alt: "Hidrolavadoras", type: "Builder.Image" }} />
+</InternalContainer>
+} />
+</InternalContainer>
+} />
+<BoxContainer className="pr3" children={
+<InternalContainer className="pr3-ic" backgroundLayer={[<Background className="pr3-bg" />]}>
+<BoxContainer className="pr3-l" children={
+<InternalContainer className="pr3-l-ic">
+<WRichText className="pr3-e" richText={{ html: "<p>Taller propio</p>", id: "dataItem-pr3-e", type: "Builder.RichText" }} />
+<WRichText className="pr3-t" richText={{ html: "<h4>Servicio técnico</h4>", id: "dataItem-pr3-t", type: "Builder.RichText" }} />
+<WRichText className="pr3-x" richText={{ html: "<p>Reparación y mantenimiento de equipos FEMA.</p>", id: "dataItem-pr3-x", type: "Builder.RichText" }} />
+<Button className="pr3-b" label="Pedir turno" link={{ type: "ExternalLink", id: "dataItem-pr3-b", url: "https://wa.me/5493515478486?text=Hola%21%20Quiero%20consultar%20por%20taller%20propio.", target: "_blank" }} />
+</InternalContainer>
+} />
+<BoxContainer className="pr3-p" children={
+<InternalContainer className="pr3-p-ic" backgroundLayer={[<Background className="pr3-p-bg" />]}>
+<Image id="pr3-img" className="pr3-img" displayMode={"fit"} image={{ name: "d93d2d_33cb1da7e836496ca5b9c720e645b673~mv2.jpg", uri: "https://static.wixstatic.com/media/d93d2d_33cb1da7e836496ca5b9c720e645b673~mv2.jpg", width: 1200, height: 1200, alt: "Taller propio", type: "Builder.Image" }} />
+</InternalContainer>
+} />
 </InternalContainer>
 } />
 </InternalContainer>
@@ -121,36 +184,76 @@ export const Structure = () => (
 </Section>
 <Section id="destacados" className="destacados">
 <InternalContainer className="destacados-ic" backgroundLayer={[<Background className="destacados-bg" />]}>
-<WRichText className="fe-eye" richText={{ html: "<p>Destacados</p>", id: "dataItem-fe-eye", type: "Builder.RichText" }} />
-<WRichText className="fe-tt" richText={{ html: "<h2>Equipos más consultados</h2>", id: "dataItem-fe-tt", type: "Builder.RichText" }} />
-<BoxContainer className="fg" children={
-<InternalContainer className="fg-ic">
-<BoxContainer className="fg1" children={
-<InternalContainer className="fg1-ic" backgroundLayer={[<Background className="fg1-bg" />]}>
-<Image id="fg1-img" className="fg1-img" displayMode={"fit"} image={{ name: "d93d2d_fe1d51f597b74c8ca1ab1b9a8027fbf0~mv2.jpg", uri: "https://static.wixstatic.com/media/d93d2d_fe1d51f597b74c8ca1ab1b9a8027fbf0~mv2.jpg", width: 1200, height: 1200, alt: "Generador inverter 212 cc con ruedas", type: "Builder.Image" }} />
-<WRichText className="fg1-t" richText={{ html: "<p><strong>Generador inverter 212 cc con ruedas</strong></p>", id: "dataItem-fg1-t", type: "Builder.RichText" }} />
-<Button className="fg1-b" label="Consultar precio" link={{ type: "ExternalLink", id: "dataItem-fg1-b", url: "https://wa.me/5493515478486?text=Hola%21%20Quiero%20consultar%20por%3A%20Generador%20inverter%20212%20cc%20con%20ruedas", target: "_blank" }} />
+<WRichText className="fe-tt" richText={{ html: "<h3>Equipos más consultados</h3>", id: "dataItem-fe-tt", type: "Builder.RichText" }} />
+<BoxContainer className="fdg" children={
+<InternalContainer className="fdg-ic">
+<BoxContainer className="fd1" children={
+<InternalContainer className="fd1-ic" backgroundLayer={[<Background className="fd1-bg" />]}>
+<BoxContainer className="fd1-p" children={
+<InternalContainer className="fd1-p-ic" backgroundLayer={[<Background className="fd1-p-bg" />]}>
+<Image id="fd1-img" className="fd1-img" displayMode={"fit"} image={{ name: "d93d2d_fe1d51f597b74c8ca1ab1b9a8027fbf0~mv2.jpg", uri: "https://static.wixstatic.com/media/d93d2d_fe1d51f597b74c8ca1ab1b9a8027fbf0~mv2.jpg", width: 1200, height: 1200, alt: "Generador inverter 212 cc con ruedas", type: "Builder.Image" }} />
 </InternalContainer>
 } />
-<BoxContainer className="fg2" children={
-<InternalContainer className="fg2-ic" backgroundLayer={[<Background className="fg2-bg" />]}>
-<Image id="fg2-img" className="fg2-img" displayMode={"fit"} image={{ name: "d93d2d_bd56fa9c55ae4809bcd64878cfb86dc9~mv2.jpg", uri: "https://static.wixstatic.com/media/d93d2d_bd56fa9c55ae4809bcd64878cfb86dc9~mv2.jpg", width: 1200, height: 1200, alt: "Compresor silencioso FEMA 1,3 HP 50 L", type: "Builder.Image" }} />
-<WRichText className="fg2-t" richText={{ html: "<p><strong>Compresor silencioso FEMA 1,3 HP 50 L</strong></p>", id: "dataItem-fg2-t", type: "Builder.RichText" }} />
-<Button className="fg2-b" label="Consultar precio" link={{ type: "ExternalLink", id: "dataItem-fg2-b", url: "https://wa.me/5493515478486?text=Hola%21%20Quiero%20consultar%20por%3A%20Compresor%20silencioso%20FEMA%201%2C3%20HP%2050%20L", target: "_blank" }} />
+<WRichText className="fd1-c" richText={{ html: "<p>Generadores</p>", id: "dataItem-fd1-c", type: "Builder.RichText" }} />
+<WRichText className="fd1-t" richText={{ html: "<p><strong>Generador inverter 212 cc con ruedas</strong></p>", id: "dataItem-fd1-t", type: "Builder.RichText" }} />
+<Button className="fd1-b" label="Consultar precio" link={{ type: "ExternalLink", id: "dataItem-fd1-b", url: "https://wa.me/5493515478486?text=Hola%21%20Quiero%20consultar%20por%3A%20Generador%20inverter%20212%20cc%20con%20ruedas", target: "_blank" }} />
 </InternalContainer>
 } />
-<BoxContainer className="fg3" children={
-<InternalContainer className="fg3-ic" backgroundLayer={[<Background className="fg3-bg" />]}>
-<Image id="fg3-img" className="fg3-img" displayMode={"fit"} image={{ name: "d93d2d_c4cbc0e9c6384e3aa75c0fc999e568ca~mv2.jpg", uri: "https://static.wixstatic.com/media/d93d2d_c4cbc0e9c6384e3aa75c0fc999e568ca~mv2.jpg", width: 1200, height: 1200, alt: "Hidrolavadora FEMA 110 bar 1400 W", type: "Builder.Image" }} />
-<WRichText className="fg3-t" richText={{ html: "<p><strong>Hidrolavadora FEMA 110 bar 1400 W</strong></p>", id: "dataItem-fg3-t", type: "Builder.RichText" }} />
-<Button className="fg3-b" label="Consultar precio" link={{ type: "ExternalLink", id: "dataItem-fg3-b", url: "https://wa.me/5493515478486?text=Hola%21%20Quiero%20consultar%20por%3A%20Hidrolavadora%20FEMA%20110%20bar%201400%20W", target: "_blank" }} />
+<BoxContainer className="fd2" children={
+<InternalContainer className="fd2-ic" backgroundLayer={[<Background className="fd2-bg" />]}>
+<BoxContainer className="fd2-p" children={
+<InternalContainer className="fd2-p-ic" backgroundLayer={[<Background className="fd2-p-bg" />]}>
+<Image id="fd2-img" className="fd2-img" displayMode={"fit"} image={{ name: "d93d2d_f6a6624bb35c45c3b8d1b937ddb02167~mv2.jpg", uri: "https://static.wixstatic.com/media/d93d2d_f6a6624bb35c45c3b8d1b937ddb02167~mv2.jpg", width: 1200, height: 1200, alt: "Compresor DUCA 39 L sin aceite 4000 W", type: "Builder.Image" }} />
 </InternalContainer>
 } />
-<BoxContainer className="fg4" children={
-<InternalContainer className="fg4-ic" backgroundLayer={[<Background className="fg4-bg" />]}>
-<Image id="fg4-img" className="fg4-img" displayMode={"fit"} image={{ name: "d93d2d_76c40a9052b84d6691a3bdcc090ce297~mv2.jpg", uri: "https://static.wixstatic.com/media/d93d2d_76c40a9052b84d6691a3bdcc090ce297~mv2.jpg", width: 1200, height: 1200, alt: "Motobomba 2\" alta presión doble turbina", type: "Builder.Image" }} />
-<WRichText className="fg4-t" richText={{ html: "<p><strong>Motobomba 2\" alta presión doble turbina</strong></p>", id: "dataItem-fg4-t", type: "Builder.RichText" }} />
-<Button className="fg4-b" label="Consultar precio" link={{ type: "ExternalLink", id: "dataItem-fg4-b", url: "https://wa.me/5493515478486?text=Hola%21%20Quiero%20consultar%20por%3A%20Motobomba%202%22%20alta%20presi%C3%B3n%20doble%20turbina", target: "_blank" }} />
+<WRichText className="fd2-c" richText={{ html: "<p>Compresores</p>", id: "dataItem-fd2-c", type: "Builder.RichText" }} />
+<WRichText className="fd2-t" richText={{ html: "<p><strong>Compresor DUCA 39 L sin aceite 4000 W</strong></p>", id: "dataItem-fd2-t", type: "Builder.RichText" }} />
+<Button className="fd2-b" label="Consultar precio" link={{ type: "ExternalLink", id: "dataItem-fd2-b", url: "https://wa.me/5493515478486?text=Hola%21%20Quiero%20consultar%20por%3A%20Compresor%20DUCA%2039%20L%20sin%20aceite%204000%20W", target: "_blank" }} />
+</InternalContainer>
+} />
+<BoxContainer className="fd3" children={
+<InternalContainer className="fd3-ic" backgroundLayer={[<Background className="fd3-bg" />]}>
+<BoxContainer className="fd3-p" children={
+<InternalContainer className="fd3-p-ic" backgroundLayer={[<Background className="fd3-p-bg" />]}>
+<Image id="fd3-img" className="fd3-img" displayMode={"fit"} image={{ name: "d93d2d_c4cbc0e9c6384e3aa75c0fc999e568ca~mv2.jpg", uri: "https://static.wixstatic.com/media/d93d2d_c4cbc0e9c6384e3aa75c0fc999e568ca~mv2.jpg", width: 1200, height: 1200, alt: "Hidrolavadora FEMA 110 bar 1400 W", type: "Builder.Image" }} />
+</InternalContainer>
+} />
+<WRichText className="fd3-c" richText={{ html: "<p>Hidrolavadoras</p>", id: "dataItem-fd3-c", type: "Builder.RichText" }} />
+<WRichText className="fd3-t" richText={{ html: "<p><strong>Hidrolavadora FEMA 110 bar 1400 W</strong></p>", id: "dataItem-fd3-t", type: "Builder.RichText" }} />
+<Button className="fd3-b" label="Consultar precio" link={{ type: "ExternalLink", id: "dataItem-fd3-b", url: "https://wa.me/5493515478486?text=Hola%21%20Quiero%20consultar%20por%3A%20Hidrolavadora%20FEMA%20110%20bar%201400%20W", target: "_blank" }} />
+</InternalContainer>
+} />
+<BoxContainer className="fd4" children={
+<InternalContainer className="fd4-ic" backgroundLayer={[<Background className="fd4-bg" />]}>
+<BoxContainer className="fd4-p" children={
+<InternalContainer className="fd4-p-ic" backgroundLayer={[<Background className="fd4-p-bg" />]}>
+<Image id="fd4-img" className="fd4-img" displayMode={"fit"} image={{ name: "d93d2d_797d066e4c6d4e899c25f0f80aeb0240~mv2.jpg", uri: "https://static.wixstatic.com/media/d93d2d_797d066e4c6d4e899c25f0f80aeb0240~mv2.jpg", width: 1200, height: 1200, alt: "Motobomba 3x3 6,5 HP 66.000 L/h", type: "Builder.Image" }} />
+</InternalContainer>
+} />
+<WRichText className="fd4-c" richText={{ html: "<p>Bombas</p>", id: "dataItem-fd4-c", type: "Builder.RichText" }} />
+<WRichText className="fd4-t" richText={{ html: "<p><strong>Motobomba 3x3 6,5 HP 66.000 L/h</strong></p>", id: "dataItem-fd4-t", type: "Builder.RichText" }} />
+<Button className="fd4-b" label="Consultar precio" link={{ type: "ExternalLink", id: "dataItem-fd4-b", url: "https://wa.me/5493515478486?text=Hola%21%20Quiero%20consultar%20por%3A%20Motobomba%203x3%206%2C5%20HP%2066.000%20L/h", target: "_blank" }} />
+</InternalContainer>
+} />
+</InternalContainer>
+} />
+</InternalContainer>
+</Section>
+<Section id="banner" className="banner">
+<InternalContainer className="banner-ic" backgroundLayer={[<Background className="banner-bg" />]}>
+<BoxContainer className="bn" children={
+<InternalContainer className="bn-ic" backgroundLayer={[<Background className="bn-bg" />]}>
+<BoxContainer className="bn-l" children={
+<InternalContainer className="bn-l-ic">
+<WRichText className="bn-e" richText={{ html: "<p>Trabajo pesado</p>", id: "dataItem-bn-e", type: "Builder.RichText" }} />
+<WRichText className="bn-t" richText={{ html: "<h2>Equipos FEMA para<br><span style=\"color:#FF8C00\">tu obra y tu campo</span></h2>", id: "dataItem-bn-t", type: "Builder.RichText" }} />
+<WRichText className="bn-x" richText={{ html: "<p>Hormigoneras, generadores, motobombas y más. Te decimos cuál conviene para tu trabajo.</p>", id: "dataItem-bn-x", type: "Builder.RichText" }} />
+<Button className="bn-b" label="Pedir presupuesto" link={{ type: "ExternalLink", id: "dataItem-bn-b", url: "https://wa.me/5493515478486?text=Hola%21%20Quiero%20pedir%20un%20presupuesto.", target: "_blank" }} />
+</InternalContainer>
+} />
+<BoxContainer className="bn-p" children={
+<InternalContainer className="bn-p-ic" backgroundLayer={[<Background className="bn-p-bg" />]}>
+<Image id="bn-img" className="bn-img" displayMode={"fit"} image={{ name: "d93d2d_5d135ea6366d46d1a155eb236315626b~mv2.jpg", uri: "https://static.wixstatic.com/media/d93d2d_5d135ea6366d46d1a155eb236315626b~mv2.jpg", width: 1200, height: 1200, alt: "Hormigonera FEMA 400 litros", type: "Builder.Image" }} />
 </InternalContainer>
 } />
 </InternalContainer>
@@ -159,26 +262,61 @@ export const Structure = () => (
 </Section>
 <Section id="servicios" className="servicios">
 <InternalContainer className="servicios-ic" backgroundLayer={[<Background className="servicios-bg" />]}>
-<WRichText className="sv-eye" richText={{ html: "<p>Por qué elegirnos</p>", id: "dataItem-sv-eye", type: "Builder.RichText" }} />
-<WRichText className="sv-tt" richText={{ html: "<h2>Mucho más que vender equipos</h2>", id: "dataItem-sv-tt", type: "Builder.RichText" }} />
-<BoxContainer className="sg" children={
-<InternalContainer className="sg-ic">
-<BoxContainer className="sg1" children={
-<InternalContainer className="sg1-ic" backgroundLayer={[<Background className="sg1-bg" />]}>
-<WRichText className="sg1-t" richText={{ html: "<h5>Servicio técnico</h5>", id: "dataItem-sg1-t", type: "Builder.RichText" }} />
-<WRichText className="sg1-x" richText={{ html: "<p>Reparación y mantenimiento de equipos FEMA, con repuestos originales y diagnóstico claro.</p>", id: "dataItem-sg1-x", type: "Builder.RichText" }} />
+<BoxContainer className="beg" children={
+<InternalContainer className="beg-ic">
+<BoxContainer className="be1" children={
+<InternalContainer className="be1-ic" backgroundLayer={[<Background className="be1-bg" />]}>
+<WRichText className="be1-n" richText={{ html: "<p>01</p>", id: "dataItem-be1-n", type: "Builder.RichText" }} />
+<WRichText className="be1-t" richText={{ html: "<p><strong>Asesoramiento real</strong></p>", id: "dataItem-be1-t", type: "Builder.RichText" }} />
+<WRichText className="be1-x" richText={{ html: "<p>Te ayudamos a elegir el equipo justo.</p>", id: "dataItem-be1-x", type: "Builder.RichText" }} />
 </InternalContainer>
 } />
-<BoxContainer className="sg2" children={
-<InternalContainer className="sg2-ic" backgroundLayer={[<Background className="sg2-bg" />]}>
-<WRichText className="sg2-t" richText={{ html: "<h5>Asesoramiento real</h5>", id: "dataItem-sg2-t", type: "Builder.RichText" }} />
-<WRichText className="sg2-x" richText={{ html: "<p>Te ayudamos a elegir el equipo justo para tu trabajo, sin vueltas y con respuestas rápidas.</p>", id: "dataItem-sg2-x", type: "Builder.RichText" }} />
+<BoxContainer className="be2" children={
+<InternalContainer className="be2-ic" backgroundLayer={[<Background className="be2-bg" />]}>
+<WRichText className="be2-n" richText={{ html: "<p>02</p>", id: "dataItem-be2-n", type: "Builder.RichText" }} />
+<WRichText className="be2-t" richText={{ html: "<p><strong>Servicio técnico</strong></p>", id: "dataItem-be2-t", type: "Builder.RichText" }} />
+<WRichText className="be2-x" richText={{ html: "<p>Reparación y mantenimiento FEMA.</p>", id: "dataItem-be2-x", type: "Builder.RichText" }} />
 </InternalContainer>
 } />
-<BoxContainer className="sg3" children={
-<InternalContainer className="sg3-ic" backgroundLayer={[<Background className="sg3-bg" />]}>
-<WRichText className="sg3-t" richText={{ html: "<h5>Repuestos y accesorios</h5>", id: "dataItem-sg3-t", type: "Builder.RichText" }} />
-<WRichText className="sg3-x" richText={{ html: "<p>Repuestos para mantener tus máquinas en marcha. Consultá disponibilidad por WhatsApp.</p>", id: "dataItem-sg3-x", type: "Builder.RichText" }} />
+<BoxContainer className="be3" children={
+<InternalContainer className="be3-ic" backgroundLayer={[<Background className="be3-bg" />]}>
+<WRichText className="be3-n" richText={{ html: "<p>03</p>", id: "dataItem-be3-n", type: "Builder.RichText" }} />
+<WRichText className="be3-t" richText={{ html: "<p><strong>Repuestos</strong></p>", id: "dataItem-be3-t", type: "Builder.RichText" }} />
+<WRichText className="be3-x" richText={{ html: "<p>Para mantener tus máquinas en marcha.</p>", id: "dataItem-be3-x", type: "Builder.RichText" }} />
+</InternalContainer>
+} />
+<BoxContainer className="be4" children={
+<InternalContainer className="be4-ic" backgroundLayer={[<Background className="be4-bg" />]}>
+<WRichText className="be4-n" richText={{ html: "<p>04</p>", id: "dataItem-be4-n", type: "Builder.RichText" }} />
+<WRichText className="be4-t" richText={{ html: "<p><strong>Atención por WhatsApp</strong></p>", id: "dataItem-be4-t", type: "Builder.RichText" }} />
+<WRichText className="be4-x" richText={{ html: "<p>Respuestas rápidas y directas.</p>", id: "dataItem-be4-x", type: "Builder.RichText" }} />
+</InternalContainer>
+} />
+</InternalContainer>
+} />
+</InternalContainer>
+</Section>
+<Section id="noticias" className="noticias">
+<InternalContainer className="noticias-ic" backgroundLayer={[<Background className="noticias-bg" />]}>
+<WRichText className="nwh-tt" richText={{ html: "<h3>Consejos y novedades</h3>", id: "dataItem-nwh-tt", type: "Builder.RichText" }} />
+<BoxContainer className="nwg" children={
+<InternalContainer className="nwg-ic">
+<BoxContainer className="nw1" children={
+<InternalContainer className="nw1-ic" backgroundLayer={[<Background className="nw1-bg" />]}>
+<WRichText className="nw1-t" richText={{ html: "<h6>Cómo elegir un generador</h6>", id: "dataItem-nw1-t", type: "Builder.RichText" }} />
+<WRichText className="nw1-x" richText={{ html: "<p>Potencia, combustible y arranque: qué mirar según el uso que le vas a dar.</p>", id: "dataItem-nw1-x", type: "Builder.RichText" }} />
+</InternalContainer>
+} />
+<BoxContainer className="nw2" children={
+<InternalContainer className="nw2-ic" backgroundLayer={[<Background className="nw2-bg" />]}>
+<WRichText className="nw2-t" richText={{ html: "<h6>Mantenimiento del compresor</h6>", id: "dataItem-nw2-t", type: "Builder.RichText" }} />
+<WRichText className="nw2-x" richText={{ html: "<p>Purgar el tanque y revisar el aceite alarga la vida útil del equipo.</p>", id: "dataItem-nw2-x", type: "Builder.RichText" }} />
+</InternalContainer>
+} />
+<BoxContainer className="nw3" children={
+<InternalContainer className="nw3-ic" backgroundLayer={[<Background className="nw3-bg" />]}>
+<WRichText className="nw3-t" richText={{ html: "<h6>¿Qué hidrolavadora necesito?</h6>", id: "dataItem-nw3-t", type: "Builder.RichText" }} />
+<WRichText className="nw3-x" richText={{ html: "<p>Presión y caudal: cómo elegir entre uso hogareño, profesional o industrial.</p>", id: "dataItem-nw3-x", type: "Builder.RichText" }} />
 </InternalContainer>
 } />
 </InternalContainer>
@@ -187,35 +325,11 @@ export const Structure = () => (
 </Section>
 <Section id="contacto" className="contacto">
 <InternalContainer className="contacto-ic" backgroundLayer={[<Background className="contacto-bg" />]}>
-<WRichText className="cta-tt" richText={{ html: "<h2>¿Necesitás un presupuesto?</h2>", id: "dataItem-cta-tt", type: "Builder.RichText" }} />
-<WRichText className="cta-tx" richText={{ html: "<p>Contanos qué equipo buscás y te respondemos por WhatsApp con precio y disponibilidad.</p>", id: "dataItem-cta-tx", type: "Builder.RichText" }} />
-<Button className="cta-b" label="Pedir presupuesto por WhatsApp" link={{ type: "ExternalLink", id: "dataItem-cta-b", url: "https://wa.me/5493515478486?text=Hola%21%20Quiero%20pedir%20un%20presupuesto.", target: "_blank" }} />
-</InternalContainer>
-</Section>
-<Section id="noticias" className="noticias">
-<InternalContainer className="noticias-ic" backgroundLayer={[<Background className="noticias-bg" />]}>
-<WRichText className="nw-eye" richText={{ html: "<p>Noticias</p>", id: "dataItem-nw-eye", type: "Builder.RichText" }} />
-<WRichText className="nw-tt" richText={{ html: "<h2>Consejos y novedades</h2>", id: "dataItem-nw-tt", type: "Builder.RichText" }} />
-<BoxContainer className="ng" children={
-<InternalContainer className="ng-ic">
-<BoxContainer className="ng1" children={
-<InternalContainer className="ng1-ic" backgroundLayer={[<Background className="ng1-bg" />]}>
-<WRichText className="ng1-t" richText={{ html: "<h6>Cómo elegir un generador</h6>", id: "dataItem-ng1-t", type: "Builder.RichText" }} />
-<WRichText className="ng1-x" richText={{ html: "<p>Potencia, tipo de combustible y arranque: qué mirar según el uso que le vas a dar.</p>", id: "dataItem-ng1-x", type: "Builder.RichText" }} />
-</InternalContainer>
-} />
-<BoxContainer className="ng2" children={
-<InternalContainer className="ng2-ic" backgroundLayer={[<Background className="ng2-bg" />]}>
-<WRichText className="ng2-t" richText={{ html: "<h6>Mantenimiento del compresor</h6>", id: "dataItem-ng2-t", type: "Builder.RichText" }} />
-<WRichText className="ng2-x" richText={{ html: "<p>Purgar el tanque y revisar el aceite alarga la vida útil del equipo.</p>", id: "dataItem-ng2-x", type: "Builder.RichText" }} />
-</InternalContainer>
-} />
-<BoxContainer className="ng3" children={
-<InternalContainer className="ng3-ic" backgroundLayer={[<Background className="ng3-bg" />]}>
-<WRichText className="ng3-t" richText={{ html: "<h6>¿Qué hidrolavadora necesito?</h6>", id: "dataItem-ng3-t", type: "Builder.RichText" }} />
-<WRichText className="ng3-x" richText={{ html: "<p>Presión y caudal: cómo elegir entre uso hogareño, profesional o industrial.</p>", id: "dataItem-ng3-x", type: "Builder.RichText" }} />
-</InternalContainer>
-} />
+<BoxContainer className="ctb" children={
+<InternalContainer className="ctb-ic" backgroundLayer={[<Background className="ctb-bg" />]}>
+<WRichText className="ct-t" richText={{ html: "<h4>¿Necesitás un presupuesto?</h4>", id: "dataItem-ct-t", type: "Builder.RichText" }} />
+<WRichText className="ct-x" richText={{ html: "<p>Contanos qué equipo buscás y te respondemos por WhatsApp con precio y disponibilidad.</p>", id: "dataItem-ct-x", type: "Builder.RichText" }} />
+<Button className="ct-b" label="Escribinos por WhatsApp" link={{ type: "ExternalLink", id: "dataItem-ct-b", url: "https://wa.me/5493515478486?text=Hola%21%20Quiero%20pedir%20un%20presupuesto.", target: "_blank" }} />
 </InternalContainer>
 } />
 </InternalContainer>

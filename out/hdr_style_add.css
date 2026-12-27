@@ -7,3 +7,48 @@
     text-decoration-line: var(--wst-heading-5-text-decoration);
     text-transform: uppercase;
 }
+.hdr-top-t {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    font: var(--wst-paragraph-3-font);
+    color: var(--wst-base-1-color);
+    letter-spacing: var(--wst-paragraph-3-letter-spacing);
+    text-decoration-line: var(--wst-paragraph-3-text-decoration);
+    text-align: center;
+}
+.hdr-top-ic {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    --borderBottomStyle: var(--wst-box-primary-border-bottom-style);
+    --backdropFilter: var(--wst-box-primary-backdrop-filter);
+    --borderBottomWidth: var(--wst-box-primary-border-bottom-width);
+    --borderBottomColor: var(--wst-box-primary-border-bottom-color);
+    --borderStartEndRadius: var(--wst-box-primary-border-top-right-radius);
+    --boxShadow: var(--wst-box-primary-box-shadow);
+    --borderInlineEndWidth: var(--wst-box-primary-border-right-width);
+    --borderTopWidth: var(--wst-box-primary-border-top-width);
+    --borderInlineStartColor: var(--wst-box-primary-border-left-color);
+    --borderStartStartRadius: var(--wst-box-primary-border-top-left-radius);
+    --borderInlineStartWidth: var(--wst-box-primary-border-left-width);
+    --borderTopStyle: var(--wst-box-primary-border-top-style);
+    --borderEndStartRadius: var(--wst-box-primary-border-bottom-left-radius);
+    --borderInlineStartStyle: var(--wst-box-primary-border-left-style);
+    --borderInlineEndStyle: var(--wst-box-primary-border-right-style);
+    --borderInlineEndColor: var(--wst-box-primary-border-right-color);
+    --borderTopColor: var(--wst-box-primary-border-top-color);
+    --borderEndEndRadius: var(--wst-box-primary-border-bottom-right-radius);
+}
+.hdr-top-bg {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    --backgroundColor: #161412;
+    --backgroundImage: none;
+    --backgroundColorOpacity: 1;
+}
+.hdr-b {
+    @apply --button-primary;
+    --preset: baseButton;
+}
+.hdr-b .label {
+    @apply --button-primary-label;
+}

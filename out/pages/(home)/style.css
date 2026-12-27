@@ -5,36 +5,7 @@
     --backgroundImage: none
 }
 
-.hero-c2-ic {
-    --spx-ref-width: 1280;
-    --spx-resolver-type: scale;
-    --borderBottomStyle: var(--wst-box-secondary-border-bottom-style);
-    --backdropFilter: var(--wst-box-secondary-backdrop-filter);
-    --borderBottomWidth: var(--wst-box-secondary-border-bottom-width);
-    --borderBottomColor: var(--wst-box-secondary-border-bottom-color);
-    --borderStartEndRadius: var(--wst-box-secondary-border-top-right-radius);
-    --boxShadow: var(--wst-box-secondary-box-shadow);
-    --borderInlineEndWidth: var(--wst-box-secondary-border-right-width);
-    --borderTopWidth: var(--wst-box-secondary-border-top-width);
-    --borderInlineStartColor: var(--wst-box-secondary-border-left-color);
-    --borderStartStartRadius: var(--wst-box-secondary-border-top-left-radius);
-    --borderInlineStartWidth: var(--wst-box-secondary-border-left-width);
-    --borderTopStyle: var(--wst-box-secondary-border-top-style);
-    --borderEndStartRadius: var(--wst-box-secondary-border-bottom-left-radius);
-    --borderInlineStartStyle: var(--wst-box-secondary-border-left-style);
-    --borderInlineEndStyle: var(--wst-box-secondary-border-right-style);
-    --borderInlineEndColor: var(--wst-box-secondary-border-right-color);
-    --borderTopColor: var(--wst-box-secondary-border-top-color);
-    --borderEndEndRadius: var(--wst-box-secondary-border-bottom-right-radius);
-}
-.hero-c2-bg {
-    --spx-ref-width: 1280;
-    --spx-resolver-type: scale;
-    --backgroundColor: var(--wst-box-secondary-background-color);
-    --backgroundImage: var(--wst-box-secondary-background-image);
-    --backgroundColorOpacity: var(--wst-box-secondary-background-color-opacity);
-}
-.hero-eye {
+.hero-chip {
     --spx-ref-width: 1280;
     --spx-resolver-type: scale;
     font: var(--wst-paragraph-3-font);
@@ -74,334 +45,390 @@
 .hero-b2 .label {
     @apply --button-secondary-label;
 }
-.hero-bg {
-    --spx-ref-width: 1280;
-    --spx-resolver-type: scale;
-    --backgroundColor: var(--wst-shade-1-color);
-    --backgroundImage: none;
-    --backgroundColorOpacity: 1;
-}
-.cat-eye {
+.hero-ben {
     --spx-ref-width: 1280;
     --spx-resolver-type: scale;
     font: var(--wst-paragraph-3-font);
-    color: var(--wst-accent-2-color);
+    color: var(--wst-shade-3-color);
     letter-spacing: var(--wst-paragraph-3-letter-spacing);
     text-decoration-line: var(--wst-paragraph-3-text-decoration);
-    text-transform: uppercase;
-    letter-spacing: 0.14em;
+}
+.hero-pic-ic {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    --borderBottomStyle: var(--wst-box-secondary-border-bottom-style);
+    --backdropFilter: var(--wst-box-secondary-backdrop-filter);
+    --borderBottomWidth: var(--wst-box-secondary-border-bottom-width);
+    --borderBottomColor: var(--wst-box-secondary-border-bottom-color);
+    --borderStartEndRadius: var(--wst-box-secondary-border-top-right-radius);
+    --boxShadow: var(--wst-box-secondary-box-shadow);
+    --borderInlineEndWidth: var(--wst-box-secondary-border-right-width);
+    --borderTopWidth: var(--wst-box-secondary-border-top-width);
+    --borderInlineStartColor: var(--wst-box-secondary-border-left-color);
+    --borderStartStartRadius: var(--wst-box-secondary-border-top-left-radius);
+    --borderInlineStartWidth: var(--wst-box-secondary-border-left-width);
+    --borderTopStyle: var(--wst-box-secondary-border-top-style);
+    --borderEndStartRadius: var(--wst-box-secondary-border-bottom-left-radius);
+    --borderInlineStartStyle: var(--wst-box-secondary-border-left-style);
+    --borderInlineEndStyle: var(--wst-box-secondary-border-right-style);
+    --borderInlineEndColor: var(--wst-box-secondary-border-right-color);
+    --borderTopColor: var(--wst-box-secondary-border-top-color);
+    --borderEndEndRadius: var(--wst-box-secondary-border-bottom-right-radius);
+}
+.hero-pic-bg {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    --backgroundColor: var(--wst-box-secondary-background-color);
+    --backgroundImage: var(--wst-box-secondary-background-image);
+    --backgroundColorOpacity: var(--wst-box-secondary-background-color-opacity);
+}
+.hero-box-ic {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    --borderBottomStyle: var(--wst-box-primary-border-bottom-style);
+    --backdropFilter: var(--wst-box-primary-backdrop-filter);
+    --borderBottomWidth: var(--wst-box-primary-border-bottom-width);
+    --borderBottomColor: var(--wst-box-primary-border-bottom-color);
+    --borderStartEndRadius: var(--wst-box-primary-border-top-right-radius);
+    --boxShadow: var(--wst-box-primary-box-shadow);
+    --borderInlineEndWidth: var(--wst-box-primary-border-right-width);
+    --borderTopWidth: var(--wst-box-primary-border-top-width);
+    --borderInlineStartColor: var(--wst-box-primary-border-left-color);
+    --borderStartStartRadius: var(--wst-box-primary-border-top-left-radius);
+    --borderInlineStartWidth: var(--wst-box-primary-border-left-width);
+    --borderTopStyle: var(--wst-box-primary-border-top-style);
+    --borderEndStartRadius: var(--wst-box-primary-border-bottom-left-radius);
+    --borderInlineStartStyle: var(--wst-box-primary-border-left-style);
+    --borderInlineEndStyle: var(--wst-box-primary-border-right-style);
+    --borderInlineEndColor: var(--wst-box-primary-border-right-color);
+    --borderTopColor: var(--wst-box-primary-border-top-color);
+    --borderEndEndRadius: var(--wst-box-primary-border-bottom-right-radius);
+}
+.hero-box-bg {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    --backgroundColor: #FFF1E0;
+    --backgroundImage: none;
+    --backgroundColorOpacity: 1;
+}
+.hero-bg {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    --backgroundColor: var(--wst-base-1-color);
+    --backgroundImage: none;
+    --backgroundColorOpacity: 1;
+}
+.ct1-t {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    font: var(--wst-paragraph-3-font);
+    color: var(--wst-paragraph-3-color);
+    letter-spacing: var(--wst-paragraph-3-letter-spacing);
+    text-decoration-line: var(--wst-paragraph-3-text-decoration);
+    text-align: center;
+}
+.ct1-ic {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    --borderBottomStyle: var(--wst-box-primary-border-bottom-style);
+    --backdropFilter: var(--wst-box-primary-backdrop-filter);
+    --borderBottomWidth: var(--wst-box-primary-border-bottom-width);
+    --borderBottomColor: var(--wst-box-primary-border-bottom-color);
+    --borderStartEndRadius: var(--wst-box-primary-border-top-right-radius);
+    --boxShadow: var(--wst-box-primary-box-shadow);
+    --borderInlineEndWidth: var(--wst-box-primary-border-right-width);
+    --borderTopWidth: var(--wst-box-primary-border-top-width);
+    --borderInlineStartColor: var(--wst-box-primary-border-left-color);
+    --borderStartStartRadius: var(--wst-box-primary-border-top-left-radius);
+    --borderInlineStartWidth: var(--wst-box-primary-border-left-width);
+    --borderTopStyle: var(--wst-box-primary-border-top-style);
+    --borderEndStartRadius: var(--wst-box-primary-border-bottom-left-radius);
+    --borderInlineStartStyle: var(--wst-box-primary-border-left-style);
+    --borderInlineEndStyle: var(--wst-box-primary-border-right-style);
+    --borderInlineEndColor: var(--wst-box-primary-border-right-color);
+    --borderTopColor: var(--wst-box-primary-border-top-color);
+    --borderEndEndRadius: var(--wst-box-primary-border-bottom-right-radius);
+}
+.ct1-bg {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    --backgroundColor: #FFF1E0;
+    --backgroundImage: none;
+    --backgroundColorOpacity: 1;
+}
+.ct2-t {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    font: var(--wst-paragraph-3-font);
+    color: var(--wst-paragraph-3-color);
+    letter-spacing: var(--wst-paragraph-3-letter-spacing);
+    text-decoration-line: var(--wst-paragraph-3-text-decoration);
+    text-align: center;
+}
+.ct2-ic {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    --borderBottomStyle: var(--wst-box-primary-border-bottom-style);
+    --backdropFilter: var(--wst-box-primary-backdrop-filter);
+    --borderBottomWidth: var(--wst-box-primary-border-bottom-width);
+    --borderBottomColor: var(--wst-box-primary-border-bottom-color);
+    --borderStartEndRadius: var(--wst-box-primary-border-top-right-radius);
+    --boxShadow: var(--wst-box-primary-box-shadow);
+    --borderInlineEndWidth: var(--wst-box-primary-border-right-width);
+    --borderTopWidth: var(--wst-box-primary-border-top-width);
+    --borderInlineStartColor: var(--wst-box-primary-border-left-color);
+    --borderStartStartRadius: var(--wst-box-primary-border-top-left-radius);
+    --borderInlineStartWidth: var(--wst-box-primary-border-left-width);
+    --borderTopStyle: var(--wst-box-primary-border-top-style);
+    --borderEndStartRadius: var(--wst-box-primary-border-bottom-left-radius);
+    --borderInlineStartStyle: var(--wst-box-primary-border-left-style);
+    --borderInlineEndStyle: var(--wst-box-primary-border-right-style);
+    --borderInlineEndColor: var(--wst-box-primary-border-right-color);
+    --borderTopColor: var(--wst-box-primary-border-top-color);
+    --borderEndEndRadius: var(--wst-box-primary-border-bottom-right-radius);
+}
+.ct2-bg {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    --backgroundColor: #F3F0EB;
+    --backgroundImage: none;
+    --backgroundColorOpacity: 1;
+}
+.ct3-t {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    font: var(--wst-paragraph-3-font);
+    color: var(--wst-paragraph-3-color);
+    letter-spacing: var(--wst-paragraph-3-letter-spacing);
+    text-decoration-line: var(--wst-paragraph-3-text-decoration);
+    text-align: center;
+}
+.ct3-ic {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    --borderBottomStyle: var(--wst-box-primary-border-bottom-style);
+    --backdropFilter: var(--wst-box-primary-backdrop-filter);
+    --borderBottomWidth: var(--wst-box-primary-border-bottom-width);
+    --borderBottomColor: var(--wst-box-primary-border-bottom-color);
+    --borderStartEndRadius: var(--wst-box-primary-border-top-right-radius);
+    --boxShadow: var(--wst-box-primary-box-shadow);
+    --borderInlineEndWidth: var(--wst-box-primary-border-right-width);
+    --borderTopWidth: var(--wst-box-primary-border-top-width);
+    --borderInlineStartColor: var(--wst-box-primary-border-left-color);
+    --borderStartStartRadius: var(--wst-box-primary-border-top-left-radius);
+    --borderInlineStartWidth: var(--wst-box-primary-border-left-width);
+    --borderTopStyle: var(--wst-box-primary-border-top-style);
+    --borderEndStartRadius: var(--wst-box-primary-border-bottom-left-radius);
+    --borderInlineStartStyle: var(--wst-box-primary-border-left-style);
+    --borderInlineEndStyle: var(--wst-box-primary-border-right-style);
+    --borderInlineEndColor: var(--wst-box-primary-border-right-color);
+    --borderTopColor: var(--wst-box-primary-border-top-color);
+    --borderEndEndRadius: var(--wst-box-primary-border-bottom-right-radius);
+}
+.ct3-bg {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    --backgroundColor: #FFF1E0;
+    --backgroundImage: none;
+    --backgroundColorOpacity: 1;
+}
+.ct4-t {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    font: var(--wst-paragraph-3-font);
+    color: var(--wst-paragraph-3-color);
+    letter-spacing: var(--wst-paragraph-3-letter-spacing);
+    text-decoration-line: var(--wst-paragraph-3-text-decoration);
+    text-align: center;
+}
+.ct4-ic {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    --borderBottomStyle: var(--wst-box-primary-border-bottom-style);
+    --backdropFilter: var(--wst-box-primary-backdrop-filter);
+    --borderBottomWidth: var(--wst-box-primary-border-bottom-width);
+    --borderBottomColor: var(--wst-box-primary-border-bottom-color);
+    --borderStartEndRadius: var(--wst-box-primary-border-top-right-radius);
+    --boxShadow: var(--wst-box-primary-box-shadow);
+    --borderInlineEndWidth: var(--wst-box-primary-border-right-width);
+    --borderTopWidth: var(--wst-box-primary-border-top-width);
+    --borderInlineStartColor: var(--wst-box-primary-border-left-color);
+    --borderStartStartRadius: var(--wst-box-primary-border-top-left-radius);
+    --borderInlineStartWidth: var(--wst-box-primary-border-left-width);
+    --borderTopStyle: var(--wst-box-primary-border-top-style);
+    --borderEndStartRadius: var(--wst-box-primary-border-bottom-left-radius);
+    --borderInlineStartStyle: var(--wst-box-primary-border-left-style);
+    --borderInlineEndStyle: var(--wst-box-primary-border-right-style);
+    --borderInlineEndColor: var(--wst-box-primary-border-right-color);
+    --borderTopColor: var(--wst-box-primary-border-top-color);
+    --borderEndEndRadius: var(--wst-box-primary-border-bottom-right-radius);
+}
+.ct4-bg {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    --backgroundColor: #F3F0EB;
+    --backgroundImage: none;
+    --backgroundColorOpacity: 1;
+}
+.ct5-t {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    font: var(--wst-paragraph-3-font);
+    color: var(--wst-paragraph-3-color);
+    letter-spacing: var(--wst-paragraph-3-letter-spacing);
+    text-decoration-line: var(--wst-paragraph-3-text-decoration);
+    text-align: center;
+}
+.ct5-ic {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    --borderBottomStyle: var(--wst-box-primary-border-bottom-style);
+    --backdropFilter: var(--wst-box-primary-backdrop-filter);
+    --borderBottomWidth: var(--wst-box-primary-border-bottom-width);
+    --borderBottomColor: var(--wst-box-primary-border-bottom-color);
+    --borderStartEndRadius: var(--wst-box-primary-border-top-right-radius);
+    --boxShadow: var(--wst-box-primary-box-shadow);
+    --borderInlineEndWidth: var(--wst-box-primary-border-right-width);
+    --borderTopWidth: var(--wst-box-primary-border-top-width);
+    --borderInlineStartColor: var(--wst-box-primary-border-left-color);
+    --borderStartStartRadius: var(--wst-box-primary-border-top-left-radius);
+    --borderInlineStartWidth: var(--wst-box-primary-border-left-width);
+    --borderTopStyle: var(--wst-box-primary-border-top-style);
+    --borderEndStartRadius: var(--wst-box-primary-border-bottom-left-radius);
+    --borderInlineStartStyle: var(--wst-box-primary-border-left-style);
+    --borderInlineEndStyle: var(--wst-box-primary-border-right-style);
+    --borderInlineEndColor: var(--wst-box-primary-border-right-color);
+    --borderTopColor: var(--wst-box-primary-border-top-color);
+    --borderEndEndRadius: var(--wst-box-primary-border-bottom-right-radius);
+}
+.ct5-bg {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    --backgroundColor: #FFF1E0;
+    --backgroundImage: none;
+    --backgroundColorOpacity: 1;
+}
+.ct6-t {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    font: var(--wst-paragraph-3-font);
+    color: var(--wst-paragraph-3-color);
+    letter-spacing: var(--wst-paragraph-3-letter-spacing);
+    text-decoration-line: var(--wst-paragraph-3-text-decoration);
+    text-align: center;
+}
+.ct6-ic {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    --borderBottomStyle: var(--wst-box-primary-border-bottom-style);
+    --backdropFilter: var(--wst-box-primary-backdrop-filter);
+    --borderBottomWidth: var(--wst-box-primary-border-bottom-width);
+    --borderBottomColor: var(--wst-box-primary-border-bottom-color);
+    --borderStartEndRadius: var(--wst-box-primary-border-top-right-radius);
+    --boxShadow: var(--wst-box-primary-box-shadow);
+    --borderInlineEndWidth: var(--wst-box-primary-border-right-width);
+    --borderTopWidth: var(--wst-box-primary-border-top-width);
+    --borderInlineStartColor: var(--wst-box-primary-border-left-color);
+    --borderStartStartRadius: var(--wst-box-primary-border-top-left-radius);
+    --borderInlineStartWidth: var(--wst-box-primary-border-left-width);
+    --borderTopStyle: var(--wst-box-primary-border-top-style);
+    --borderEndStartRadius: var(--wst-box-primary-border-bottom-left-radius);
+    --borderInlineStartStyle: var(--wst-box-primary-border-left-style);
+    --borderInlineEndStyle: var(--wst-box-primary-border-right-style);
+    --borderInlineEndColor: var(--wst-box-primary-border-right-color);
+    --borderTopColor: var(--wst-box-primary-border-top-color);
+    --borderEndEndRadius: var(--wst-box-primary-border-bottom-right-radius);
+}
+.ct6-bg {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    --backgroundColor: #F3F0EB;
+    --backgroundImage: none;
+    --backgroundColorOpacity: 1;
+}
+.ct7-t {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    font: var(--wst-paragraph-3-font);
+    color: var(--wst-paragraph-3-color);
+    letter-spacing: var(--wst-paragraph-3-letter-spacing);
+    text-decoration-line: var(--wst-paragraph-3-text-decoration);
+    text-align: center;
+}
+.ct7-ic {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    --borderBottomStyle: var(--wst-box-primary-border-bottom-style);
+    --backdropFilter: var(--wst-box-primary-backdrop-filter);
+    --borderBottomWidth: var(--wst-box-primary-border-bottom-width);
+    --borderBottomColor: var(--wst-box-primary-border-bottom-color);
+    --borderStartEndRadius: var(--wst-box-primary-border-top-right-radius);
+    --boxShadow: var(--wst-box-primary-box-shadow);
+    --borderInlineEndWidth: var(--wst-box-primary-border-right-width);
+    --borderTopWidth: var(--wst-box-primary-border-top-width);
+    --borderInlineStartColor: var(--wst-box-primary-border-left-color);
+    --borderStartStartRadius: var(--wst-box-primary-border-top-left-radius);
+    --borderInlineStartWidth: var(--wst-box-primary-border-left-width);
+    --borderTopStyle: var(--wst-box-primary-border-top-style);
+    --borderEndStartRadius: var(--wst-box-primary-border-bottom-left-radius);
+    --borderInlineStartStyle: var(--wst-box-primary-border-left-style);
+    --borderInlineEndStyle: var(--wst-box-primary-border-right-style);
+    --borderInlineEndColor: var(--wst-box-primary-border-right-color);
+    --borderTopColor: var(--wst-box-primary-border-top-color);
+    --borderEndEndRadius: var(--wst-box-primary-border-bottom-right-radius);
+}
+.ct7-bg {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    --backgroundColor: #FFF1E0;
+    --backgroundImage: none;
+    --backgroundColorOpacity: 1;
+}
+.ct8-t {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    font: var(--wst-paragraph-3-font);
+    color: var(--wst-paragraph-3-color);
+    letter-spacing: var(--wst-paragraph-3-letter-spacing);
+    text-decoration-line: var(--wst-paragraph-3-text-decoration);
+    text-align: center;
+}
+.ct8-ic {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    --borderBottomStyle: var(--wst-box-primary-border-bottom-style);
+    --backdropFilter: var(--wst-box-primary-backdrop-filter);
+    --borderBottomWidth: var(--wst-box-primary-border-bottom-width);
+    --borderBottomColor: var(--wst-box-primary-border-bottom-color);
+    --borderStartEndRadius: var(--wst-box-primary-border-top-right-radius);
+    --boxShadow: var(--wst-box-primary-box-shadow);
+    --borderInlineEndWidth: var(--wst-box-primary-border-right-width);
+    --borderTopWidth: var(--wst-box-primary-border-top-width);
+    --borderInlineStartColor: var(--wst-box-primary-border-left-color);
+    --borderStartStartRadius: var(--wst-box-primary-border-top-left-radius);
+    --borderInlineStartWidth: var(--wst-box-primary-border-left-width);
+    --borderTopStyle: var(--wst-box-primary-border-top-style);
+    --borderEndStartRadius: var(--wst-box-primary-border-bottom-left-radius);
+    --borderInlineStartStyle: var(--wst-box-primary-border-left-style);
+    --borderInlineEndStyle: var(--wst-box-primary-border-right-style);
+    --borderInlineEndColor: var(--wst-box-primary-border-right-color);
+    --borderTopColor: var(--wst-box-primary-border-top-color);
+    --borderEndEndRadius: var(--wst-box-primary-border-bottom-right-radius);
+}
+.ct8-bg {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    --backgroundColor: #F3F0EB;
+    --backgroundImage: none;
+    --backgroundColorOpacity: 1;
 }
 .cat-tt {
     --spx-ref-width: 1280;
     --spx-resolver-type: scale;
-    font: var(--wst-heading-2-font);
-    color: var(--wst-heading-2-color);
-    letter-spacing: var(--wst-heading-2-letter-spacing);
-    text-decoration-line: var(--wst-heading-2-text-decoration);
-}
-.cg1-ic {
-    --spx-ref-width: 1280;
-    --spx-resolver-type: scale;
-    --borderBottomStyle: var(--wst-box-secondary-border-bottom-style);
-    --backdropFilter: var(--wst-box-secondary-backdrop-filter);
-    --borderBottomWidth: var(--wst-box-secondary-border-bottom-width);
-    --borderBottomColor: var(--wst-box-secondary-border-bottom-color);
-    --borderStartEndRadius: var(--wst-box-secondary-border-top-right-radius);
-    --boxShadow: var(--wst-box-secondary-box-shadow);
-    --borderInlineEndWidth: var(--wst-box-secondary-border-right-width);
-    --borderTopWidth: var(--wst-box-secondary-border-top-width);
-    --borderInlineStartColor: var(--wst-box-secondary-border-left-color);
-    --borderStartStartRadius: var(--wst-box-secondary-border-top-left-radius);
-    --borderInlineStartWidth: var(--wst-box-secondary-border-left-width);
-    --borderTopStyle: var(--wst-box-secondary-border-top-style);
-    --borderEndStartRadius: var(--wst-box-secondary-border-bottom-left-radius);
-    --borderInlineStartStyle: var(--wst-box-secondary-border-left-style);
-    --borderInlineEndStyle: var(--wst-box-secondary-border-right-style);
-    --borderInlineEndColor: var(--wst-box-secondary-border-right-color);
-    --borderTopColor: var(--wst-box-secondary-border-top-color);
-    --borderEndEndRadius: var(--wst-box-secondary-border-bottom-right-radius);
-}
-.cg1-bg {
-    --spx-ref-width: 1280;
-    --spx-resolver-type: scale;
-    --backgroundColor: var(--wst-box-secondary-background-color);
-    --backgroundImage: var(--wst-box-secondary-background-image);
-    --backgroundColorOpacity: var(--wst-box-secondary-background-color-opacity);
-}
-.cg1-t {
-    --spx-ref-width: 1280;
-    --spx-resolver-type: scale;
-    font: var(--wst-heading-6-font);
-    color: var(--wst-heading-6-color);
-    letter-spacing: var(--wst-heading-6-letter-spacing);
-    text-decoration-line: var(--wst-heading-6-text-decoration);
-    text-align: center;
-}
-.cg2-ic {
-    --spx-ref-width: 1280;
-    --spx-resolver-type: scale;
-    --borderBottomStyle: var(--wst-box-secondary-border-bottom-style);
-    --backdropFilter: var(--wst-box-secondary-backdrop-filter);
-    --borderBottomWidth: var(--wst-box-secondary-border-bottom-width);
-    --borderBottomColor: var(--wst-box-secondary-border-bottom-color);
-    --borderStartEndRadius: var(--wst-box-secondary-border-top-right-radius);
-    --boxShadow: var(--wst-box-secondary-box-shadow);
-    --borderInlineEndWidth: var(--wst-box-secondary-border-right-width);
-    --borderTopWidth: var(--wst-box-secondary-border-top-width);
-    --borderInlineStartColor: var(--wst-box-secondary-border-left-color);
-    --borderStartStartRadius: var(--wst-box-secondary-border-top-left-radius);
-    --borderInlineStartWidth: var(--wst-box-secondary-border-left-width);
-    --borderTopStyle: var(--wst-box-secondary-border-top-style);
-    --borderEndStartRadius: var(--wst-box-secondary-border-bottom-left-radius);
-    --borderInlineStartStyle: var(--wst-box-secondary-border-left-style);
-    --borderInlineEndStyle: var(--wst-box-secondary-border-right-style);
-    --borderInlineEndColor: var(--wst-box-secondary-border-right-color);
-    --borderTopColor: var(--wst-box-secondary-border-top-color);
-    --borderEndEndRadius: var(--wst-box-secondary-border-bottom-right-radius);
-}
-.cg2-bg {
-    --spx-ref-width: 1280;
-    --spx-resolver-type: scale;
-    --backgroundColor: var(--wst-box-secondary-background-color);
-    --backgroundImage: var(--wst-box-secondary-background-image);
-    --backgroundColorOpacity: var(--wst-box-secondary-background-color-opacity);
-}
-.cg2-t {
-    --spx-ref-width: 1280;
-    --spx-resolver-type: scale;
-    font: var(--wst-heading-6-font);
-    color: var(--wst-heading-6-color);
-    letter-spacing: var(--wst-heading-6-letter-spacing);
-    text-decoration-line: var(--wst-heading-6-text-decoration);
-    text-align: center;
-}
-.cg3-ic {
-    --spx-ref-width: 1280;
-    --spx-resolver-type: scale;
-    --borderBottomStyle: var(--wst-box-secondary-border-bottom-style);
-    --backdropFilter: var(--wst-box-secondary-backdrop-filter);
-    --borderBottomWidth: var(--wst-box-secondary-border-bottom-width);
-    --borderBottomColor: var(--wst-box-secondary-border-bottom-color);
-    --borderStartEndRadius: var(--wst-box-secondary-border-top-right-radius);
-    --boxShadow: var(--wst-box-secondary-box-shadow);
-    --borderInlineEndWidth: var(--wst-box-secondary-border-right-width);
-    --borderTopWidth: var(--wst-box-secondary-border-top-width);
-    --borderInlineStartColor: var(--wst-box-secondary-border-left-color);
-    --borderStartStartRadius: var(--wst-box-secondary-border-top-left-radius);
-    --borderInlineStartWidth: var(--wst-box-secondary-border-left-width);
-    --borderTopStyle: var(--wst-box-secondary-border-top-style);
-    --borderEndStartRadius: var(--wst-box-secondary-border-bottom-left-radius);
-    --borderInlineStartStyle: var(--wst-box-secondary-border-left-style);
-    --borderInlineEndStyle: var(--wst-box-secondary-border-right-style);
-    --borderInlineEndColor: var(--wst-box-secondary-border-right-color);
-    --borderTopColor: var(--wst-box-secondary-border-top-color);
-    --borderEndEndRadius: var(--wst-box-secondary-border-bottom-right-radius);
-}
-.cg3-bg {
-    --spx-ref-width: 1280;
-    --spx-resolver-type: scale;
-    --backgroundColor: var(--wst-box-secondary-background-color);
-    --backgroundImage: var(--wst-box-secondary-background-image);
-    --backgroundColorOpacity: var(--wst-box-secondary-background-color-opacity);
-}
-.cg3-t {
-    --spx-ref-width: 1280;
-    --spx-resolver-type: scale;
-    font: var(--wst-heading-6-font);
-    color: var(--wst-heading-6-color);
-    letter-spacing: var(--wst-heading-6-letter-spacing);
-    text-decoration-line: var(--wst-heading-6-text-decoration);
-    text-align: center;
-}
-.cg4-ic {
-    --spx-ref-width: 1280;
-    --spx-resolver-type: scale;
-    --borderBottomStyle: var(--wst-box-secondary-border-bottom-style);
-    --backdropFilter: var(--wst-box-secondary-backdrop-filter);
-    --borderBottomWidth: var(--wst-box-secondary-border-bottom-width);
-    --borderBottomColor: var(--wst-box-secondary-border-bottom-color);
-    --borderStartEndRadius: var(--wst-box-secondary-border-top-right-radius);
-    --boxShadow: var(--wst-box-secondary-box-shadow);
-    --borderInlineEndWidth: var(--wst-box-secondary-border-right-width);
-    --borderTopWidth: var(--wst-box-secondary-border-top-width);
-    --borderInlineStartColor: var(--wst-box-secondary-border-left-color);
-    --borderStartStartRadius: var(--wst-box-secondary-border-top-left-radius);
-    --borderInlineStartWidth: var(--wst-box-secondary-border-left-width);
-    --borderTopStyle: var(--wst-box-secondary-border-top-style);
-    --borderEndStartRadius: var(--wst-box-secondary-border-bottom-left-radius);
-    --borderInlineStartStyle: var(--wst-box-secondary-border-left-style);
-    --borderInlineEndStyle: var(--wst-box-secondary-border-right-style);
-    --borderInlineEndColor: var(--wst-box-secondary-border-right-color);
-    --borderTopColor: var(--wst-box-secondary-border-top-color);
-    --borderEndEndRadius: var(--wst-box-secondary-border-bottom-right-radius);
-}
-.cg4-bg {
-    --spx-ref-width: 1280;
-    --spx-resolver-type: scale;
-    --backgroundColor: var(--wst-box-secondary-background-color);
-    --backgroundImage: var(--wst-box-secondary-background-image);
-    --backgroundColorOpacity: var(--wst-box-secondary-background-color-opacity);
-}
-.cg4-t {
-    --spx-ref-width: 1280;
-    --spx-resolver-type: scale;
-    font: var(--wst-heading-6-font);
-    color: var(--wst-heading-6-color);
-    letter-spacing: var(--wst-heading-6-letter-spacing);
-    text-decoration-line: var(--wst-heading-6-text-decoration);
-    text-align: center;
-}
-.cg5-ic {
-    --spx-ref-width: 1280;
-    --spx-resolver-type: scale;
-    --borderBottomStyle: var(--wst-box-secondary-border-bottom-style);
-    --backdropFilter: var(--wst-box-secondary-backdrop-filter);
-    --borderBottomWidth: var(--wst-box-secondary-border-bottom-width);
-    --borderBottomColor: var(--wst-box-secondary-border-bottom-color);
-    --borderStartEndRadius: var(--wst-box-secondary-border-top-right-radius);
-    --boxShadow: var(--wst-box-secondary-box-shadow);
-    --borderInlineEndWidth: var(--wst-box-secondary-border-right-width);
-    --borderTopWidth: var(--wst-box-secondary-border-top-width);
-    --borderInlineStartColor: var(--wst-box-secondary-border-left-color);
-    --borderStartStartRadius: var(--wst-box-secondary-border-top-left-radius);
-    --borderInlineStartWidth: var(--wst-box-secondary-border-left-width);
-    --borderTopStyle: var(--wst-box-secondary-border-top-style);
-    --borderEndStartRadius: var(--wst-box-secondary-border-bottom-left-radius);
-    --borderInlineStartStyle: var(--wst-box-secondary-border-left-style);
-    --borderInlineEndStyle: var(--wst-box-secondary-border-right-style);
-    --borderInlineEndColor: var(--wst-box-secondary-border-right-color);
-    --borderTopColor: var(--wst-box-secondary-border-top-color);
-    --borderEndEndRadius: var(--wst-box-secondary-border-bottom-right-radius);
-}
-.cg5-bg {
-    --spx-ref-width: 1280;
-    --spx-resolver-type: scale;
-    --backgroundColor: var(--wst-box-secondary-background-color);
-    --backgroundImage: var(--wst-box-secondary-background-image);
-    --backgroundColorOpacity: var(--wst-box-secondary-background-color-opacity);
-}
-.cg5-t {
-    --spx-ref-width: 1280;
-    --spx-resolver-type: scale;
-    font: var(--wst-heading-6-font);
-    color: var(--wst-heading-6-color);
-    letter-spacing: var(--wst-heading-6-letter-spacing);
-    text-decoration-line: var(--wst-heading-6-text-decoration);
-    text-align: center;
-}
-.cg6-ic {
-    --spx-ref-width: 1280;
-    --spx-resolver-type: scale;
-    --borderBottomStyle: var(--wst-box-secondary-border-bottom-style);
-    --backdropFilter: var(--wst-box-secondary-backdrop-filter);
-    --borderBottomWidth: var(--wst-box-secondary-border-bottom-width);
-    --borderBottomColor: var(--wst-box-secondary-border-bottom-color);
-    --borderStartEndRadius: var(--wst-box-secondary-border-top-right-radius);
-    --boxShadow: var(--wst-box-secondary-box-shadow);
-    --borderInlineEndWidth: var(--wst-box-secondary-border-right-width);
-    --borderTopWidth: var(--wst-box-secondary-border-top-width);
-    --borderInlineStartColor: var(--wst-box-secondary-border-left-color);
-    --borderStartStartRadius: var(--wst-box-secondary-border-top-left-radius);
-    --borderInlineStartWidth: var(--wst-box-secondary-border-left-width);
-    --borderTopStyle: var(--wst-box-secondary-border-top-style);
-    --borderEndStartRadius: var(--wst-box-secondary-border-bottom-left-radius);
-    --borderInlineStartStyle: var(--wst-box-secondary-border-left-style);
-    --borderInlineEndStyle: var(--wst-box-secondary-border-right-style);
-    --borderInlineEndColor: var(--wst-box-secondary-border-right-color);
-    --borderTopColor: var(--wst-box-secondary-border-top-color);
-    --borderEndEndRadius: var(--wst-box-secondary-border-bottom-right-radius);
-}
-.cg6-bg {
-    --spx-ref-width: 1280;
-    --spx-resolver-type: scale;
-    --backgroundColor: var(--wst-box-secondary-background-color);
-    --backgroundImage: var(--wst-box-secondary-background-image);
-    --backgroundColorOpacity: var(--wst-box-secondary-background-color-opacity);
-}
-.cg6-t {
-    --spx-ref-width: 1280;
-    --spx-resolver-type: scale;
-    font: var(--wst-heading-6-font);
-    color: var(--wst-heading-6-color);
-    letter-spacing: var(--wst-heading-6-letter-spacing);
-    text-decoration-line: var(--wst-heading-6-text-decoration);
-    text-align: center;
-}
-.cg7-ic {
-    --spx-ref-width: 1280;
-    --spx-resolver-type: scale;
-    --borderBottomStyle: var(--wst-box-secondary-border-bottom-style);
-    --backdropFilter: var(--wst-box-secondary-backdrop-filter);
-    --borderBottomWidth: var(--wst-box-secondary-border-bottom-width);
-    --borderBottomColor: var(--wst-box-secondary-border-bottom-color);
-    --borderStartEndRadius: var(--wst-box-secondary-border-top-right-radius);
-    --boxShadow: var(--wst-box-secondary-box-shadow);
-    --borderInlineEndWidth: var(--wst-box-secondary-border-right-width);
-    --borderTopWidth: var(--wst-box-secondary-border-top-width);
-    --borderInlineStartColor: var(--wst-box-secondary-border-left-color);
-    --borderStartStartRadius: var(--wst-box-secondary-border-top-left-radius);
-    --borderInlineStartWidth: var(--wst-box-secondary-border-left-width);
-    --borderTopStyle: var(--wst-box-secondary-border-top-style);
-    --borderEndStartRadius: var(--wst-box-secondary-border-bottom-left-radius);
-    --borderInlineStartStyle: var(--wst-box-secondary-border-left-style);
-    --borderInlineEndStyle: var(--wst-box-secondary-border-right-style);
-    --borderInlineEndColor: var(--wst-box-secondary-border-right-color);
-    --borderTopColor: var(--wst-box-secondary-border-top-color);
-    --borderEndEndRadius: var(--wst-box-secondary-border-bottom-right-radius);
-}
-.cg7-bg {
-    --spx-ref-width: 1280;
-    --spx-resolver-type: scale;
-    --backgroundColor: var(--wst-box-secondary-background-color);
-    --backgroundImage: var(--wst-box-secondary-background-image);
-    --backgroundColorOpacity: var(--wst-box-secondary-background-color-opacity);
-}
-.cg7-t {
-    --spx-ref-width: 1280;
-    --spx-resolver-type: scale;
-    font: var(--wst-heading-6-font);
-    color: var(--wst-heading-6-color);
-    letter-spacing: var(--wst-heading-6-letter-spacing);
-    text-decoration-line: var(--wst-heading-6-text-decoration);
-    text-align: center;
-}
-.cg8-ic {
-    --spx-ref-width: 1280;
-    --spx-resolver-type: scale;
-    --borderBottomStyle: var(--wst-box-secondary-border-bottom-style);
-    --backdropFilter: var(--wst-box-secondary-backdrop-filter);
-    --borderBottomWidth: var(--wst-box-secondary-border-bottom-width);
-    --borderBottomColor: var(--wst-box-secondary-border-bottom-color);
-    --borderStartEndRadius: var(--wst-box-secondary-border-top-right-radius);
-    --boxShadow: var(--wst-box-secondary-box-shadow);
-    --borderInlineEndWidth: var(--wst-box-secondary-border-right-width);
-    --borderTopWidth: var(--wst-box-secondary-border-top-width);
-    --borderInlineStartColor: var(--wst-box-secondary-border-left-color);
-    --borderStartStartRadius: var(--wst-box-secondary-border-top-left-radius);
-    --borderInlineStartWidth: var(--wst-box-secondary-border-left-width);
-    --borderTopStyle: var(--wst-box-secondary-border-top-style);
-    --borderEndStartRadius: var(--wst-box-secondary-border-bottom-left-radius);
-    --borderInlineStartStyle: var(--wst-box-secondary-border-left-style);
-    --borderInlineEndStyle: var(--wst-box-secondary-border-right-style);
-    --borderInlineEndColor: var(--wst-box-secondary-border-right-color);
-    --borderTopColor: var(--wst-box-secondary-border-top-color);
-    --borderEndEndRadius: var(--wst-box-secondary-border-bottom-right-radius);
-}
-.cg8-bg {
-    --spx-ref-width: 1280;
-    --spx-resolver-type: scale;
-    --backgroundColor: var(--wst-box-secondary-background-color);
-    --backgroundImage: var(--wst-box-secondary-background-image);
-    --backgroundColorOpacity: var(--wst-box-secondary-background-color-opacity);
-}
-.cg8-t {
-    --spx-ref-width: 1280;
-    --spx-resolver-type: scale;
-    font: var(--wst-heading-6-font);
-    color: var(--wst-heading-6-color);
-    letter-spacing: var(--wst-heading-6-letter-spacing);
-    text-decoration-line: var(--wst-heading-6-text-decoration);
-    text-align: center;
+    font: var(--wst-heading-3-font);
+    color: var(--wst-heading-3-color);
+    letter-spacing: var(--wst-heading-3-letter-spacing);
+    text-decoration-line: var(--wst-heading-3-text-decoration);
 }
 .categorias-bg {
     --spx-ref-width: 1280;
@@ -410,7 +437,7 @@
     --backgroundImage: none;
     --backgroundColorOpacity: 1;
 }
-.fe-eye {
+.pr1-e {
     --spx-ref-width: 1280;
     --spx-resolver-type: scale;
     font: var(--wst-paragraph-3-font);
@@ -418,200 +445,618 @@
     letter-spacing: var(--wst-paragraph-3-letter-spacing);
     text-decoration-line: var(--wst-paragraph-3-text-decoration);
     text-transform: uppercase;
-    letter-spacing: 0.14em;
+    letter-spacing: 0.12em;
+}
+.pr1-t {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    font: var(--wst-heading-4-font);
+    color: var(--wst-heading-4-color);
+    letter-spacing: var(--wst-heading-4-letter-spacing);
+    text-decoration-line: var(--wst-heading-4-text-decoration);
+}
+.pr1-x {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    font: var(--wst-paragraph-3-font);
+    color: var(--wst-shade-3-color);
+    letter-spacing: var(--wst-paragraph-3-letter-spacing);
+    text-decoration-line: var(--wst-paragraph-3-text-decoration);
+}
+.pr1-b {
+    @apply --button-primary;
+    --preset: baseButton;
+}
+.pr1-b .label {
+    @apply --button-primary-label;
+}
+.pr1-p-ic {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    --borderBottomStyle: var(--wst-box-primary-border-bottom-style);
+    --backdropFilter: var(--wst-box-primary-backdrop-filter);
+    --borderBottomWidth: var(--wst-box-primary-border-bottom-width);
+    --borderBottomColor: var(--wst-box-primary-border-bottom-color);
+    --borderStartEndRadius: var(--wst-box-primary-border-top-right-radius);
+    --boxShadow: var(--wst-box-primary-box-shadow);
+    --borderInlineEndWidth: var(--wst-box-primary-border-right-width);
+    --borderTopWidth: var(--wst-box-primary-border-top-width);
+    --borderInlineStartColor: var(--wst-box-primary-border-left-color);
+    --borderStartStartRadius: var(--wst-box-primary-border-top-left-radius);
+    --borderInlineStartWidth: var(--wst-box-primary-border-left-width);
+    --borderTopStyle: var(--wst-box-primary-border-top-style);
+    --borderEndStartRadius: var(--wst-box-primary-border-bottom-left-radius);
+    --borderInlineStartStyle: var(--wst-box-primary-border-left-style);
+    --borderInlineEndStyle: var(--wst-box-primary-border-right-style);
+    --borderInlineEndColor: var(--wst-box-primary-border-right-color);
+    --borderTopColor: var(--wst-box-primary-border-top-color);
+    --borderEndEndRadius: var(--wst-box-primary-border-bottom-right-radius);
+}
+.pr1-p-bg {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    --backgroundColor: #FFFFFF;
+    --backgroundImage: none;
+    --backgroundColorOpacity: 1;
+}
+.pr1-ic {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    --borderBottomStyle: var(--wst-box-primary-border-bottom-style);
+    --backdropFilter: var(--wst-box-primary-backdrop-filter);
+    --borderBottomWidth: var(--wst-box-primary-border-bottom-width);
+    --borderBottomColor: var(--wst-box-primary-border-bottom-color);
+    --borderStartEndRadius: var(--wst-box-primary-border-top-right-radius);
+    --boxShadow: var(--wst-box-primary-box-shadow);
+    --borderInlineEndWidth: var(--wst-box-primary-border-right-width);
+    --borderTopWidth: var(--wst-box-primary-border-top-width);
+    --borderInlineStartColor: var(--wst-box-primary-border-left-color);
+    --borderStartStartRadius: var(--wst-box-primary-border-top-left-radius);
+    --borderInlineStartWidth: var(--wst-box-primary-border-left-width);
+    --borderTopStyle: var(--wst-box-primary-border-top-style);
+    --borderEndStartRadius: var(--wst-box-primary-border-bottom-left-radius);
+    --borderInlineStartStyle: var(--wst-box-primary-border-left-style);
+    --borderInlineEndStyle: var(--wst-box-primary-border-right-style);
+    --borderInlineEndColor: var(--wst-box-primary-border-right-color);
+    --borderTopColor: var(--wst-box-primary-border-top-color);
+    --borderEndEndRadius: var(--wst-box-primary-border-bottom-right-radius);
+}
+.pr1-bg {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    --backgroundColor: #FFF1E0;
+    --backgroundImage: none;
+    --backgroundColorOpacity: 1;
+}
+.pr2-e {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    font: var(--wst-paragraph-3-font);
+    color: var(--wst-accent-2-color);
+    letter-spacing: var(--wst-paragraph-3-letter-spacing);
+    text-decoration-line: var(--wst-paragraph-3-text-decoration);
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+}
+.pr2-t {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    font: var(--wst-heading-4-font);
+    color: var(--wst-heading-4-color);
+    letter-spacing: var(--wst-heading-4-letter-spacing);
+    text-decoration-line: var(--wst-heading-4-text-decoration);
+}
+.pr2-x {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    font: var(--wst-paragraph-3-font);
+    color: var(--wst-shade-3-color);
+    letter-spacing: var(--wst-paragraph-3-letter-spacing);
+    text-decoration-line: var(--wst-paragraph-3-text-decoration);
+}
+.pr2-b {
+    @apply --button-primary;
+    --preset: baseButton;
+}
+.pr2-b .label {
+    @apply --button-primary-label;
+}
+.pr2-p-ic {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    --borderBottomStyle: var(--wst-box-primary-border-bottom-style);
+    --backdropFilter: var(--wst-box-primary-backdrop-filter);
+    --borderBottomWidth: var(--wst-box-primary-border-bottom-width);
+    --borderBottomColor: var(--wst-box-primary-border-bottom-color);
+    --borderStartEndRadius: var(--wst-box-primary-border-top-right-radius);
+    --boxShadow: var(--wst-box-primary-box-shadow);
+    --borderInlineEndWidth: var(--wst-box-primary-border-right-width);
+    --borderTopWidth: var(--wst-box-primary-border-top-width);
+    --borderInlineStartColor: var(--wst-box-primary-border-left-color);
+    --borderStartStartRadius: var(--wst-box-primary-border-top-left-radius);
+    --borderInlineStartWidth: var(--wst-box-primary-border-left-width);
+    --borderTopStyle: var(--wst-box-primary-border-top-style);
+    --borderEndStartRadius: var(--wst-box-primary-border-bottom-left-radius);
+    --borderInlineStartStyle: var(--wst-box-primary-border-left-style);
+    --borderInlineEndStyle: var(--wst-box-primary-border-right-style);
+    --borderInlineEndColor: var(--wst-box-primary-border-right-color);
+    --borderTopColor: var(--wst-box-primary-border-top-color);
+    --borderEndEndRadius: var(--wst-box-primary-border-bottom-right-radius);
+}
+.pr2-p-bg {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    --backgroundColor: #FFFFFF;
+    --backgroundImage: none;
+    --backgroundColorOpacity: 1;
+}
+.pr2-ic {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    --borderBottomStyle: var(--wst-box-primary-border-bottom-style);
+    --backdropFilter: var(--wst-box-primary-backdrop-filter);
+    --borderBottomWidth: var(--wst-box-primary-border-bottom-width);
+    --borderBottomColor: var(--wst-box-primary-border-bottom-color);
+    --borderStartEndRadius: var(--wst-box-primary-border-top-right-radius);
+    --boxShadow: var(--wst-box-primary-box-shadow);
+    --borderInlineEndWidth: var(--wst-box-primary-border-right-width);
+    --borderTopWidth: var(--wst-box-primary-border-top-width);
+    --borderInlineStartColor: var(--wst-box-primary-border-left-color);
+    --borderStartStartRadius: var(--wst-box-primary-border-top-left-radius);
+    --borderInlineStartWidth: var(--wst-box-primary-border-left-width);
+    --borderTopStyle: var(--wst-box-primary-border-top-style);
+    --borderEndStartRadius: var(--wst-box-primary-border-bottom-left-radius);
+    --borderInlineStartStyle: var(--wst-box-primary-border-left-style);
+    --borderInlineEndStyle: var(--wst-box-primary-border-right-style);
+    --borderInlineEndColor: var(--wst-box-primary-border-right-color);
+    --borderTopColor: var(--wst-box-primary-border-top-color);
+    --borderEndEndRadius: var(--wst-box-primary-border-bottom-right-radius);
+}
+.pr2-bg {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    --backgroundColor: #F3F0EB;
+    --backgroundImage: none;
+    --backgroundColorOpacity: 1;
+}
+.pr3-e {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    font: var(--wst-paragraph-3-font);
+    color: var(--wst-accent-3-color);
+    letter-spacing: var(--wst-paragraph-3-letter-spacing);
+    text-decoration-line: var(--wst-paragraph-3-text-decoration);
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+}
+.pr3-t {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    font: var(--wst-heading-4-font);
+    color: var(--wst-base-1-color);
+    letter-spacing: var(--wst-heading-4-letter-spacing);
+    text-decoration-line: var(--wst-heading-4-text-decoration);
+}
+.pr3-x {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    font: var(--wst-paragraph-3-font);
+    color: #CFC8BF;
+    letter-spacing: var(--wst-paragraph-3-letter-spacing);
+    text-decoration-line: var(--wst-paragraph-3-text-decoration);
+}
+.pr3-b {
+    @apply --button-primary;
+    --preset: baseButton;
+}
+.pr3-b .label {
+    @apply --button-primary-label;
+}
+.pr3-p-ic {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    --borderBottomStyle: var(--wst-box-primary-border-bottom-style);
+    --backdropFilter: var(--wst-box-primary-backdrop-filter);
+    --borderBottomWidth: var(--wst-box-primary-border-bottom-width);
+    --borderBottomColor: var(--wst-box-primary-border-bottom-color);
+    --borderStartEndRadius: var(--wst-box-primary-border-top-right-radius);
+    --boxShadow: var(--wst-box-primary-box-shadow);
+    --borderInlineEndWidth: var(--wst-box-primary-border-right-width);
+    --borderTopWidth: var(--wst-box-primary-border-top-width);
+    --borderInlineStartColor: var(--wst-box-primary-border-left-color);
+    --borderStartStartRadius: var(--wst-box-primary-border-top-left-radius);
+    --borderInlineStartWidth: var(--wst-box-primary-border-left-width);
+    --borderTopStyle: var(--wst-box-primary-border-top-style);
+    --borderEndStartRadius: var(--wst-box-primary-border-bottom-left-radius);
+    --borderInlineStartStyle: var(--wst-box-primary-border-left-style);
+    --borderInlineEndStyle: var(--wst-box-primary-border-right-style);
+    --borderInlineEndColor: var(--wst-box-primary-border-right-color);
+    --borderTopColor: var(--wst-box-primary-border-top-color);
+    --borderEndEndRadius: var(--wst-box-primary-border-bottom-right-radius);
+}
+.pr3-p-bg {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    --backgroundColor: #FFFFFF;
+    --backgroundImage: none;
+    --backgroundColorOpacity: 1;
+}
+.pr3-ic {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    --borderBottomStyle: var(--wst-box-primary-border-bottom-style);
+    --backdropFilter: var(--wst-box-primary-backdrop-filter);
+    --borderBottomWidth: var(--wst-box-primary-border-bottom-width);
+    --borderBottomColor: var(--wst-box-primary-border-bottom-color);
+    --borderStartEndRadius: var(--wst-box-primary-border-top-right-radius);
+    --boxShadow: var(--wst-box-primary-box-shadow);
+    --borderInlineEndWidth: var(--wst-box-primary-border-right-width);
+    --borderTopWidth: var(--wst-box-primary-border-top-width);
+    --borderInlineStartColor: var(--wst-box-primary-border-left-color);
+    --borderStartStartRadius: var(--wst-box-primary-border-top-left-radius);
+    --borderInlineStartWidth: var(--wst-box-primary-border-left-width);
+    --borderTopStyle: var(--wst-box-primary-border-top-style);
+    --borderEndStartRadius: var(--wst-box-primary-border-bottom-left-radius);
+    --borderInlineStartStyle: var(--wst-box-primary-border-left-style);
+    --borderInlineEndStyle: var(--wst-box-primary-border-right-style);
+    --borderInlineEndColor: var(--wst-box-primary-border-right-color);
+    --borderTopColor: var(--wst-box-primary-border-top-color);
+    --borderEndEndRadius: var(--wst-box-primary-border-bottom-right-radius);
+}
+.pr3-bg {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    --backgroundColor: #161412;
+    --backgroundImage: none;
+    --backgroundColorOpacity: 1;
+}
+.promos-bg {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    --backgroundColor: var(--wst-base-1-color);
+    --backgroundImage: none;
+    --backgroundColorOpacity: 1;
+}
+.fd1-p-ic {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    --borderBottomStyle: var(--wst-box-primary-border-bottom-style);
+    --backdropFilter: var(--wst-box-primary-backdrop-filter);
+    --borderBottomWidth: var(--wst-box-primary-border-bottom-width);
+    --borderBottomColor: var(--wst-box-primary-border-bottom-color);
+    --borderStartEndRadius: var(--wst-box-primary-border-top-right-radius);
+    --boxShadow: var(--wst-box-primary-box-shadow);
+    --borderInlineEndWidth: var(--wst-box-primary-border-right-width);
+    --borderTopWidth: var(--wst-box-primary-border-top-width);
+    --borderInlineStartColor: var(--wst-box-primary-border-left-color);
+    --borderStartStartRadius: var(--wst-box-primary-border-top-left-radius);
+    --borderInlineStartWidth: var(--wst-box-primary-border-left-width);
+    --borderTopStyle: var(--wst-box-primary-border-top-style);
+    --borderEndStartRadius: var(--wst-box-primary-border-bottom-left-radius);
+    --borderInlineStartStyle: var(--wst-box-primary-border-left-style);
+    --borderInlineEndStyle: var(--wst-box-primary-border-right-style);
+    --borderInlineEndColor: var(--wst-box-primary-border-right-color);
+    --borderTopColor: var(--wst-box-primary-border-top-color);
+    --borderEndEndRadius: var(--wst-box-primary-border-bottom-right-radius);
+}
+.fd1-p-bg {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    --backgroundColor: #F7F4EF;
+    --backgroundImage: none;
+    --backgroundColorOpacity: 1;
+}
+.fd1-c {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    font: var(--wst-paragraph-3-font);
+    color: var(--wst-shade-3-color);
+    letter-spacing: var(--wst-paragraph-3-letter-spacing);
+    text-decoration-line: var(--wst-paragraph-3-text-decoration);
+}
+.fd1-t {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    font: var(--wst-paragraph-2-font);
+    color: var(--wst-paragraph-2-color);
+    letter-spacing: var(--wst-paragraph-2-letter-spacing);
+    text-decoration-line: var(--wst-paragraph-2-text-decoration);
+}
+.fd1-b {
+    @apply --button-primary;
+    --preset: baseButton;
+}
+.fd1-b .label {
+    @apply --button-primary-label;
+}
+.fd1-ic {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    --borderBottomStyle: var(--wst-box-secondary-border-bottom-style);
+    --backdropFilter: var(--wst-box-secondary-backdrop-filter);
+    --borderBottomWidth: var(--wst-box-secondary-border-bottom-width);
+    --borderBottomColor: var(--wst-box-secondary-border-bottom-color);
+    --borderStartEndRadius: var(--wst-box-secondary-border-top-right-radius);
+    --boxShadow: var(--wst-box-secondary-box-shadow);
+    --borderInlineEndWidth: var(--wst-box-secondary-border-right-width);
+    --borderTopWidth: var(--wst-box-secondary-border-top-width);
+    --borderInlineStartColor: var(--wst-box-secondary-border-left-color);
+    --borderStartStartRadius: var(--wst-box-secondary-border-top-left-radius);
+    --borderInlineStartWidth: var(--wst-box-secondary-border-left-width);
+    --borderTopStyle: var(--wst-box-secondary-border-top-style);
+    --borderEndStartRadius: var(--wst-box-secondary-border-bottom-left-radius);
+    --borderInlineStartStyle: var(--wst-box-secondary-border-left-style);
+    --borderInlineEndStyle: var(--wst-box-secondary-border-right-style);
+    --borderInlineEndColor: var(--wst-box-secondary-border-right-color);
+    --borderTopColor: var(--wst-box-secondary-border-top-color);
+    --borderEndEndRadius: var(--wst-box-secondary-border-bottom-right-radius);
+}
+.fd1-bg {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    --backgroundColor: var(--wst-box-secondary-background-color);
+    --backgroundImage: var(--wst-box-secondary-background-image);
+    --backgroundColorOpacity: var(--wst-box-secondary-background-color-opacity);
+}
+.fd2-p-ic {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    --borderBottomStyle: var(--wst-box-primary-border-bottom-style);
+    --backdropFilter: var(--wst-box-primary-backdrop-filter);
+    --borderBottomWidth: var(--wst-box-primary-border-bottom-width);
+    --borderBottomColor: var(--wst-box-primary-border-bottom-color);
+    --borderStartEndRadius: var(--wst-box-primary-border-top-right-radius);
+    --boxShadow: var(--wst-box-primary-box-shadow);
+    --borderInlineEndWidth: var(--wst-box-primary-border-right-width);
+    --borderTopWidth: var(--wst-box-primary-border-top-width);
+    --borderInlineStartColor: var(--wst-box-primary-border-left-color);
+    --borderStartStartRadius: var(--wst-box-primary-border-top-left-radius);
+    --borderInlineStartWidth: var(--wst-box-primary-border-left-width);
+    --borderTopStyle: var(--wst-box-primary-border-top-style);
+    --borderEndStartRadius: var(--wst-box-primary-border-bottom-left-radius);
+    --borderInlineStartStyle: var(--wst-box-primary-border-left-style);
+    --borderInlineEndStyle: var(--wst-box-primary-border-right-style);
+    --borderInlineEndColor: var(--wst-box-primary-border-right-color);
+    --borderTopColor: var(--wst-box-primary-border-top-color);
+    --borderEndEndRadius: var(--wst-box-primary-border-bottom-right-radius);
+}
+.fd2-p-bg {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    --backgroundColor: #F7F4EF;
+    --backgroundImage: none;
+    --backgroundColorOpacity: 1;
+}
+.fd2-c {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    font: var(--wst-paragraph-3-font);
+    color: var(--wst-shade-3-color);
+    letter-spacing: var(--wst-paragraph-3-letter-spacing);
+    text-decoration-line: var(--wst-paragraph-3-text-decoration);
+}
+.fd2-t {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    font: var(--wst-paragraph-2-font);
+    color: var(--wst-paragraph-2-color);
+    letter-spacing: var(--wst-paragraph-2-letter-spacing);
+    text-decoration-line: var(--wst-paragraph-2-text-decoration);
+}
+.fd2-b {
+    @apply --button-primary;
+    --preset: baseButton;
+}
+.fd2-b .label {
+    @apply --button-primary-label;
+}
+.fd2-ic {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    --borderBottomStyle: var(--wst-box-secondary-border-bottom-style);
+    --backdropFilter: var(--wst-box-secondary-backdrop-filter);
+    --borderBottomWidth: var(--wst-box-secondary-border-bottom-width);
+    --borderBottomColor: var(--wst-box-secondary-border-bottom-color);
+    --borderStartEndRadius: var(--wst-box-secondary-border-top-right-radius);
+    --boxShadow: var(--wst-box-secondary-box-shadow);
+    --borderInlineEndWidth: var(--wst-box-secondary-border-right-width);
+    --borderTopWidth: var(--wst-box-secondary-border-top-width);
+    --borderInlineStartColor: var(--wst-box-secondary-border-left-color);
+    --borderStartStartRadius: var(--wst-box-secondary-border-top-left-radius);
+    --borderInlineStartWidth: var(--wst-box-secondary-border-left-width);
+    --borderTopStyle: var(--wst-box-secondary-border-top-style);
+    --borderEndStartRadius: var(--wst-box-secondary-border-bottom-left-radius);
+    --borderInlineStartStyle: var(--wst-box-secondary-border-left-style);
+    --borderInlineEndStyle: var(--wst-box-secondary-border-right-style);
+    --borderInlineEndColor: var(--wst-box-secondary-border-right-color);
+    --borderTopColor: var(--wst-box-secondary-border-top-color);
+    --borderEndEndRadius: var(--wst-box-secondary-border-bottom-right-radius);
+}
+.fd2-bg {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    --backgroundColor: var(--wst-box-secondary-background-color);
+    --backgroundImage: var(--wst-box-secondary-background-image);
+    --backgroundColorOpacity: var(--wst-box-secondary-background-color-opacity);
+}
+.fd3-p-ic {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    --borderBottomStyle: var(--wst-box-primary-border-bottom-style);
+    --backdropFilter: var(--wst-box-primary-backdrop-filter);
+    --borderBottomWidth: var(--wst-box-primary-border-bottom-width);
+    --borderBottomColor: var(--wst-box-primary-border-bottom-color);
+    --borderStartEndRadius: var(--wst-box-primary-border-top-right-radius);
+    --boxShadow: var(--wst-box-primary-box-shadow);
+    --borderInlineEndWidth: var(--wst-box-primary-border-right-width);
+    --borderTopWidth: var(--wst-box-primary-border-top-width);
+    --borderInlineStartColor: var(--wst-box-primary-border-left-color);
+    --borderStartStartRadius: var(--wst-box-primary-border-top-left-radius);
+    --borderInlineStartWidth: var(--wst-box-primary-border-left-width);
+    --borderTopStyle: var(--wst-box-primary-border-top-style);
+    --borderEndStartRadius: var(--wst-box-primary-border-bottom-left-radius);
+    --borderInlineStartStyle: var(--wst-box-primary-border-left-style);
+    --borderInlineEndStyle: var(--wst-box-primary-border-right-style);
+    --borderInlineEndColor: var(--wst-box-primary-border-right-color);
+    --borderTopColor: var(--wst-box-primary-border-top-color);
+    --borderEndEndRadius: var(--wst-box-primary-border-bottom-right-radius);
+}
+.fd3-p-bg {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    --backgroundColor: #F7F4EF;
+    --backgroundImage: none;
+    --backgroundColorOpacity: 1;
+}
+.fd3-c {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    font: var(--wst-paragraph-3-font);
+    color: var(--wst-shade-3-color);
+    letter-spacing: var(--wst-paragraph-3-letter-spacing);
+    text-decoration-line: var(--wst-paragraph-3-text-decoration);
+}
+.fd3-t {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    font: var(--wst-paragraph-2-font);
+    color: var(--wst-paragraph-2-color);
+    letter-spacing: var(--wst-paragraph-2-letter-spacing);
+    text-decoration-line: var(--wst-paragraph-2-text-decoration);
+}
+.fd3-b {
+    @apply --button-primary;
+    --preset: baseButton;
+}
+.fd3-b .label {
+    @apply --button-primary-label;
+}
+.fd3-ic {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    --borderBottomStyle: var(--wst-box-secondary-border-bottom-style);
+    --backdropFilter: var(--wst-box-secondary-backdrop-filter);
+    --borderBottomWidth: var(--wst-box-secondary-border-bottom-width);
+    --borderBottomColor: var(--wst-box-secondary-border-bottom-color);
+    --borderStartEndRadius: var(--wst-box-secondary-border-top-right-radius);
+    --boxShadow: var(--wst-box-secondary-box-shadow);
+    --borderInlineEndWidth: var(--wst-box-secondary-border-right-width);
+    --borderTopWidth: var(--wst-box-secondary-border-top-width);
+    --borderInlineStartColor: var(--wst-box-secondary-border-left-color);
+    --borderStartStartRadius: var(--wst-box-secondary-border-top-left-radius);
+    --borderInlineStartWidth: var(--wst-box-secondary-border-left-width);
+    --borderTopStyle: var(--wst-box-secondary-border-top-style);
+    --borderEndStartRadius: var(--wst-box-secondary-border-bottom-left-radius);
+    --borderInlineStartStyle: var(--wst-box-secondary-border-left-style);
+    --borderInlineEndStyle: var(--wst-box-secondary-border-right-style);
+    --borderInlineEndColor: var(--wst-box-secondary-border-right-color);
+    --borderTopColor: var(--wst-box-secondary-border-top-color);
+    --borderEndEndRadius: var(--wst-box-secondary-border-bottom-right-radius);
+}
+.fd3-bg {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    --backgroundColor: var(--wst-box-secondary-background-color);
+    --backgroundImage: var(--wst-box-secondary-background-image);
+    --backgroundColorOpacity: var(--wst-box-secondary-background-color-opacity);
+}
+.fd4-p-ic {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    --borderBottomStyle: var(--wst-box-primary-border-bottom-style);
+    --backdropFilter: var(--wst-box-primary-backdrop-filter);
+    --borderBottomWidth: var(--wst-box-primary-border-bottom-width);
+    --borderBottomColor: var(--wst-box-primary-border-bottom-color);
+    --borderStartEndRadius: var(--wst-box-primary-border-top-right-radius);
+    --boxShadow: var(--wst-box-primary-box-shadow);
+    --borderInlineEndWidth: var(--wst-box-primary-border-right-width);
+    --borderTopWidth: var(--wst-box-primary-border-top-width);
+    --borderInlineStartColor: var(--wst-box-primary-border-left-color);
+    --borderStartStartRadius: var(--wst-box-primary-border-top-left-radius);
+    --borderInlineStartWidth: var(--wst-box-primary-border-left-width);
+    --borderTopStyle: var(--wst-box-primary-border-top-style);
+    --borderEndStartRadius: var(--wst-box-primary-border-bottom-left-radius);
+    --borderInlineStartStyle: var(--wst-box-primary-border-left-style);
+    --borderInlineEndStyle: var(--wst-box-primary-border-right-style);
+    --borderInlineEndColor: var(--wst-box-primary-border-right-color);
+    --borderTopColor: var(--wst-box-primary-border-top-color);
+    --borderEndEndRadius: var(--wst-box-primary-border-bottom-right-radius);
+}
+.fd4-p-bg {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    --backgroundColor: #F7F4EF;
+    --backgroundImage: none;
+    --backgroundColorOpacity: 1;
+}
+.fd4-c {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    font: var(--wst-paragraph-3-font);
+    color: var(--wst-shade-3-color);
+    letter-spacing: var(--wst-paragraph-3-letter-spacing);
+    text-decoration-line: var(--wst-paragraph-3-text-decoration);
+}
+.fd4-t {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    font: var(--wst-paragraph-2-font);
+    color: var(--wst-paragraph-2-color);
+    letter-spacing: var(--wst-paragraph-2-letter-spacing);
+    text-decoration-line: var(--wst-paragraph-2-text-decoration);
+}
+.fd4-b {
+    @apply --button-primary;
+    --preset: baseButton;
+}
+.fd4-b .label {
+    @apply --button-primary-label;
+}
+.fd4-ic {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    --borderBottomStyle: var(--wst-box-secondary-border-bottom-style);
+    --backdropFilter: var(--wst-box-secondary-backdrop-filter);
+    --borderBottomWidth: var(--wst-box-secondary-border-bottom-width);
+    --borderBottomColor: var(--wst-box-secondary-border-bottom-color);
+    --borderStartEndRadius: var(--wst-box-secondary-border-top-right-radius);
+    --boxShadow: var(--wst-box-secondary-box-shadow);
+    --borderInlineEndWidth: var(--wst-box-secondary-border-right-width);
+    --borderTopWidth: var(--wst-box-secondary-border-top-width);
+    --borderInlineStartColor: var(--wst-box-secondary-border-left-color);
+    --borderStartStartRadius: var(--wst-box-secondary-border-top-left-radius);
+    --borderInlineStartWidth: var(--wst-box-secondary-border-left-width);
+    --borderTopStyle: var(--wst-box-secondary-border-top-style);
+    --borderEndStartRadius: var(--wst-box-secondary-border-bottom-left-radius);
+    --borderInlineStartStyle: var(--wst-box-secondary-border-left-style);
+    --borderInlineEndStyle: var(--wst-box-secondary-border-right-style);
+    --borderInlineEndColor: var(--wst-box-secondary-border-right-color);
+    --borderTopColor: var(--wst-box-secondary-border-top-color);
+    --borderEndEndRadius: var(--wst-box-secondary-border-bottom-right-radius);
+}
+.fd4-bg {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    --backgroundColor: var(--wst-box-secondary-background-color);
+    --backgroundImage: var(--wst-box-secondary-background-image);
+    --backgroundColorOpacity: var(--wst-box-secondary-background-color-opacity);
 }
 .fe-tt {
     --spx-ref-width: 1280;
     --spx-resolver-type: scale;
-    font: var(--wst-heading-2-font);
-    color: var(--wst-heading-2-color);
-    letter-spacing: var(--wst-heading-2-letter-spacing);
-    text-decoration-line: var(--wst-heading-2-text-decoration);
-}
-.fg1-ic {
-    --spx-ref-width: 1280;
-    --spx-resolver-type: scale;
-    --borderBottomStyle: var(--wst-box-secondary-border-bottom-style);
-    --backdropFilter: var(--wst-box-secondary-backdrop-filter);
-    --borderBottomWidth: var(--wst-box-secondary-border-bottom-width);
-    --borderBottomColor: var(--wst-box-secondary-border-bottom-color);
-    --borderStartEndRadius: var(--wst-box-secondary-border-top-right-radius);
-    --boxShadow: var(--wst-box-secondary-box-shadow);
-    --borderInlineEndWidth: var(--wst-box-secondary-border-right-width);
-    --borderTopWidth: var(--wst-box-secondary-border-top-width);
-    --borderInlineStartColor: var(--wst-box-secondary-border-left-color);
-    --borderStartStartRadius: var(--wst-box-secondary-border-top-left-radius);
-    --borderInlineStartWidth: var(--wst-box-secondary-border-left-width);
-    --borderTopStyle: var(--wst-box-secondary-border-top-style);
-    --borderEndStartRadius: var(--wst-box-secondary-border-bottom-left-radius);
-    --borderInlineStartStyle: var(--wst-box-secondary-border-left-style);
-    --borderInlineEndStyle: var(--wst-box-secondary-border-right-style);
-    --borderInlineEndColor: var(--wst-box-secondary-border-right-color);
-    --borderTopColor: var(--wst-box-secondary-border-top-color);
-    --borderEndEndRadius: var(--wst-box-secondary-border-bottom-right-radius);
-}
-.fg1-bg {
-    --spx-ref-width: 1280;
-    --spx-resolver-type: scale;
-    --backgroundColor: var(--wst-box-secondary-background-color);
-    --backgroundImage: var(--wst-box-secondary-background-image);
-    --backgroundColorOpacity: var(--wst-box-secondary-background-color-opacity);
-}
-.fg1-t {
-    --spx-ref-width: 1280;
-    --spx-resolver-type: scale;
-    font: var(--wst-paragraph-2-font);
-    color: var(--wst-paragraph-2-color);
-    letter-spacing: var(--wst-paragraph-2-letter-spacing);
-    text-decoration-line: var(--wst-paragraph-2-text-decoration);
-}
-.fg1-b {
-    @apply --button-primary;
-    --preset: baseButton;
-}
-.fg1-b .label {
-    @apply --button-primary-label;
-}
-.fg2-ic {
-    --spx-ref-width: 1280;
-    --spx-resolver-type: scale;
-    --borderBottomStyle: var(--wst-box-secondary-border-bottom-style);
-    --backdropFilter: var(--wst-box-secondary-backdrop-filter);
-    --borderBottomWidth: var(--wst-box-secondary-border-bottom-width);
-    --borderBottomColor: var(--wst-box-secondary-border-bottom-color);
-    --borderStartEndRadius: var(--wst-box-secondary-border-top-right-radius);
-    --boxShadow: var(--wst-box-secondary-box-shadow);
-    --borderInlineEndWidth: var(--wst-box-secondary-border-right-width);
-    --borderTopWidth: var(--wst-box-secondary-border-top-width);
-    --borderInlineStartColor: var(--wst-box-secondary-border-left-color);
-    --borderStartStartRadius: var(--wst-box-secondary-border-top-left-radius);
-    --borderInlineStartWidth: var(--wst-box-secondary-border-left-width);
-    --borderTopStyle: var(--wst-box-secondary-border-top-style);
-    --borderEndStartRadius: var(--wst-box-secondary-border-bottom-left-radius);
-    --borderInlineStartStyle: var(--wst-box-secondary-border-left-style);
-    --borderInlineEndStyle: var(--wst-box-secondary-border-right-style);
-    --borderInlineEndColor: var(--wst-box-secondary-border-right-color);
-    --borderTopColor: var(--wst-box-secondary-border-top-color);
-    --borderEndEndRadius: var(--wst-box-secondary-border-bottom-right-radius);
-}
-.fg2-bg {
-    --spx-ref-width: 1280;
-    --spx-resolver-type: scale;
-    --backgroundColor: var(--wst-box-secondary-background-color);
-    --backgroundImage: var(--wst-box-secondary-background-image);
-    --backgroundColorOpacity: var(--wst-box-secondary-background-color-opacity);
-}
-.fg2-t {
-    --spx-ref-width: 1280;
-    --spx-resolver-type: scale;
-    font: var(--wst-paragraph-2-font);
-    color: var(--wst-paragraph-2-color);
-    letter-spacing: var(--wst-paragraph-2-letter-spacing);
-    text-decoration-line: var(--wst-paragraph-2-text-decoration);
-}
-.fg2-b {
-    @apply --button-primary;
-    --preset: baseButton;
-}
-.fg2-b .label {
-    @apply --button-primary-label;
-}
-.fg3-ic {
-    --spx-ref-width: 1280;
-    --spx-resolver-type: scale;
-    --borderBottomStyle: var(--wst-box-secondary-border-bottom-style);
-    --backdropFilter: var(--wst-box-secondary-backdrop-filter);
-    --borderBottomWidth: var(--wst-box-secondary-border-bottom-width);
-    --borderBottomColor: var(--wst-box-secondary-border-bottom-color);
-    --borderStartEndRadius: var(--wst-box-secondary-border-top-right-radius);
-    --boxShadow: var(--wst-box-secondary-box-shadow);
-    --borderInlineEndWidth: var(--wst-box-secondary-border-right-width);
-    --borderTopWidth: var(--wst-box-secondary-border-top-width);
-    --borderInlineStartColor: var(--wst-box-secondary-border-left-color);
-    --borderStartStartRadius: var(--wst-box-secondary-border-top-left-radius);
-    --borderInlineStartWidth: var(--wst-box-secondary-border-left-width);
-    --borderTopStyle: var(--wst-box-secondary-border-top-style);
-    --borderEndStartRadius: var(--wst-box-secondary-border-bottom-left-radius);
-    --borderInlineStartStyle: var(--wst-box-secondary-border-left-style);
-    --borderInlineEndStyle: var(--wst-box-secondary-border-right-style);
-    --borderInlineEndColor: var(--wst-box-secondary-border-right-color);
-    --borderTopColor: var(--wst-box-secondary-border-top-color);
-    --borderEndEndRadius: var(--wst-box-secondary-border-bottom-right-radius);
-}
-.fg3-bg {
-    --spx-ref-width: 1280;
-    --spx-resolver-type: scale;
-    --backgroundColor: var(--wst-box-secondary-background-color);
-    --backgroundImage: var(--wst-box-secondary-background-image);
-    --backgroundColorOpacity: var(--wst-box-secondary-background-color-opacity);
-}
-.fg3-t {
-    --spx-ref-width: 1280;
-    --spx-resolver-type: scale;
-    font: var(--wst-paragraph-2-font);
-    color: var(--wst-paragraph-2-color);
-    letter-spacing: var(--wst-paragraph-2-letter-spacing);
-    text-decoration-line: var(--wst-paragraph-2-text-decoration);
-}
-.fg3-b {
-    @apply --button-primary;
-    --preset: baseButton;
-}
-.fg3-b .label {
-    @apply --button-primary-label;
-}
-.fg4-ic {
-    --spx-ref-width: 1280;
-    --spx-resolver-type: scale;
-    --borderBottomStyle: var(--wst-box-secondary-border-bottom-style);
-    --backdropFilter: var(--wst-box-secondary-backdrop-filter);
-    --borderBottomWidth: var(--wst-box-secondary-border-bottom-width);
-    --borderBottomColor: var(--wst-box-secondary-border-bottom-color);
-    --borderStartEndRadius: var(--wst-box-secondary-border-top-right-radius);
-    --boxShadow: var(--wst-box-secondary-box-shadow);
-    --borderInlineEndWidth: var(--wst-box-secondary-border-right-width);
-    --borderTopWidth: var(--wst-box-secondary-border-top-width);
-    --borderInlineStartColor: var(--wst-box-secondary-border-left-color);
-    --borderStartStartRadius: var(--wst-box-secondary-border-top-left-radius);
-    --borderInlineStartWidth: var(--wst-box-secondary-border-left-width);
-    --borderTopStyle: var(--wst-box-secondary-border-top-style);
-    --borderEndStartRadius: var(--wst-box-secondary-border-bottom-left-radius);
-    --borderInlineStartStyle: var(--wst-box-secondary-border-left-style);
-    --borderInlineEndStyle: var(--wst-box-secondary-border-right-style);
-    --borderInlineEndColor: var(--wst-box-secondary-border-right-color);
-    --borderTopColor: var(--wst-box-secondary-border-top-color);
-    --borderEndEndRadius: var(--wst-box-secondary-border-bottom-right-radius);
-}
-.fg4-bg {
-    --spx-ref-width: 1280;
-    --spx-resolver-type: scale;
-    --backgroundColor: var(--wst-box-secondary-background-color);
-    --backgroundImage: var(--wst-box-secondary-background-image);
-    --backgroundColorOpacity: var(--wst-box-secondary-background-color-opacity);
-}
-.fg4-t {
-    --spx-ref-width: 1280;
-    --spx-resolver-type: scale;
-    font: var(--wst-paragraph-2-font);
-    color: var(--wst-paragraph-2-color);
-    letter-spacing: var(--wst-paragraph-2-letter-spacing);
-    text-decoration-line: var(--wst-paragraph-2-text-decoration);
-}
-.fg4-b {
-    @apply --button-primary;
-    --preset: baseButton;
-}
-.fg4-b .label {
-    @apply --button-primary-label;
+    font: var(--wst-heading-3-font);
+    color: var(--wst-heading-3-color);
+    letter-spacing: var(--wst-heading-3-letter-spacing);
+    text-decoration-line: var(--wst-heading-3-text-decoration);
 }
 .destacados-bg {
     --spx-ref-width: 1280;
     --spx-resolver-type: scale;
-    --backgroundColor: var(--wst-shade-1-color);
+    --backgroundColor: var(--wst-base-1-color);
     --backgroundImage: none;
     --backgroundColorOpacity: 1;
 }
-.sv-eye {
+.bn-e {
     --spx-ref-width: 1280;
     --spx-resolver-type: scale;
     font: var(--wst-paragraph-3-font);
@@ -621,7 +1066,7 @@
     text-transform: uppercase;
     letter-spacing: 0.14em;
 }
-.sv-tt {
+.bn-t {
     --spx-ref-width: 1280;
     --spx-resolver-type: scale;
     font: var(--wst-heading-2-font);
@@ -629,7 +1074,22 @@
     letter-spacing: var(--wst-heading-2-letter-spacing);
     text-decoration-line: var(--wst-heading-2-text-decoration);
 }
-.sg1-ic {
+.bn-x {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    font: var(--wst-paragraph-2-font);
+    color: #CFC8BF;
+    letter-spacing: var(--wst-paragraph-2-letter-spacing);
+    text-decoration-line: var(--wst-paragraph-2-text-decoration);
+}
+.bn-b {
+    @apply --button-primary;
+    --preset: baseButton;
+}
+.bn-b .label {
+    @apply --button-primary-label;
+}
+.bn-p-ic {
     --spx-ref-width: 1280;
     --spx-resolver-type: scale;
     --borderBottomStyle: var(--wst-box-primary-border-bottom-style);
@@ -651,30 +1111,14 @@
     --borderTopColor: var(--wst-box-primary-border-top-color);
     --borderEndEndRadius: var(--wst-box-primary-border-bottom-right-radius);
 }
-.sg1-bg {
+.bn-p-bg {
     --spx-ref-width: 1280;
     --spx-resolver-type: scale;
-    --backgroundColor: #26221F;
+    --backgroundColor: #FFFFFF;
     --backgroundImage: none;
     --backgroundColorOpacity: 1;
 }
-.sg1-t {
-    --spx-ref-width: 1280;
-    --spx-resolver-type: scale;
-    font: var(--wst-heading-5-font);
-    color: var(--wst-base-1-color);
-    letter-spacing: var(--wst-heading-5-letter-spacing);
-    text-decoration-line: var(--wst-heading-5-text-decoration);
-}
-.sg1-x {
-    --spx-ref-width: 1280;
-    --spx-resolver-type: scale;
-    font: var(--wst-paragraph-2-font);
-    color: #CFC8BF;
-    letter-spacing: var(--wst-paragraph-2-letter-spacing);
-    text-decoration-line: var(--wst-paragraph-2-text-decoration);
-}
-.sg2-ic {
+.bn-ic {
     --spx-ref-width: 1280;
     --spx-resolver-type: scale;
     --borderBottomStyle: var(--wst-box-primary-border-bottom-style);
@@ -696,30 +1140,45 @@
     --borderTopColor: var(--wst-box-primary-border-top-color);
     --borderEndEndRadius: var(--wst-box-primary-border-bottom-right-radius);
 }
-.sg2-bg {
+.bn-bg {
     --spx-ref-width: 1280;
     --spx-resolver-type: scale;
-    --backgroundColor: #26221F;
+    --backgroundColor: #161412;
     --backgroundImage: none;
     --backgroundColorOpacity: 1;
 }
-.sg2-t {
+.banner-bg {
     --spx-ref-width: 1280;
     --spx-resolver-type: scale;
-    font: var(--wst-heading-5-font);
-    color: var(--wst-base-1-color);
-    letter-spacing: var(--wst-heading-5-letter-spacing);
-    text-decoration-line: var(--wst-heading-5-text-decoration);
+    --backgroundColor: var(--wst-base-1-color);
+    --backgroundImage: none;
+    --backgroundColorOpacity: 1;
 }
-.sg2-x {
+.be1-n {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    font: var(--wst-heading-6-font);
+    color: var(--wst-accent-1-color);
+    letter-spacing: var(--wst-heading-6-letter-spacing);
+    text-decoration-line: var(--wst-heading-6-text-decoration);
+}
+.be1-t {
     --spx-ref-width: 1280;
     --spx-resolver-type: scale;
     font: var(--wst-paragraph-2-font);
-    color: #CFC8BF;
+    color: var(--wst-paragraph-2-color);
     letter-spacing: var(--wst-paragraph-2-letter-spacing);
     text-decoration-line: var(--wst-paragraph-2-text-decoration);
 }
-.sg3-ic {
+.be1-x {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    font: var(--wst-paragraph-3-font);
+    color: var(--wst-shade-3-color);
+    letter-spacing: var(--wst-paragraph-3-letter-spacing);
+    text-decoration-line: var(--wst-paragraph-3-text-decoration);
+}
+.be1-ic {
     --spx-ref-width: 1280;
     --spx-resolver-type: scale;
     --borderBottomStyle: var(--wst-box-primary-border-bottom-style);
@@ -741,116 +1200,225 @@
     --borderTopColor: var(--wst-box-primary-border-top-color);
     --borderEndEndRadius: var(--wst-box-primary-border-bottom-right-radius);
 }
-.sg3-bg {
+.be1-bg {
     --spx-ref-width: 1280;
     --spx-resolver-type: scale;
-    --backgroundColor: #26221F;
-    --backgroundImage: none;
-    --backgroundColorOpacity: 1;
+    --backgroundColor: var(--wst-box-primary-background-color);
+    --backgroundImage: var(--wst-box-primary-background-image);
+    --backgroundColorOpacity: var(--wst-box-primary-background-color-opacity);
 }
-.sg3-t {
+.be2-n {
     --spx-ref-width: 1280;
     --spx-resolver-type: scale;
-    font: var(--wst-heading-5-font);
-    color: var(--wst-base-1-color);
-    letter-spacing: var(--wst-heading-5-letter-spacing);
-    text-decoration-line: var(--wst-heading-5-text-decoration);
+    font: var(--wst-heading-6-font);
+    color: var(--wst-accent-1-color);
+    letter-spacing: var(--wst-heading-6-letter-spacing);
+    text-decoration-line: var(--wst-heading-6-text-decoration);
 }
-.sg3-x {
+.be2-t {
     --spx-ref-width: 1280;
     --spx-resolver-type: scale;
     font: var(--wst-paragraph-2-font);
-    color: #CFC8BF;
+    color: var(--wst-paragraph-2-color);
     letter-spacing: var(--wst-paragraph-2-letter-spacing);
     text-decoration-line: var(--wst-paragraph-2-text-decoration);
+}
+.be2-x {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    font: var(--wst-paragraph-3-font);
+    color: var(--wst-shade-3-color);
+    letter-spacing: var(--wst-paragraph-3-letter-spacing);
+    text-decoration-line: var(--wst-paragraph-3-text-decoration);
+}
+.be2-ic {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    --borderBottomStyle: var(--wst-box-primary-border-bottom-style);
+    --backdropFilter: var(--wst-box-primary-backdrop-filter);
+    --borderBottomWidth: var(--wst-box-primary-border-bottom-width);
+    --borderBottomColor: var(--wst-box-primary-border-bottom-color);
+    --borderStartEndRadius: var(--wst-box-primary-border-top-right-radius);
+    --boxShadow: var(--wst-box-primary-box-shadow);
+    --borderInlineEndWidth: var(--wst-box-primary-border-right-width);
+    --borderTopWidth: var(--wst-box-primary-border-top-width);
+    --borderInlineStartColor: var(--wst-box-primary-border-left-color);
+    --borderStartStartRadius: var(--wst-box-primary-border-top-left-radius);
+    --borderInlineStartWidth: var(--wst-box-primary-border-left-width);
+    --borderTopStyle: var(--wst-box-primary-border-top-style);
+    --borderEndStartRadius: var(--wst-box-primary-border-bottom-left-radius);
+    --borderInlineStartStyle: var(--wst-box-primary-border-left-style);
+    --borderInlineEndStyle: var(--wst-box-primary-border-right-style);
+    --borderInlineEndColor: var(--wst-box-primary-border-right-color);
+    --borderTopColor: var(--wst-box-primary-border-top-color);
+    --borderEndEndRadius: var(--wst-box-primary-border-bottom-right-radius);
+}
+.be2-bg {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    --backgroundColor: var(--wst-box-primary-background-color);
+    --backgroundImage: var(--wst-box-primary-background-image);
+    --backgroundColorOpacity: var(--wst-box-primary-background-color-opacity);
+}
+.be3-n {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    font: var(--wst-heading-6-font);
+    color: var(--wst-accent-1-color);
+    letter-spacing: var(--wst-heading-6-letter-spacing);
+    text-decoration-line: var(--wst-heading-6-text-decoration);
+}
+.be3-t {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    font: var(--wst-paragraph-2-font);
+    color: var(--wst-paragraph-2-color);
+    letter-spacing: var(--wst-paragraph-2-letter-spacing);
+    text-decoration-line: var(--wst-paragraph-2-text-decoration);
+}
+.be3-x {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    font: var(--wst-paragraph-3-font);
+    color: var(--wst-shade-3-color);
+    letter-spacing: var(--wst-paragraph-3-letter-spacing);
+    text-decoration-line: var(--wst-paragraph-3-text-decoration);
+}
+.be3-ic {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    --borderBottomStyle: var(--wst-box-primary-border-bottom-style);
+    --backdropFilter: var(--wst-box-primary-backdrop-filter);
+    --borderBottomWidth: var(--wst-box-primary-border-bottom-width);
+    --borderBottomColor: var(--wst-box-primary-border-bottom-color);
+    --borderStartEndRadius: var(--wst-box-primary-border-top-right-radius);
+    --boxShadow: var(--wst-box-primary-box-shadow);
+    --borderInlineEndWidth: var(--wst-box-primary-border-right-width);
+    --borderTopWidth: var(--wst-box-primary-border-top-width);
+    --borderInlineStartColor: var(--wst-box-primary-border-left-color);
+    --borderStartStartRadius: var(--wst-box-primary-border-top-left-radius);
+    --borderInlineStartWidth: var(--wst-box-primary-border-left-width);
+    --borderTopStyle: var(--wst-box-primary-border-top-style);
+    --borderEndStartRadius: var(--wst-box-primary-border-bottom-left-radius);
+    --borderInlineStartStyle: var(--wst-box-primary-border-left-style);
+    --borderInlineEndStyle: var(--wst-box-primary-border-right-style);
+    --borderInlineEndColor: var(--wst-box-primary-border-right-color);
+    --borderTopColor: var(--wst-box-primary-border-top-color);
+    --borderEndEndRadius: var(--wst-box-primary-border-bottom-right-radius);
+}
+.be3-bg {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    --backgroundColor: var(--wst-box-primary-background-color);
+    --backgroundImage: var(--wst-box-primary-background-image);
+    --backgroundColorOpacity: var(--wst-box-primary-background-color-opacity);
+}
+.be4-n {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    font: var(--wst-heading-6-font);
+    color: var(--wst-accent-1-color);
+    letter-spacing: var(--wst-heading-6-letter-spacing);
+    text-decoration-line: var(--wst-heading-6-text-decoration);
+}
+.be4-t {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    font: var(--wst-paragraph-2-font);
+    color: var(--wst-paragraph-2-color);
+    letter-spacing: var(--wst-paragraph-2-letter-spacing);
+    text-decoration-line: var(--wst-paragraph-2-text-decoration);
+}
+.be4-x {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    font: var(--wst-paragraph-3-font);
+    color: var(--wst-shade-3-color);
+    letter-spacing: var(--wst-paragraph-3-letter-spacing);
+    text-decoration-line: var(--wst-paragraph-3-text-decoration);
+}
+.be4-ic {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    --borderBottomStyle: var(--wst-box-primary-border-bottom-style);
+    --backdropFilter: var(--wst-box-primary-backdrop-filter);
+    --borderBottomWidth: var(--wst-box-primary-border-bottom-width);
+    --borderBottomColor: var(--wst-box-primary-border-bottom-color);
+    --borderStartEndRadius: var(--wst-box-primary-border-top-right-radius);
+    --boxShadow: var(--wst-box-primary-box-shadow);
+    --borderInlineEndWidth: var(--wst-box-primary-border-right-width);
+    --borderTopWidth: var(--wst-box-primary-border-top-width);
+    --borderInlineStartColor: var(--wst-box-primary-border-left-color);
+    --borderStartStartRadius: var(--wst-box-primary-border-top-left-radius);
+    --borderInlineStartWidth: var(--wst-box-primary-border-left-width);
+    --borderTopStyle: var(--wst-box-primary-border-top-style);
+    --borderEndStartRadius: var(--wst-box-primary-border-bottom-left-radius);
+    --borderInlineStartStyle: var(--wst-box-primary-border-left-style);
+    --borderInlineEndStyle: var(--wst-box-primary-border-right-style);
+    --borderInlineEndColor: var(--wst-box-primary-border-right-color);
+    --borderTopColor: var(--wst-box-primary-border-top-color);
+    --borderEndEndRadius: var(--wst-box-primary-border-bottom-right-radius);
+}
+.be4-bg {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    --backgroundColor: var(--wst-box-primary-background-color);
+    --backgroundImage: var(--wst-box-primary-background-image);
+    --backgroundColorOpacity: var(--wst-box-primary-background-color-opacity);
 }
 .servicios-bg {
     --spx-ref-width: 1280;
     --spx-resolver-type: scale;
-    --backgroundColor: var(--wst-base-2-color);
+    --backgroundColor: var(--wst-base-1-color);
     --backgroundImage: none;
     --backgroundColorOpacity: 1;
 }
-.cta-tt {
+.nw1-t {
     --spx-ref-width: 1280;
     --spx-resolver-type: scale;
-    font: var(--wst-heading-2-font);
-    color: var(--wst-heading-2-color);
-    letter-spacing: var(--wst-heading-2-letter-spacing);
-    text-decoration-line: var(--wst-heading-2-text-decoration);
-    text-align: center;
+    font: var(--wst-heading-6-font);
+    color: var(--wst-heading-6-color);
+    letter-spacing: var(--wst-heading-6-letter-spacing);
+    text-decoration-line: var(--wst-heading-6-text-decoration);
 }
-.cta-tx {
-    --spx-ref-width: 1280;
-    --spx-resolver-type: scale;
-    font: var(--wst-paragraph-1-font);
-    color: var(--wst-paragraph-1-color);
-    letter-spacing: var(--wst-paragraph-1-letter-spacing);
-    text-decoration-line: var(--wst-paragraph-1-text-decoration);
-    text-align: center;
-}
-.cta-b {
-    @apply --button-secondary;
-    --preset: baseButton;
-}
-.cta-b .label {
-    @apply --button-secondary-label;
-}
-.contacto-bg {
-    --spx-ref-width: 1280;
-    --spx-resolver-type: scale;
-    --backgroundColor: var(--wst-accent-1-color);
-    --backgroundImage: none;
-    --backgroundColorOpacity: 1;
-}
-.nw-eye {
+.nw1-x {
     --spx-ref-width: 1280;
     --spx-resolver-type: scale;
     font: var(--wst-paragraph-3-font);
-    color: var(--wst-accent-2-color);
+    color: var(--wst-shade-3-color);
     letter-spacing: var(--wst-paragraph-3-letter-spacing);
     text-decoration-line: var(--wst-paragraph-3-text-decoration);
-    text-transform: uppercase;
-    letter-spacing: 0.14em;
 }
-.nw-tt {
+.nw1-ic {
     --spx-ref-width: 1280;
     --spx-resolver-type: scale;
-    font: var(--wst-heading-2-font);
-    color: var(--wst-heading-2-color);
-    letter-spacing: var(--wst-heading-2-letter-spacing);
-    text-decoration-line: var(--wst-heading-2-text-decoration);
+    --borderBottomStyle: var(--wst-box-secondary-border-bottom-style);
+    --backdropFilter: var(--wst-box-secondary-backdrop-filter);
+    --borderBottomWidth: var(--wst-box-secondary-border-bottom-width);
+    --borderBottomColor: var(--wst-box-secondary-border-bottom-color);
+    --borderStartEndRadius: var(--wst-box-secondary-border-top-right-radius);
+    --boxShadow: var(--wst-box-secondary-box-shadow);
+    --borderInlineEndWidth: var(--wst-box-secondary-border-right-width);
+    --borderTopWidth: var(--wst-box-secondary-border-top-width);
+    --borderInlineStartColor: var(--wst-box-secondary-border-left-color);
+    --borderStartStartRadius: var(--wst-box-secondary-border-top-left-radius);
+    --borderInlineStartWidth: var(--wst-box-secondary-border-left-width);
+    --borderTopStyle: var(--wst-box-secondary-border-top-style);
+    --borderEndStartRadius: var(--wst-box-secondary-border-bottom-left-radius);
+    --borderInlineStartStyle: var(--wst-box-secondary-border-left-style);
+    --borderInlineEndStyle: var(--wst-box-secondary-border-right-style);
+    --borderInlineEndColor: var(--wst-box-secondary-border-right-color);
+    --borderTopColor: var(--wst-box-secondary-border-top-color);
+    --borderEndEndRadius: var(--wst-box-secondary-border-bottom-right-radius);
 }
-.ng1-ic {
+.nw1-bg {
     --spx-ref-width: 1280;
     --spx-resolver-type: scale;
-    --borderBottomStyle: var(--wst-box-primary-border-bottom-style);
-    --backdropFilter: var(--wst-box-primary-backdrop-filter);
-    --borderBottomWidth: var(--wst-box-primary-border-bottom-width);
-    --borderBottomColor: var(--wst-box-primary-border-bottom-color);
-    --borderStartEndRadius: var(--wst-box-primary-border-top-right-radius);
-    --boxShadow: var(--wst-box-primary-box-shadow);
-    --borderInlineEndWidth: var(--wst-box-primary-border-right-width);
-    --borderTopWidth: var(--wst-box-primary-border-top-width);
-    --borderInlineStartColor: var(--wst-box-primary-border-left-color);
-    --borderStartStartRadius: var(--wst-box-primary-border-top-left-radius);
-    --borderInlineStartWidth: var(--wst-box-primary-border-left-width);
-    --borderTopStyle: var(--wst-box-primary-border-top-style);
-    --borderEndStartRadius: var(--wst-box-primary-border-bottom-left-radius);
-    --borderInlineStartStyle: var(--wst-box-primary-border-left-style);
-    --borderInlineEndStyle: var(--wst-box-primary-border-right-style);
-    --borderInlineEndColor: var(--wst-box-primary-border-right-color);
-    --borderTopColor: var(--wst-box-primary-border-top-color);
-    --borderEndEndRadius: var(--wst-box-primary-border-bottom-right-radius);
+    --backgroundColor: var(--wst-box-secondary-background-color);
+    --backgroundImage: var(--wst-box-secondary-background-image);
+    --backgroundColorOpacity: var(--wst-box-secondary-background-color-opacity);
 }
-.ng1-bg {
-    --spx-ref-width: 1280;
-    --spx-resolver-type: scale;
-    --backgroundColor: var(--wst-box-primary-background-color);
-    --backgroundImage: var(--wst-box-primary-background-image);
-    --backgroundColorOpacity: var(--wst-box-primary-background-color-opacity);
-}
-.ng1-t {
+.nw2-t {
     --spx-ref-width: 1280;
     --spx-resolver-type: scale;
     font: var(--wst-heading-6-font);
@@ -858,44 +1426,44 @@
     letter-spacing: var(--wst-heading-6-letter-spacing);
     text-decoration-line: var(--wst-heading-6-text-decoration);
 }
-.ng1-x {
+.nw2-x {
     --spx-ref-width: 1280;
     --spx-resolver-type: scale;
-    font: var(--wst-paragraph-2-font);
+    font: var(--wst-paragraph-3-font);
     color: var(--wst-shade-3-color);
-    letter-spacing: var(--wst-paragraph-2-letter-spacing);
-    text-decoration-line: var(--wst-paragraph-2-text-decoration);
+    letter-spacing: var(--wst-paragraph-3-letter-spacing);
+    text-decoration-line: var(--wst-paragraph-3-text-decoration);
 }
-.ng2-ic {
+.nw2-ic {
     --spx-ref-width: 1280;
     --spx-resolver-type: scale;
-    --borderBottomStyle: var(--wst-box-primary-border-bottom-style);
-    --backdropFilter: var(--wst-box-primary-backdrop-filter);
-    --borderBottomWidth: var(--wst-box-primary-border-bottom-width);
-    --borderBottomColor: var(--wst-box-primary-border-bottom-color);
-    --borderStartEndRadius: var(--wst-box-primary-border-top-right-radius);
-    --boxShadow: var(--wst-box-primary-box-shadow);
-    --borderInlineEndWidth: var(--wst-box-primary-border-right-width);
-    --borderTopWidth: var(--wst-box-primary-border-top-width);
-    --borderInlineStartColor: var(--wst-box-primary-border-left-color);
-    --borderStartStartRadius: var(--wst-box-primary-border-top-left-radius);
-    --borderInlineStartWidth: var(--wst-box-primary-border-left-width);
-    --borderTopStyle: var(--wst-box-primary-border-top-style);
-    --borderEndStartRadius: var(--wst-box-primary-border-bottom-left-radius);
-    --borderInlineStartStyle: var(--wst-box-primary-border-left-style);
-    --borderInlineEndStyle: var(--wst-box-primary-border-right-style);
-    --borderInlineEndColor: var(--wst-box-primary-border-right-color);
-    --borderTopColor: var(--wst-box-primary-border-top-color);
-    --borderEndEndRadius: var(--wst-box-primary-border-bottom-right-radius);
+    --borderBottomStyle: var(--wst-box-secondary-border-bottom-style);
+    --backdropFilter: var(--wst-box-secondary-backdrop-filter);
+    --borderBottomWidth: var(--wst-box-secondary-border-bottom-width);
+    --borderBottomColor: var(--wst-box-secondary-border-bottom-color);
+    --borderStartEndRadius: var(--wst-box-secondary-border-top-right-radius);
+    --boxShadow: var(--wst-box-secondary-box-shadow);
+    --borderInlineEndWidth: var(--wst-box-secondary-border-right-width);
+    --borderTopWidth: var(--wst-box-secondary-border-top-width);
+    --borderInlineStartColor: var(--wst-box-secondary-border-left-color);
+    --borderStartStartRadius: var(--wst-box-secondary-border-top-left-radius);
+    --borderInlineStartWidth: var(--wst-box-secondary-border-left-width);
+    --borderTopStyle: var(--wst-box-secondary-border-top-style);
+    --borderEndStartRadius: var(--wst-box-secondary-border-bottom-left-radius);
+    --borderInlineStartStyle: var(--wst-box-secondary-border-left-style);
+    --borderInlineEndStyle: var(--wst-box-secondary-border-right-style);
+    --borderInlineEndColor: var(--wst-box-secondary-border-right-color);
+    --borderTopColor: var(--wst-box-secondary-border-top-color);
+    --borderEndEndRadius: var(--wst-box-secondary-border-bottom-right-radius);
 }
-.ng2-bg {
+.nw2-bg {
     --spx-ref-width: 1280;
     --spx-resolver-type: scale;
-    --backgroundColor: var(--wst-box-primary-background-color);
-    --backgroundImage: var(--wst-box-primary-background-image);
-    --backgroundColorOpacity: var(--wst-box-primary-background-color-opacity);
+    --backgroundColor: var(--wst-box-secondary-background-color);
+    --backgroundImage: var(--wst-box-secondary-background-image);
+    --backgroundColorOpacity: var(--wst-box-secondary-background-color-opacity);
 }
-.ng2-t {
+.nw3-t {
     --spx-ref-width: 1280;
     --spx-resolver-type: scale;
     font: var(--wst-heading-6-font);
@@ -903,60 +1471,111 @@
     letter-spacing: var(--wst-heading-6-letter-spacing);
     text-decoration-line: var(--wst-heading-6-text-decoration);
 }
-.ng2-x {
+.nw3-x {
     --spx-ref-width: 1280;
     --spx-resolver-type: scale;
-    font: var(--wst-paragraph-2-font);
+    font: var(--wst-paragraph-3-font);
     color: var(--wst-shade-3-color);
-    letter-spacing: var(--wst-paragraph-2-letter-spacing);
-    text-decoration-line: var(--wst-paragraph-2-text-decoration);
+    letter-spacing: var(--wst-paragraph-3-letter-spacing);
+    text-decoration-line: var(--wst-paragraph-3-text-decoration);
 }
-.ng3-ic {
+.nw3-ic {
     --spx-ref-width: 1280;
     --spx-resolver-type: scale;
-    --borderBottomStyle: var(--wst-box-primary-border-bottom-style);
-    --backdropFilter: var(--wst-box-primary-backdrop-filter);
-    --borderBottomWidth: var(--wst-box-primary-border-bottom-width);
-    --borderBottomColor: var(--wst-box-primary-border-bottom-color);
-    --borderStartEndRadius: var(--wst-box-primary-border-top-right-radius);
-    --boxShadow: var(--wst-box-primary-box-shadow);
-    --borderInlineEndWidth: var(--wst-box-primary-border-right-width);
-    --borderTopWidth: var(--wst-box-primary-border-top-width);
-    --borderInlineStartColor: var(--wst-box-primary-border-left-color);
-    --borderStartStartRadius: var(--wst-box-primary-border-top-left-radius);
-    --borderInlineStartWidth: var(--wst-box-primary-border-left-width);
-    --borderTopStyle: var(--wst-box-primary-border-top-style);
-    --borderEndStartRadius: var(--wst-box-primary-border-bottom-left-radius);
-    --borderInlineStartStyle: var(--wst-box-primary-border-left-style);
-    --borderInlineEndStyle: var(--wst-box-primary-border-right-style);
-    --borderInlineEndColor: var(--wst-box-primary-border-right-color);
-    --borderTopColor: var(--wst-box-primary-border-top-color);
-    --borderEndEndRadius: var(--wst-box-primary-border-bottom-right-radius);
+    --borderBottomStyle: var(--wst-box-secondary-border-bottom-style);
+    --backdropFilter: var(--wst-box-secondary-backdrop-filter);
+    --borderBottomWidth: var(--wst-box-secondary-border-bottom-width);
+    --borderBottomColor: var(--wst-box-secondary-border-bottom-color);
+    --borderStartEndRadius: var(--wst-box-secondary-border-top-right-radius);
+    --boxShadow: var(--wst-box-secondary-box-shadow);
+    --borderInlineEndWidth: var(--wst-box-secondary-border-right-width);
+    --borderTopWidth: var(--wst-box-secondary-border-top-width);
+    --borderInlineStartColor: var(--wst-box-secondary-border-left-color);
+    --borderStartStartRadius: var(--wst-box-secondary-border-top-left-radius);
+    --borderInlineStartWidth: var(--wst-box-secondary-border-left-width);
+    --borderTopStyle: var(--wst-box-secondary-border-top-style);
+    --borderEndStartRadius: var(--wst-box-secondary-border-bottom-left-radius);
+    --borderInlineStartStyle: var(--wst-box-secondary-border-left-style);
+    --borderInlineEndStyle: var(--wst-box-secondary-border-right-style);
+    --borderInlineEndColor: var(--wst-box-secondary-border-right-color);
+    --borderTopColor: var(--wst-box-secondary-border-top-color);
+    --borderEndEndRadius: var(--wst-box-secondary-border-bottom-right-radius);
 }
-.ng3-bg {
+.nw3-bg {
     --spx-ref-width: 1280;
     --spx-resolver-type: scale;
-    --backgroundColor: var(--wst-box-primary-background-color);
-    --backgroundImage: var(--wst-box-primary-background-image);
-    --backgroundColorOpacity: var(--wst-box-primary-background-color-opacity);
+    --backgroundColor: var(--wst-box-secondary-background-color);
+    --backgroundImage: var(--wst-box-secondary-background-image);
+    --backgroundColorOpacity: var(--wst-box-secondary-background-color-opacity);
 }
-.ng3-t {
+.nwh-tt {
     --spx-ref-width: 1280;
     --spx-resolver-type: scale;
-    font: var(--wst-heading-6-font);
-    color: var(--wst-heading-6-color);
-    letter-spacing: var(--wst-heading-6-letter-spacing);
-    text-decoration-line: var(--wst-heading-6-text-decoration);
-}
-.ng3-x {
-    --spx-ref-width: 1280;
-    --spx-resolver-type: scale;
-    font: var(--wst-paragraph-2-font);
-    color: var(--wst-shade-3-color);
-    letter-spacing: var(--wst-paragraph-2-letter-spacing);
-    text-decoration-line: var(--wst-paragraph-2-text-decoration);
+    font: var(--wst-heading-3-font);
+    color: var(--wst-heading-3-color);
+    letter-spacing: var(--wst-heading-3-letter-spacing);
+    text-decoration-line: var(--wst-heading-3-text-decoration);
 }
 .noticias-bg {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    --backgroundColor: var(--wst-base-1-color);
+    --backgroundImage: none;
+    --backgroundColorOpacity: 1;
+}
+.ct-t {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    font: var(--wst-heading-4-font);
+    color: var(--wst-base-1-color);
+    letter-spacing: var(--wst-heading-4-letter-spacing);
+    text-decoration-line: var(--wst-heading-4-text-decoration);
+}
+.ct-x {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    font: var(--wst-paragraph-2-font);
+    color: #CFC8BF;
+    letter-spacing: var(--wst-paragraph-2-letter-spacing);
+    text-decoration-line: var(--wst-paragraph-2-text-decoration);
+}
+.ct-b {
+    @apply --button-primary;
+    --preset: baseButton;
+}
+.ct-b .label {
+    @apply --button-primary-label;
+}
+.ctb-ic {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    --borderBottomStyle: var(--wst-box-primary-border-bottom-style);
+    --backdropFilter: var(--wst-box-primary-backdrop-filter);
+    --borderBottomWidth: var(--wst-box-primary-border-bottom-width);
+    --borderBottomColor: var(--wst-box-primary-border-bottom-color);
+    --borderStartEndRadius: var(--wst-box-primary-border-top-right-radius);
+    --boxShadow: var(--wst-box-primary-box-shadow);
+    --borderInlineEndWidth: var(--wst-box-primary-border-right-width);
+    --borderTopWidth: var(--wst-box-primary-border-top-width);
+    --borderInlineStartColor: var(--wst-box-primary-border-left-color);
+    --borderStartStartRadius: var(--wst-box-primary-border-top-left-radius);
+    --borderInlineStartWidth: var(--wst-box-primary-border-left-width);
+    --borderTopStyle: var(--wst-box-primary-border-top-style);
+    --borderEndStartRadius: var(--wst-box-primary-border-bottom-left-radius);
+    --borderInlineStartStyle: var(--wst-box-primary-border-left-style);
+    --borderInlineEndStyle: var(--wst-box-primary-border-right-style);
+    --borderInlineEndColor: var(--wst-box-primary-border-right-color);
+    --borderTopColor: var(--wst-box-primary-border-top-color);
+    --borderEndEndRadius: var(--wst-box-primary-border-bottom-right-radius);
+}
+.ctb-bg {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    --backgroundColor: #161412;
+    --backgroundImage: none;
+    --backgroundColorOpacity: 1;
+}
+.contacto-bg {
     --spx-ref-width: 1280;
     --spx-resolver-type: scale;
     --backgroundColor: var(--wst-base-1-color);

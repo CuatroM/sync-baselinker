@@ -1,36 +1,34 @@
-.comp-mdr17w8k {
-    --spx-ref-width: 1280;
-    --spx-resolver-type: scale;
-    --backgroundColor: var(--wst-base-2-color);
-    --backgroundImage: none;
-    --backgroundColorOpacity: 1;
-}
 .ft-brand {
     --spx-ref-width: 1280;
     --spx-resolver-type: scale;
-    font: var(--wst-heading-5-font);
-    color: var(--wst-base-1-color);
-    letter-spacing: var(--wst-heading-5-letter-spacing);
-    text-decoration-line: var(--wst-heading-5-text-decoration);
-    text-align: center;
-}
-.ft-desc {
-    --spx-ref-width: 1280;
-    --spx-resolver-type: scale;
-    font: var(--wst-paragraph-2-font);
+    font: var(--wst-paragraph-3-font);
     color: #CFC8BF;
-    letter-spacing: var(--wst-paragraph-2-letter-spacing);
-    text-decoration-line: var(--wst-paragraph-2-text-decoration);
-    text-align: center;
+    letter-spacing: var(--wst-paragraph-3-letter-spacing);
+    text-decoration-line: var(--wst-paragraph-3-text-decoration);
 }
-.ft-wa {
+.ft-cat {
     --spx-ref-width: 1280;
     --spx-resolver-type: scale;
-    font: var(--wst-paragraph-2-font);
-    color: var(--wst-accent-3-color);
-    letter-spacing: var(--wst-paragraph-2-letter-spacing);
-    text-decoration-line: var(--wst-paragraph-2-text-decoration);
-    text-align: center;
+    font: var(--wst-paragraph-3-font);
+    color: #CFC8BF;
+    letter-spacing: var(--wst-paragraph-3-letter-spacing);
+    text-decoration-line: var(--wst-paragraph-3-text-decoration);
+}
+.ft-serv {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    font: var(--wst-paragraph-3-font);
+    color: #CFC8BF;
+    letter-spacing: var(--wst-paragraph-3-letter-spacing);
+    text-decoration-line: var(--wst-paragraph-3-text-decoration);
+}
+.ft-cont {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    font: var(--wst-paragraph-3-font);
+    color: #CFC8BF;
+    letter-spacing: var(--wst-paragraph-3-letter-spacing);
+    text-decoration-line: var(--wst-paragraph-3-text-decoration);
 }
 .ft-copy {
     --spx-ref-width: 1280;
@@ -39,7 +37,13 @@
     color: #8F877E;
     letter-spacing: var(--wst-paragraph-3-letter-spacing);
     text-decoration-line: var(--wst-paragraph-3-text-decoration);
-    text-align: center;
+}
+.comp-mdr17w8k {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    --backgroundColor: var(--wst-base-2-color);
+    --backgroundImage: none;
+    --backgroundColorOpacity: 1;
 }
 @media (--variants-mqxfr2bo1) {
 

@@ -20,25 +20,16 @@
     @origami-target internal-container-content-wrapper {
         position: relative;
         display: grid;
-        grid-template-columns: minmax(0px, 1fr);
-        grid-template-rows: min-content min-content min-content 1fr;
+        grid-template-columns: minmax(0px, 1.6fr) minmax(0px, 1fr) minmax(0px, 1fr) minmax(0px, 1fr);
+        grid-template-rows: min-content 1fr;
+        column-gap: --spx(40);
+        row-gap: --spx(0);
         padding-top: --spx(56);
-        padding-bottom: --spx(40);
-        padding-left: --spx(24);
-        padding-right: --spx(24);
+        padding-bottom: --spx(32);
+        padding-left: --spx(64);
+        padding-right: --spx(64);
         --content-max-width: var(--contentMaxWidth, 99999999999px);
     }
-}
-.comp-mdr17w8k {
-    --spx-ref-width: 1280;
-    --spx-resolver-type: scale;
-    width: auto;
-    height: auto;
-    align-self: stretch;
-    justify-self: stretch;
-    grid-row: 1 / -1;
-    grid-column: 1 / -1;
-    position: relative;
 }
 .ft-brand {
     --spx-ref-width: 1280;
@@ -49,41 +40,57 @@
     grid-row: 1 / 2;
     grid-column: 1 / 2;
     align-self: start;
-    justify-self: center;
+    justify-self: start;
     margin-top: --spx(0);
-    margin-bottom: --spx(8);
+    margin-bottom: --spx(0);
     margin-left: --spx(0);
     margin-right: --spx(0);
     position: relative;
 }
-.ft-desc {
+.ft-cat {
     --spx-ref-width: 1280;
     --spx-resolver-type: scale;
     width: 100%;
     height: auto;
     min-width: 0px;
-    grid-row: 2 / 3;
-    grid-column: 1 / 2;
+    grid-row: 1 / 2;
+    grid-column: 2 / 3;
     align-self: start;
-    justify-self: center;
+    justify-self: start;
     margin-top: --spx(0);
-    margin-bottom: --spx(8);
+    margin-bottom: --spx(0);
     margin-left: --spx(0);
     margin-right: --spx(0);
     position: relative;
 }
-.ft-wa {
+.ft-serv {
     --spx-ref-width: 1280;
     --spx-resolver-type: scale;
     width: 100%;
     height: auto;
     min-width: 0px;
-    grid-row: 3 / 4;
-    grid-column: 1 / 2;
+    grid-row: 1 / 2;
+    grid-column: 3 / 4;
     align-self: start;
-    justify-self: center;
+    justify-self: start;
     margin-top: --spx(0);
-    margin-bottom: --spx(32);
+    margin-bottom: --spx(0);
+    margin-left: --spx(0);
+    margin-right: --spx(0);
+    position: relative;
+}
+.ft-cont {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    width: 100%;
+    height: auto;
+    min-width: 0px;
+    grid-row: 1 / 2;
+    grid-column: 4 / 5;
+    align-self: start;
+    justify-self: start;
+    margin-top: --spx(0);
+    margin-bottom: --spx(0);
     margin-left: --spx(0);
     margin-right: --spx(0);
     position: relative;
@@ -94,14 +101,25 @@
     width: 100%;
     height: auto;
     min-width: 0px;
-    grid-row: 4 / 5;
-    grid-column: 1 / 2;
+    grid-row: 2 / 3;
+    grid-column: 1 / 5;
     align-self: start;
-    justify-self: center;
-    margin-top: --spx(0);
+    justify-self: start;
+    margin-top: --spx(40);
     margin-bottom: --spx(0);
     margin-left: --spx(0);
     margin-right: --spx(0);
+    position: relative;
+}
+.comp-mdr17w8k {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    width: auto;
+    height: auto;
+    align-self: stretch;
+    justify-self: stretch;
+    grid-row: 1 / -1;
+    grid-column: 1 / -1;
     position: relative;
 }
 @media (--variants-mqxfr2bo1) {
@@ -119,24 +137,15 @@
         position: relative;
         display: grid;
         grid-template-columns: minmax(0px, 1fr);
-        grid-template-rows: min-content min-content min-content 1fr;
-        padding-top: 56px;
-        padding-bottom: 40px;
-        padding-left: 24px;
-        padding-right: 24px;
+        grid-template-rows: min-content min-content min-content min-content 1fr;
+        column-gap: 0px;
+        row-gap: 0px;
+        padding-top: 40px;
+        padding-bottom: 28px;
+        padding-left: 20px;
+        padding-right: 20px;
         --content-max-width: var(--contentMaxWidth, 99999999999px);
     }
-}
-.comp-mdr17w8k {
-    --spx-ref-width: 390;
-    --spx-resolver-type: scale;
-    width: auto;
-    height: auto;
-    align-self: stretch;
-    justify-self: stretch;
-    grid-row: 1 / -1;
-    grid-column: 1 / -1;
-    position: relative;
 }
 .ft-brand {
     --spx-ref-width: 390;
@@ -147,14 +156,14 @@
     grid-row: 1 / 2;
     grid-column: 1 / 2;
     align-self: start;
-    justify-self: center;
+    justify-self: start;
     margin-top: 0px;
-    margin-bottom: 8px;
+    margin-bottom: 20px;
     margin-left: 0px;
     margin-right: 0px;
     position: relative;
 }
-.ft-desc {
+.ft-cat {
     --spx-ref-width: 390;
     --spx-resolver-type: scale;
     width: 100%;
@@ -163,14 +172,14 @@
     grid-row: 2 / 3;
     grid-column: 1 / 2;
     align-self: start;
-    justify-self: center;
+    justify-self: start;
     margin-top: 0px;
-    margin-bottom: 8px;
+    margin-bottom: 20px;
     margin-left: 0px;
     margin-right: 0px;
     position: relative;
 }
-.ft-wa {
+.ft-serv {
     --spx-ref-width: 390;
     --spx-resolver-type: scale;
     width: 100%;
@@ -179,9 +188,25 @@
     grid-row: 3 / 4;
     grid-column: 1 / 2;
     align-self: start;
-    justify-self: center;
+    justify-self: start;
     margin-top: 0px;
-    margin-bottom: 32px;
+    margin-bottom: 20px;
+    margin-left: 0px;
+    margin-right: 0px;
+    position: relative;
+}
+.ft-cont {
+    --spx-ref-width: 390;
+    --spx-resolver-type: scale;
+    width: 100%;
+    height: auto;
+    min-width: 0px;
+    grid-row: 4 / 5;
+    grid-column: 1 / 2;
+    align-self: start;
+    justify-self: start;
+    margin-top: 0px;
+    margin-bottom: 20px;
     margin-left: 0px;
     margin-right: 0px;
     position: relative;
@@ -192,14 +217,25 @@
     width: 100%;
     height: auto;
     min-width: 0px;
-    grid-row: 4 / 5;
+    grid-row: 5 / 6;
     grid-column: 1 / 2;
     align-self: start;
-    justify-self: center;
-    margin-top: 0px;
+    justify-self: start;
+    margin-top: 8px;
     margin-bottom: 0px;
     margin-left: 0px;
     margin-right: 0px;
+    position: relative;
+}
+.comp-mdr17w8k {
+    --spx-ref-width: 390;
+    --spx-resolver-type: scale;
+    width: auto;
+    height: auto;
+    align-self: stretch;
+    justify-self: stretch;
+    grid-row: 1 / -1;
+    grid-column: 1 / -1;
     position: relative;
 }
 }

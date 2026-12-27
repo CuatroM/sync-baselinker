@@ -1,0 +1,183 @@
+import json, os
+exec(open("lib.py").read())
+def u_(ref): return (lambda v: f"--spx({v})") if ref == D else (lambda v: f"{v}px")
+def gridbox(cls, inner, pos_d, pos_m, cols_d, cols_m, rows_d, rows_m, pad_d=(0,0,0,0), pad_m=(0,0,0,0), gap_d=0, gap_m=0, w_d="100%", w_m="100%", mt_d=0, mt_m=0, mb_d=0, mb_m=0, al="start", js="start", paint=None, slot="primary", flex=None):
+    """BoxContainer whose IC is a grid (or flex stack if flex=(dir_d,dir_m))."""
+    lay(cls, [f"width: {w_d}", "height: auto", "min-width: 0px", "min-height: 0px", *pos_d, f"align-self: {al}", f"justify-self: {js}", f"margin-top: --spx({mt_d})", f"margin-bottom: --spx({mb_d})", "margin-left: --spx(0)", "margin-right: --spx(0)", "position: relative"],
+             [f"width: {w_m}", "height: auto", "min-width: 0px", "min-height: 0px", *pos_m, f"align-self: {al}", f"justify-self: {js}", f"margin-top: {mt_m}px", f"margin-bottom: {mb_m}px", "margin-left: 0px", "margin-right: 0px", "position: relative"])
+    for lst, ref, c, r, p, g in ((L, D, cols_d, rows_d, pad_d, gap_d), (LM, M, cols_m, rows_m, pad_m, gap_m)):
+        u = u_(ref)
+        if flex:
+            w = ["display: flex", f"flex-direction: {flex[0] if ref == D else flex[1]}"]
+        else:
+            w = ["display: grid", f"grid-template-columns: {c}", f"grid-template-rows: {r}", f"row-gap: {u(g)}", f"column-gap: {u(g)}"]
+        w += [f"padding-top: {u(p[0])}", f"padding-right: {u(p[1])}", f"padding-bottom: {u(p[2])}", f"padding-left: {u(p[3])}"]
+        lst.append(f".{cls}-ic {{\n    --spx-ref-width: {ref};\n    --spx-resolver-type: scale;\n    min-width: --spx(0);\n    {wrap(w)}\n}}")
+    bgcls = None
+    if paint:
+        bgcls = f"{cls}-bg"; sty(f"{cls}-ic", BOX(slot)); bg_layout(bgcls)
+        sty(bgcls, BOXBG(slot) if paint == "slot" else fill(paint))
+    return box(cls, inner, bgcls)
+def text(cls, html, slot, pos_d, pos_m, w_d="100%", w_m="100%", js="start", mt=(0,0), mb=(0,0), color=None, extra=(), al="start"):
+    lay(cls, leaf(w_d, pos_d[0], pos_d[1], al=al, js=js, mt=mt[0], mb=mb[0]), leaf(w_m, pos_m[0], pos_m[1], al=al, js=js, mt=mt[1], mb=mb[1], unit="px"))
+    sty(cls, quartet(slot, color, extra)); return rt(cls, html)
+def picture(cls, iid, alt, pos_d, pos_m, h_d, h_m, w_d="100%", w_m="100%", js="center", al="center"):
+    lay(cls, [f"width: {w_d}", f"height: --spx({h_d})", "min-width: 0px", f"grid-row: {pos_d[0]}", f"grid-column: {pos_d[1]}", f"align-self: {al}", f"justify-self: {js}", "margin-top: --spx(0)", "margin-bottom: --spx(0)", "margin-left: --spx(0)", "margin-right: --spx(0)", "position: relative"],
+             [f"width: {w_m}", f"height: {h_m}px", "min-width: 0px", f"grid-row: {pos_m[0]}", f"grid-column: {pos_m[1]}", f"align-self: {al}", f"justify-self: {js}", "margin-top: 0px", "margin-bottom: 0px", "margin-left: 0px", "margin-right: 0px", "position: relative"])
+    return img(cls, iid, alt)
+def button(cls, label, url, slot, pos_d, pos_m, w_d, w_m="100%", js="start", al="start", mt=(0,0), stack=None):
+    if stack:  # stack child: (order, margin_right_d, margin_bottom_m)
+        o, mr, mbm = stack
+        lay(cls, ["align-self: center", f"order: {o}", f"width: --spx({w_d})", "height: auto", f"margin-right: --spx({mr})" if mr else "margin-right: --spx(0)", "position: relative"],
+                 ["align-self: stretch", f"order: {o}", f"width: {w_m}", "height: auto", f"margin-bottom: {mbm}px", "position: relative"])
+    else:
+        lay(cls, [f"width: --spx({w_d})" if isinstance(w_d, int) else f"width: {w_d}", "height: auto", "min-width: 0px", f"grid-row: {pos_d[0]}", f"grid-column: {pos_d[1]}", f"align-self: {al}", f"justify-self: {js}", f"margin-top: --spx({mt[0]})", "margin-bottom: --spx(0)", "margin-left: --spx(0)", "margin-right: --spx(0)", "position: relative"],
+                 [f"width: {w_m}", "height: auto", "min-width: 0px", f"grid-row: {pos_m[0]}", f"grid-column: {pos_m[1]}", f"align-self: {al}", f"justify-self: {js}", f"margin-top: {mt[1]}px", "margin-bottom: 0px", "margin-left: 0px", "margin-right: 0px", "position: relative"])
+    btn_style(cls, slot); return btn(cls, label, url)
+C1 = "1 / 2"
+def R(i): return f"{i} / {i+1}"
+ORANGE = '<span style="color:#FF8C00">{}</span>'
+PADS = ((40, 40, 64), (28, 28, 16))
+def sec(sid, row, inner, nrows=1, pads=PADS, bg="var(--wst-base-1-color)"):
+    section(sid, row, inner, pads[0], pads[1], ["grid-template-columns: minmax(0px, 1fr)", f"grid-template-rows: {rows(nrows)}"],
+            ["grid-template-columns: minmax(0px, 1fr)", f"grid-template-rows: {rows(nrows)}"], fill(bg))
+def title_row(p, t, sub=None):
+    h = text(f"{p}-tt", f"<h3>{t}</h3>", "heading-3", (R(1), C1), (R(1), C1))
+    return h
+IMG_ID = {k: v for k, v in {
+ "gen_diesel": "d93d2d_001d1bd37e4f4db682c7bb02cebedc13~mv2.jpg", "gen8000": "d93d2d_241c9cdf83a44df8ad780e704ddc63de~mv2.jpg",
+ "gen24": "d93d2d_723f7c48e30848a0b175093ad97af677~mv2.jpg", "geninv": "d93d2d_fe1d51f597b74c8ca1ab1b9a8027fbf0~mv2.jpg",
+ "comp4": "d93d2d_248e2f801cb14920a352355fae8ea620~mv2.jpg", "compduca": "d93d2d_f6a6624bb35c45c3b8d1b937ddb02167~mv2.jpg",
+ "hidro160": "d93d2d_b09f4d293d6d4a77a7d62484420b25bb~mv2.jpg", "hidro110": "d93d2d_c4cbc0e9c6384e3aa75c0fc999e568ca~mv2.jpg", "hidroind": "d93d2d_d179e691ac8541a28aa804346f7920d2~mv2.jpg",
+ "moto": "d93d2d_9e391d5bf3514783b0ea98b75b775dfc~mv2.jpg", "sold": "d93d2d_a0c68ec448014ef09a5327ffbc502bc6~mv2.jpg", "amol": "d93d2d_3b46249077784aa28e02e7b8cc9b5653~mv2.jpg",
+ "mbomba33": "d93d2d_797d066e4c6d4e899c25f0f80aeb0240~mv2.jpg", "bombasum": "d93d2d_a439e407037845c5afb85e907d1d2294~mv2.jpg",
+ "horm10": "d93d2d_5d135ea6366d46d1a155eb236315626b~mv2.jpg", "horm7": "d93d2d_eb2107675feb444891ffa62276cf310a~mv2.jpg",
+ "desmal": "d93d2d_e0c39c2c4c334929bed755fa48eab269~mv2.jpg", "motorweg": "d93d2d_33cb1da7e836496ca5b9c720e645b673~mv2.jpg", "taladro": "d93d2d_8cab032fde2147fca51d0a9f0a0f32ae~mv2.jpg"}.items()}
+IMG_ID.update(json.load(open("img_override.json")) if os.path.exists("img_override.json") else {})
+CONSULTA = "Hola! Quiero pedir un presupuesto."
+
+# ===== HERO (banner redondeado) =====
+txt = "\n".join([
+  text("hero-chip", "<p>Distribuidor de productos FEMA</p>", "paragraph-3", (R(1), C1), (R(1), C1), w_d="max-content", w_m="max-content", mb=(18, 12), color="var(--wst-accent-2-color)", extra=["text-transform: uppercase", "letter-spacing: 0.14em"]),
+  text("hero-tt", f"<h1>Que el trabajo<br>{ORANGE.format('no se detenga.')}</h1>", "heading-1", (R(2), C1), (R(2), C1), mb=(18, 12)),
+  text("hero-tx", "<p>Generadores, compresores, hidrolavadoras, bombas, herramientas y repuestos FEMA. Te asesoramos para que elijas el equipo justo.</p>", "paragraph-1", (R(3), C1), (R(3), C1), w_d="90%", mb=(28, 20), color="var(--wst-shade-3-color)"),
+  gridbox("hero-btns", button("hero-b1", "Pedir presupuesto", wa(CONSULTA), "primary", None, None, 210, stack=(1, 12, 10)) + "\n" + button("hero-b2", "Ver categorías", WA, "secondary", None, None, 180, stack=(2, 0, 0)),
+          ["grid-row: 4 / 5", "grid-column: 1 / 2"], ["grid-row: 4 / 5", "grid-column: 1 / 2"], None, None, None, None, w_d="max-content", flex=("row", "column"), mb_d=28, mb_m=20),
+  text("hero-ben", "<p>✓ Asesoramiento real&nbsp;&nbsp;&nbsp;&nbsp;✓ Servicio técnico&nbsp;&nbsp;&nbsp;&nbsp;✓ Repuestos originales</p>", "paragraph-3", (R(5), C1), (R(5), C1), color="var(--wst-shade-3-color)"),
+])
+pic = gridbox("hero-pic", picture("hero-img", IMG_ID["gen_diesel"], "Generador diésel insonorizado FEMA", (R(1), C1), (R(1), C1), 380, 240),
+              ["grid-row: 1 / 2", "grid-column: 2 / 3"], ["grid-row: 2 / 3", "grid-column: 1 / 2"], "minmax(0px, 1fr)", "minmax(0px, 1fr)", "1fr", "1fr", (20,20,20,20), (12,12,12,12), al="center", paint="slot", slot="secondary")
+hero = gridbox("hero-box", gridbox("hero-txt", txt, ["grid-row: 1 / 2", "grid-column: 1 / 2"], ["grid-row: 1 / 2", "grid-column: 1 / 2"], "minmax(0px, 1fr)", "minmax(0px, 1fr)",
+                                    "min-content min-content min-content min-content 1fr", "min-content min-content min-content min-content 1fr", al="center") + "\n" + pic,
+               [f"grid-row: {R(1)}", f"grid-column: {C1}"], [f"grid-row: {R(1)}", f"grid-column: {C1}"], "minmax(0px, 1fr) minmax(0px, 1fr)", "minmax(0px, 1fr)", "1fr", "min-content 1fr",
+               (56, 56, 56, 56), (28, 20, 20, 20), 48, 24, paint="#FFF1E0")
+sec("hero", 2, hero, pads=((24, 16, 64), (16, 8, 12)))
+
+# ===== CATEGORIAS (tira de 8) =====
+cats = [("Generadores", "gen8000"), ("Compresores", "comp4"), ("Hidrolavadoras", "hidro160"), ("Motosierras y jardín", "moto"),
+        ("Soldadoras", "sold"), ("Herramientas eléctricas", "amol"), ("Bombas", "bombasum"), ("Construcción", "horm7")]
+tints = ["#FFF1E0", "#F3F0EB"]
+tiles = []
+for i, (n, k) in enumerate(cats):
+    c = f"ct{i+1}"
+    inner = picture(f"{c}-img", IMG_ID[k], n, (R(1), C1), (R(1), C1), 104, 60) + "\n" + text(f"{c}-t", f"<p><strong>{n}</strong></p>", "paragraph-3", (R(2), C1), (R(2), C1), mt=(10, 6), extra=["text-align: center"])
+    tiles.append(gridbox(c, inner, [f"grid-row: 1 / 2", f"grid-column: {i+1} / {i+2}"], [f"grid-row: {i//4+1} / {i//4+2}", f"grid-column: {i%4+1} / {i%4+2}"],
+                         "minmax(0px, 1fr)", "minmax(0px, 1fr)", "min-content 1fr", "min-content 1fr", (14,10,14,10), (8,4,8,4), al="stretch", js="stretch", paint=tints[i % 2]))
+strip = gridbox("ctg", "\n".join(tiles), [f"grid-row: {R(2)}", f"grid-column: {C1}"], [f"grid-row: {R(2)}", f"grid-column: {C1}"], cols(8), cols(4), "auto", "auto auto", gap_d=14, gap_m=8, mt_d=20, mt_m=14)
+sec("categorias", 3, title_row("cat", "Comprá por categoría") + "\n" + strip, nrows=2)
+
+# ===== PROMOS (3 banners) =====
+promos = [("Energía para tu obra", "Generadores", "Generadores nafta, diésel e inverter.", "gen24", "#FFF1E0", "primary", "Consultar"),
+          ("Limpieza a presión", "Hidrolavadoras", "Para el hogar, el taller o la industria.", "hidroind", "#F3F0EB", "primary", "Consultar"),
+          ("Servicio técnico", "Taller propio", "Reparación y mantenimiento de equipos FEMA.", "motorweg", "#161412", "primary", "Pedir turno")]
+pcs = []
+for i, (t, eye, tx, k, bg, slot, lab) in enumerate(promos):
+    c = f"pr{i+1}"; dark = bg == "#161412"
+    left = "\n".join([
+        text(f"{c}-e", f"<p>{eye}</p>", "paragraph-3", (R(1), C1), (R(1), C1), mb=(6, 4), color="var(--wst-accent-3-color)" if dark else "var(--wst-accent-2-color)", extra=["text-transform: uppercase", "letter-spacing: 0.12em"]),
+        text(f"{c}-t", f"<h4>{t}</h4>", "heading-4", (R(2), C1), (R(2), C1), mb=(8, 6), color="var(--wst-base-1-color)" if dark else None),
+        text(f"{c}-x", f"<p>{tx}</p>", "paragraph-3", (R(3), C1), (R(3), C1), mb=(16, 12), color="#CFC8BF" if dark else "var(--wst-shade-3-color)"),
+        button(f"{c}-b", lab, wa(f"Hola! Quiero consultar por {eye.lower()}."), slot, (R(4), C1), (R(4), C1), 140, w_m="max-content")])
+    lbox = gridbox(f"{c}-l", left, ["grid-row: 1 / 2", "grid-column: 1 / 2"], ["grid-row: 1 / 2", "grid-column: 1 / 2"], "minmax(0px, 1fr)", "minmax(0px, 1fr)",
+                   "min-content min-content min-content 1fr", "min-content min-content min-content 1fr", al="center")
+    pic = gridbox(f"{c}-p", picture(f"{c}-img", IMG_ID[k], eye, (R(1), C1), (R(1), C1), 150, 120), ["grid-row: 1 / 2", "grid-column: 2 / 3"], ["grid-row: 1 / 2", "grid-column: 2 / 3"],
+                  "minmax(0px, 1fr)", "minmax(0px, 1fr)", "1fr", "1fr", (8,8,8,8), (6,6,6,6), al="center", paint="#FFFFFF")
+    pcs.append(gridbox(c, lbox + "\n" + pic, [f"grid-row: 1 / 2", f"grid-column: {i+1} / {i+2}"], [f"grid-row: {i+1} / {i+2}", "grid-column: 1 / 2"],
+                       "minmax(0px, 1.1fr) minmax(0px, 1fr)", "minmax(0px, 1.2fr) minmax(0px, 1fr)", "1fr", "1fr", (24,20,24,24), (18,14,18,18), 14, 12, al="stretch", js="stretch", paint=bg))
+sec("promos", 4, gridbox("prg", "\n".join(pcs), [f"grid-row: {R(1)}", f"grid-column: {C1}"], [f"grid-row: {R(1)}", f"grid-column: {C1}"], cols(3), cols(1), "auto", "auto auto auto", gap_d=20, gap_m=12),
+    pads=((16, 32, 64), (8, 24, 16)))
+
+# ===== DESTACADOS =====
+feat = [("Generadores", "Generador inverter 212 cc con ruedas", "geninv"), ("Compresores", "Compresor DUCA 39 L sin aceite 4000 W", "compduca"),
+        ("Hidrolavadoras", "Hidrolavadora FEMA 110 bar 1400 W", "hidro110"), ("Bombas", "Motobomba 3x3 6,5 HP 66.000 L/h", "mbomba33")]
+fcs = []
+for i, (cat, n, k) in enumerate(feat):
+    c = f"fd{i+1}"
+    inner = "\n".join([
+        gridbox(f"{c}-p", picture(f"{c}-img", IMG_ID[k], n, (R(1), C1), (R(1), C1), 200, 130), ["grid-row: 1 / 2", "grid-column: 1 / 2"], ["grid-row: 1 / 2", "grid-column: 1 / 2"],
+                "minmax(0px, 1fr)", "minmax(0px, 1fr)", "1fr", "1fr", (12,12,12,12), (8,8,8,8), paint="#F7F4EF"),
+        text(f"{c}-c", f"<p>{cat}</p>", "paragraph-3", (R(2), C1), (R(2), C1), mt=(14, 10), mb=(4, 2), color="var(--wst-shade-3-color)"),
+        text(f"{c}-t", f"<p><strong>{n}</strong></p>", "paragraph-2", (R(3), C1), (R(3), C1), mb=(14, 10)),
+        button(f"{c}-b", "Consultar precio", wa(f"Hola! Quiero consultar por: {n}"), "primary", (R(4), C1), (R(4), C1), "100%", al="end")])
+    rd, cd = divmod(i, 4); rm, cm = divmod(i, 2)
+    fcs.append(gridbox(c, inner, [f"grid-row: {rd+1} / {rd+2}", f"grid-column: {cd+1} / {cd+2}"], [f"grid-row: {rm+1} / {rm+2}", f"grid-column: {cm+1} / {cm+2}"],
+                       "minmax(0px, 1fr)", "minmax(0px, 1fr)", "min-content min-content min-content 1fr", "min-content min-content min-content 1fr", (14,14,14,14), (10,10,10,10), al="stretch", js="stretch", paint="slot", slot="secondary"))
+grid = gridbox("fdg", "\n".join(fcs), [f"grid-row: {R(2)}", f"grid-column: {C1}"], [f"grid-row: {R(2)}", f"grid-column: {C1}"], cols(4), cols(2), "auto", "auto auto", gap_d=20, gap_m=10, mt_d=20, mt_m=14)
+sec("destacados", 5, title_row("fe", "Equipos más consultados") + "\n" + grid, nrows=2)
+
+# ===== BANNER OSCURO =====
+left = "\n".join([
+    text("bn-e", "<p>Trabajo pesado</p>", "paragraph-3", (R(1), C1), (R(1), C1), mb=(14, 10), color="var(--wst-accent-3-color)", extra=["text-transform: uppercase", "letter-spacing: 0.14em"]),
+    text("bn-t", f"<h2>Equipos FEMA para<br>{ORANGE.format('tu obra y tu campo')}</h2>", "heading-2", (R(2), C1), (R(2), C1), mb=(14, 10), color="var(--wst-base-1-color)"),
+    text("bn-x", "<p>Hormigoneras, generadores, motobombas y más. Te decimos cuál conviene para tu trabajo.</p>", "paragraph-2", (R(3), C1), (R(3), C1), w_d="85%", mb=(24, 18), color="#CFC8BF"),
+    button("bn-b", "Pedir presupuesto", wa(CONSULTA), "primary", (R(4), C1), (R(4), C1), 220)])
+bl = gridbox("bn-l", left, ["grid-row: 1 / 2", "grid-column: 1 / 2"], ["grid-row: 1 / 2", "grid-column: 1 / 2"], "minmax(0px, 1fr)", "minmax(0px, 1fr)", "min-content min-content min-content 1fr", "min-content min-content min-content 1fr", al="center")
+bp = gridbox("bn-p", picture("bn-img", IMG_ID["horm10"], "Hormigonera FEMA 400 litros", (R(1), C1), (R(1), C1), 300, 200), ["grid-row: 1 / 2", "grid-column: 2 / 3"], ["grid-row: 2 / 3", "grid-column: 1 / 2"],
+             "minmax(0px, 1fr)", "minmax(0px, 1fr)", "1fr", "1fr", (16,16,16,16), (10,10,10,10), al="center", paint="#FFFFFF")
+sec("banner", 6, gridbox("bn", bl + "\n" + bp, [f"grid-row: {R(1)}", f"grid-column: {C1}"], [f"grid-row: {R(1)}", f"grid-column: {C1}"], "minmax(0px, 1.2fr) minmax(0px, 1fr)", "minmax(0px, 1fr)", "1fr", "min-content 1fr",
+                        (48, 48, 48, 56), (28, 20, 20, 20), 40, 20, paint="#161412"), pads=((16, 32, 64), (8, 24, 16)))
+
+# ===== BENEFICIOS (servicios) =====
+bens = [("Asesoramiento real", "Te ayudamos a elegir el equipo justo."), ("Servicio técnico", "Reparación y mantenimiento FEMA."),
+        ("Repuestos", "Para mantener tus máquinas en marcha."), ("Atención por WhatsApp", "Respuestas rápidas y directas.")]
+bcs = []
+for i, (t, tx) in enumerate(bens):
+    c = f"be{i+1}"
+    inner = "\n".join([text(f"{c}-n", f"<p>0{i+1}</p>", "heading-6", (R(1), C1), (R(1), C1), mb=(6, 4), color="var(--wst-accent-1-color)"),
+                       text(f"{c}-t", f"<p><strong>{t}</strong></p>", "paragraph-2", (R(2), C1), (R(2), C1), mb=(4, 2)),
+                       text(f"{c}-x", f"<p>{tx}</p>", "paragraph-3", (R(3), C1), (R(3), C1), color="var(--wst-shade-3-color)")])
+    bcs.append(gridbox(c, inner, ["grid-row: 1 / 2", f"grid-column: {i+1} / {i+2}"], [f"grid-row: {i//2+1} / {i//2+2}", f"grid-column: {i%2+1} / {i%2+2}"],
+                       "minmax(0px, 1fr)", "minmax(0px, 1fr)", "min-content min-content 1fr", "min-content min-content 1fr", (20,20,20,20), (14,12,14,12), al="stretch", js="stretch", paint="slot", slot="primary"))
+sec("servicios", 7, gridbox("beg", "\n".join(bcs), [f"grid-row: {R(1)}", f"grid-column: {C1}"], [f"grid-row: {R(1)}", f"grid-column: {C1}"], cols(4), cols(2), "auto", "auto auto", gap_d=16, gap_m=10),
+    pads=((16, 32, 64), (8, 24, 16)))
+
+# ===== NOTICIAS =====
+news = [("Cómo elegir un generador", "Potencia, combustible y arranque: qué mirar según el uso que le vas a dar."),
+        ("Mantenimiento del compresor", "Purgar el tanque y revisar el aceite alarga la vida útil del equipo."),
+        ("¿Qué hidrolavadora necesito?", "Presión y caudal: cómo elegir entre uso hogareño, profesional o industrial.")]
+ncs = []
+for i, (t, tx) in enumerate(news):
+    c = f"nw{i+1}"
+    inner = text(f"{c}-t", f"<h6>{t}</h6>", "heading-6", (R(1), C1), (R(1), C1), mb=(8, 6)) + "\n" + text(f"{c}-x", f"<p>{tx}</p>", "paragraph-3", (R(2), C1), (R(2), C1), color="var(--wst-shade-3-color)")
+    ncs.append(gridbox(c, inner, ["grid-row: 1 / 2", f"grid-column: {i+1} / {i+2}"], [f"grid-row: {i+1} / {i+2}", "grid-column: 1 / 2"],
+                       "minmax(0px, 1fr)", "minmax(0px, 1fr)", "min-content 1fr", "min-content 1fr", (22,22,22,22), (16,16,16,16), al="stretch", js="stretch", paint="slot", slot="secondary"))
+grid = gridbox("nwg", "\n".join(ncs), [f"grid-row: {R(2)}", f"grid-column: {C1}"], [f"grid-row: {R(2)}", f"grid-column: {C1}"], cols(3), cols(1), "auto", "auto auto auto", gap_d=20, gap_m=10, mt_d=20, mt_m=14)
+sec("noticias", 8, title_row("nwh", "Consejos y novedades") + "\n" + grid, nrows=2, pads=((24, 32, 64), (16, 24, 16)))
+
+# ===== CONTACTO (caja tipo newsletter) =====
+inner = "\n".join([
+    text("ct-t", "<h4>¿Necesitás un presupuesto?</h4>", "heading-4", (R(1), C1), (R(1), C1), mb=(6, 6), color="var(--wst-base-1-color)"),
+    text("ct-x", "<p>Contanos qué equipo buscás y te respondemos por WhatsApp con precio y disponibilidad.</p>", "paragraph-2", (R(2), C1), (R(2), C1), color="#CFC8BF"),
+    button("ct-b", "Escribinos por WhatsApp", wa(CONSULTA), "primary", ("1 / 3", "2 / 3"), (R(3), C1), 260, js="end", al="center", mt=(0, 18))])
+sec("contacto", 9, gridbox("ctb", inner, [f"grid-row: {R(1)}", f"grid-column: {C1}"], [f"grid-row: {R(1)}", f"grid-column: {C1}"], "minmax(0px, 1.6fr) minmax(0px, 1fr)", "minmax(0px, 1fr)",
+                           "min-content 1fr", "min-content min-content 1fr", (36, 40, 36, 40), (24, 20, 24, 20), 0, 0, paint="#161412"), pads=((16, 56, 64), (8, 40, 16)))
+
+# ===== escribir =====
+jsx = open("out/pages/(home)/structure.jsx").read().split("    >\n")[0] + "    >\n" + "\n".join(sections) + "\n    </Page>\n)\n"
+open("out/pages/(home)/structure.jsx", "w").write(jsx)
+pl = open("page_layout.css").read().replace("grid-template-rows: auto auto auto auto auto auto auto auto;", "grid-template-rows: auto auto auto auto auto auto auto auto auto auto;").replace("grid-row: 8 / 9;", "grid-row: 10 / 11;")
+open("out/pages/(home)/layout.css", "w").write(pl + "\n" + "\n".join(L) + "\n@media (--variants-mqxfr2bo1) {\n" + "\n".join(LM) + "\n}\n")
+SMf = [b for b in SM if b.count("\n") > 3]
+open("out/pages/(home)/style.css", "w").write(open("page_style.css").read() + "\n" + "\n".join(S) + "\n@media (--variants-mqxfr2bo1) {\n" + "\n".join(SMf) + "\n}\n")
+json.dump({"components": {s: {"anchors": {"type": "AnchorInfo", "id": f"anchors-{s}", "name": s}} for s in ["categorias", "destacados", "servicios", "contacto", "noticias"]}}, open("out/anchors.json", "w"))
+print("ok", len(jsx))
