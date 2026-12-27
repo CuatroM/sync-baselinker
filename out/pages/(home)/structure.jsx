@@ -127,7 +127,7 @@ export const Structure = () => (
 <InternalContainer id="cs2-ic" className="cs2-ic" backgroundLayer={[<Background id="cs2-bg" className="cs2-bg" />]}>
 <BoxContainer id="ct9" className="ct9" children={
 <InternalContainer id="ct9-ic" className="ct9-ic" backgroundLayer={[<Background id="ct9-bg" className="ct9-bg" />]}>
-<Image id="ct9-img" className="ct9-img" displayMode={"fit"} image={{ name: "d93d2d_0d3aceb17a774f249550389f1d9a3c71~mv2.jpg", uri: "https://static.wixstatic.com/media/d93d2d_0d3aceb17a774f249550389f1d9a3c71~mv2.jpg", width: 1200, height: 1200, alt: "Abrasivos", type: "Builder.Image" }} />
+<Image id="ct9-img" className="ct9-img" displayMode={"fit"} image={{ name: "d93d2d_30024e7c806741a29756b900e4f08466~mv2.jpg", uri: "https://static.wixstatic.com/media/d93d2d_30024e7c806741a29756b900e4f08466~mv2.jpg", width: 1200, height: 1200, alt: "Abrasivos", type: "Builder.Image" }} />
 <WRichText id="ct9-t" className="ct9-t" richText={{ html: "<p>Abrasivos</p>", id: "dataItem-ct9-t", type: "Builder.RichText" }} />
 </InternalContainer>
 } />

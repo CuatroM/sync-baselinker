@@ -79,7 +79,7 @@ cats = [("Construcción", "horm7"), ("Compresores", "comp4"), ("Jardinería", "m
 tints = ["#FFF1E0", "#F3F0EB"]
 IMG_ID.update({"motores": "d93d2d_4e9c580427444441be621f12e24973ec~mv2.jpg", "hmanual": "d93d2d_0b82384d14f241068275d52abd600fd3~mv2.jpg",
                "aparejo": "d93d2d_7135e0892d6c4adc89b2f2ba1550a6cc~mv2.jpg", "carga": "d93d2d_4cad71650553439286691204f1c46ffb~mv2.jpg",
-               "auto": "d93d2d_d904c42ab5b549789757f8079e406ede~mv2.jpg", "escalera": "d93d2d_8b898bcc22734eb996cae4e1bbe0bd95~mv2.jpg", "abras": "d93d2d_0d3aceb17a774f249550389f1d9a3c71~mv2.jpg",
+               "auto": "d93d2d_d904c42ab5b549789757f8079e406ede~mv2.jpg", "escalera": "d93d2d_8b898bcc22734eb996cae4e1bbe0bd95~mv2.jpg", "abras": "d93d2d_30024e7c806741a29756b900e4f08466~mv2.jpg",
                "aspir": "d93d2d_2c9c47813cd54109ad9a33983355ede8~mv2.jpg"})
 cats2 = cats + [("Abrasivos", "abras"), ("Herramientas eléctricas", "amol"), ("Herramientas manuales", "hmanual"), ("Aparejos", "aparejo"),
                 ("Movimiento de carga", "carga"), ("Automotriz", "auto"), ("Escaleras", "escalera"), ("Aspiradoras", "aspir")]
