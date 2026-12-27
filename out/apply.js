@@ -1,6 +1,6 @@
 const fs = require('fs'), { execSync } = require('child_process'), A = 'packages/site-app/src/', O = '/tmp/w/out/';
 const rd = p => fs.readFileSync(A + p, 'utf8'), wr = (p, s) => fs.writeFileSync(A + p, s), ro = p => fs.readFileSync(O + p, 'utf8');
-const first = execSync('git rev-list --max-parents=0 HEAD').toString().trim().split('\n').pop();
+const first = execSync('git log --format=%H --grep="origami: export of site"').toString().trim().split('\n').pop();
 const orig = p => execSync(`git show ${first}:packages/site-app/src/${p}`).toString();
 // THEME
 let t = orig('global/themes/theme.css');
