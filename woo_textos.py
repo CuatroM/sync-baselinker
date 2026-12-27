@@ -58,7 +58,7 @@ def del_titulo(n, cats, t, rep):
             m = g(rf"(?<![\w,.])({NUM}) ?(?:L|Lts?|Litros?)\b(?! ?/ ?min| por)")
             if m and t not in ("Material eléctrico", "Motor eléctrico", "Motor a explosión", "Generador"): f["Capacidad"] = m[1] + " litros"
             m = g(rf"(?<![\w,.])({NUM}) ?(?:Tn|Ton|Toneladas?)\b")
-            if m: f["Capacidad"] = m[1] + " toneladas"
+            if m: f["Capacidad"] = m[1] + (" tonelada" if m[1] == "1" else " toneladas")
             m = g(rf"(?<![\w,.])({NUM}) ?bar\b")
             if m: f["Presión"] = m[1] + " bar"
         m = g(rf"(?<![\w,.])({NUM}) ?(kg|g|gr)\b\.?")
@@ -75,7 +75,7 @@ def del_titulo(n, cats, t, rep):
     else:
         m = re.search(rf"(?<![\w,./-])(?<!\d )Ø? ?({NUM}(?: ?[./]?\d+/\d+)?|\d+/\d+) ?(mm|cm|\"|Mm|MM)(?!\w)", x)
         if m: f["Medida"] = f"{m[1].strip()}{'' if m[2] == chr(34) else ' '}{m[2].lower()}"
-    m = re.search(r"(?:\(x ?|\bx ?|pack (?:de |x )|caja (?:con |de |x )|paquete (?:con |de )|juego x |set x ?)(\d+) ?(u\b|un\b|unidades|piezas|pzas?|uds)?", x, re.I)
+    m = re.search(r"(?:\(x ?|\bx ?|pack (?:de |x )|caja (?:con |de |x )|paquete (?:con |de )|juego x |set x ?)(\d+) ?(u\b|un\b|unidades|piezas|pzas?|uds)?(?! ?(?:kg|gr?|mm|cm|mts?|m|l|lts?|ml|cc|\"|\d|[.,]\d))", x, re.I)
     if m and (m[2] or re.match(r"\(|pack|caja|paquete|juego|set", m[0], re.I)): f["Presentación"] = f"{m[1]} {'piezas' if (m[2] or '').lower().startswith('p') else 'unidades'}"
     return f
 

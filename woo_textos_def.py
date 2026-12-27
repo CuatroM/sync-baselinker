@@ -4,6 +4,7 @@ import re
 
 # Piezas de repuesto
 PIEZAS = [
+ (r"^cadena.*(distrib|rolo|varilla|tracc|zanj|elevador|transpal)", "Cadena de transmisión", "transmite el movimiento dentro del equipo"),
  (r"^cart?er arranque|^carter (de )?arr", "Carcasa de arranque", "aloja y protege el sistema de arranque"), (r"^correa.*(pulveriz|mochila|desmal|motoguad|hombro)|^arnes", "Correa de sujeción", "permite cargar el equipo mientras se trabaja"),
  (r"^camara term|^detector|^medidor|^nivel laser", "Instrumento de medición", "ayuda a medir y diagnosticar en obra o taller"),
  (r"^transferencia auto", "Transferencia automática", "pasa la alimentación de la red al generador ante un corte de luz"),
@@ -165,8 +166,8 @@ MACH = {"Para motores": "motores", "Para cortacéspedes y tractores": "cortacés
 
 # Herramientas, equipos y materiales
 EQUIPOS = [
- (r"^(rollo )?cadena.*(arm\b|esla|\bes\b|\d ?e\b|3/8|325|404|motos|oregon|carlton|poulan|stihl|husq|castor|castel|echo|oleo|lpx|\bacc)", "Cadena de motosierra", "es el elemento de corte de la motosierra"),
- (r"^linga.*(moto|bici)", "Linga de seguridad", "asegura motos y bicicletas contra robos"), (r"^malacate", "Malacate", "arrastra cargas; para elevar, respetá la capacidad de elevación indicada por el fabricante"),
+ (r"^(rollo )?cadena.*(arm\b|esla|\bes\b|\d ?ea?\b|3/8|325|404|motos|oregon|carlton|poulan|stihl|husq|castor|castel|echo|oleo|lpx|\bacc)", "Cadena de motosierra", "es el elemento de corte de la motosierra"),
+ (r"^cadena.*(zanj|elevador|transpal|tracc)", "Cadena", "transmite el movimiento o el corte en la máquina"), (r"^linga.*(moto|bici)", "Linga de seguridad", "asegura motos y bicicletas contra robos"), (r"^malacate", "Malacate", "arrastra cargas; para elevar, respetá la capacidad de elevación indicada por el fabricante"),
  (r"^discos?\b.*(oxido|strip|speed|bear|carburo)(?!.*flap)", "Disco abrasivo", "desbasta y prepara superficies"),
  (r"^cintas?\b.*(crique|amarre|suje|\d ?kg)", "Cinta de amarre", "sujeta cargas durante el traslado"),
  (r"^buscapolo", "Buscapolos", "detecta si hay tensión en una línea"), (r"^pistola.*(silic|sellad|cartuch)", "Pistola aplicadora", "aplica silicona y selladores en cartucho"), (r"^pinza cortacer", "Pinza cortacerámica", "corta cerámicos a mano"), (r"^traba.*(bici|moto)", "Traba de seguridad", "asegura bicicletas y motos"), (r"^esquinero", "Esquinero", "refuerza y une esquinas"),
@@ -311,7 +312,7 @@ EQUIPOS = [
  (r"^(cerradura|cerrojo|cilindro)", "Cerradura", "asegura puertas y muebles"),
  (r"^(bisagra)", "Bisagra", "permite abrir y cerrar puertas y tapas"),
  (r"^(soga|cuerda|piola|hilo)", "Soga", "ata y sujeta cargas u objetos"),
- (r"^cadena", "Cadena", "sujeta, eleva o asegura"),
+ (r"^cadena", "Cadena", "sujeta, cierra o asegura"),
  (r"^(cable de acero)", "Cable de acero", "sujeta y tracciona cargas"),
  (r"^(cinta).*(teflon|ptfe|sellar)", "Cinta de teflón", "sella roscas en instalaciones de agua y gas"),
  (r"^(cinta).*(aisl)", "Cinta aisladora", "aísla empalmes eléctricos"),
