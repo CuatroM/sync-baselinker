@@ -96,7 +96,6 @@
         display: grid;
         grid-template-columns: minmax(0px, 1fr);
         grid-template-rows: min-content min-content min-content 1fr;
-        align-content: center;
         padding-top: --spx(0);
         padding-bottom: --spx(0);
         padding-left: --spx(0);
