@@ -7,7 +7,7 @@
 import collections, html, json, os, re
 
 from woo_catalogo import plano
-from woo_textos_def import BOLSOS, EQUIPOS, MACH, MAQUINAS, PIEZAS
+from woo_textos_def import BOLSOS, EQUIPOS, MACH, MAQUINAS, NOMBRE_J, PIEZAS
 
 e = lambda x: html.escape(str(x), quote=False)
 sin = lambda h: re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", h or ""))).strip()
@@ -40,6 +40,7 @@ def del_titulo(n, cats, t, rep):
         resto = plano(x).split(" ", 1)[-1]
         m = next((b for a, b in MAQUINAS if a.search(resto) and b not in plano(t or "")), "")
         if m or maqs or mods:
+            m = m or ("equipos" if maqs and not mods else "")
             v = " ".join(y for y in (m, " / ".join(maqs[:3]), ", ".join(mods[:4])) if y)
             f["Para"] = v[0].upper() + v[1:]
     else:
@@ -55,7 +56,7 @@ def del_titulo(n, cats, t, rep):
             m = g(rf"(?<![\w,.])({NUM}) ?rpm\b")
             if m: f["Velocidad"] = m[1] + " RPM"
             m = g(rf"(?<![\w,.])({NUM}) ?(?:L|Lts?|Litros?)\b(?! ?/ ?min| por)")
-            if m and t not in ("Material eléctrico",): f["Capacidad"] = m[1] + " litros"
+            if m and t not in ("Material eléctrico", "Motor eléctrico", "Motor a explosión", "Generador"): f["Capacidad"] = m[1] + " litros"
             m = g(rf"(?<![\w,.])({NUM}) ?(?:Tn|Ton|Toneladas?)\b")
             if m: f["Capacidad"] = m[1] + " toneladas"
             m = g(rf"(?<![\w,.])({NUM}) ?bar\b")
@@ -72,7 +73,7 @@ def del_titulo(n, cats, t, rep):
     if m and (m[2] or m[4] or m[6]) and not re.search(r"\d ?[xX] ?\d+ ?(u|un|unidades)\b", m[0]):
         f["Medidas"] = re.sub(r"\s*[xX]\s*", " x ", m[0]).strip(" .")
     else:
-        m = re.search(rf"(?<![\w,./-])Ø? ?({NUM}(?: ?[./]?\d+/\d+)?|\d+/\d+) ?(mm|cm|\"|Mm|MM)(?!\w)", x)
+        m = re.search(rf"(?<![\w,./-])(?<!\d )Ø? ?({NUM}(?: ?[./]?\d+/\d+)?|\d+/\d+) ?(mm|cm|\"|Mm|MM)(?!\w)", x)
         if m: f["Medida"] = f"{m[1].strip()}{'' if m[2] == chr(34) else ' '}{m[2].lower()}"
     m = re.search(r"(?:\(x ?|\bx ?|pack (?:de |x )|caja (?:con |de |x )|paquete (?:con |de )|juego x |set x ?)(\d+) ?(u\b|un\b|unidades|piezas|pzas?|uds)?", x, re.I)
     if m and (m[2] or re.match(r"\(|pack|caja|paquete|juego|set", m[0], re.I)): f["Presentación"] = f"{m[1]} {'piezas' if (m[2] or '').lower().startswith('p') else 'unidades'}"
@@ -142,6 +143,8 @@ def armar(p, fema=None):
     rep = "Repuestos" in cats
     jya = "Bolsos, bazar y regalos" in cats
     t, d = tipo(n, cats)
+    if jya and t in ("Bolso", "Botella o vaso", "Gorro o sombrero", "Accesorio de abrigo", "Billetera", "Neceser", "Artículo de bazar", "Accesorio de mate", "Organizador", "Accesorio", "Indumentaria", "Artículo de librería", "Perfumería"):
+        t = next((b for a, b in NOMBRE_J if a.search(plano(n))), t)
     if rep and t in ("Material para construcción", "Lija", "Hoja de sierra", "Cincel", "Bocallave", "Instrumento de medición"):
         rep = False
     cod = re.sub(r"#.*$", "", p["sku"])
@@ -151,6 +154,8 @@ def armar(p, fema=None):
 
     def poner(k, v):
         k, v = k.strip(" •*-:"), re.sub(r"\s+", " ", str(v)).strip(" •")
+        v = v[:-1] if re.search(r"[a-z0-9]\.$", v) and v.count(".") == 1 or re.search(r"(cm|mm|kg)\.$", v, re.I) else v
+        v = v.lower() if len(re.findall(r"[A-ZÁÉÍÓÚÑ]{4,}", v)) >= 1 and v.isupper() and len(v) > 8 and " " in v and plano(k) not in ("modelo", "marca", "codigo", "para") else v
         c = canon(k)
         if not k or not v or c in vistos or plano(v) in ("-", "no aplica", "n/a") or FUERA.match(plano(k)) and plano(k) != "observaciones":
             return
@@ -172,10 +177,10 @@ def armar(p, fema=None):
     vieja = intro_de(p["d"])
     vieja = re.sub(r"\s*¡?\s*compr[aá] (ya|ahora)!?!?", "", vieja, flags=re.I).strip()
     vieja = re.split(r"\s*(?:FICHA T[EÉ]CNICA|Ficha t[eé]cnica|CARACTER[IÍ]STICAS)\b", vieja)[0].strip()
-    vieja = re.sub(r"^[A-ZÁÉÍÓÚÑ0-9 \"'/.,()°xX+&-]{12,}? - [\w &]{2,20}? (?=[A-ZÁÉÍÓÚ])", "", vieja)
+    vieja = re.sub(r"^[A-ZÁÉÍÓÚÑ0-9 \"'/.,()°xX+&-]{12,}? - (?:Black Jack|Versa Max|[\w&]+) (?=[A-ZÁÉÍÓÚ])", "", vieja)
     if len(vieja) > 355: vieja = vieja[:355].rsplit(". ", 1)[0].rstrip(".") + "." if ". " in vieja[:355] else corta(vieja, 350)
     if re.search(r"(\.\.\.|…)$", vieja): vieja = vieja.rstrip(".… ").rsplit(".", 1)[0].strip() + "." if "." in vieja.rstrip(".… ") else ""
-    propia = vieja if vieja and vieja not in GENERICAS and len(vieja) >= 40 else ""
+    propia = vieja if vieja and vieja not in GENERICAS and len(vieja) >= 40 and not re.search(r"\$|\bIVA\b|Precio", vieja) else ""
     if propia:
         intro = propia
     else:
@@ -194,17 +199,19 @@ def armar(p, fema=None):
             x = bruto[0]; x = x[0].upper() + x[1:]; x = x.capitalize() if x.isupper() else x
             if len(x) <= 180 and plano(x) not in plano(" ".join(s)): s.append(x.rstrip(".") + ".")
         if not rep and not jya:
-            datos = [f"{k.lower()}{chr(58) if not re.match(chr(92)+"d", dic[c]) else ""} {dic[c]}" for c, k in (("potencia", "Potencia"), ("tension", "Tensión"), ("cilindrada", "Cilindrada"), ("capacidad", "Capacidad"), ("capacidad de carga", "Capacidad de carga"), ("velocidad", "Velocidad"), ("grano", "Grano"), ("medidas", "Medidas"), ("contenido", "Contenido"), ("presentacion", "Presentación")) if dic.get(c) and len(dic[c]) <= 40][:4]
+            datos = [f"{k.lower()}{chr(58) if not re.match(chr(92)+"d", dic[c]) else ""} {dic[c]}" for c, k in (("potencia", "Potencia"), ("tension", "Tensión"), ("cilindrada", "Cilindrada"), ("capacidad", "Capacidad"), ("capacidad de carga", "Capacidad de carga"), ("velocidad", "Velocidad"), ("grano", "Grano"), ("medidas", "Medidas"), ("contenido", "Contenido"), ("presentacion", "Presentación")) if dic.get(c) and len(dic[c]) <= 40 and not (c == "potencia" and not re.search(r"\d ?(hp|cv|w|kw|kva)\b", dic[c], re.I))][:4]
+            datos = [y + " V" if re.fullmatch(r"tensión:? [\d/ ]+", y) else y for y in datos]
             datos = [f"{y[13:]} piezas" if re.fullmatch(r"presentación \d+", y) else y for y in datos]
             datos = [y.replace("medidas ", "medida ", 1) if " x " not in y else y for y in datos]
             if datos: x = ", ".join(datos) + "."; s.append(x[0].upper() + x[1:])
         if rep:
             if dic.get("medidas") and len(dic["medidas"]) <= 40: s.append(f"Medida: {dic['medidas']}.")
             s.append("Pasanos el modelo de tu máquina y confirmamos que sea el indicado.")
-        if not s:
+        if not t:
             u = next((USO[c] for c in cats if c in USO), "")
-            s.append(f"{cats[-1]}: consultanos colores, medidas y disponibilidad por WhatsApp." if jya or not u else f"Para usar en {u[0].lower() + u[1:]}.")
+            s.insert(0, f"{cats[-1]}: consultanos colores, medidas y disponibilidad por WhatsApp." if jya or not u else f"Para usar en {u[0].lower() + u[1:]}.")
         intro = " ".join(s)
+    intro = re.sub(r"(?<!\.)\.\.(?!\.)", ".", re.sub(r"\s+", " ", intro)).strip()
     if re.search(r"[A-ZÁÉÍÓÚÑ ]{40,}", intro) and intro == propia: intro = intro.capitalize()
     # --- resumen para Google
     base = plano(n)

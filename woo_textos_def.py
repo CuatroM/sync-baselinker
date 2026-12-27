@@ -4,6 +4,7 @@ import re
 
 # Piezas de repuesto
 PIEZAS = [
+ (r"^cart?er arranque|^carter (de )?arr", "Carcasa de arranque", "aloja y protege el sistema de arranque"), (r"^correa.*(pulveriz|mochila|desmal|motoguad|hombro)|^arnes", "Correa de sujeción", "permite cargar el equipo mientras se trabaja"),
  (r"^camara term|^detector|^medidor|^nivel laser", "Instrumento de medición", "ayuda a medir y diagnosticar en obra o taller"),
  (r"^transferencia auto", "Transferencia automática", "pasa la alimentación de la red al generador ante un corte de luz"),
  (r"^tubo espuma aisl", "Material para construcción", "se usa en obra y refacción"), (r"^filtro.*(agua|polifos)", "Filtro de agua", "retiene impurezas del agua"),
@@ -164,6 +165,9 @@ MACH = {"Para motores": "motores", "Para cortacéspedes y tractores": "cortacés
 
 # Herramientas, equipos y materiales
 EQUIPOS = [
+ (r"^cintas?\b.*(crique|amarre|suje|\d ?kg)", "Cinta de amarre", "sujeta cargas durante el traslado"),
+ (r"^buscapolo", "Buscapolos", "detecta si hay tensión en una línea"), (r"^pistola.*(silic|sellad|cartuch)", "Pistola aplicadora", "aplica silicona y selladores en cartucho"), (r"^pinza cortacer", "Pinza cortacerámica", "corta cerámicos a mano"), (r"^traba.*(bici|moto)", "Traba de seguridad", "asegura bicicletas y motos"), (r"^esquinero", "Esquinero", "refuerza y une esquinas"),
+ (r"^ruedas?\b.*(flap|lija|abras|scotch|bear)", "Rueda abrasiva", "desbasta y termina superficies"),
  (r"^zapatilla.*(toma|cable|tecla|multin|norma|electr|usb)", "Zapatilla eléctrica", "suma tomas para conectar varios aparatos"),
  (r"^soldadora", "Soldadora", "une metales en trabajos de taller, herrería y montaje"), (r"^equipo hid", "Equipo hidráulico", "da la fuerza de trabajo a la prensa"),
  (r"^espumas? abras|^esponjas? abras", "Lija", "empareja y prepara superficies antes de la terminación"), (r"^llaves? de vaso|^(\w+ )?vaso pro", "Bocallave", "ajusta y afloja tuercas y bulones"),
@@ -265,7 +269,7 @@ EQUIPOS = [
  (r"^disco.*(flap)|^flap", "Disco flap", "desbasta y termina superficies de metal"),
  (r"^disco.*(desbas)", "Disco de desbaste", "rebaja soldaduras y rebabas de metal"),
  (r"^disco.*(lija)|^paquete.*lija", "Disco de lija", "empareja y prepara superficies"),
- (r"^disco.*(sierra|widia|madera|dient)|^hoja.*circular", "Disco de sierra", "corta madera y derivados"),
+ (r"^disco.*(sierra|widia|madera|dient)|^hoja.*circular", "Disco de sierra", "corta el material para el que está indicado"),
  (r"^plato.*(lijad|autoadh)", "Plato para lijadora", "sostiene el disco de lija"),
  (r"^placa (de )?(yeso|cement|osb|dur)|^panel.*(aisl|yeso)|^tubo aisl|^rollo aisl", "Material para construcción", "se usa en obra y refacción"),
  (r"^(pasador|portacand|traba puerta)", "Pasador", "asegura puertas, portones y tranqueras"),
@@ -277,7 +281,7 @@ EQUIPOS = [
  (r"^(hoja|hojas)", "Hoja de corte", "se usa como repuesto de corte en sierras y herramientas"),
  (r"^(piedra|piedras|muela)", "Piedra abrasiva", "afila, desbasta o pule"),
  (r"^(cepillo).*(circ|copa|alam|acero)", "Cepillo de alambre", "quita óxido, pintura y suciedad de superficies"),
- (r"^(punta|puntas)", "Puntas para atornillar", "se usan con atornillador para distintos tornillos"),
+ (r"^(punta|puntas)\b(?!.*(forjad|sds|\d{3} ?x))", "Puntas para atornillar", "se usan con atornillador para distintos tornillos"),
  (r"^(vaso (pro|de|impact|hex|torx)|dado|tubo (hex|largo|impact|enc|torx|bihex|\d|\")|bocallave|juego (de )?(tubos|bocallaves|dados))", "Bocallave", "ajusta y afloja tuercas y bulones"),
  (r"^(llave)", "Llave", "ajusta y afloja tuercas, bulones o conexiones"),
  (r"^(destornillador|juego (de )?destor)", "Destornillador", "ajusta y afloja tornillos"),
@@ -356,3 +360,7 @@ MAQUINAS = [(re.compile(a), b) for a, b in [(r"motocompresor|compresor|\bcomp\b"
  (r"hidrolav", "hidrolavadora"), (r"aspirad", "aspiradora"), (r"soldad", "soldadora"), (r"plasma", "cortadora de plasma"), (r"torcha", "torcha"), (r"electrobomba", "electrobomba"), (r"motobomba", "motobomba"), (r"hormigonera", "hormigonera"), (r"vibrador", "vibrador"), (r"pison", "pisonador"),
  (r"placa (comp|vib)", "placa compactadora"), (r"alisadora", "alisadora"), (r"corta ?piso", "cortadora de pisos"), (r"aparejo", "aparejo"), (r"malacate", "malacate"), (r"transpal", "transpalet"), (r"autoelev|apilador", "autoelevador"), (r"plataforma", "plataforma"), (r"clavadora", "clavadora"),
  (r"maq(uina|\.)? ?(de )?pintar|pintar", "máquina de pintar"), (r"calefactor", "calefactor"), (r"taladro|mototaladro", "taladro"), (r"amoladora", "amoladora"), (r"elevador", "elevador"), (r"alternador", "alternador"), (r"carburador", "carburador"), (r"escalera", "escalera"), (r"termotanque", "termotanque"), (r"\bmotor\b", "motor"), (r"bomba", "bomba")]]
+
+NOMBRE_J = [(re.compile(a), b) for a, b in [(r"\btermo\b", "Termo"), (r"\bbotella", "Botella"), (r"\bvaso", "Vaso"), (r"\bjarro", "Jarro"), (r"morral", "Morral"), (r"rinonera", "Riñonera"), (r"bandolera", "Bandolera"), (r"cartera", "Cartera"), (r"bolso", "Bolso"), (r"beach bag", "Bolso de playa"),
+ (r"piluso", "Piluso"), (r"gorra|\bcap\b", "Gorra"), (r"gorro", "Gorro"), (r"sombrero|capelina", "Sombrero"), (r"visera|vicera", "Visera"), (r"guante", "Guantes"), (r"bufanda", "Bufanda"), (r"cuello", "Cuello"), (r"panuelo", "Pañuelo"), (r"chalina|pashmina", "Chalina"), (r"tarjetero", "Tarjetero"), (r"monedero", "Monedero"),
+ (r"portacosm", "Portacosméticos"), (r"botinero", "Botinero"), (r"tazas?\b", "Taza"), (r"bowl", "Bowl"), (r"plato", "Plato"), (r"azucarera", "Azucarera"), (r"yerbera", "Yerbera"), (r"\bmate\b", "Mate"), (r"canast", "Canasto"), (r"\blata", "Lata"), (r"collar", "Collar"), (r"pulsera", "Pulsera"), (r"broche", "Broche"), (r"scunz", "Scunchi"), (r"vincha", "Vincha"), (r"pantufla", "Pantuflas"), (r"pijama", "Pijama"), (r"medias?\b", "Medias"), (r"cuaderno", "Cuaderno"), (r"lapicera|boligrafo|roller", "Lapicera"), (r"carpeta", "Carpeta"), (r"perfume", "Perfume")]]
