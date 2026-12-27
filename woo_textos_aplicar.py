@@ -27,7 +27,7 @@ for p in orig:
     d, r = wt.armar(p, fema.get(p["sku"].split("#")[0].upper()))
     if norm(v["description"]) == norm(d) and norm(v["short_description"]) == norm(r):
         cuenta["ya estaba al día"] += 1; continue
-    if norm(v["description"]) != norm(p["d"]) and norm(v["description"]) != norm(d):
+    if norm(v["description"]) != norm(p["d"]) and norm(v["description"]) != norm(d) and os.environ.get("REGENERAR") != "1":
         cuenta["editado a mano, no se toca"] += 1; continue
     plan.append({"id": p["id"], "description": d, "short_description": r})
 plan = plan[:lim] if lim else plan

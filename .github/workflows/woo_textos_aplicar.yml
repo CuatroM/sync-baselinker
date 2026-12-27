@@ -12,6 +12,9 @@ on:
       limite:
         description: "Cantidad de productos (vacío = todos)"
         required: false
+      regenerar:
+        description: "1 = también reemplaza los textos cambiados después de la primera carga"
+        default: "0"
 
 concurrency:
   group: woo-textos
@@ -48,5 +51,6 @@ jobs:
           WOO_SECRET: ${{ secrets.WOO_SECRET }}
           WOO_URL: https://abastomarket.com.ar
           DRY_RUN: ${{ github.event.inputs.dry_run }}
+          REGENERAR: ${{ github.event.inputs.regenerar }}
           GRUPO: ${{ github.event.inputs.grupo }}
           LIMITE: ${{ github.event.inputs.limite }}

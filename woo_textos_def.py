@@ -151,11 +151,11 @@ PIEZAS = [
  (r"^varilla", "Varilla", "acciona o conecta el mecanismo del equipo"),
  (r"^(horquilla)", "Horquilla", "acciona o sostiene una pieza móvil"),
  (r"^(guia)", "Guía", "mantiene alineada la pieza durante el trabajo"),
- (r"^(kit|juego|set|conjunto)", "Kit de repuesto", "reúne las piezas necesarias para la reparación"),
+ (r"^(kit|juego|set|conjunto)", "Kit de repuesto", "reúne varias piezas en un mismo conjunto"),
  (r"^motor", "Motor", "da la fuerza de trabajo al equipo"),
  (r"^electrobomba", "Electrobomba", "mueve agua para presurización, trasvase o riego"),
- (r"^(caja|porta|bolsa|bidon|tacho|chasis|estructura|tambor|tolva|chapa|copa|goma|funda|fuelle|abrazadera|inserto|casquillo|anillos?|muneca|barra|control|comando|gancho|pata|repuestos?|preset|flaper|difusor|sin fin|bomba|llave|rotula|soga|canasto|puntera|arbol|marco|bandeja|esfera|bolilla|bola|varios)", "Repuesto", "reemplaza la pieza original gastada o dañada"),
- (r".", "Repuesto", "reemplaza la pieza original gastada o dañada"),
+ (r"^(caja|porta|bolsa|bidon|tacho|chasis|estructura|tambor|tolva|chapa|copa|goma|funda|fuelle|abrazadera|inserto|casquillo|anillos?|muneca|barra|control|comando|gancho|pata|repuestos?|preset|flaper|difusor|sin fin|bomba|llave|rotula|soga|canasto|puntera|arbol|marco|bandeja|esfera|bolilla|bola|varios)", "Repuesto", "sirve para el mantenimiento o la reparación del equipo"),
+ (r".", "Repuesto", "sirve para el mantenimiento o la reparación del equipo"),
 ]
 MACH = {"Para motores": "motores", "Para cortacéspedes y tractores": "cortacéspedes y tractores", "Para desmalezadoras y bordeadoras": "desmalezadoras y bordeadoras",
         "Para motosierras": "motosierras", "Para equipos de jardín": "equipos de jardín", "Para generadores": "generadores", "Para compresores": "compresores",
@@ -165,6 +165,9 @@ MACH = {"Para motores": "motores", "Para cortacéspedes y tractores": "cortacés
 
 # Herramientas, equipos y materiales
 EQUIPOS = [
+ (r"^(rollo )?cadena.*(arm\b|esla|\bes\b|\d ?e\b|3/8|325|404|motos|oregon|carlton|poulan|stihl|husq|castor|castel|echo|oleo|lpx|\bacc)", "Cadena de motosierra", "es el elemento de corte de la motosierra"),
+ (r"^linga.*(moto|bici)", "Linga de seguridad", "asegura motos y bicicletas contra robos"), (r"^malacate", "Malacate", "arrastra cargas; para elevar, respetá la capacidad de elevación indicada por el fabricante"),
+ (r"^discos?\b.*(oxido|strip|speed|bear|carburo)(?!.*flap)", "Disco abrasivo", "desbasta y prepara superficies"),
  (r"^cintas?\b.*(crique|amarre|suje|\d ?kg)", "Cinta de amarre", "sujeta cargas durante el traslado"),
  (r"^buscapolo", "Buscapolos", "detecta si hay tensión en una línea"), (r"^pistola.*(silic|sellad|cartuch)", "Pistola aplicadora", "aplica silicona y selladores en cartucho"), (r"^pinza cortacer", "Pinza cortacerámica", "corta cerámicos a mano"), (r"^traba.*(bici|moto)", "Traba de seguridad", "asegura bicicletas y motos"), (r"^esquinero", "Esquinero", "refuerza y une esquinas"),
  (r"^ruedas?\b.*(flap|lija|abras|scotch|bear)", "Rueda abrasiva", "desbasta y termina superficies"),

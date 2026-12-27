@@ -45,7 +45,7 @@ def del_titulo(n, cats, t, rep):
             f["Para"] = v[0].upper() + v[1:]
     else:
         g = lambda rx: re.search(rx, x, re.I)
-        eq = {"Mecha", "Disco", "Lija", "Sierra copa", "Fresa", "Puntas para atornillar", "Tornillo", "Remache", "Clavos y grapas", "Accesorio", "Hoja de corte", "Cincel"}
+        eq = {"Mecha", "Disco", "Disco abrasivo", "Disco de fibra", "Disco de corte", "Disco flap", "Disco de lija", "Lija", "Sierra copa", "Fresa", "Puntas para atornillar", "Tornillo", "Remache", "Clavos y grapas", "Accesorio", "Hoja de corte", "Cincel"}
         if t not in eq:
             m = g(rf"(?<![\w,.])({NUM}(?:/\d)?) ?(HP|CV|kVA|kW|W)\b")
             if m: f["Potencia"] = f"{m[1]} {dict(hp='HP', cv='CV', kva='kVA', kw='kW', w='W')[m[2].lower()]}"
@@ -64,10 +64,10 @@ def del_titulo(n, cats, t, rep):
         m = g(rf"(?<![\w,.])({NUM}) ?(kg|g|gr)\b\.?")
         if m and {"Materiales", "Adhesivos y pinturas", "Soldadura", "Pinturas", "Ferretería"} & set(cats):
             f["Contenido"] = f"{m[1]} {'kg' if m[2].lower() == 'kg' else 'g'}"
-        elif m and m[2].lower() == "kg" and "Movimiento de carga" in cats:
+        elif m and m[2].lower() == "kg" and "Movimiento de carga" in cats and t != "Malacate" and len(set(re.findall(r"(\d[\d.,]*) ?kg", x, re.I))) == 1:
             f["Capacidad de carga"] = m[1] + " kg"
         m = g(r"(?<![\w])(?:G|Grano |Gr\.? ?)(\d{2,4})\b(?! ?mm)")
-        if m and t in ("Disco", "Disco de lija", "Lija", "Disco flap", "Piedra abrasiva"): f["Grano"] = m[1]
+        if m and t in ("Disco", "Disco abrasivo", "Disco de fibra", "Disco de lija", "Lija", "Disco flap", "Piedra abrasiva"): f["Grano"] = m[1]
     a, u = r"(?:\d+(?:[.,]\d+)?(?: ?\d?/\d+)?|\d+/\d+)", r'(?:mm|cm|m|mts?|metros)\b|"'
     m = re.search(rf"(?<![\w,./])(?:Ø ?)?({a})(?: ?({u}))? ?[xX] ?({a})(?: ?({u}))?(?: ?[xX] ?({a})(?: ?({u}))?)?", x)
     if m and (m[2] or m[4] or m[6]) and not re.search(r"\d ?[xX] ?\d+ ?(u|un|unidades)\b", m[0]):
@@ -89,8 +89,11 @@ def de_fema(l):
             continue
         m = re.match(r"^([^:=]{2,38})\s*[:=]\s*(.{1,140})$", r)
         if m and not re.match(r"^\d", m[1]):
-            k, v = m[1].strip(), m[2].strip().strip('"').replace('"""', '"').strip()
+            k, v = m[1].strip(), m[2].strip(' :"').replace('"""', '"').strip()
             if FUERA.match(plano(k)) or FUERA.match(k) or not v or v in ("-", "0"):
+                continue
+            k = {"cap": "Capacidad", "cap.": "Capacidad", "obs": "Observaciones", "obs.": "Observaciones", "diametro": "Diámetro", "rpm": "Velocidad", "volts": "Tensión", "voltaje": "Tensión", "n cil": "", "mt": "", "hp": "", "carcaza": "Carcasa", "presion maxima": "Presión máxima", "proteccion": "Protección", "composicion": "Composición", "aislacion": "Aislación", "altura maxima": "Altura máxima", "vel. motor": "Velocidad del motor"}.get(plano(k), k)
+            if not k:
                 continue
             f.setdefault(k[0].upper() + k[1:] if not k.isupper() else k.capitalize(), v)
         elif 12 <= len(r) <= 220:
@@ -100,7 +103,7 @@ def de_fema(l):
 
 SINON = {"voltaje": "tension", "tension nominal": "tension", "voltios": "tension", "tension (v)": "tension", "voltaje (v)": "tension", "potencia (w)": "potencia", "potencia nominal": "potencia", "motor": "potencia", "volumen": "capacidad",
          "capacidad de tanque": "capacidad", "tanque": "capacidad", "rpm": "velocidad", "velocidad de giro": "velocidad", "medida": "medidas", "dimensiones": "medidas", "tamano": "medidas", "diametro": "medidas", "largo": "medidas",
-         "cantidad de piezas": "presentacion", "unidades por pack": "presentacion", "piezas": "presentacion", "contenido neto": "contenido", "peso": "contenido", "compatibilidad": "para", "compatible con": "para", "granulometria": "grano", "variante": "medidas", "capacidad de carga": "capacidad",
+         "cantidad de piezas": "presentacion", "unidades por pack": "presentacion", "piezas": "presentacion", "contenido neto": "contenido", "compatibilidad": "para", "compatible con": "para", "granulometria": "grano", "variante": "medidas", "capacidad de carga": "capacidad",
          "modelo compatible": "para", "aplicacion": "para", "capacidad del tanque": "capacidad"}
 canon = lambda k: SINON.get(plano(k), plano(k))
 
@@ -132,9 +135,20 @@ def intro_de(d):
     return sin(m[1]) if m else ""
 
 
+def coincide(l, titulo, cod):
+    """La web de FEMA tiene páginas con la ficha de otro producto: vale solo si figura el código o una palabra propia del nombre."""
+    t = plano(" ".join(l))
+    if re.search(rf"c.digo\s*:\s*{re.escape(plano(cod))}\b", t):
+        return True
+    pal = {x[:5] for x in re.findall(r"[a-z]{4,}", plano(titulo))} - {"fema", "duca", "norto", "bosch", "weber", "mapei", "para", "acero", "alumi", "plast", "gris", "negro", "blanc", "mango", "litro", "metal", "caja"}
+    return bool(pal & {x[:5] for x in re.findall(r"[a-z]{4,}", t)})
+
+
 def util(x, titulo):
     """Renglón suelto que agrega algo: no repite el título ni viene con letras perdidas."""
     a, b = set(re.findall(r"\w{3,}", plano(x))), set(re.findall(r"\w{3,}", plano(titulo)))
+    if not x[:1].isupper() or len(re.findall(r"\b(de|del|para|con|y|en|que|ideal|la|el)\b", x)) < 2 or re.search(r"\d ?[xX] ?\d.*\bcj ?\d", x):
+        return False
     return len(x) >= 25 and len(a - b) >= 4 and len(a & b) / max(1, len(a)) < .6 and not re.search(r"[a-z]cin\b|[A-Z]CIN\b|\ufffd|\w\?\w|\b(fcil|rpido|mximo|mnimo|tcnica|elctric\w*|diseado|tamao)\b", x)
 
 
@@ -148,7 +162,10 @@ def armar(p, fema=None):
     if rep and t in ("Material para construcción", "Lija", "Hoja de sierra", "Cincel", "Bocallave", "Instrumento de medición"):
         rep = False
     cod = re.sub(r"#.*$", "", p["sku"])
-    web, libres = de_fema((fema or {}).get("l"))
+    lineas = (fema or {}).get("l") or []
+    web, libres = de_fema(lineas if coincide(lineas, n, cod) else [])
+    pn = set(re.findall(r"\w+", plano(n)))
+    web = {k: v for k, v in web.items() if re.match(r"[A-Za-zÁÉÍÓÚÑáéíóúñ]", k) and "?" not in k + v and len(k.split()) <= 5 and not (len(k.split()) > 1 and len(set(re.findall(r"\w+", plano(k))) & pn) * 2 >= len(k.split()))}
     libres = [x for x in (y.lstrip("?¿•·- ").strip() for y in libres) if util(x, n)]
     filas, vistos = [], set()
 
@@ -180,7 +197,7 @@ def armar(p, fema=None):
     vieja = re.sub(r"^[A-ZÁÉÍÓÚÑ0-9 \"'/.,()°xX+&-]{12,}? - (?:Black Jack|Versa Max|[\w&]+) (?=[A-ZÁÉÍÓÚ])", "", vieja)
     if len(vieja) > 355: vieja = vieja[:355].rsplit(". ", 1)[0].rstrip(".") + "." if ". " in vieja[:355] else corta(vieja, 350)
     if re.search(r"(\.\.\.|…)$", vieja): vieja = vieja.rstrip(".… ").rsplit(".", 1)[0].strip() + "." if "." in vieja.rstrip(".… ") else ""
-    propia = vieja if vieja and vieja not in GENERICAS and len(vieja) >= 40 and not re.search(r"\$|\bIVA\b|Precio", vieja) else ""
+    propia = vieja if vieja and vieja not in GENERICAS and len(vieja) >= 40 and not re.search(r"\$|\bIVA\b|Precio", vieja) and not re.search(r"[A-ZÁÉÍÓÚÑ]{4,} [A-ZÁÉÍÓÚÑ]{4,}", vieja[40:]) else ""
     if propia:
         intro = propia
     else:
@@ -234,4 +251,12 @@ def armar(p, fema=None):
 
 
 def cargar_fema(ruta="fema_web_lineas.json"):
-    return {k.upper(): v for k, v in json.load(open(ruta, encoding="utf-8")).items()} if os.path.exists(ruta) else {}
+    if not os.path.exists(ruta):
+        return {}
+    out = {}
+    for k, v in json.load(open(ruta, encoding="utf-8")).items():
+        cod = next((re.sub(r"^c.digo\s*:\s*", "", x, flags=re.I).strip().upper() for x in v["l"] if re.match(r"c.digo\s*:", x, re.I)), "")
+        if k in ("133",) or cod and cod != k.upper():      # la página es de otro producto
+            continue
+        out[k.upper()] = v
+    return out
