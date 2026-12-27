@@ -19,7 +19,8 @@ from promos_sheet import Hoja, T_DEC
 
 DRY = os.environ.get("DRY_RUN", "1").strip() != "0"
 TODAS = os.environ.get("TODAS", "0").strip() == "1"
-QUITAR_NO = os.environ.get("QUITAR_NO", "0").strip() == "1"   # 1 = sacar de la campaña las marcadas NO en «Reporte DSTO»   # 1 = todas las publicaciones activas, no solo las marcadas SI
+QUITAR_NO = os.environ.get("QUITAR_NO", "0").strip() == "1"
+SI_REPORTE = os.environ.get("SI_REPORTE", "0").strip() == "1"   # 1 = volver a sumar las marcadas SI en «Reporte DSTO» que no estén en la campaña   # 1 = sacar de la campaña las marcadas NO en «Reporte DSTO»   # 1 = todas las publicaciones activas, no solo las marcadas SI
 NOMBRE = (os.environ.get("NOMBRE") or "DSTO 10% OFF").strip()
 PCT = float(os.environ.get("PORCENTAJE") or 10)
 hoy = dt.date.today()
@@ -72,6 +73,13 @@ for r in val[1:]:
     r = r + [""] * (len(enc) - len(r))
     if str(r[iD]).strip().upper() == "SI" and r[iM]:
         si[r[iM]] = (r[iS], r[iT])
+if SI_REPORTE:   # en vez de la planilla de promociones, la columna PARTICIPA del reporte
+    v = h.leer("'Reporte DSTO'")
+    ip, im, isk, it_ = (v[0].index(k) for k in ("PARTICIPA (SI/NO)", "MLA", "SKU", "Título"))
+    si = {r[im]: (r[isk] if len(r) > isk else "", r[it_] if len(r) > it_ else "") for r in v[1:]
+          if len(r) > ip and str(r[ip]).strip().upper() == "SI"}
+    TODAS = False
+    log(f"«Reporte DSTO»: {len(si)} marcadas SI")
 log(f"Planilla: {len(si)} publicaciones marcadas SI")
 if TODAS:
     for _m in ml.ids_publicaciones(status="active"):
