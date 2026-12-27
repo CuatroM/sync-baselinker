@@ -173,7 +173,7 @@ export const Structure = () => (
 } />
 <BoxContainer className="pr3-p" children={
 <InternalContainer className="pr3-p-ic" backgroundLayer={[<Background className="pr3-p-bg" />]}>
-<Image id="pr3-img" className="pr3-img" displayMode={"fit"} image={{ name: "d93d2d_33cb1da7e836496ca5b9c720e645b673~mv2.jpg", uri: "https://static.wixstatic.com/media/d93d2d_33cb1da7e836496ca5b9c720e645b673~mv2.jpg", width: 1200, height: 1200, alt: "Taller propio", type: "Builder.Image" }} />
+<Image id="pr3-img" className="pr3-img" displayMode={"fit"} image={{ name: "d93d2d_9e391d5bf3514783b0ea98b75b775dfc~mv2.jpg", uri: "https://static.wixstatic.com/media/d93d2d_9e391d5bf3514783b0ea98b75b775dfc~mv2.jpg", width: 1200, height: 1200, alt: "Taller propio", type: "Builder.Image" }} />
 </InternalContainer>
 } />
 </InternalContainer>
@@ -203,12 +203,12 @@ export const Structure = () => (
 <InternalContainer className="fd2-ic" backgroundLayer={[<Background className="fd2-bg" />]}>
 <BoxContainer className="fd2-p" children={
 <InternalContainer className="fd2-p-ic" backgroundLayer={[<Background className="fd2-p-bg" />]}>
-<Image id="fd2-img" className="fd2-img" displayMode={"fit"} image={{ name: "d93d2d_f6a6624bb35c45c3b8d1b937ddb02167~mv2.jpg", uri: "https://static.wixstatic.com/media/d93d2d_f6a6624bb35c45c3b8d1b937ddb02167~mv2.jpg", width: 1200, height: 1200, alt: "Compresor DUCA 39 L sin aceite 4000 W", type: "Builder.Image" }} />
+<Image id="fd2-img" className="fd2-img" displayMode={"fit"} image={{ name: "d93d2d_248e2f801cb14920a352355fae8ea620~mv2.jpg", uri: "https://static.wixstatic.com/media/d93d2d_248e2f801cb14920a352355fae8ea620~mv2.jpg", width: 1200, height: 1200, alt: "Compresor a correa FEMA 4 HP 280 L", type: "Builder.Image" }} />
 </InternalContainer>
 } />
 <WRichText className="fd2-c" richText={{ html: "<p>Compresores</p>", id: "dataItem-fd2-c", type: "Builder.RichText" }} />
-<WRichText className="fd2-t" richText={{ html: "<p><strong>Compresor DUCA 39 L sin aceite 4000 W</strong></p>", id: "dataItem-fd2-t", type: "Builder.RichText" }} />
-<Button className="fd2-b" label="Consultar precio" link={{ type: "ExternalLink", id: "dataItem-fd2-b", url: "https://wa.me/5493515478486?text=Hola%21%20Quiero%20consultar%20por%3A%20Compresor%20DUCA%2039%20L%20sin%20aceite%204000%20W", target: "_blank" }} />
+<WRichText className="fd2-t" richText={{ html: "<p><strong>Compresor a correa FEMA 4 HP 280 L</strong></p>", id: "dataItem-fd2-t", type: "Builder.RichText" }} />
+<Button className="fd2-b" label="Consultar precio" link={{ type: "ExternalLink", id: "dataItem-fd2-b", url: "https://wa.me/5493515478486?text=Hola%21%20Quiero%20consultar%20por%3A%20Compresor%20a%20correa%20FEMA%204%20HP%20280%20L", target: "_blank" }} />
 </InternalContainer>
 } />
 <BoxContainer className="fd3" children={

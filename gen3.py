@@ -89,7 +89,7 @@ sec("categorias", 3, title_row("cat", "Comprá por categoría") + "\n" + strip, 
 # ===== PROMOS (3 banners) =====
 promos = [("Energía para tu obra", "Generadores", "Generadores nafta, diésel e inverter.", "gen24", "#FFF1E0", "primary", "Consultar"),
           ("Limpieza a presión", "Hidrolavadoras", "Para el hogar, el taller o la industria.", "hidroind", "#F3F0EB", "primary", "Consultar"),
-          ("Servicio técnico", "Taller propio", "Reparación y mantenimiento de equipos FEMA.", "motorweg", "#161412", "primary", "Pedir turno")]
+          ("Servicio técnico", "Taller propio", "Reparación y mantenimiento de equipos FEMA.", "moto", "#161412", "primary", "Pedir turno")]
 pcs = []
 for i, (t, eye, tx, k, bg, slot, lab) in enumerate(promos):
     c = f"pr{i+1}"; dark = bg == "#161412"
@@ -108,7 +108,7 @@ sec("promos", 4, gridbox("prg", "\n".join(pcs), [f"grid-row: {R(1)}", f"grid-col
     pads=((16, 32, 64), (8, 24, 16)))
 
 # ===== DESTACADOS =====
-feat = [("Generadores", "Generador inverter 212 cc con ruedas", "geninv"), ("Compresores", "Compresor DUCA 39 L sin aceite 4000 W", "compduca"),
+feat = [("Generadores", "Generador inverter 212 cc con ruedas", "geninv"), ("Compresores", "Compresor a correa FEMA 4 HP 280 L", "comp4"),
         ("Hidrolavadoras", "Hidrolavadora FEMA 110 bar 1400 W", "hidro110"), ("Bombas", "Motobomba 3x3 6,5 HP 66.000 L/h", "mbomba33")]
 fcs = []
 for i, (cat, n, k) in enumerate(feat):

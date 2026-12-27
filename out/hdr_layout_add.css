@@ -1,7 +1,7 @@
 .hdr-logo {
     --spx-ref-width: 1280;
     --spx-resolver-type: scale;
-    width: 24%;
+    width: 22%;
     height: auto;
     min-width: 0px;
     grid-row: 2 / 3;

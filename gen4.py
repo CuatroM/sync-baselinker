@@ -62,7 +62,7 @@ SMf = [b for b in SM if b.count("\n") > 3]
 open("out/footer/style.css", "w").write("\n".join(S) + "\n@media (--variants-mqxfr2bo1) {\n" + "\n".join(SMf) + "\n}\n")
 # ---------- HEADER add-ons ----------
 L.clear(); LM.clear(); S.clear(); SM.clear()
-lay("hdr-logo", ["width: 24%", "height: auto", "min-width: 0px", "grid-row: 2 / 3", "grid-column: 1 / 2", "align-self: center", "justify-self: start", "margin-top: --spx(22)", "margin-bottom: --spx(22)", "margin-left: --spx(40)", "margin-right: --spx(0)", "position: relative"],
+lay("hdr-logo", ["width: 22%", "height: auto", "min-width: 0px", "grid-row: 2 / 3", "grid-column: 1 / 2", "align-self: center", "justify-self: start", "margin-top: --spx(22)", "margin-bottom: --spx(22)", "margin-left: --spx(40)", "margin-right: --spx(0)", "position: relative"],
                 ["width: 66%", "height: auto", "min-width: 0px", "grid-row: 2 / 3", "grid-column: 1 / 2", "align-self: center", "justify-self: start", "margin-top: 18px", "margin-bottom: 18px", "margin-left: 20px", "margin-right: 0px", "position: relative"])
 sty("hdr-logo", quartet("heading-5", None, ["text-transform: uppercase"]))
 top_t = text("hdr-top-t", "<p>Asesoramiento por WhatsApp&nbsp;&nbsp;·&nbsp;&nbsp;Servicio técnico&nbsp;&nbsp;·&nbsp;&nbsp;Repuestos FEMA</p>", "paragraph-3", (R(1), C1), (R(1), C1), js="center", color="var(--wst-base-1-color)", extra=["text-align: center"])

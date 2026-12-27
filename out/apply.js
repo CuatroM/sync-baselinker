@@ -35,7 +35,7 @@ hs = hs.replace(endTag, () => ro('hdr_btn.jsx') + '\n' + endTag);
 wr(H + 'structure.jsx', hs);
 // HEADER layout
 let hl = drop(orig(H + 'layout.css'), '.comp-mvjn9k3a');
-hl = edit(hl, '.comp-mu1byz6d', (b, k) => { b = b.replace('grid-row: 1 / 2', 'grid-row: 2 / 3'); if (k === 0) b = b.replace('width: --spx(280)', 'width: --spx(620)').replace('margin-right: --spx(14.984)', 'margin-right: --spx(250)'); else b = b.replace('margin-right: --spx(3)', 'margin-right: 16px'); return b; });
+hl = edit(hl, '.comp-mu1byz6d', (b, k) => { b = b.replace('grid-row: 1 / 2', 'grid-row: 2 / 3'); if (k === 0) b = b.replace('width: --spx(280)', 'width: --spx(720)').replace('margin-right: --spx(14.984)', 'margin-right: --spx(225)'); else b = b.replace('margin-right: --spx(3)', 'margin-right: 16px'); return b; });
 hl = edit(hl, '.comp-mdr142kt', (b, k) => { b = b.replace('grid-template-rows: 1fr;', 'grid-template-rows: min-content 1fr;'); if (k === 1) b = b.replace('padding-left: --spx(24);', 'padding-left: --spx(0);').replace('padding-right: --spx(24);', 'padding-right: --spx(0);'); return b; });
 const add = ro('hdr_layout_add.css'); const addD = add.split('\n@media')[0], addM = add.split('@media (--variants-mqxfr2bo1) {')[1].replace(/\}\s*$/, '');
 hl = hl.replace('\n@media (--variants-mqxfr2bo1) {', () => '\n' + addD + '\n@media (--variants-mqxfr2bo1) {\n' + addM);
