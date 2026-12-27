@@ -1061,331 +1061,7 @@
     --backgroundImage: none;
     --backgroundColorOpacity: 1;
 }
-.fd1-p-ic {
-    --spx-ref-width: 1280;
-    --spx-resolver-type: scale;
-    --borderBottomStyle: var(--wst-box-primary-border-bottom-style);
-    --backdropFilter: var(--wst-box-primary-backdrop-filter);
-    --borderBottomWidth: var(--wst-box-primary-border-bottom-width);
-    --borderBottomColor: var(--wst-box-primary-border-bottom-color);
-    --borderStartEndRadius: var(--wst-box-primary-border-top-right-radius);
-    --boxShadow: var(--wst-box-primary-box-shadow);
-    --borderInlineEndWidth: var(--wst-box-primary-border-right-width);
-    --borderTopWidth: var(--wst-box-primary-border-top-width);
-    --borderInlineStartColor: var(--wst-box-primary-border-left-color);
-    --borderStartStartRadius: var(--wst-box-primary-border-top-left-radius);
-    --borderInlineStartWidth: var(--wst-box-primary-border-left-width);
-    --borderTopStyle: var(--wst-box-primary-border-top-style);
-    --borderEndStartRadius: var(--wst-box-primary-border-bottom-left-radius);
-    --borderInlineStartStyle: var(--wst-box-primary-border-left-style);
-    --borderInlineEndStyle: var(--wst-box-primary-border-right-style);
-    --borderInlineEndColor: var(--wst-box-primary-border-right-color);
-    --borderTopColor: var(--wst-box-primary-border-top-color);
-    --borderEndEndRadius: var(--wst-box-primary-border-bottom-right-radius);
-}
-.fd1-p-bg {
-    --spx-ref-width: 1280;
-    --spx-resolver-type: scale;
-    --backgroundColor: #F7F4EF;
-    --backgroundImage: none;
-    --backgroundColorOpacity: 1;
-}
-.fd1-c {
-    --spx-ref-width: 1280;
-    --spx-resolver-type: scale;
-    font: var(--wst-paragraph-3-font);
-    color: var(--wst-shade-3-color);
-    letter-spacing: var(--wst-paragraph-3-letter-spacing);
-    text-decoration-line: var(--wst-paragraph-3-text-decoration);
-}
-.fd1-t {
-    --spx-ref-width: 1280;
-    --spx-resolver-type: scale;
-    font: var(--wst-paragraph-2-font);
-    color: var(--wst-paragraph-2-color);
-    letter-spacing: var(--wst-paragraph-2-letter-spacing);
-    text-decoration-line: var(--wst-paragraph-2-text-decoration);
-}
-.fd1-b {
-    @apply --button-primary;
-    --preset: baseButton;
-}
-.fd1-b .label {
-    @apply --button-primary-label;
-}
-.fd1-ic {
-    --spx-ref-width: 1280;
-    --spx-resolver-type: scale;
-    --borderBottomStyle: var(--wst-box-secondary-border-bottom-style);
-    --backdropFilter: var(--wst-box-secondary-backdrop-filter);
-    --borderBottomWidth: var(--wst-box-secondary-border-bottom-width);
-    --borderBottomColor: var(--wst-box-secondary-border-bottom-color);
-    --borderStartEndRadius: var(--wst-box-secondary-border-top-right-radius);
-    --boxShadow: var(--wst-box-secondary-box-shadow);
-    --borderInlineEndWidth: var(--wst-box-secondary-border-right-width);
-    --borderTopWidth: var(--wst-box-secondary-border-top-width);
-    --borderInlineStartColor: var(--wst-box-secondary-border-left-color);
-    --borderStartStartRadius: var(--wst-box-secondary-border-top-left-radius);
-    --borderInlineStartWidth: var(--wst-box-secondary-border-left-width);
-    --borderTopStyle: var(--wst-box-secondary-border-top-style);
-    --borderEndStartRadius: var(--wst-box-secondary-border-bottom-left-radius);
-    --borderInlineStartStyle: var(--wst-box-secondary-border-left-style);
-    --borderInlineEndStyle: var(--wst-box-secondary-border-right-style);
-    --borderInlineEndColor: var(--wst-box-secondary-border-right-color);
-    --borderTopColor: var(--wst-box-secondary-border-top-color);
-    --borderEndEndRadius: var(--wst-box-secondary-border-bottom-right-radius);
-}
-.fd1-bg {
-    --spx-ref-width: 1280;
-    --spx-resolver-type: scale;
-    --backgroundColor: var(--wst-box-secondary-background-color);
-    --backgroundImage: var(--wst-box-secondary-background-image);
-    --backgroundColorOpacity: var(--wst-box-secondary-background-color-opacity);
-}
-.fd2-p-ic {
-    --spx-ref-width: 1280;
-    --spx-resolver-type: scale;
-    --borderBottomStyle: var(--wst-box-primary-border-bottom-style);
-    --backdropFilter: var(--wst-box-primary-backdrop-filter);
-    --borderBottomWidth: var(--wst-box-primary-border-bottom-width);
-    --borderBottomColor: var(--wst-box-primary-border-bottom-color);
-    --borderStartEndRadius: var(--wst-box-primary-border-top-right-radius);
-    --boxShadow: var(--wst-box-primary-box-shadow);
-    --borderInlineEndWidth: var(--wst-box-primary-border-right-width);
-    --borderTopWidth: var(--wst-box-primary-border-top-width);
-    --borderInlineStartColor: var(--wst-box-primary-border-left-color);
-    --borderStartStartRadius: var(--wst-box-primary-border-top-left-radius);
-    --borderInlineStartWidth: var(--wst-box-primary-border-left-width);
-    --borderTopStyle: var(--wst-box-primary-border-top-style);
-    --borderEndStartRadius: var(--wst-box-primary-border-bottom-left-radius);
-    --borderInlineStartStyle: var(--wst-box-primary-border-left-style);
-    --borderInlineEndStyle: var(--wst-box-primary-border-right-style);
-    --borderInlineEndColor: var(--wst-box-primary-border-right-color);
-    --borderTopColor: var(--wst-box-primary-border-top-color);
-    --borderEndEndRadius: var(--wst-box-primary-border-bottom-right-radius);
-}
-.fd2-p-bg {
-    --spx-ref-width: 1280;
-    --spx-resolver-type: scale;
-    --backgroundColor: #F7F4EF;
-    --backgroundImage: none;
-    --backgroundColorOpacity: 1;
-}
-.fd2-c {
-    --spx-ref-width: 1280;
-    --spx-resolver-type: scale;
-    font: var(--wst-paragraph-3-font);
-    color: var(--wst-shade-3-color);
-    letter-spacing: var(--wst-paragraph-3-letter-spacing);
-    text-decoration-line: var(--wst-paragraph-3-text-decoration);
-}
-.fd2-t {
-    --spx-ref-width: 1280;
-    --spx-resolver-type: scale;
-    font: var(--wst-paragraph-2-font);
-    color: var(--wst-paragraph-2-color);
-    letter-spacing: var(--wst-paragraph-2-letter-spacing);
-    text-decoration-line: var(--wst-paragraph-2-text-decoration);
-}
-.fd2-b {
-    @apply --button-primary;
-    --preset: baseButton;
-}
-.fd2-b .label {
-    @apply --button-primary-label;
-}
-.fd2-ic {
-    --spx-ref-width: 1280;
-    --spx-resolver-type: scale;
-    --borderBottomStyle: var(--wst-box-secondary-border-bottom-style);
-    --backdropFilter: var(--wst-box-secondary-backdrop-filter);
-    --borderBottomWidth: var(--wst-box-secondary-border-bottom-width);
-    --borderBottomColor: var(--wst-box-secondary-border-bottom-color);
-    --borderStartEndRadius: var(--wst-box-secondary-border-top-right-radius);
-    --boxShadow: var(--wst-box-secondary-box-shadow);
-    --borderInlineEndWidth: var(--wst-box-secondary-border-right-width);
-    --borderTopWidth: var(--wst-box-secondary-border-top-width);
-    --borderInlineStartColor: var(--wst-box-secondary-border-left-color);
-    --borderStartStartRadius: var(--wst-box-secondary-border-top-left-radius);
-    --borderInlineStartWidth: var(--wst-box-secondary-border-left-width);
-    --borderTopStyle: var(--wst-box-secondary-border-top-style);
-    --borderEndStartRadius: var(--wst-box-secondary-border-bottom-left-radius);
-    --borderInlineStartStyle: var(--wst-box-secondary-border-left-style);
-    --borderInlineEndStyle: var(--wst-box-secondary-border-right-style);
-    --borderInlineEndColor: var(--wst-box-secondary-border-right-color);
-    --borderTopColor: var(--wst-box-secondary-border-top-color);
-    --borderEndEndRadius: var(--wst-box-secondary-border-bottom-right-radius);
-}
-.fd2-bg {
-    --spx-ref-width: 1280;
-    --spx-resolver-type: scale;
-    --backgroundColor: var(--wst-box-secondary-background-color);
-    --backgroundImage: var(--wst-box-secondary-background-image);
-    --backgroundColorOpacity: var(--wst-box-secondary-background-color-opacity);
-}
-.fd3-p-ic {
-    --spx-ref-width: 1280;
-    --spx-resolver-type: scale;
-    --borderBottomStyle: var(--wst-box-primary-border-bottom-style);
-    --backdropFilter: var(--wst-box-primary-backdrop-filter);
-    --borderBottomWidth: var(--wst-box-primary-border-bottom-width);
-    --borderBottomColor: var(--wst-box-primary-border-bottom-color);
-    --borderStartEndRadius: var(--wst-box-primary-border-top-right-radius);
-    --boxShadow: var(--wst-box-primary-box-shadow);
-    --borderInlineEndWidth: var(--wst-box-primary-border-right-width);
-    --borderTopWidth: var(--wst-box-primary-border-top-width);
-    --borderInlineStartColor: var(--wst-box-primary-border-left-color);
-    --borderStartStartRadius: var(--wst-box-primary-border-top-left-radius);
-    --borderInlineStartWidth: var(--wst-box-primary-border-left-width);
-    --borderTopStyle: var(--wst-box-primary-border-top-style);
-    --borderEndStartRadius: var(--wst-box-primary-border-bottom-left-radius);
-    --borderInlineStartStyle: var(--wst-box-primary-border-left-style);
-    --borderInlineEndStyle: var(--wst-box-primary-border-right-style);
-    --borderInlineEndColor: var(--wst-box-primary-border-right-color);
-    --borderTopColor: var(--wst-box-primary-border-top-color);
-    --borderEndEndRadius: var(--wst-box-primary-border-bottom-right-radius);
-}
-.fd3-p-bg {
-    --spx-ref-width: 1280;
-    --spx-resolver-type: scale;
-    --backgroundColor: #F7F4EF;
-    --backgroundImage: none;
-    --backgroundColorOpacity: 1;
-}
-.fd3-c {
-    --spx-ref-width: 1280;
-    --spx-resolver-type: scale;
-    font: var(--wst-paragraph-3-font);
-    color: var(--wst-shade-3-color);
-    letter-spacing: var(--wst-paragraph-3-letter-spacing);
-    text-decoration-line: var(--wst-paragraph-3-text-decoration);
-}
-.fd3-t {
-    --spx-ref-width: 1280;
-    --spx-resolver-type: scale;
-    font: var(--wst-paragraph-2-font);
-    color: var(--wst-paragraph-2-color);
-    letter-spacing: var(--wst-paragraph-2-letter-spacing);
-    text-decoration-line: var(--wst-paragraph-2-text-decoration);
-}
-.fd3-b {
-    @apply --button-primary;
-    --preset: baseButton;
-}
-.fd3-b .label {
-    @apply --button-primary-label;
-}
-.fd3-ic {
-    --spx-ref-width: 1280;
-    --spx-resolver-type: scale;
-    --borderBottomStyle: var(--wst-box-secondary-border-bottom-style);
-    --backdropFilter: var(--wst-box-secondary-backdrop-filter);
-    --borderBottomWidth: var(--wst-box-secondary-border-bottom-width);
-    --borderBottomColor: var(--wst-box-secondary-border-bottom-color);
-    --borderStartEndRadius: var(--wst-box-secondary-border-top-right-radius);
-    --boxShadow: var(--wst-box-secondary-box-shadow);
-    --borderInlineEndWidth: var(--wst-box-secondary-border-right-width);
-    --borderTopWidth: var(--wst-box-secondary-border-top-width);
-    --borderInlineStartColor: var(--wst-box-secondary-border-left-color);
-    --borderStartStartRadius: var(--wst-box-secondary-border-top-left-radius);
-    --borderInlineStartWidth: var(--wst-box-secondary-border-left-width);
-    --borderTopStyle: var(--wst-box-secondary-border-top-style);
-    --borderEndStartRadius: var(--wst-box-secondary-border-bottom-left-radius);
-    --borderInlineStartStyle: var(--wst-box-secondary-border-left-style);
-    --borderInlineEndStyle: var(--wst-box-secondary-border-right-style);
-    --borderInlineEndColor: var(--wst-box-secondary-border-right-color);
-    --borderTopColor: var(--wst-box-secondary-border-top-color);
-    --borderEndEndRadius: var(--wst-box-secondary-border-bottom-right-radius);
-}
-.fd3-bg {
-    --spx-ref-width: 1280;
-    --spx-resolver-type: scale;
-    --backgroundColor: var(--wst-box-secondary-background-color);
-    --backgroundImage: var(--wst-box-secondary-background-image);
-    --backgroundColorOpacity: var(--wst-box-secondary-background-color-opacity);
-}
-.fd4-p-ic {
-    --spx-ref-width: 1280;
-    --spx-resolver-type: scale;
-    --borderBottomStyle: var(--wst-box-primary-border-bottom-style);
-    --backdropFilter: var(--wst-box-primary-backdrop-filter);
-    --borderBottomWidth: var(--wst-box-primary-border-bottom-width);
-    --borderBottomColor: var(--wst-box-primary-border-bottom-color);
-    --borderStartEndRadius: var(--wst-box-primary-border-top-right-radius);
-    --boxShadow: var(--wst-box-primary-box-shadow);
-    --borderInlineEndWidth: var(--wst-box-primary-border-right-width);
-    --borderTopWidth: var(--wst-box-primary-border-top-width);
-    --borderInlineStartColor: var(--wst-box-primary-border-left-color);
-    --borderStartStartRadius: var(--wst-box-primary-border-top-left-radius);
-    --borderInlineStartWidth: var(--wst-box-primary-border-left-width);
-    --borderTopStyle: var(--wst-box-primary-border-top-style);
-    --borderEndStartRadius: var(--wst-box-primary-border-bottom-left-radius);
-    --borderInlineStartStyle: var(--wst-box-primary-border-left-style);
-    --borderInlineEndStyle: var(--wst-box-primary-border-right-style);
-    --borderInlineEndColor: var(--wst-box-primary-border-right-color);
-    --borderTopColor: var(--wst-box-primary-border-top-color);
-    --borderEndEndRadius: var(--wst-box-primary-border-bottom-right-radius);
-}
-.fd4-p-bg {
-    --spx-ref-width: 1280;
-    --spx-resolver-type: scale;
-    --backgroundColor: #F7F4EF;
-    --backgroundImage: none;
-    --backgroundColorOpacity: 1;
-}
-.fd4-c {
-    --spx-ref-width: 1280;
-    --spx-resolver-type: scale;
-    font: var(--wst-paragraph-3-font);
-    color: var(--wst-shade-3-color);
-    letter-spacing: var(--wst-paragraph-3-letter-spacing);
-    text-decoration-line: var(--wst-paragraph-3-text-decoration);
-}
-.fd4-t {
-    --spx-ref-width: 1280;
-    --spx-resolver-type: scale;
-    font: var(--wst-paragraph-2-font);
-    color: var(--wst-paragraph-2-color);
-    letter-spacing: var(--wst-paragraph-2-letter-spacing);
-    text-decoration-line: var(--wst-paragraph-2-text-decoration);
-}
-.fd4-b {
-    @apply --button-primary;
-    --preset: baseButton;
-}
-.fd4-b .label {
-    @apply --button-primary-label;
-}
-.fd4-ic {
-    --spx-ref-width: 1280;
-    --spx-resolver-type: scale;
-    --borderBottomStyle: var(--wst-box-secondary-border-bottom-style);
-    --backdropFilter: var(--wst-box-secondary-backdrop-filter);
-    --borderBottomWidth: var(--wst-box-secondary-border-bottom-width);
-    --borderBottomColor: var(--wst-box-secondary-border-bottom-color);
-    --borderStartEndRadius: var(--wst-box-secondary-border-top-right-radius);
-    --boxShadow: var(--wst-box-secondary-box-shadow);
-    --borderInlineEndWidth: var(--wst-box-secondary-border-right-width);
-    --borderTopWidth: var(--wst-box-secondary-border-top-width);
-    --borderInlineStartColor: var(--wst-box-secondary-border-left-color);
-    --borderStartStartRadius: var(--wst-box-secondary-border-top-left-radius);
-    --borderInlineStartWidth: var(--wst-box-secondary-border-left-width);
-    --borderTopStyle: var(--wst-box-secondary-border-top-style);
-    --borderEndStartRadius: var(--wst-box-secondary-border-bottom-left-radius);
-    --borderInlineStartStyle: var(--wst-box-secondary-border-left-style);
-    --borderInlineEndStyle: var(--wst-box-secondary-border-right-style);
-    --borderInlineEndColor: var(--wst-box-secondary-border-right-color);
-    --borderTopColor: var(--wst-box-secondary-border-top-color);
-    --borderEndEndRadius: var(--wst-box-secondary-border-bottom-right-radius);
-}
-.fd4-bg {
-    --spx-ref-width: 1280;
-    --spx-resolver-type: scale;
-    --backgroundColor: var(--wst-box-secondary-background-color);
-    --backgroundImage: var(--wst-box-secondary-background-image);
-    --backgroundColorOpacity: var(--wst-box-secondary-background-color-opacity);
-}
-.fe-tt {
+.pc1-t {
     --spx-ref-width: 1280;
     --spx-resolver-type: scale;
     font: var(--wst-heading-3-font);
@@ -1393,10 +1069,459 @@
     letter-spacing: var(--wst-heading-3-letter-spacing);
     text-decoration-line: var(--wst-heading-3-text-decoration);
 }
-.destacados-bg {
+.pc1-s {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    font: var(--wst-paragraph-2-font);
+    color: var(--wst-shade-3-color);
+    letter-spacing: var(--wst-paragraph-2-letter-spacing);
+    text-decoration-line: var(--wst-paragraph-2-text-decoration);
+}
+.pc1-all {
+    @apply --button-secondary;
+    --preset: baseButton;
+}
+.pc1-all .label {
+    @apply --button-secondary-label;
+}
+.pc1-rep {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    padding-top: --spx(0);
+    padding-bottom: --spx(0);
+    padding-inline-end: --spx(0);
+    padding-inline-start: --spx(0);
+    --row-gap: --spx(20);
+    --column-gap: --spx(20);
+    --column-count: 4;
+}
+.pc1-rep {
+    --preset: cards;
+}
+.pc1-it {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    --borderBottomStyle: var(--wst-box-secondary-border-bottom-style);
+    --backdropFilter: var(--wst-box-secondary-backdrop-filter);
+    --borderBottomWidth: var(--wst-box-secondary-border-bottom-width);
+    --borderBottomColor: var(--wst-box-secondary-border-bottom-color);
+    --borderStartEndRadius: var(--wst-box-secondary-border-top-right-radius);
+    --boxShadow: var(--wst-box-secondary-box-shadow);
+    --borderInlineEndWidth: var(--wst-box-secondary-border-right-width);
+    --borderTopWidth: var(--wst-box-secondary-border-top-width);
+    --borderInlineStartColor: var(--wst-box-secondary-border-left-color);
+    --borderStartStartRadius: var(--wst-box-secondary-border-top-left-radius);
+    --borderInlineStartWidth: var(--wst-box-secondary-border-left-width);
+    --borderTopStyle: var(--wst-box-secondary-border-top-style);
+    --borderEndStartRadius: var(--wst-box-secondary-border-bottom-left-radius);
+    --borderInlineStartStyle: var(--wst-box-secondary-border-left-style);
+    --borderInlineEndStyle: var(--wst-box-secondary-border-right-style);
+    --borderInlineEndColor: var(--wst-box-secondary-border-right-color);
+    --borderTopColor: var(--wst-box-secondary-border-top-color);
+    --borderEndEndRadius: var(--wst-box-secondary-border-bottom-right-radius);
+}
+.pc1-itbg {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    --backgroundColor: var(--wst-box-secondary-background-color);
+    --backgroundImage: var(--wst-box-secondary-background-image);
+    --backgroundColorOpacity: var(--wst-box-secondary-background-color-opacity);
+}
+.pc1-nm {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    font: var(--wst-paragraph-2-font);
+    color: var(--wst-paragraph-2-color);
+    letter-spacing: var(--wst-paragraph-2-letter-spacing);
+    text-decoration-line: var(--wst-paragraph-2-text-decoration);
+}
+.pc1-pr {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    --row-gap: --spx(2);
+    --align-items: start;
+}
+.pc1-pr .price-current-selling-price {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    color: var(--wst-base-2-color);
+    font-size: --spx(18);
+}
+.pc1-bt {
+    @apply --button-primary;
+    --preset: baseButton;
+}
+.pc1-bt .label {
+    @apply --button-primary-label;
+}
+.pc1-embg {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    --backgroundColor: var(--wst-shade-1-color);
+    --backgroundImage: none;
+    --backgroundColorOpacity: 1;
+}
+.pc1-emt {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    font: var(--wst-paragraph-2-font);
+    color: var(--wst-shade-3-color);
+    letter-spacing: var(--wst-paragraph-2-letter-spacing);
+    text-decoration-line: var(--wst-paragraph-2-text-decoration);
+    text-align: center;
+}
+.prod-construccion-bg {
     --spx-ref-width: 1280;
     --spx-resolver-type: scale;
     --backgroundColor: var(--wst-base-1-color);
+    --backgroundImage: none;
+    --backgroundColorOpacity: 1;
+}
+.pc2-t {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    font: var(--wst-heading-3-font);
+    color: var(--wst-heading-3-color);
+    letter-spacing: var(--wst-heading-3-letter-spacing);
+    text-decoration-line: var(--wst-heading-3-text-decoration);
+}
+.pc2-s {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    font: var(--wst-paragraph-2-font);
+    color: var(--wst-shade-3-color);
+    letter-spacing: var(--wst-paragraph-2-letter-spacing);
+    text-decoration-line: var(--wst-paragraph-2-text-decoration);
+}
+.pc2-all {
+    @apply --button-secondary;
+    --preset: baseButton;
+}
+.pc2-all .label {
+    @apply --button-secondary-label;
+}
+.pc2-rep {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    padding-top: --spx(0);
+    padding-bottom: --spx(0);
+    padding-inline-end: --spx(0);
+    padding-inline-start: --spx(0);
+    --row-gap: --spx(20);
+    --column-gap: --spx(20);
+    --column-count: 4;
+}
+.pc2-rep {
+    --preset: cards;
+}
+.pc2-it {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    --borderBottomStyle: var(--wst-box-secondary-border-bottom-style);
+    --backdropFilter: var(--wst-box-secondary-backdrop-filter);
+    --borderBottomWidth: var(--wst-box-secondary-border-bottom-width);
+    --borderBottomColor: var(--wst-box-secondary-border-bottom-color);
+    --borderStartEndRadius: var(--wst-box-secondary-border-top-right-radius);
+    --boxShadow: var(--wst-box-secondary-box-shadow);
+    --borderInlineEndWidth: var(--wst-box-secondary-border-right-width);
+    --borderTopWidth: var(--wst-box-secondary-border-top-width);
+    --borderInlineStartColor: var(--wst-box-secondary-border-left-color);
+    --borderStartStartRadius: var(--wst-box-secondary-border-top-left-radius);
+    --borderInlineStartWidth: var(--wst-box-secondary-border-left-width);
+    --borderTopStyle: var(--wst-box-secondary-border-top-style);
+    --borderEndStartRadius: var(--wst-box-secondary-border-bottom-left-radius);
+    --borderInlineStartStyle: var(--wst-box-secondary-border-left-style);
+    --borderInlineEndStyle: var(--wst-box-secondary-border-right-style);
+    --borderInlineEndColor: var(--wst-box-secondary-border-right-color);
+    --borderTopColor: var(--wst-box-secondary-border-top-color);
+    --borderEndEndRadius: var(--wst-box-secondary-border-bottom-right-radius);
+}
+.pc2-itbg {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    --backgroundColor: var(--wst-box-secondary-background-color);
+    --backgroundImage: var(--wst-box-secondary-background-image);
+    --backgroundColorOpacity: var(--wst-box-secondary-background-color-opacity);
+}
+.pc2-nm {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    font: var(--wst-paragraph-2-font);
+    color: var(--wst-paragraph-2-color);
+    letter-spacing: var(--wst-paragraph-2-letter-spacing);
+    text-decoration-line: var(--wst-paragraph-2-text-decoration);
+}
+.pc2-pr {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    --row-gap: --spx(2);
+    --align-items: start;
+}
+.pc2-pr .price-current-selling-price {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    color: var(--wst-base-2-color);
+    font-size: --spx(18);
+}
+.pc2-bt {
+    @apply --button-primary;
+    --preset: baseButton;
+}
+.pc2-bt .label {
+    @apply --button-primary-label;
+}
+.pc2-embg {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    --backgroundColor: var(--wst-shade-1-color);
+    --backgroundImage: none;
+    --backgroundColorOpacity: 1;
+}
+.pc2-emt {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    font: var(--wst-paragraph-2-font);
+    color: var(--wst-shade-3-color);
+    letter-spacing: var(--wst-paragraph-2-letter-spacing);
+    text-decoration-line: var(--wst-paragraph-2-text-decoration);
+    text-align: center;
+}
+.prod-compresores-bg {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    --backgroundColor: var(--wst-shade-1-color);
+    --backgroundImage: none;
+    --backgroundColorOpacity: 1;
+}
+.pc3-t {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    font: var(--wst-heading-3-font);
+    color: var(--wst-heading-3-color);
+    letter-spacing: var(--wst-heading-3-letter-spacing);
+    text-decoration-line: var(--wst-heading-3-text-decoration);
+}
+.pc3-s {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    font: var(--wst-paragraph-2-font);
+    color: var(--wst-shade-3-color);
+    letter-spacing: var(--wst-paragraph-2-letter-spacing);
+    text-decoration-line: var(--wst-paragraph-2-text-decoration);
+}
+.pc3-all {
+    @apply --button-secondary;
+    --preset: baseButton;
+}
+.pc3-all .label {
+    @apply --button-secondary-label;
+}
+.pc3-rep {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    padding-top: --spx(0);
+    padding-bottom: --spx(0);
+    padding-inline-end: --spx(0);
+    padding-inline-start: --spx(0);
+    --row-gap: --spx(20);
+    --column-gap: --spx(20);
+    --column-count: 4;
+}
+.pc3-rep {
+    --preset: cards;
+}
+.pc3-it {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    --borderBottomStyle: var(--wst-box-secondary-border-bottom-style);
+    --backdropFilter: var(--wst-box-secondary-backdrop-filter);
+    --borderBottomWidth: var(--wst-box-secondary-border-bottom-width);
+    --borderBottomColor: var(--wst-box-secondary-border-bottom-color);
+    --borderStartEndRadius: var(--wst-box-secondary-border-top-right-radius);
+    --boxShadow: var(--wst-box-secondary-box-shadow);
+    --borderInlineEndWidth: var(--wst-box-secondary-border-right-width);
+    --borderTopWidth: var(--wst-box-secondary-border-top-width);
+    --borderInlineStartColor: var(--wst-box-secondary-border-left-color);
+    --borderStartStartRadius: var(--wst-box-secondary-border-top-left-radius);
+    --borderInlineStartWidth: var(--wst-box-secondary-border-left-width);
+    --borderTopStyle: var(--wst-box-secondary-border-top-style);
+    --borderEndStartRadius: var(--wst-box-secondary-border-bottom-left-radius);
+    --borderInlineStartStyle: var(--wst-box-secondary-border-left-style);
+    --borderInlineEndStyle: var(--wst-box-secondary-border-right-style);
+    --borderInlineEndColor: var(--wst-box-secondary-border-right-color);
+    --borderTopColor: var(--wst-box-secondary-border-top-color);
+    --borderEndEndRadius: var(--wst-box-secondary-border-bottom-right-radius);
+}
+.pc3-itbg {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    --backgroundColor: var(--wst-box-secondary-background-color);
+    --backgroundImage: var(--wst-box-secondary-background-image);
+    --backgroundColorOpacity: var(--wst-box-secondary-background-color-opacity);
+}
+.pc3-nm {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    font: var(--wst-paragraph-2-font);
+    color: var(--wst-paragraph-2-color);
+    letter-spacing: var(--wst-paragraph-2-letter-spacing);
+    text-decoration-line: var(--wst-paragraph-2-text-decoration);
+}
+.pc3-pr {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    --row-gap: --spx(2);
+    --align-items: start;
+}
+.pc3-pr .price-current-selling-price {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    color: var(--wst-base-2-color);
+    font-size: --spx(18);
+}
+.pc3-bt {
+    @apply --button-primary;
+    --preset: baseButton;
+}
+.pc3-bt .label {
+    @apply --button-primary-label;
+}
+.pc3-embg {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    --backgroundColor: var(--wst-shade-1-color);
+    --backgroundImage: none;
+    --backgroundColorOpacity: 1;
+}
+.pc3-emt {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    font: var(--wst-paragraph-2-font);
+    color: var(--wst-shade-3-color);
+    letter-spacing: var(--wst-paragraph-2-letter-spacing);
+    text-decoration-line: var(--wst-paragraph-2-text-decoration);
+    text-align: center;
+}
+.prod-jardineria-bg {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    --backgroundColor: var(--wst-base-1-color);
+    --backgroundImage: none;
+    --backgroundColorOpacity: 1;
+}
+.pc4-t {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    font: var(--wst-heading-3-font);
+    color: var(--wst-heading-3-color);
+    letter-spacing: var(--wst-heading-3-letter-spacing);
+    text-decoration-line: var(--wst-heading-3-text-decoration);
+}
+.pc4-s {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    font: var(--wst-paragraph-2-font);
+    color: var(--wst-shade-3-color);
+    letter-spacing: var(--wst-paragraph-2-letter-spacing);
+    text-decoration-line: var(--wst-paragraph-2-text-decoration);
+}
+.pc4-all {
+    @apply --button-secondary;
+    --preset: baseButton;
+}
+.pc4-all .label {
+    @apply --button-secondary-label;
+}
+.pc4-rep {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    padding-top: --spx(0);
+    padding-bottom: --spx(0);
+    padding-inline-end: --spx(0);
+    padding-inline-start: --spx(0);
+    --row-gap: --spx(20);
+    --column-gap: --spx(20);
+    --column-count: 4;
+}
+.pc4-rep {
+    --preset: cards;
+}
+.pc4-it {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    --borderBottomStyle: var(--wst-box-secondary-border-bottom-style);
+    --backdropFilter: var(--wst-box-secondary-backdrop-filter);
+    --borderBottomWidth: var(--wst-box-secondary-border-bottom-width);
+    --borderBottomColor: var(--wst-box-secondary-border-bottom-color);
+    --borderStartEndRadius: var(--wst-box-secondary-border-top-right-radius);
+    --boxShadow: var(--wst-box-secondary-box-shadow);
+    --borderInlineEndWidth: var(--wst-box-secondary-border-right-width);
+    --borderTopWidth: var(--wst-box-secondary-border-top-width);
+    --borderInlineStartColor: var(--wst-box-secondary-border-left-color);
+    --borderStartStartRadius: var(--wst-box-secondary-border-top-left-radius);
+    --borderInlineStartWidth: var(--wst-box-secondary-border-left-width);
+    --borderTopStyle: var(--wst-box-secondary-border-top-style);
+    --borderEndStartRadius: var(--wst-box-secondary-border-bottom-left-radius);
+    --borderInlineStartStyle: var(--wst-box-secondary-border-left-style);
+    --borderInlineEndStyle: var(--wst-box-secondary-border-right-style);
+    --borderInlineEndColor: var(--wst-box-secondary-border-right-color);
+    --borderTopColor: var(--wst-box-secondary-border-top-color);
+    --borderEndEndRadius: var(--wst-box-secondary-border-bottom-right-radius);
+}
+.pc4-itbg {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    --backgroundColor: var(--wst-box-secondary-background-color);
+    --backgroundImage: var(--wst-box-secondary-background-image);
+    --backgroundColorOpacity: var(--wst-box-secondary-background-color-opacity);
+}
+.pc4-nm {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    font: var(--wst-paragraph-2-font);
+    color: var(--wst-paragraph-2-color);
+    letter-spacing: var(--wst-paragraph-2-letter-spacing);
+    text-decoration-line: var(--wst-paragraph-2-text-decoration);
+}
+.pc4-pr {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    --row-gap: --spx(2);
+    --align-items: start;
+}
+.pc4-pr .price-current-selling-price {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    color: var(--wst-base-2-color);
+    font-size: --spx(18);
+}
+.pc4-bt {
+    @apply --button-primary;
+    --preset: baseButton;
+}
+.pc4-bt .label {
+    @apply --button-primary-label;
+}
+.pc4-embg {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    --backgroundColor: var(--wst-shade-1-color);
+    --backgroundImage: none;
+    --backgroundColorOpacity: 1;
+}
+.pc4-emt {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    font: var(--wst-paragraph-2-font);
+    color: var(--wst-shade-3-color);
+    letter-spacing: var(--wst-paragraph-2-letter-spacing);
+    text-decoration-line: var(--wst-paragraph-2-text-decoration);
+    text-align: center;
+}
+.prod-electrobombas-bg {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    --backgroundColor: var(--wst-shade-1-color);
     --backgroundImage: none;
     --backgroundColorOpacity: 1;
 }
@@ -2266,5 +2391,49 @@
     --spx-ref-width: 390;
     --spx-resolver-type: scale;
     font: normal normal 700 10px/1.3em archivo;
+}
+.pc1-rep {
+    --spx-ref-width: 390;
+    --spx-resolver-type: scale;
+    padding-top: 0px;
+    padding-bottom: 0px;
+    padding-inline-end: 0px;
+    padding-inline-start: 0px;
+    --row-gap: 12px;
+    --column-gap: 10px;
+    --column-count: 2;
+}
+.pc2-rep {
+    --spx-ref-width: 390;
+    --spx-resolver-type: scale;
+    padding-top: 0px;
+    padding-bottom: 0px;
+    padding-inline-end: 0px;
+    padding-inline-start: 0px;
+    --row-gap: 12px;
+    --column-gap: 10px;
+    --column-count: 2;
+}
+.pc3-rep {
+    --spx-ref-width: 390;
+    --spx-resolver-type: scale;
+    padding-top: 0px;
+    padding-bottom: 0px;
+    padding-inline-end: 0px;
+    padding-inline-start: 0px;
+    --row-gap: 12px;
+    --column-gap: 10px;
+    --column-count: 2;
+}
+.pc4-rep {
+    --spx-ref-width: 390;
+    --spx-resolver-type: scale;
+    padding-top: 0px;
+    padding-bottom: 0px;
+    padding-inline-end: 0px;
+    padding-inline-start: 0px;
+    --row-gap: 12px;
+    --column-gap: 10px;
+    --column-count: 2;
 }
 }

@@ -127,26 +127,63 @@ for i, (t, eye, tx, k, bg, slot, lab) in enumerate(promos):
                   "minmax(0px, 1fr)", "minmax(0px, 1fr)", "1fr", "1fr", (8,8,8,8), (6,6,6,6), al="center", paint="#FFFFFF")
     pcs.append(gridbox(c, lbox + "\n" + pic, [f"grid-row: 1 / 2", f"grid-column: {i+1} / {i+2}"], [f"grid-row: {i+1} / {i+2}", "grid-column: 1 / 2"],
                        "minmax(0px, 1.1fr) minmax(0px, 1fr)", "minmax(0px, 1.2fr) minmax(0px, 1fr)", "1fr", "1fr", (24,20,24,24), (18,14,18,18), 14, 12, al="stretch", js="stretch", paint=bg))
-sec("promos", 4, gridbox("prg", "\n".join(pcs), [f"grid-row: {R(1)}", f"grid-column: {C1}"], [f"grid-row: {R(1)}", f"grid-column: {C1}"], cols(3), cols(1), "auto", "auto auto auto", gap_d=20, gap_m=12),
+sec("promos", 8, gridbox("prg", "\n".join(pcs), [f"grid-row: {R(1)}", f"grid-column: {C1}"], [f"grid-row: {R(1)}", f"grid-column: {C1}"], cols(3), cols(1), "auto", "auto auto auto", gap_d=20, gap_m=12),
     pads=((16, 32, 64), (8, 24, 16)))
 
-# ===== DESTACADOS =====
-feat = [("Generadores", "Generador inverter 212 cc con ruedas", "geninv"), ("Compresores", "Compresor a correa FEMA 4 HP 280 L", "comp4"),
-        ("Hidrolavadoras", "Hidrolavadora FEMA 110 bar 1400 W", "hidro110"), ("Bombas", "Motobomba 3x3 6,5 HP 66.000 L/h", "mbomba33")]
-fcs = []
-for i, (cat, n, k) in enumerate(feat):
-    c = f"fd{i+1}"
-    inner = "\n".join([
-        gridbox(f"{c}-p", picture(f"{c}-img", IMG_ID[k], n, (R(1), C1), (R(1), C1), 200, 130), ["grid-row: 1 / 2", "grid-column: 1 / 2"], ["grid-row: 1 / 2", "grid-column: 1 / 2"],
-                "minmax(0px, 1fr)", "minmax(0px, 1fr)", "1fr", "1fr", (12,12,12,12), (8,8,8,8), paint="#F7F4EF"),
-        text(f"{c}-c", f"<p>{cat}</p>", "paragraph-3", (R(2), C1), (R(2), C1), mt=(14, 10), mb=(4, 2), color="var(--wst-shade-3-color)"),
-        text(f"{c}-t", f"<p><strong>{n}</strong></p>", "paragraph-2", (R(3), C1), (R(3), C1), mb=(14, 10)),
-        button(f"{c}-b", "Consultar precio", wa(f"Hola! Quiero consultar por: {n}"), "primary", (R(4), C1), (R(4), C1), "100%", al="end")])
-    rd, cd = divmod(i, 4); rm, cm = divmod(i, 2)
-    fcs.append(gridbox(c, inner, [f"grid-row: {rd+1} / {rd+2}", f"grid-column: {cd+1} / {cd+2}"], [f"grid-row: {rm+1} / {rm+2}", f"grid-column: {cm+1} / {cm+2}"],
-                       "minmax(0px, 1fr)", "minmax(0px, 1fr)", "min-content min-content min-content 1fr", "min-content min-content min-content 1fr", (14,14,14,14), (10,10,10,10), al="stretch", js="stretch", paint="slot", slot="secondary"))
-grid = gridbox("fdg", "\n".join(fcs), [f"grid-row: {R(2)}", f"grid-column: {C1}"], [f"grid-row: {R(2)}", f"grid-column: {C1}"], cols(4), cols(2), "auto", "auto auto", gap_d=20, gap_m=10, mt_d=20, mt_m=14)
-sec("destacados", 5, title_row("fe", "Equipos más consultados") + "\n" + grid, nrows=2)
+# ===== SECCIONES DE PRODUCTOS POR CATEGORIA =====
+PCATS = [("Construcción", "531d7c5d-7f5e-4ff0-8681-acfae0a09f73", "construccion", "Hormigoneras, compactadoras, andamios y todo para la obra."),
+         ("Compresores", "ad0497e3-4f88-4da8-be0d-18397ea484d0", "compresores", "Compresores de aire para el taller, la obra y la industria."),
+         ("Jardinería", "297698f1-a892-45bf-832f-91ed5ab27d4f", "jardineria", "Motosierras, desmalezadoras y equipos para el parque."),
+         ("Electrobombas", "e83b935c-a1b3-4d45-bcad-40fb993dd2a3", "electrobombas", "Bombas de agua sumergibles, periféricas y centrífugas.")]
+PROV = {}
+for pi, (pname, pid_, pslug, psub) in enumerate(PCATS):
+    p = f"pc{pi+1}"
+    head = "\n".join([
+        text(f"{p}-t", f"<h3>{pname}</h3>", "heading-3", (R(1), C1), (R(1), C1), w_d="70%", w_m="60%", mb=(4, 2)),
+        text(f"{p}-s", f"<p>{psub}</p>", "paragraph-2", (R(2), C1), (R(2), C1), w_d="70%", color="var(--wst-shade-3-color)"),
+        button(f"{p}-all", "Ver todos", "https://x", "secondary", ("1 / 3", C1), (R(1), C1), 150, w_m="max-content", js="end", al="center")])
+    # repeater
+    lay(f"{p}-rep", ["width: 100%", "height: auto", "min-width: 0px", f"grid-row: {R(3)}", f"grid-column: {C1}", "align-self: start", "justify-self: start", "margin-top: --spx(22)", "margin-bottom: --spx(0)", "margin-left: --spx(0)", "margin-right: --spx(0)", "position: relative"],
+                    ["width: 100%", "height: auto", "min-width: 0px", f"grid-row: {R(3)}", f"grid-column: {C1}", "align-self: start", "justify-self: start", "margin-top: 16px", "margin-bottom: 0px", "margin-left: 0px", "margin-right: 0px", "position: relative"])
+    rule(S, f"{p}-rep", ["padding-top: --spx(0)", "padding-bottom: --spx(0)", "padding-inline-end: --spx(0)", "padding-inline-start: --spx(0)", "--row-gap: --spx(20)", "--column-gap: --spx(20)", "--column-count: 4"], D)
+    S.append(f".{p}-rep {{\n    --preset: cards;\n}}")
+    rule(SM, f"{p}-rep", ["padding-top: 0px", "padding-bottom: 0px", "padding-inline-end: 0px", "padding-inline-start: 0px", "--row-gap: 12px", "--column-gap: 10px", "--column-count: 2"], M)
+    ic_rule(f"{p}-it", ["display: grid", "grid-template-columns: minmax(0px, 1fr)", "grid-template-rows: min-content min-content min-content 1fr", "padding-top: --spx(14)", "padding-bottom: --spx(14)", "padding-left: --spx(14)", "padding-right: --spx(14)"],
+                       ["display: grid", "grid-template-columns: minmax(0px, 1fr)", "grid-template-rows: min-content min-content min-content 1fr", "padding-top: 10px", "padding-bottom: 10px", "padding-left: 10px", "padding-right: 10px"])
+    sty(f"{p}-it", BOX("secondary")); bg_layout(f"{p}-itbg"); sty(f"{p}-itbg", BOXBG("secondary"))
+    lay(f"{p}-img", ["width: 100%", "aspect-ratio: 1 / 1", "min-width: 0px", f"grid-row: {R(1)}", f"grid-column: {C1}", "align-self: start", "justify-self: start", "margin-top: --spx(0)", "margin-bottom: --spx(12)", "margin-left: --spx(0)", "margin-right: --spx(0)", "position: relative"],
+                    ["width: 100%", "aspect-ratio: 1 / 1", "min-width: 0px", f"grid-row: {R(1)}", f"grid-column: {C1}", "align-self: start", "justify-self: start", "margin-top: 0px", "margin-bottom: 8px", "margin-left: 0px", "margin-right: 0px", "position: relative"])
+    lay(f"{p}-nm", leaf("100%", R(2), C1, mb=6), leaf("100%", R(2), C1, mb=4, unit="px"))
+    sty(f"{p}-nm", quartet("paragraph-2"))
+    lay(f"{p}-pr", leaf("100%", R(3), C1, mb=12), leaf("100%", R(3), C1, mb=8, unit="px"))
+    rule(S, f"{p}-pr", ["--row-gap: --spx(2)", "--align-items: start"], D)
+    rule(S, f"{p}-pr .price-current-selling-price", ["color: var(--wst-base-2-color)", "font-size: --spx(18)"], D)
+    lay(f"{p}-bt", ["width: 100%", "height: auto", "min-width: 0px", f"grid-row: {R(4)}", f"grid-column: {C1}", "align-self: end", "justify-self: start", "margin-top: --spx(0)", "margin-bottom: --spx(0)", "margin-left: --spx(0)", "margin-right: --spx(0)", "position: relative"],
+                   ["width: 100%", "height: auto", "min-width: 0px", f"grid-row: {R(4)}", f"grid-column: {C1}", "align-self: end", "justify-self: start", "margin-top: 0px", "margin-bottom: 0px", "margin-left: 0px", "margin-right: 0px", "position: relative"])
+    btn_style(f"{p}-bt", "primary")
+    ic_rule(f"{p}-em", ["display: grid", "grid-template-columns: minmax(0px, 1fr)", "grid-template-rows: 1fr", "padding-top: --spx(24)", "padding-bottom: --spx(24)", "padding-left: --spx(24)", "padding-right: --spx(24)"],
+                       ["display: grid", "grid-template-columns: minmax(0px, 1fr)", "grid-template-rows: 1fr", "padding-top: 16px", "padding-bottom: 16px", "padding-left: 16px", "padding-right: 16px"])
+    bg_layout(f"{p}-embg"); sty(f"{p}-embg", fill("var(--wst-shade-1-color)"))
+    lay(f"{p}-emt", leaf("100%", R(1), C1, js="center"), leaf("100%", R(1), C1, js="center", unit="px"))
+    sty(f"{p}-emt", quartet("paragraph-2", "var(--wst-shade-3-color)", ["text-align: center"]))
+    rep = f"""<Repeater className="{p}-rep" items={{ctx('productItems', {{ from: useProductListContext }})}} renderItem={{item => (
+<ProductItemContextProvider productItem={{item}}>
+<InternalContainer className="{p}-it" backgroundLayer={{[<Background className="{p}-itbg" />]}}>
+<Image className="{p}-img" displayMode={{'fit'}} image={{ctx('mainMedia', {{ from: useProductContext, placeholder: {{ name: 'Producto', uri: 'ebd955_c345bee0236449f7b7099b641aa74049~mv2.png', width: 460, height: 460, alt: '' }} }})}} link={{ctx('link', {{ from: useProductContext }})}} />
+<WRichText className="{p}-nm" richText={{fn(textToRichText, ctx('name', {{ from: useProductContext }}), textEnum('p'), {{ placeholder: {{ id: 'dataItem-{p}-nm', type: 'Builder.RichText', html: '<p>Producto</p>' }} }})}} />
+<ProductPrice className="{p}-pr" />
+<Button className="{p}-bt" label={{'Ver producto'}} link={{ctx('link', {{ from: useProductContext }})}} />
+</InternalContainer>
+</ProductItemContextProvider>
+)}} emptyStateContent={{
+<InternalContainer className="{p}-em" backgroundLayer={{[<Background className="{p}-embg" />]}}>
+<WRichText className="{p}-emt" richText={{{{ id: 'dataItem-{p}-emt', type: 'Builder.RichText', html: '<p>Estamos cargando los productos de esta categoría.</p>' }}}} />
+</InternalContainer>
+}} />"""
+    sid = f"prod-{pslug}"
+    sec(sid, 4 + pi, head + "\n" + rep, nrows=3, pads=((36 if pi else 48, 36, 64), (24, 24, 16)), bg="var(--wst-base-1-color)" if pi % 2 == 0 else "var(--wst-shade-1-color)")
+    PROV[sid] = (pid_, pslug)
+    sections[-1] = f'<CategoryByIdContextProvider categoryId="{pid_}" productsPerPage={{4}}>\n' + sections[-1] + "\n</CategoryByIdContextProvider>"
 
 # ===== SERVICIO TECNICO =====
 left = "\n".join([
@@ -168,7 +205,7 @@ for i, (t, tx) in enumerate(steps):
 lbox = gridbox("st-left", left, ["grid-row: 1 / 2", "grid-column: 1 / 2"], ["grid-row: 1 / 2", "grid-column: 1 / 2"], "minmax(0px, 1fr)", "minmax(0px, 1fr)",
                "min-content min-content min-content min-content 1fr", "min-content min-content min-content min-content 1fr", al="center")
 rbox = gridbox("st-steps", "\n".join(scs), ["grid-row: 1 / 2", "grid-column: 2 / 3"], ["grid-row: 2 / 3", "grid-column: 1 / 2"], cols(2), cols(1), "auto auto", "auto auto auto auto", gap_d=16, gap_m=10, al="center")
-sec("servicios", 6, gridbox("stg", lbox + "\n" + rbox, [f"grid-row: {R(1)}", f"grid-column: {C1}"], [f"grid-row: {R(1)}", f"grid-column: {C1}"], "minmax(0px, 1fr) minmax(0px, 1.1fr)", "minmax(0px, 1fr)", "1fr", "min-content 1fr", gap_d=48, gap_m=24),
+sec("servicios", 9, gridbox("stg", lbox + "\n" + rbox, [f"grid-row: {R(1)}", f"grid-column: {C1}"], [f"grid-row: {R(1)}", f"grid-column: {C1}"], "minmax(0px, 1fr) minmax(0px, 1.1fr)", "minmax(0px, 1fr)", "1fr", "min-content 1fr", gap_d=48, gap_m=24),
     pads=((56, 56, 64), (40, 40, 16)), bg="var(--wst-shade-1-color)")
 
 # ===== BANNER OSCURO =====
@@ -180,7 +217,7 @@ left = "\n".join([
 bl = gridbox("bn-l", left, ["grid-row: 1 / 2", "grid-column: 1 / 2"], ["grid-row: 1 / 2", "grid-column: 1 / 2"], "minmax(0px, 1fr)", "minmax(0px, 1fr)", "min-content min-content min-content 1fr", "min-content min-content min-content 1fr", al="center")
 bp = gridbox("bn-p", picture("bn-img", IMG_ID["horm10"], "Hormigonera FEMA 400 litros", (R(1), C1), (R(1), C1), 300, 200), ["grid-row: 1 / 2", "grid-column: 2 / 3"], ["grid-row: 2 / 3", "grid-column: 1 / 2"],
              "minmax(0px, 1fr)", "minmax(0px, 1fr)", "1fr", "1fr", (16,16,16,16), (10,10,10,10), al="center", paint="#FFFFFF")
-sec("banner", 7, gridbox("bn", bl + "\n" + bp, [f"grid-row: {R(1)}", f"grid-column: {C1}"], [f"grid-row: {R(1)}", f"grid-column: {C1}"], "minmax(0px, 1.2fr) minmax(0px, 1fr)", "minmax(0px, 1fr)", "1fr", "min-content 1fr",
+sec("banner", 10, gridbox("bn", bl + "\n" + bp, [f"grid-row: {R(1)}", f"grid-column: {C1}"], [f"grid-row: {R(1)}", f"grid-column: {C1}"], "minmax(0px, 1.2fr) minmax(0px, 1fr)", "minmax(0px, 1fr)", "1fr", "min-content 1fr",
                         (48, 48, 48, 56), (28, 20, 20, 20), 40, 20, paint="#161412"), pads=((16, 32, 64), (8, 24, 16)))
 
 # ===== BENEFICIOS (servicios) =====
@@ -194,7 +231,7 @@ for i, (t, tx) in enumerate(bens):
                        text(f"{c}-x", f"<p>{tx}</p>", "paragraph-3", (R(3), C1), (R(3), C1), color="var(--wst-shade-3-color)")])
     bcs.append(gridbox(c, inner, ["grid-row: 1 / 2", f"grid-column: {i+1} / {i+2}"], [f"grid-row: {i//2+1} / {i//2+2}", f"grid-column: {i%2+1} / {i%2+2}"],
                        "minmax(0px, 1fr)", "minmax(0px, 1fr)", "min-content min-content 1fr", "min-content min-content 1fr", (20,20,20,20), (14,12,14,12), al="stretch", js="stretch", paint="slot", slot="primary"))
-sec("beneficios", 8, gridbox("beg", "\n".join(bcs), [f"grid-row: {R(1)}", f"grid-column: {C1}"], [f"grid-row: {R(1)}", f"grid-column: {C1}"], cols(4), cols(2), "auto", "auto auto", gap_d=16, gap_m=10),
+sec("beneficios", 11, gridbox("beg", "\n".join(bcs), [f"grid-row: {R(1)}", f"grid-column: {C1}"], [f"grid-row: {R(1)}", f"grid-column: {C1}"], cols(4), cols(2), "auto", "auto auto", gap_d=16, gap_m=10),
     pads=((16, 32, 64), (8, 24, 16)))
 
 # ===== NOTICIAS =====
@@ -208,14 +245,14 @@ for i, (t, tx) in enumerate(news):
     ncs.append(gridbox(c, inner, ["grid-row: 1 / 2", f"grid-column: {i+1} / {i+2}"], [f"grid-row: {i+1} / {i+2}", "grid-column: 1 / 2"],
                        "minmax(0px, 1fr)", "minmax(0px, 1fr)", "min-content 1fr", "min-content 1fr", (22,22,22,22), (16,16,16,16), al="stretch", js="stretch", paint="slot", slot="secondary"))
 grid = gridbox("nwg", "\n".join(ncs), [f"grid-row: {R(2)}", f"grid-column: {C1}"], [f"grid-row: {R(2)}", f"grid-column: {C1}"], cols(3), cols(1), "auto", "auto auto auto", gap_d=20, gap_m=10, mt_d=20, mt_m=14)
-sec("noticias", 9, title_row("nwh", "Consejos y novedades") + "\n" + grid, nrows=2, pads=((24, 32, 64), (16, 24, 16)))
+sec("noticias", 12, title_row("nwh", "Consejos y novedades") + "\n" + grid, nrows=2, pads=((24, 32, 64), (16, 24, 16)))
 
 # ===== CONTACTO (caja tipo newsletter) =====
 inner = "\n".join([
     text("ct-t", "<h4>¿Necesitás un presupuesto?</h4>", "heading-4", (R(1), C1), (R(1), C1), mb=(6, 6), color="var(--wst-base-1-color)"),
     text("ct-x", "<p>Contanos qué equipo buscás y te respondemos con precio y disponibilidad. WhatsApp +54 9 351 547-8486 · nalbandianalexis@gmail.com</p>", "paragraph-2", (R(2), C1), (R(2), C1), color="#CFC8BF"),
     button("ct-b", "Escribinos por WhatsApp", wa(CONSULTA), "primary", ("1 / 3", "2 / 3"), (R(3), C1), 260, js="end", al="center", mt=(0, 18))])
-sec("contacto", 10, gridbox("ctb", inner, [f"grid-row: {R(1)}", f"grid-column: {C1}"], [f"grid-row: {R(1)}", f"grid-column: {C1}"], "minmax(0px, 1.6fr) minmax(0px, 1fr)", "minmax(0px, 1fr)",
+sec("contacto", 13, gridbox("ctb", inner, [f"grid-row: {R(1)}", f"grid-column: {C1}"], [f"grid-row: {R(1)}", f"grid-column: {C1}"], "minmax(0px, 1.6fr) minmax(0px, 1fr)", "minmax(0px, 1fr)",
                            "min-content 1fr", "min-content min-content 1fr", (36, 40, 36, 40), (24, 20, 24, 20), 0, 0, paint="#161412"), pads=((16, 56, 64), (8, 40, 16)))
 
 # ===== escribir =====
@@ -230,10 +267,30 @@ if "wixEditorElements/slideshow" not in jsx:
 jsx = relink(jsx, "st-b", '{{ target: "_self", href: "/serviciotecnico" }}')
 jsx = relink(jsx, "pr3-b", '{{ target: "_self", href: "/serviciotecnico" }}')
 jsx = relink(jsx, "hero-b2", '{{ type: "AnchorLink", anchorName: "categorias", pageId: "#c1dmp", anchorDataId: "#anchors-categorias" }}')
+
+for _sid, (_cid, _slug) in PROV.items():
+    jsx = relink(jsx, f"pc{list(PROV).index(_sid)+1}-all", '{{ target: "_self", href: "/category/' + _slug + '" }}')
+_imp = """import { CategoryByIdContextProvider } from '@origami-wrappers/WixStores/categorybyidcontextprovider'
+import { useProductContext } from '@origami-wrappers/WixStores/productcontextprovider'
+import { ProductItemContextProvider } from '@origami-wrappers/WixStores/productitemcontextprovider'
+import { useProductListContext } from '@origami-wrappers/WixStores/productlistcontextprovider'
+import { ProductPrice } from '@origami-wrappers/WixStores/productprice'
+import { Repeater } from '@origami-wrappers/wixEditorElements/repeater'
+import { textToRichText } from '@origami-wrappers/viewer_core_services/datatypeconversions'
+import { ctx, fn, textEnum } from '@wix/origami-runtime'
+"""
+if "categorybyidcontextprovider" not in jsx:
+    jsx = jsx.replace("export const Structure", _imp + "\nexport const Structure", 1)
+import re as _re2
+def _ids(m):
+    blk = m.group(0)
+    return _re2.sub(r'<(\w+) className="([^"]+)"', lambda t: f'<{t.group(1)} id="{t.group(2)}" className="{t.group(2)}"', blk)
+jsx = _re2.sub(r'<CategoryByIdContextProvider[\s\S]*?</CategoryByIdContextProvider>', _ids, jsx)
+jsx = jsx.replace('<Section id="prod-', '<Section id="prod-').replace('id="prod-', 'id="prod-')
 open("out/pages/(home)/structure.jsx", "w").write(jsx)
-pl = open("page_layout.css").read().replace("grid-template-rows: auto auto auto auto auto auto auto auto;", "grid-template-rows: auto auto auto auto auto auto auto auto auto auto auto;").replace("grid-row: 8 / 9;", "grid-row: 11 / 12;")
+pl = open("page_layout.css").read().replace("grid-template-rows: auto auto auto auto auto auto auto auto;", "grid-template-rows: " + " ".join(["auto"]*14) + ";").replace("grid-row: 8 / 9;", "grid-row: 14 / 15;")
 open("out/pages/(home)/layout.css", "w").write(pl + "\n" + "\n".join(L) + "\n@media (--variants-mqxfr2bo1) {\n" + "\n".join(LM) + "\n}\n")
 SMf = [b for b in SM if b.count("\n") > 3]
 open("out/pages/(home)/style.css", "w").write(open("page_style.css").read() + "\n" + "\n".join(S) + "\n@media (--variants-mqxfr2bo1) {\n" + "\n".join(SMf) + "\n}\n")
-json.dump({"components": {s: {"anchors": {"type": "AnchorInfo", "id": f"anchors-{s}", "name": s}} for s in ["categorias", "destacados", "servicios", "contacto", "noticias"]}}, open("out/anchors.json", "w"))
+json.dump({"components": {s: {"anchors": {"type": "AnchorInfo", "id": f"anchors-{s}", "name": s}} for s in ["categorias", "servicios", "contacto", "noticias"]}}, open("out/anchors.json", "w"))
 print("ok", len(jsx))

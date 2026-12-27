@@ -10,6 +10,15 @@ import { Button } from '@origami-wrappers/wixEditorElements/button'
 import { Image } from '@origami-wrappers/wixEditorElements/image'
 import { Slideshow } from '@origami-wrappers/wixEditorElements/slideshow'
 
+import { CategoryByIdContextProvider } from '@origami-wrappers/WixStores/categorybyidcontextprovider'
+import { useProductContext } from '@origami-wrappers/WixStores/productcontextprovider'
+import { ProductItemContextProvider } from '@origami-wrappers/WixStores/productitemcontextprovider'
+import { useProductListContext } from '@origami-wrappers/WixStores/productlistcontextprovider'
+import { ProductPrice } from '@origami-wrappers/WixStores/productprice'
+import { Repeater } from '@origami-wrappers/wixEditorElements/repeater'
+import { textToRichText } from '@origami-wrappers/viewer_core_services/datatypeconversions'
+import { ctx, fn, textEnum } from '@wix/origami-runtime'
+
 export const Structure = () => (
     <Page
         id="c1dmp"
@@ -237,63 +246,98 @@ export const Structure = () => (
 } />
 </InternalContainer>
 </Section>
-<Section id="destacados" className="destacados">
-<InternalContainer className="destacados-ic" backgroundLayer={[<Background className="destacados-bg" />]}>
-<WRichText className="fe-tt" richText={{ html: "<h3>Equipos más consultados</h3>", id: "dataItem-fe-tt", type: "Builder.RichText" }} />
-<BoxContainer className="fdg" children={
-<InternalContainer className="fdg-ic">
-<BoxContainer className="fd1" children={
-<InternalContainer className="fd1-ic" backgroundLayer={[<Background className="fd1-bg" />]}>
-<BoxContainer className="fd1-p" children={
-<InternalContainer className="fd1-p-ic" backgroundLayer={[<Background className="fd1-p-bg" />]}>
-<Image id="fd1-img" className="fd1-img" displayMode={"fit"} image={{ name: "d93d2d_fe1d51f597b74c8ca1ab1b9a8027fbf0~mv2.jpg", uri: "https://static.wixstatic.com/media/d93d2d_fe1d51f597b74c8ca1ab1b9a8027fbf0~mv2.jpg", width: 1200, height: 1200, alt: "Generador inverter 212 cc con ruedas", type: "Builder.Image" }} />
+<CategoryByIdContextProvider categoryId="531d7c5d-7f5e-4ff0-8681-acfae0a09f73" productsPerPage={4}>
+<Section id="prod-construccion" className="prod-construccion">
+<InternalContainer id="prod-construccion-ic" className="prod-construccion-ic" backgroundLayer={[<Background id="prod-construccion-bg" className="prod-construccion-bg" />]}>
+<WRichText id="pc1-t" className="pc1-t" richText={{ html: "<h3>Construcción</h3>", id: "dataItem-pc1-t", type: "Builder.RichText" }} />
+<WRichText id="pc1-s" className="pc1-s" richText={{ html: "<p>Hormigoneras, compactadoras, andamios y todo para la obra.</p>", id: "dataItem-pc1-s", type: "Builder.RichText" }} />
+<Button id="pc1-all" className="pc1-all" label="Ver todos" link={{ target: "_self", href: "/category/construccion" }} />
+<Repeater id="pc1-rep" className="pc1-rep" items={ctx('productItems', { from: useProductListContext })} renderItem={item => (
+<ProductItemContextProvider productItem={item}>
+<InternalContainer id="pc1-it" className="pc1-it" backgroundLayer={[<Background id="pc1-itbg" className="pc1-itbg" />]}>
+<Image id="pc1-img" className="pc1-img" displayMode={'fit'} image={ctx('mainMedia', { from: useProductContext, placeholder: { name: 'Producto', uri: 'ebd955_c345bee0236449f7b7099b641aa74049~mv2.png', width: 460, height: 460, alt: '' } })} link={ctx('link', { from: useProductContext })} />
+<WRichText id="pc1-nm" className="pc1-nm" richText={fn(textToRichText, ctx('name', { from: useProductContext }), textEnum('p'), { placeholder: { id: 'dataItem-pc1-nm', type: 'Builder.RichText', html: '<p>Producto</p>' } })} />
+<ProductPrice id="pc1-pr" className="pc1-pr" />
+<Button id="pc1-bt" className="pc1-bt" label={'Ver producto'} link={ctx('link', { from: useProductContext })} />
 </InternalContainer>
-} />
-<WRichText className="fd1-c" richText={{ html: "<p>Generadores</p>", id: "dataItem-fd1-c", type: "Builder.RichText" }} />
-<WRichText className="fd1-t" richText={{ html: "<p><strong>Generador inverter 212 cc con ruedas</strong></p>", id: "dataItem-fd1-t", type: "Builder.RichText" }} />
-<Button className="fd1-b" label="Consultar precio" link={{ type: "ExternalLink", id: "dataItem-fd1-b", url: "https://wa.me/5493515478486?text=Hola%21%20Quiero%20consultar%20por%3A%20Generador%20inverter%20212%20cc%20con%20ruedas", target: "_blank" }} />
-</InternalContainer>
-} />
-<BoxContainer className="fd2" children={
-<InternalContainer className="fd2-ic" backgroundLayer={[<Background className="fd2-bg" />]}>
-<BoxContainer className="fd2-p" children={
-<InternalContainer className="fd2-p-ic" backgroundLayer={[<Background className="fd2-p-bg" />]}>
-<Image id="fd2-img" className="fd2-img" displayMode={"fit"} image={{ name: "d93d2d_248e2f801cb14920a352355fae8ea620~mv2.jpg", uri: "https://static.wixstatic.com/media/d93d2d_248e2f801cb14920a352355fae8ea620~mv2.jpg", width: 1200, height: 1200, alt: "Compresor a correa FEMA 4 HP 280 L", type: "Builder.Image" }} />
-</InternalContainer>
-} />
-<WRichText className="fd2-c" richText={{ html: "<p>Compresores</p>", id: "dataItem-fd2-c", type: "Builder.RichText" }} />
-<WRichText className="fd2-t" richText={{ html: "<p><strong>Compresor a correa FEMA 4 HP 280 L</strong></p>", id: "dataItem-fd2-t", type: "Builder.RichText" }} />
-<Button className="fd2-b" label="Consultar precio" link={{ type: "ExternalLink", id: "dataItem-fd2-b", url: "https://wa.me/5493515478486?text=Hola%21%20Quiero%20consultar%20por%3A%20Compresor%20a%20correa%20FEMA%204%20HP%20280%20L", target: "_blank" }} />
-</InternalContainer>
-} />
-<BoxContainer className="fd3" children={
-<InternalContainer className="fd3-ic" backgroundLayer={[<Background className="fd3-bg" />]}>
-<BoxContainer className="fd3-p" children={
-<InternalContainer className="fd3-p-ic" backgroundLayer={[<Background className="fd3-p-bg" />]}>
-<Image id="fd3-img" className="fd3-img" displayMode={"fit"} image={{ name: "d93d2d_c4cbc0e9c6384e3aa75c0fc999e568ca~mv2.jpg", uri: "https://static.wixstatic.com/media/d93d2d_c4cbc0e9c6384e3aa75c0fc999e568ca~mv2.jpg", width: 1200, height: 1200, alt: "Hidrolavadora FEMA 110 bar 1400 W", type: "Builder.Image" }} />
-</InternalContainer>
-} />
-<WRichText className="fd3-c" richText={{ html: "<p>Hidrolavadoras</p>", id: "dataItem-fd3-c", type: "Builder.RichText" }} />
-<WRichText className="fd3-t" richText={{ html: "<p><strong>Hidrolavadora FEMA 110 bar 1400 W</strong></p>", id: "dataItem-fd3-t", type: "Builder.RichText" }} />
-<Button className="fd3-b" label="Consultar precio" link={{ type: "ExternalLink", id: "dataItem-fd3-b", url: "https://wa.me/5493515478486?text=Hola%21%20Quiero%20consultar%20por%3A%20Hidrolavadora%20FEMA%20110%20bar%201400%20W", target: "_blank" }} />
-</InternalContainer>
-} />
-<BoxContainer className="fd4" children={
-<InternalContainer className="fd4-ic" backgroundLayer={[<Background className="fd4-bg" />]}>
-<BoxContainer className="fd4-p" children={
-<InternalContainer className="fd4-p-ic" backgroundLayer={[<Background className="fd4-p-bg" />]}>
-<Image id="fd4-img" className="fd4-img" displayMode={"fit"} image={{ name: "d93d2d_797d066e4c6d4e899c25f0f80aeb0240~mv2.jpg", uri: "https://static.wixstatic.com/media/d93d2d_797d066e4c6d4e899c25f0f80aeb0240~mv2.jpg", width: 1200, height: 1200, alt: "Motobomba 3x3 6,5 HP 66.000 L/h", type: "Builder.Image" }} />
-</InternalContainer>
-} />
-<WRichText className="fd4-c" richText={{ html: "<p>Bombas</p>", id: "dataItem-fd4-c", type: "Builder.RichText" }} />
-<WRichText className="fd4-t" richText={{ html: "<p><strong>Motobomba 3x3 6,5 HP 66.000 L/h</strong></p>", id: "dataItem-fd4-t", type: "Builder.RichText" }} />
-<Button className="fd4-b" label="Consultar precio" link={{ type: "ExternalLink", id: "dataItem-fd4-b", url: "https://wa.me/5493515478486?text=Hola%21%20Quiero%20consultar%20por%3A%20Motobomba%203x3%206%2C5%20HP%2066.000%20L/h", target: "_blank" }} />
-</InternalContainer>
-} />
+</ProductItemContextProvider>
+)} emptyStateContent={
+<InternalContainer id="pc1-em" className="pc1-em" backgroundLayer={[<Background id="pc1-embg" className="pc1-embg" />]}>
+<WRichText id="pc1-emt" className="pc1-emt" richText={{ id: 'dataItem-pc1-emt', type: 'Builder.RichText', html: '<p>Estamos cargando los productos de esta categoría.</p>' }} />
 </InternalContainer>
 } />
 </InternalContainer>
 </Section>
+</CategoryByIdContextProvider>
+<CategoryByIdContextProvider categoryId="ad0497e3-4f88-4da8-be0d-18397ea484d0" productsPerPage={4}>
+<Section id="prod-compresores" className="prod-compresores">
+<InternalContainer id="prod-compresores-ic" className="prod-compresores-ic" backgroundLayer={[<Background id="prod-compresores-bg" className="prod-compresores-bg" />]}>
+<WRichText id="pc2-t" className="pc2-t" richText={{ html: "<h3>Compresores</h3>", id: "dataItem-pc2-t", type: "Builder.RichText" }} />
+<WRichText id="pc2-s" className="pc2-s" richText={{ html: "<p>Compresores de aire para el taller, la obra y la industria.</p>", id: "dataItem-pc2-s", type: "Builder.RichText" }} />
+<Button id="pc2-all" className="pc2-all" label="Ver todos" link={{ target: "_self", href: "/category/compresores" }} />
+<Repeater id="pc2-rep" className="pc2-rep" items={ctx('productItems', { from: useProductListContext })} renderItem={item => (
+<ProductItemContextProvider productItem={item}>
+<InternalContainer id="pc2-it" className="pc2-it" backgroundLayer={[<Background id="pc2-itbg" className="pc2-itbg" />]}>
+<Image id="pc2-img" className="pc2-img" displayMode={'fit'} image={ctx('mainMedia', { from: useProductContext, placeholder: { name: 'Producto', uri: 'ebd955_c345bee0236449f7b7099b641aa74049~mv2.png', width: 460, height: 460, alt: '' } })} link={ctx('link', { from: useProductContext })} />
+<WRichText id="pc2-nm" className="pc2-nm" richText={fn(textToRichText, ctx('name', { from: useProductContext }), textEnum('p'), { placeholder: { id: 'dataItem-pc2-nm', type: 'Builder.RichText', html: '<p>Producto</p>' } })} />
+<ProductPrice id="pc2-pr" className="pc2-pr" />
+<Button id="pc2-bt" className="pc2-bt" label={'Ver producto'} link={ctx('link', { from: useProductContext })} />
+</InternalContainer>
+</ProductItemContextProvider>
+)} emptyStateContent={
+<InternalContainer id="pc2-em" className="pc2-em" backgroundLayer={[<Background id="pc2-embg" className="pc2-embg" />]}>
+<WRichText id="pc2-emt" className="pc2-emt" richText={{ id: 'dataItem-pc2-emt', type: 'Builder.RichText', html: '<p>Estamos cargando los productos de esta categoría.</p>' }} />
+</InternalContainer>
+} />
+</InternalContainer>
+</Section>
+</CategoryByIdContextProvider>
+<CategoryByIdContextProvider categoryId="297698f1-a892-45bf-832f-91ed5ab27d4f" productsPerPage={4}>
+<Section id="prod-jardineria" className="prod-jardineria">
+<InternalContainer id="prod-jardineria-ic" className="prod-jardineria-ic" backgroundLayer={[<Background id="prod-jardineria-bg" className="prod-jardineria-bg" />]}>
+<WRichText id="pc3-t" className="pc3-t" richText={{ html: "<h3>Jardinería</h3>", id: "dataItem-pc3-t", type: "Builder.RichText" }} />
+<WRichText id="pc3-s" className="pc3-s" richText={{ html: "<p>Motosierras, desmalezadoras y equipos para el parque.</p>", id: "dataItem-pc3-s", type: "Builder.RichText" }} />
+<Button id="pc3-all" className="pc3-all" label="Ver todos" link={{ target: "_self", href: "/category/jardineria" }} />
+<Repeater id="pc3-rep" className="pc3-rep" items={ctx('productItems', { from: useProductListContext })} renderItem={item => (
+<ProductItemContextProvider productItem={item}>
+<InternalContainer id="pc3-it" className="pc3-it" backgroundLayer={[<Background id="pc3-itbg" className="pc3-itbg" />]}>
+<Image id="pc3-img" className="pc3-img" displayMode={'fit'} image={ctx('mainMedia', { from: useProductContext, placeholder: { name: 'Producto', uri: 'ebd955_c345bee0236449f7b7099b641aa74049~mv2.png', width: 460, height: 460, alt: '' } })} link={ctx('link', { from: useProductContext })} />
+<WRichText id="pc3-nm" className="pc3-nm" richText={fn(textToRichText, ctx('name', { from: useProductContext }), textEnum('p'), { placeholder: { id: 'dataItem-pc3-nm', type: 'Builder.RichText', html: '<p>Producto</p>' } })} />
+<ProductPrice id="pc3-pr" className="pc3-pr" />
+<Button id="pc3-bt" className="pc3-bt" label={'Ver producto'} link={ctx('link', { from: useProductContext })} />
+</InternalContainer>
+</ProductItemContextProvider>
+)} emptyStateContent={
+<InternalContainer id="pc3-em" className="pc3-em" backgroundLayer={[<Background id="pc3-embg" className="pc3-embg" />]}>
+<WRichText id="pc3-emt" className="pc3-emt" richText={{ id: 'dataItem-pc3-emt', type: 'Builder.RichText', html: '<p>Estamos cargando los productos de esta categoría.</p>' }} />
+</InternalContainer>
+} />
+</InternalContainer>
+</Section>
+</CategoryByIdContextProvider>
+<CategoryByIdContextProvider categoryId="e83b935c-a1b3-4d45-bcad-40fb993dd2a3" productsPerPage={4}>
+<Section id="prod-electrobombas" className="prod-electrobombas">
+<InternalContainer id="prod-electrobombas-ic" className="prod-electrobombas-ic" backgroundLayer={[<Background id="prod-electrobombas-bg" className="prod-electrobombas-bg" />]}>
+<WRichText id="pc4-t" className="pc4-t" richText={{ html: "<h3>Electrobombas</h3>", id: "dataItem-pc4-t", type: "Builder.RichText" }} />
+<WRichText id="pc4-s" className="pc4-s" richText={{ html: "<p>Bombas de agua sumergibles, periféricas y centrífugas.</p>", id: "dataItem-pc4-s", type: "Builder.RichText" }} />
+<Button id="pc4-all" className="pc4-all" label="Ver todos" link={{ target: "_self", href: "/category/electrobombas" }} />
+<Repeater id="pc4-rep" className="pc4-rep" items={ctx('productItems', { from: useProductListContext })} renderItem={item => (
+<ProductItemContextProvider productItem={item}>
+<InternalContainer id="pc4-it" className="pc4-it" backgroundLayer={[<Background id="pc4-itbg" className="pc4-itbg" />]}>
+<Image id="pc4-img" className="pc4-img" displayMode={'fit'} image={ctx('mainMedia', { from: useProductContext, placeholder: { name: 'Producto', uri: 'ebd955_c345bee0236449f7b7099b641aa74049~mv2.png', width: 460, height: 460, alt: '' } })} link={ctx('link', { from: useProductContext })} />
+<WRichText id="pc4-nm" className="pc4-nm" richText={fn(textToRichText, ctx('name', { from: useProductContext }), textEnum('p'), { placeholder: { id: 'dataItem-pc4-nm', type: 'Builder.RichText', html: '<p>Producto</p>' } })} />
+<ProductPrice id="pc4-pr" className="pc4-pr" />
+<Button id="pc4-bt" className="pc4-bt" label={'Ver producto'} link={ctx('link', { from: useProductContext })} />
+</InternalContainer>
+</ProductItemContextProvider>
+)} emptyStateContent={
+<InternalContainer id="pc4-em" className="pc4-em" backgroundLayer={[<Background id="pc4-embg" className="pc4-embg" />]}>
+<WRichText id="pc4-emt" className="pc4-emt" richText={{ id: 'dataItem-pc4-emt', type: 'Builder.RichText', html: '<p>Estamos cargando los productos de esta categoría.</p>' }} />
+</InternalContainer>
+} />
+</InternalContainer>
+</Section>
+</CategoryByIdContextProvider>
 <Section id="servicios" className="servicios">
 <InternalContainer className="servicios-ic" backgroundLayer={[<Background className="servicios-bg" />]}>
 <BoxContainer className="stg" children={
