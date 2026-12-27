@@ -10,6 +10,7 @@ marcadas SI en «Promos - Decidir» que NO quedaron adheridas a ninguna promoci�
 import datetime as dt
 import os
 import time
+from concurrent.futures import ThreadPoolExecutor
 
 import yaml
 
@@ -17,6 +18,7 @@ from ml.cliente import ML, log
 from promos_sheet import Hoja, T_DEC
 
 DRY = os.environ.get("DRY_RUN", "1").strip() != "0"
+TODAS = os.environ.get("TODAS", "0").strip() == "1"   # 1 = todas las publicaciones activas, no solo las marcadas SI
 NOMBRE = (os.environ.get("NOMBRE") or "DSTO 10% OFF").strip()
 PCT = float(os.environ.get("PORCENTAJE") or 10)
 hoy = dt.date.today()
@@ -42,6 +44,10 @@ for r in val[1:]:
     if str(r[iD]).strip().upper() == "SI" and r[iM]:
         si[r[iM]] = (r[iS], r[iT])
 log(f"Planilla: {len(si)} publicaciones marcadas SI")
+if TODAS:
+    for _m in ml.ids_publicaciones(status="active"):
+        si.setdefault(_m, ("", ""))
+    log(f"Modo TODAS: {len(si)} publicaciones activas en total")
 
 # ---------------- cuáles ya están adheridas a alguna promoción
 promos = ml.pedir("GET", f"/seller-promotions/users/{ml.user_id}", reintentos=2, params={"app_version": "v2"}).json().get("results") or []
@@ -76,6 +82,9 @@ for p in promos:
         continue
     for est in ("started", "pending"):
         adheridas |= {i for i in items_de(p["id"], p["type"], est) if i in si}
+ya_en_campana = set()
+if campana:
+    ya_en_campana = set(items_de(campana["id"], "SELLER_CAMPAIGN", "started")) | set(items_de(campana["id"], "SELLER_CAMPAIGN", "pending"))
 obj = [m for m in si if m not in adheridas]
 log(f"Ya adheridas a alguna promoción: {len(adheridas)} | para la campaña «{NOMBRE}»: {len(obj)}")
 
@@ -95,40 +104,43 @@ else:
     log(f"Prueba: se crearía la campaña «{NOMBRE}» del {DESDE} al {HASTA} (−{PCT:g} %)")
 
 cand = items_de(campana["id"], "SELLER_CAMPAIGN") if campana else {}
-n = {"ok": 0, "pausada": 0, "error": 0, "fuera": 0}
+n = {"ok": 0, "pausada": 0, "error": 0, "fuera": 0, "ya": 0}
 motivos = {}
-for k, mla in enumerate(obj, 1):
-    sku, tit = si[mla]
+
+
+def uno(mla):
+    if mla in ya_en_campana:
+        return "ya", None, None
     it = ml.pedir("GET", f"/items/{mla}", params={"attributes": "id,price,status"})
     if it.status_code != 200:
-        n["error"] += 1; motivos["no se pudo leer"] = motivos.get("no se pudo leer", 0) + 1; continue
+        return "error", "no se pudo leer", None
     it = it.json()
     if it.get("status") != "active":
-        n["pausada"] += 1; continue
+        return "pausada", None, None
     precio = round(float(it["price"]) * (1 - PCT / 100), 2)
     c = cand.get(mla) or {}
     mn, mx = c.get("min_discounted_price"), c.get("max_discounted_price")
     if mx and precio > mx:
         precio = mx
     if mn and precio < mn:
-        n["fuera"] += 1; motivos["precio por debajo del mínimo de ML"] = motivos.get("precio por debajo del mínimo de ML", 0) + 1; continue
+        return "fuera", "precio por debajo del mínimo de ML", None
     if DRY:
-        n["ok"] += 1
-        if k <= 5:
-            log(f"   {mla} {sku} | ${it['price']} -> ${precio}")
-        continue
+        return "ok", None, (it["price"], precio)
     r = ml.pedir("POST", f"/seller-promotions/items/{mla}", params={"app_version": "v2"},
                  json={"promotion_id": campana["id"], "promotion_type": "SELLER_CAMPAIGN", "deal_price": precio})
-    if r.status_code in (200, 201):
-        n["ok"] += 1
-    else:
-        n["error"] += 1
-        m = r.text[:140]
-        motivos[m] = motivos.get(m, 0) + 1
-    time.sleep(0.2)
-    if k % 200 == 0:
-        log(f"   {k}/{len(obj)} ...")
+    return ("ok", None, None) if r.status_code in (200, 201) else ("error", r.text[:140], None)
+
+
+with ThreadPoolExecutor(4) as ex:
+    for k, (mla, (res, mot, ej)) in enumerate(zip(obj, ex.map(uno, obj)), 1):
+        n[res] += 1
+        if mot:
+            motivos[mot] = motivos.get(mot, 0) + 1
+        if ej and n["ok"] <= 5:
+            log(f"   {mla} {si[mla][0]} | ${ej[0]} -> ${ej[1]}")
+        if k % 500 == 0:
+            log(f"   {k}/{len(obj)} ...")
 log(f"Resultado: {'se sumarían' if DRY else 'sumadas'} {n['ok']} | pausadas (no entran) {n['pausada']} | "
-    f"fuera de rango {n['fuera']} | errores {n['error']}")
+    f"fuera de rango {n['fuera']} | ya estaban en la campaña {n['ya']} | errores {n['error']}")
 for m, c in sorted(motivos.items(), key=lambda x: -x[1])[:10]:
     log(f"   {c} × {m}")

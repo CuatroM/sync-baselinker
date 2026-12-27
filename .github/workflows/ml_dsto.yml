@@ -1,4 +1,4 @@
-name: Mercado Libre - Campaña propia DSTO 10% OFF (marcadas SI que no entraron)
+name: Mercado Libre - Campaña propia DSTO 10% OFF
 
 on:
   workflow_dispatch:
@@ -8,6 +8,9 @@ on:
         required: true
       dry_run:
         description: "1 = prueba (no crea ni cambia nada) · 0 = crear la campaña y sumar las publicaciones"
+        default: "1"
+      todas:
+        description: "1 = todas las publicaciones activas que no estén en otra promoción · 0 = solo las marcadas SI"
         default: "1"
       hasta:
         description: "Fecha de fin (AAAA-MM-DD). ML permite como máximo 14 días"
@@ -37,6 +40,7 @@ jobs:
         env:
           ML_CODIGO: ${{ github.event.inputs.codigo }}
           DRY_RUN: ${{ github.event.inputs.dry_run }}
+          TODAS: ${{ github.event.inputs.todas }}
           HASTA: ${{ github.event.inputs.hasta }}
           DESDE: ${{ github.event.inputs.desde }}
           GOOGLE_SA_JSON: ${{ secrets.GOOGLE_SA_JSON }}
