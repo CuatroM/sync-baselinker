@@ -121,13 +121,12 @@
 .ct1-t {
     --spx-ref-width: 1280;
     --spx-resolver-type: scale;
-    font: var(--wst-paragraph-3-font);
+    font: normal normal 700 --spx(12)/1.3em archivo;
     color: var(--wst-paragraph-3-color);
-    letter-spacing: var(--wst-paragraph-3-letter-spacing);
-    text-decoration-line: var(--wst-paragraph-3-text-decoration);
+    letter-spacing: 0em;
+    text-decoration-line: none;
     text-align: center;
     text-transform: uppercase;
-    letter-spacing: 0.02em;
 }
 .ct1-ic {
     --spx-ref-width: 1280;
@@ -161,13 +160,12 @@
 .ct2-t {
     --spx-ref-width: 1280;
     --spx-resolver-type: scale;
-    font: var(--wst-paragraph-3-font);
+    font: normal normal 700 --spx(12)/1.3em archivo;
     color: var(--wst-paragraph-3-color);
-    letter-spacing: var(--wst-paragraph-3-letter-spacing);
-    text-decoration-line: var(--wst-paragraph-3-text-decoration);
+    letter-spacing: 0em;
+    text-decoration-line: none;
     text-align: center;
     text-transform: uppercase;
-    letter-spacing: 0.02em;
 }
 .ct2-ic {
     --spx-ref-width: 1280;
@@ -201,13 +199,12 @@
 .ct3-t {
     --spx-ref-width: 1280;
     --spx-resolver-type: scale;
-    font: var(--wst-paragraph-3-font);
+    font: normal normal 700 --spx(12)/1.3em archivo;
     color: var(--wst-paragraph-3-color);
-    letter-spacing: var(--wst-paragraph-3-letter-spacing);
-    text-decoration-line: var(--wst-paragraph-3-text-decoration);
+    letter-spacing: 0em;
+    text-decoration-line: none;
     text-align: center;
     text-transform: uppercase;
-    letter-spacing: 0.02em;
 }
 .ct3-ic {
     --spx-ref-width: 1280;
@@ -241,13 +238,12 @@
 .ct4-t {
     --spx-ref-width: 1280;
     --spx-resolver-type: scale;
-    font: var(--wst-paragraph-3-font);
+    font: normal normal 700 --spx(12)/1.3em archivo;
     color: var(--wst-paragraph-3-color);
-    letter-spacing: var(--wst-paragraph-3-letter-spacing);
-    text-decoration-line: var(--wst-paragraph-3-text-decoration);
+    letter-spacing: 0em;
+    text-decoration-line: none;
     text-align: center;
     text-transform: uppercase;
-    letter-spacing: 0.02em;
 }
 .ct4-ic {
     --spx-ref-width: 1280;
@@ -278,23 +274,15 @@
     --backgroundImage: none;
     --backgroundColorOpacity: 1;
 }
-.cs1-bg {
-    --spx-ref-width: 1280;
-    --spx-resolver-type: scale;
-    --backgroundColor: transparent;
-    --backgroundImage: none;
-    --backgroundColorOpacity: 1;
-}
 .ct5-t {
     --spx-ref-width: 1280;
     --spx-resolver-type: scale;
-    font: var(--wst-paragraph-3-font);
+    font: normal normal 700 --spx(12)/1.3em archivo;
     color: var(--wst-paragraph-3-color);
-    letter-spacing: var(--wst-paragraph-3-letter-spacing);
-    text-decoration-line: var(--wst-paragraph-3-text-decoration);
+    letter-spacing: 0em;
+    text-decoration-line: none;
     text-align: center;
     text-transform: uppercase;
-    letter-spacing: 0.02em;
 }
 .ct5-ic {
     --spx-ref-width: 1280;
@@ -328,13 +316,12 @@
 .ct6-t {
     --spx-ref-width: 1280;
     --spx-resolver-type: scale;
-    font: var(--wst-paragraph-3-font);
+    font: normal normal 700 --spx(12)/1.3em archivo;
     color: var(--wst-paragraph-3-color);
-    letter-spacing: var(--wst-paragraph-3-letter-spacing);
-    text-decoration-line: var(--wst-paragraph-3-text-decoration);
+    letter-spacing: 0em;
+    text-decoration-line: none;
     text-align: center;
     text-transform: uppercase;
-    letter-spacing: 0.02em;
 }
 .ct6-ic {
     --spx-ref-width: 1280;
@@ -368,13 +355,12 @@
 .ct7-t {
     --spx-ref-width: 1280;
     --spx-resolver-type: scale;
-    font: var(--wst-paragraph-3-font);
+    font: normal normal 700 --spx(12)/1.3em archivo;
     color: var(--wst-paragraph-3-color);
-    letter-spacing: var(--wst-paragraph-3-letter-spacing);
-    text-decoration-line: var(--wst-paragraph-3-text-decoration);
+    letter-spacing: 0em;
+    text-decoration-line: none;
     text-align: center;
     text-transform: uppercase;
-    letter-spacing: 0.02em;
 }
 .ct7-ic {
     --spx-ref-width: 1280;
@@ -408,13 +394,12 @@
 .ct8-t {
     --spx-ref-width: 1280;
     --spx-resolver-type: scale;
-    font: var(--wst-paragraph-3-font);
+    font: normal normal 700 --spx(12)/1.3em archivo;
     color: var(--wst-paragraph-3-color);
-    letter-spacing: var(--wst-paragraph-3-letter-spacing);
-    text-decoration-line: var(--wst-paragraph-3-text-decoration);
+    letter-spacing: 0em;
+    text-decoration-line: none;
     text-align: center;
     text-transform: uppercase;
-    letter-spacing: 0.02em;
 }
 .ct8-ic {
     --spx-ref-width: 1280;
@@ -439,6 +424,325 @@
     --borderEndEndRadius: var(--wst-box-primary-border-bottom-right-radius);
 }
 .ct8-bg {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    --backgroundColor: #F3F0EB;
+    --backgroundImage: none;
+    --backgroundColorOpacity: 1;
+}
+.cs1-bg {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    --backgroundColor: transparent;
+    --backgroundImage: none;
+    --backgroundColorOpacity: 1;
+}
+.ct9-t {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    font: normal normal 700 --spx(12)/1.3em archivo;
+    color: var(--wst-paragraph-3-color);
+    letter-spacing: 0em;
+    text-decoration-line: none;
+    text-align: center;
+    text-transform: uppercase;
+}
+.ct9-ic {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    --borderBottomStyle: var(--wst-box-primary-border-bottom-style);
+    --backdropFilter: var(--wst-box-primary-backdrop-filter);
+    --borderBottomWidth: var(--wst-box-primary-border-bottom-width);
+    --borderBottomColor: var(--wst-box-primary-border-bottom-color);
+    --borderStartEndRadius: var(--wst-box-primary-border-top-right-radius);
+    --boxShadow: var(--wst-box-primary-box-shadow);
+    --borderInlineEndWidth: var(--wst-box-primary-border-right-width);
+    --borderTopWidth: var(--wst-box-primary-border-top-width);
+    --borderInlineStartColor: var(--wst-box-primary-border-left-color);
+    --borderStartStartRadius: var(--wst-box-primary-border-top-left-radius);
+    --borderInlineStartWidth: var(--wst-box-primary-border-left-width);
+    --borderTopStyle: var(--wst-box-primary-border-top-style);
+    --borderEndStartRadius: var(--wst-box-primary-border-bottom-left-radius);
+    --borderInlineStartStyle: var(--wst-box-primary-border-left-style);
+    --borderInlineEndStyle: var(--wst-box-primary-border-right-style);
+    --borderInlineEndColor: var(--wst-box-primary-border-right-color);
+    --borderTopColor: var(--wst-box-primary-border-top-color);
+    --borderEndEndRadius: var(--wst-box-primary-border-bottom-right-radius);
+}
+.ct9-bg {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    --backgroundColor: #FFF1E0;
+    --backgroundImage: none;
+    --backgroundColorOpacity: 1;
+}
+.ct10-t {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    font: normal normal 700 --spx(12)/1.3em archivo;
+    color: var(--wst-paragraph-3-color);
+    letter-spacing: 0em;
+    text-decoration-line: none;
+    text-align: center;
+    text-transform: uppercase;
+}
+.ct10-ic {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    --borderBottomStyle: var(--wst-box-primary-border-bottom-style);
+    --backdropFilter: var(--wst-box-primary-backdrop-filter);
+    --borderBottomWidth: var(--wst-box-primary-border-bottom-width);
+    --borderBottomColor: var(--wst-box-primary-border-bottom-color);
+    --borderStartEndRadius: var(--wst-box-primary-border-top-right-radius);
+    --boxShadow: var(--wst-box-primary-box-shadow);
+    --borderInlineEndWidth: var(--wst-box-primary-border-right-width);
+    --borderTopWidth: var(--wst-box-primary-border-top-width);
+    --borderInlineStartColor: var(--wst-box-primary-border-left-color);
+    --borderStartStartRadius: var(--wst-box-primary-border-top-left-radius);
+    --borderInlineStartWidth: var(--wst-box-primary-border-left-width);
+    --borderTopStyle: var(--wst-box-primary-border-top-style);
+    --borderEndStartRadius: var(--wst-box-primary-border-bottom-left-radius);
+    --borderInlineStartStyle: var(--wst-box-primary-border-left-style);
+    --borderInlineEndStyle: var(--wst-box-primary-border-right-style);
+    --borderInlineEndColor: var(--wst-box-primary-border-right-color);
+    --borderTopColor: var(--wst-box-primary-border-top-color);
+    --borderEndEndRadius: var(--wst-box-primary-border-bottom-right-radius);
+}
+.ct10-bg {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    --backgroundColor: #F3F0EB;
+    --backgroundImage: none;
+    --backgroundColorOpacity: 1;
+}
+.ct11-t {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    font: normal normal 700 --spx(12)/1.3em archivo;
+    color: var(--wst-paragraph-3-color);
+    letter-spacing: 0em;
+    text-decoration-line: none;
+    text-align: center;
+    text-transform: uppercase;
+}
+.ct11-ic {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    --borderBottomStyle: var(--wst-box-primary-border-bottom-style);
+    --backdropFilter: var(--wst-box-primary-backdrop-filter);
+    --borderBottomWidth: var(--wst-box-primary-border-bottom-width);
+    --borderBottomColor: var(--wst-box-primary-border-bottom-color);
+    --borderStartEndRadius: var(--wst-box-primary-border-top-right-radius);
+    --boxShadow: var(--wst-box-primary-box-shadow);
+    --borderInlineEndWidth: var(--wst-box-primary-border-right-width);
+    --borderTopWidth: var(--wst-box-primary-border-top-width);
+    --borderInlineStartColor: var(--wst-box-primary-border-left-color);
+    --borderStartStartRadius: var(--wst-box-primary-border-top-left-radius);
+    --borderInlineStartWidth: var(--wst-box-primary-border-left-width);
+    --borderTopStyle: var(--wst-box-primary-border-top-style);
+    --borderEndStartRadius: var(--wst-box-primary-border-bottom-left-radius);
+    --borderInlineStartStyle: var(--wst-box-primary-border-left-style);
+    --borderInlineEndStyle: var(--wst-box-primary-border-right-style);
+    --borderInlineEndColor: var(--wst-box-primary-border-right-color);
+    --borderTopColor: var(--wst-box-primary-border-top-color);
+    --borderEndEndRadius: var(--wst-box-primary-border-bottom-right-radius);
+}
+.ct11-bg {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    --backgroundColor: #FFF1E0;
+    --backgroundImage: none;
+    --backgroundColorOpacity: 1;
+}
+.ct12-t {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    font: normal normal 700 --spx(12)/1.3em archivo;
+    color: var(--wst-paragraph-3-color);
+    letter-spacing: 0em;
+    text-decoration-line: none;
+    text-align: center;
+    text-transform: uppercase;
+}
+.ct12-ic {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    --borderBottomStyle: var(--wst-box-primary-border-bottom-style);
+    --backdropFilter: var(--wst-box-primary-backdrop-filter);
+    --borderBottomWidth: var(--wst-box-primary-border-bottom-width);
+    --borderBottomColor: var(--wst-box-primary-border-bottom-color);
+    --borderStartEndRadius: var(--wst-box-primary-border-top-right-radius);
+    --boxShadow: var(--wst-box-primary-box-shadow);
+    --borderInlineEndWidth: var(--wst-box-primary-border-right-width);
+    --borderTopWidth: var(--wst-box-primary-border-top-width);
+    --borderInlineStartColor: var(--wst-box-primary-border-left-color);
+    --borderStartStartRadius: var(--wst-box-primary-border-top-left-radius);
+    --borderInlineStartWidth: var(--wst-box-primary-border-left-width);
+    --borderTopStyle: var(--wst-box-primary-border-top-style);
+    --borderEndStartRadius: var(--wst-box-primary-border-bottom-left-radius);
+    --borderInlineStartStyle: var(--wst-box-primary-border-left-style);
+    --borderInlineEndStyle: var(--wst-box-primary-border-right-style);
+    --borderInlineEndColor: var(--wst-box-primary-border-right-color);
+    --borderTopColor: var(--wst-box-primary-border-top-color);
+    --borderEndEndRadius: var(--wst-box-primary-border-bottom-right-radius);
+}
+.ct12-bg {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    --backgroundColor: #F3F0EB;
+    --backgroundImage: none;
+    --backgroundColorOpacity: 1;
+}
+.ct13-t {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    font: normal normal 700 --spx(12)/1.3em archivo;
+    color: var(--wst-paragraph-3-color);
+    letter-spacing: 0em;
+    text-decoration-line: none;
+    text-align: center;
+    text-transform: uppercase;
+}
+.ct13-ic {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    --borderBottomStyle: var(--wst-box-primary-border-bottom-style);
+    --backdropFilter: var(--wst-box-primary-backdrop-filter);
+    --borderBottomWidth: var(--wst-box-primary-border-bottom-width);
+    --borderBottomColor: var(--wst-box-primary-border-bottom-color);
+    --borderStartEndRadius: var(--wst-box-primary-border-top-right-radius);
+    --boxShadow: var(--wst-box-primary-box-shadow);
+    --borderInlineEndWidth: var(--wst-box-primary-border-right-width);
+    --borderTopWidth: var(--wst-box-primary-border-top-width);
+    --borderInlineStartColor: var(--wst-box-primary-border-left-color);
+    --borderStartStartRadius: var(--wst-box-primary-border-top-left-radius);
+    --borderInlineStartWidth: var(--wst-box-primary-border-left-width);
+    --borderTopStyle: var(--wst-box-primary-border-top-style);
+    --borderEndStartRadius: var(--wst-box-primary-border-bottom-left-radius);
+    --borderInlineStartStyle: var(--wst-box-primary-border-left-style);
+    --borderInlineEndStyle: var(--wst-box-primary-border-right-style);
+    --borderInlineEndColor: var(--wst-box-primary-border-right-color);
+    --borderTopColor: var(--wst-box-primary-border-top-color);
+    --borderEndEndRadius: var(--wst-box-primary-border-bottom-right-radius);
+}
+.ct13-bg {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    --backgroundColor: #FFF1E0;
+    --backgroundImage: none;
+    --backgroundColorOpacity: 1;
+}
+.ct14-t {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    font: normal normal 700 --spx(12)/1.3em archivo;
+    color: var(--wst-paragraph-3-color);
+    letter-spacing: 0em;
+    text-decoration-line: none;
+    text-align: center;
+    text-transform: uppercase;
+}
+.ct14-ic {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    --borderBottomStyle: var(--wst-box-primary-border-bottom-style);
+    --backdropFilter: var(--wst-box-primary-backdrop-filter);
+    --borderBottomWidth: var(--wst-box-primary-border-bottom-width);
+    --borderBottomColor: var(--wst-box-primary-border-bottom-color);
+    --borderStartEndRadius: var(--wst-box-primary-border-top-right-radius);
+    --boxShadow: var(--wst-box-primary-box-shadow);
+    --borderInlineEndWidth: var(--wst-box-primary-border-right-width);
+    --borderTopWidth: var(--wst-box-primary-border-top-width);
+    --borderInlineStartColor: var(--wst-box-primary-border-left-color);
+    --borderStartStartRadius: var(--wst-box-primary-border-top-left-radius);
+    --borderInlineStartWidth: var(--wst-box-primary-border-left-width);
+    --borderTopStyle: var(--wst-box-primary-border-top-style);
+    --borderEndStartRadius: var(--wst-box-primary-border-bottom-left-radius);
+    --borderInlineStartStyle: var(--wst-box-primary-border-left-style);
+    --borderInlineEndStyle: var(--wst-box-primary-border-right-style);
+    --borderInlineEndColor: var(--wst-box-primary-border-right-color);
+    --borderTopColor: var(--wst-box-primary-border-top-color);
+    --borderEndEndRadius: var(--wst-box-primary-border-bottom-right-radius);
+}
+.ct14-bg {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    --backgroundColor: #F3F0EB;
+    --backgroundImage: none;
+    --backgroundColorOpacity: 1;
+}
+.ct15-t {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    font: normal normal 700 --spx(12)/1.3em archivo;
+    color: var(--wst-paragraph-3-color);
+    letter-spacing: 0em;
+    text-decoration-line: none;
+    text-align: center;
+    text-transform: uppercase;
+}
+.ct15-ic {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    --borderBottomStyle: var(--wst-box-primary-border-bottom-style);
+    --backdropFilter: var(--wst-box-primary-backdrop-filter);
+    --borderBottomWidth: var(--wst-box-primary-border-bottom-width);
+    --borderBottomColor: var(--wst-box-primary-border-bottom-color);
+    --borderStartEndRadius: var(--wst-box-primary-border-top-right-radius);
+    --boxShadow: var(--wst-box-primary-box-shadow);
+    --borderInlineEndWidth: var(--wst-box-primary-border-right-width);
+    --borderTopWidth: var(--wst-box-primary-border-top-width);
+    --borderInlineStartColor: var(--wst-box-primary-border-left-color);
+    --borderStartStartRadius: var(--wst-box-primary-border-top-left-radius);
+    --borderInlineStartWidth: var(--wst-box-primary-border-left-width);
+    --borderTopStyle: var(--wst-box-primary-border-top-style);
+    --borderEndStartRadius: var(--wst-box-primary-border-bottom-left-radius);
+    --borderInlineStartStyle: var(--wst-box-primary-border-left-style);
+    --borderInlineEndStyle: var(--wst-box-primary-border-right-style);
+    --borderInlineEndColor: var(--wst-box-primary-border-right-color);
+    --borderTopColor: var(--wst-box-primary-border-top-color);
+    --borderEndEndRadius: var(--wst-box-primary-border-bottom-right-radius);
+}
+.ct15-bg {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    --backgroundColor: #FFF1E0;
+    --backgroundImage: none;
+    --backgroundColorOpacity: 1;
+}
+.ct16-t {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    font: normal normal 700 --spx(12)/1.3em archivo;
+    color: var(--wst-paragraph-3-color);
+    letter-spacing: 0em;
+    text-decoration-line: none;
+    text-align: center;
+    text-transform: uppercase;
+}
+.ct16-ic {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    --borderBottomStyle: var(--wst-box-primary-border-bottom-style);
+    --backdropFilter: var(--wst-box-primary-backdrop-filter);
+    --borderBottomWidth: var(--wst-box-primary-border-bottom-width);
+    --borderBottomColor: var(--wst-box-primary-border-bottom-color);
+    --borderStartEndRadius: var(--wst-box-primary-border-top-right-radius);
+    --boxShadow: var(--wst-box-primary-box-shadow);
+    --borderInlineEndWidth: var(--wst-box-primary-border-right-width);
+    --borderTopWidth: var(--wst-box-primary-border-top-width);
+    --borderInlineStartColor: var(--wst-box-primary-border-left-color);
+    --borderStartStartRadius: var(--wst-box-primary-border-top-left-radius);
+    --borderInlineStartWidth: var(--wst-box-primary-border-left-width);
+    --borderTopStyle: var(--wst-box-primary-border-top-style);
+    --borderEndStartRadius: var(--wst-box-primary-border-bottom-left-radius);
+    --borderInlineStartStyle: var(--wst-box-primary-border-left-style);
+    --borderInlineEndStyle: var(--wst-box-primary-border-right-style);
+    --borderInlineEndColor: var(--wst-box-primary-border-right-color);
+    --borderTopColor: var(--wst-box-primary-border-top-color);
+    --borderEndEndRadius: var(--wst-box-primary-border-bottom-right-radius);
+}
+.ct16-bg {
     --spx-ref-width: 1280;
     --spx-resolver-type: scale;
     --backgroundColor: #F3F0EB;
@@ -1883,5 +2187,84 @@
     --backgroundColorOpacity: 1;
 }
 @media (--variants-mqxfr2bo1) {
-
+.ct1-t {
+    --spx-ref-width: 390;
+    --spx-resolver-type: scale;
+    font: normal normal 700 11px/1.3em archivo;
+}
+.ct2-t {
+    --spx-ref-width: 390;
+    --spx-resolver-type: scale;
+    font: normal normal 700 11px/1.3em archivo;
+}
+.ct3-t {
+    --spx-ref-width: 390;
+    --spx-resolver-type: scale;
+    font: normal normal 700 11px/1.3em archivo;
+}
+.ct4-t {
+    --spx-ref-width: 390;
+    --spx-resolver-type: scale;
+    font: normal normal 700 11px/1.3em archivo;
+}
+.ct5-t {
+    --spx-ref-width: 390;
+    --spx-resolver-type: scale;
+    font: normal normal 700 11px/1.3em archivo;
+}
+.ct6-t {
+    --spx-ref-width: 390;
+    --spx-resolver-type: scale;
+    font: normal normal 700 11px/1.3em archivo;
+}
+.ct7-t {
+    --spx-ref-width: 390;
+    --spx-resolver-type: scale;
+    font: normal normal 700 11px/1.3em archivo;
+}
+.ct8-t {
+    --spx-ref-width: 390;
+    --spx-resolver-type: scale;
+    font: normal normal 700 11px/1.3em archivo;
+}
+.ct9-t {
+    --spx-ref-width: 390;
+    --spx-resolver-type: scale;
+    font: normal normal 700 11px/1.3em archivo;
+}
+.ct10-t {
+    --spx-ref-width: 390;
+    --spx-resolver-type: scale;
+    font: normal normal 700 11px/1.3em archivo;
+}
+.ct11-t {
+    --spx-ref-width: 390;
+    --spx-resolver-type: scale;
+    font: normal normal 700 11px/1.3em archivo;
+}
+.ct12-t {
+    --spx-ref-width: 390;
+    --spx-resolver-type: scale;
+    font: normal normal 700 11px/1.3em archivo;
+}
+.ct13-t {
+    --spx-ref-width: 390;
+    --spx-resolver-type: scale;
+    font: normal normal 700 11px/1.3em archivo;
+}
+.ct14-t {
+    --spx-ref-width: 390;
+    --spx-resolver-type: scale;
+    font: normal normal 700 11px/1.3em archivo;
+}
+.ct15-t {
+    --spx-ref-width: 390;
+    --spx-resolver-type: scale;
+    font: normal normal 700 11px/1.3em archivo;
+}
+.ct16-t {
+    --spx-ref-width: 390;
+    --spx-resolver-type: scale;
+    font: normal normal 700 11px/1.3em archivo;
+}
 }

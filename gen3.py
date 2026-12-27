@@ -77,25 +77,34 @@ sec("hero", 2, hero, pads=((24, 16, 64), (16, 8, 12)))
 cats = [("Construcción", "horm7"), ("Compresores", "comp4"), ("Jardinería", "moto"), ("Generadores", "gen8000"),
         ("Motobombas", "mbomba33"), ("Electrobombas", "bombasum"), ("Soldadoras", "sold"), ("Hidrolavadoras", "hidro160")]
 tints = ["#FFF1E0", "#F3F0EB"]
+IMG_ID.update({"motores": "d93d2d_4e9c580427444441be621f12e24973ec~mv2.jpg", "hmanual": "d93d2d_0b82384d14f241068275d52abd600fd3~mv2.jpg",
+               "aparejo": "d93d2d_7135e0892d6c4adc89b2f2ba1550a6cc~mv2.jpg", "carga": "d93d2d_4cad71650553439286691204f1c46ffb~mv2.jpg",
+               "auto": "d93d2d_d904c42ab5b549789757f8079e406ede~mv2.jpg", "escalera": "d93d2d_c425dec3a0b14fd3b2abe68c67011f1d~mv2.jpg",
+               "aspir": "d93d2d_2c9c47813cd54109ad9a33983355ede8~mv2.jpg"})
+cats2 = cats + [("Motores", "motores"), ("Herramientas eléctricas", "amol"), ("Herramientas manuales", "hmanual"), ("Aparejos", "aparejo"),
+                ("Movimiento de carga", "carga"), ("Automotriz", "auto"), ("Escaleras", "escalera"), ("Aspiradoras", "aspir")]
 slides = []
 for si in range(2):
     tiles = []
-    for j, (n, k) in enumerate(cats[si*4:(si+1)*4]):
-        i = si*4 + j; c = f"ct{i+1}"
-        inner = picture(f"{c}-img", IMG_ID[k], n, (R(1), C1), (R(1), C1), 130, 78) + "\n" + text(f"{c}-t", f"<p><strong>{n}</strong></p>", "paragraph-3", (R(2), C1), (R(2), C1), mt=(12, 6), extra=["text-align: center", "text-transform: uppercase", "letter-spacing: 0.02em"])
-        tiles.append(gridbox(c, inner, [f"grid-row: 1 / 2", f"grid-column: {j+1} / {j+2}"], [f"grid-row: {j//2+1} / {j//2+2}", f"grid-column: {j%2+1} / {j%2+2}"],
-                             "minmax(0px, 1fr)", "minmax(0px, 1fr)", "min-content 1fr", "min-content 1fr", (16,14,16,14), (8,6,8,6), al="stretch", js="stretch", paint=tints[i % 2]))
+    for j, (n, k) in enumerate(cats2[si*8:(si+1)*8]):
+        i = si*8 + j; c = f"ct{i+1}"
+        lay(f"{c}-t", leaf("100%", R(2), C1, mt=10), leaf("100%", R(2), C1, mt=6, unit="px"))
+        rule(S, f"{c}-t", ["font: normal normal 700 --spx(12)/1.3em archivo", "color: var(--wst-paragraph-3-color)", "letter-spacing: 0em", "text-decoration-line: none", "text-align: center", "text-transform: uppercase"], D)
+        rule(SM, f"{c}-t", ["font: normal normal 700 11px/1.3em archivo"], M)
+        inner = picture(f"{c}-img", IMG_ID[k], n, (R(1), C1), (R(1), C1), 104, 64) + "\n" + rt(f"{c}-t", f"<p>{n}</p>")
+        tiles.append(gridbox(c, inner, [f"grid-row: 1 / 2", f"grid-column: {j+1} / {j+2}"], [f"grid-row: {j//3+1} / {j//3+2}", f"grid-column: {j%3+1} / {j%3+2}"],
+                             "minmax(0px, 1fr)", "minmax(0px, 1fr)", "min-content 1fr", "min-content 1fr", (14,8,14,8), (8,4,8,4), al="stretch", js="stretch", paint=tints[i % 2]))
     sc = f"cs{si+1}"
-    for lst, ref, cl, rw, g, p in ((L, D, cols(4), "1fr", "--spx(18)", "--spx(4)"), (LM, M, cols(2), "1fr 1fr", "10px", "2px")):
+    for lst, ref, cl, rw, g, p in ((L, D, cols(8), "1fr", "--spx(14)", "--spx(2)"), (LM, M, cols(3), "auto auto auto", "8px", "2px")):
         lst.append(f".{sc}-ic {{\n    --spx-ref-width: {ref};\n    --spx-resolver-type: scale;\n    min-width: --spx(0);\n    {wrap(['display: grid', f'grid-template-columns: {cl}', f'grid-template-rows: {rw}', f'row-gap: {g}', f'column-gap: {g}', f'padding-top: {p}', f'padding-right: {p}', f'padding-bottom: {p}', f'padding-left: {p}'])}\n}}")
     bg_layout(f"{sc}-bg"); sty(f"{sc}-bg", ["--backgroundColor: transparent", "--backgroundImage: none", "--backgroundColorOpacity: 1"])
     slides.append(f"{{ name: 'Categorías {si+1}', content: (\n<InternalContainer className=\"{sc}-ic\" backgroundLayer={{[<Background className=\"{sc}-bg\" />]}}>\n" + "\n".join(tiles) + "\n</InternalContainer>\n) }")
-lay("ctg", ["width: 100%", "height: --spx(268)", "min-width: 0px", f"grid-row: {R(2)}", f"grid-column: {C1}", "align-self: start", "justify-self: start", "margin-top: --spx(20)", "margin-bottom: --spx(0)", "margin-left: --spx(0)", "margin-right: --spx(0)", "position: relative"],
-           ["width: 100%", "height: 300px", "min-width: 0px", f"grid-row: {R(2)}", f"grid-column: {C1}", "align-self: start", "justify-self: start", "margin-top: 14px", "margin-bottom: 0px", "margin-left: 0px", "margin-right: 0px", "position: relative"])
+lay("ctg", ["width: 100%", "height: --spx(210)", "min-width: 0px", f"grid-row: {R(2)}", f"grid-column: {C1}", "align-self: start", "justify-self: start", "margin-top: --spx(20)", "margin-bottom: --spx(0)", "margin-left: --spx(0)", "margin-right: --spx(0)", "position: relative"],
+           ["width: 100%", "height: 370px", "min-width: 0px", f"grid-row: {R(2)}", f"grid-column: {C1}", "align-self: start", "justify-self: start", "margin-top: 14px", "margin-bottom: 0px", "margin-left: 0px", "margin-right: 0px", "position: relative"])
 S.append(".ctg {\n    --preset: base;\n}")
 S.append(".ctg .slideshow-pagination {\n    --spx-ref-width: 1280;\n    --spx-resolver-type: scale;\n    --dot-bg-color: #E6E0D8;\n    --dot-width: 8px;\n    --dot-height: 8px;\n}")
 import re as _re
-_ss = '<Slideshow className="ctg" autoplay={true} loop={true} autoplayDelay={3.5} transitionType={"slide"} transitionDirection={"rtl"} transitionDuration={1} pauseOnHover={true} pauseButtonVisibility={"never"} slides={[\n' + ",\n".join(slides) + "\n]} />"
+_ss = '<Slideshow className="ctg" autoplay={true} loop={true} autoplayDelay={3} transitionType={"slide"} transitionDirection={"rtl"} transitionDuration={1} pauseOnHover={true} pauseButtonVisibility={"never"} slides={[\n' + ",\n".join(slides) + "\n]} />"
 _ss = _re.sub(r'<(\w+) className="([^"]+)"', lambda m: f'<{m.group(1)} id="{m.group(2)}" className="{m.group(2)}"' if m.group(1) not in ("Image",) else m.group(0), _ss)
 strip = _ss
 sec("categorias", 3, title_row("cat", "Comprá por categoría") + "\n" + strip, nrows=2)

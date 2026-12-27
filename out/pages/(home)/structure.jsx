@@ -70,59 +70,107 @@ export const Structure = () => (
 <Section id="categorias" className="categorias">
 <InternalContainer className="categorias-ic" backgroundLayer={[<Background className="categorias-bg" />]}>
 <WRichText className="cat-tt" richText={{ html: "<h3>Comprá por categoría</h3>", id: "dataItem-cat-tt", type: "Builder.RichText" }} />
-<Slideshow id="ctg" className="ctg" autoplay={true} loop={true} autoplayDelay={3.5} transitionType={"slide"} transitionDirection={"rtl"} transitionDuration={1} pauseOnHover={true} pauseButtonVisibility={"never"} slides={[
+<Slideshow id="ctg" className="ctg" autoplay={true} loop={true} autoplayDelay={3} transitionType={"slide"} transitionDirection={"rtl"} transitionDuration={1} pauseOnHover={true} pauseButtonVisibility={"never"} slides={[
 { name: 'Categorías 1', content: (
 <InternalContainer id="cs1-ic" className="cs1-ic" backgroundLayer={[<Background id="cs1-bg" className="cs1-bg" />]}>
 <BoxContainer id="ct1" className="ct1" children={
 <InternalContainer id="ct1-ic" className="ct1-ic" backgroundLayer={[<Background id="ct1-bg" className="ct1-bg" />]}>
 <Image id="ct1-img" className="ct1-img" displayMode={"fit"} image={{ name: "d93d2d_eb2107675feb444891ffa62276cf310a~mv2.jpg", uri: "https://static.wixstatic.com/media/d93d2d_eb2107675feb444891ffa62276cf310a~mv2.jpg", width: 1200, height: 1200, alt: "Construcción", type: "Builder.Image" }} />
-<WRichText id="ct1-t" className="ct1-t" richText={{ html: "<p><strong>Construcción</strong></p>", id: "dataItem-ct1-t", type: "Builder.RichText" }} />
+<WRichText id="ct1-t" className="ct1-t" richText={{ html: "<p>Construcción</p>", id: "dataItem-ct1-t", type: "Builder.RichText" }} />
 </InternalContainer>
 } />
 <BoxContainer id="ct2" className="ct2" children={
 <InternalContainer id="ct2-ic" className="ct2-ic" backgroundLayer={[<Background id="ct2-bg" className="ct2-bg" />]}>
 <Image id="ct2-img" className="ct2-img" displayMode={"fit"} image={{ name: "d93d2d_248e2f801cb14920a352355fae8ea620~mv2.jpg", uri: "https://static.wixstatic.com/media/d93d2d_248e2f801cb14920a352355fae8ea620~mv2.jpg", width: 1200, height: 1200, alt: "Compresores", type: "Builder.Image" }} />
-<WRichText id="ct2-t" className="ct2-t" richText={{ html: "<p><strong>Compresores</strong></p>", id: "dataItem-ct2-t", type: "Builder.RichText" }} />
+<WRichText id="ct2-t" className="ct2-t" richText={{ html: "<p>Compresores</p>", id: "dataItem-ct2-t", type: "Builder.RichText" }} />
 </InternalContainer>
 } />
 <BoxContainer id="ct3" className="ct3" children={
 <InternalContainer id="ct3-ic" className="ct3-ic" backgroundLayer={[<Background id="ct3-bg" className="ct3-bg" />]}>
 <Image id="ct3-img" className="ct3-img" displayMode={"fit"} image={{ name: "d93d2d_9e391d5bf3514783b0ea98b75b775dfc~mv2.jpg", uri: "https://static.wixstatic.com/media/d93d2d_9e391d5bf3514783b0ea98b75b775dfc~mv2.jpg", width: 1200, height: 1200, alt: "Jardinería", type: "Builder.Image" }} />
-<WRichText id="ct3-t" className="ct3-t" richText={{ html: "<p><strong>Jardinería</strong></p>", id: "dataItem-ct3-t", type: "Builder.RichText" }} />
+<WRichText id="ct3-t" className="ct3-t" richText={{ html: "<p>Jardinería</p>", id: "dataItem-ct3-t", type: "Builder.RichText" }} />
 </InternalContainer>
 } />
 <BoxContainer id="ct4" className="ct4" children={
 <InternalContainer id="ct4-ic" className="ct4-ic" backgroundLayer={[<Background id="ct4-bg" className="ct4-bg" />]}>
 <Image id="ct4-img" className="ct4-img" displayMode={"fit"} image={{ name: "d93d2d_241c9cdf83a44df8ad780e704ddc63de~mv2.jpg", uri: "https://static.wixstatic.com/media/d93d2d_241c9cdf83a44df8ad780e704ddc63de~mv2.jpg", width: 1200, height: 1200, alt: "Generadores", type: "Builder.Image" }} />
-<WRichText id="ct4-t" className="ct4-t" richText={{ html: "<p><strong>Generadores</strong></p>", id: "dataItem-ct4-t", type: "Builder.RichText" }} />
+<WRichText id="ct4-t" className="ct4-t" richText={{ html: "<p>Generadores</p>", id: "dataItem-ct4-t", type: "Builder.RichText" }} />
+</InternalContainer>
+} />
+<BoxContainer id="ct5" className="ct5" children={
+<InternalContainer id="ct5-ic" className="ct5-ic" backgroundLayer={[<Background id="ct5-bg" className="ct5-bg" />]}>
+<Image id="ct5-img" className="ct5-img" displayMode={"fit"} image={{ name: "d93d2d_797d066e4c6d4e899c25f0f80aeb0240~mv2.jpg", uri: "https://static.wixstatic.com/media/d93d2d_797d066e4c6d4e899c25f0f80aeb0240~mv2.jpg", width: 1200, height: 1200, alt: "Motobombas", type: "Builder.Image" }} />
+<WRichText id="ct5-t" className="ct5-t" richText={{ html: "<p>Motobombas</p>", id: "dataItem-ct5-t", type: "Builder.RichText" }} />
+</InternalContainer>
+} />
+<BoxContainer id="ct6" className="ct6" children={
+<InternalContainer id="ct6-ic" className="ct6-ic" backgroundLayer={[<Background id="ct6-bg" className="ct6-bg" />]}>
+<Image id="ct6-img" className="ct6-img" displayMode={"fit"} image={{ name: "d93d2d_a439e407037845c5afb85e907d1d2294~mv2.jpg", uri: "https://static.wixstatic.com/media/d93d2d_a439e407037845c5afb85e907d1d2294~mv2.jpg", width: 1200, height: 1200, alt: "Electrobombas", type: "Builder.Image" }} />
+<WRichText id="ct6-t" className="ct6-t" richText={{ html: "<p>Electrobombas</p>", id: "dataItem-ct6-t", type: "Builder.RichText" }} />
+</InternalContainer>
+} />
+<BoxContainer id="ct7" className="ct7" children={
+<InternalContainer id="ct7-ic" className="ct7-ic" backgroundLayer={[<Background id="ct7-bg" className="ct7-bg" />]}>
+<Image id="ct7-img" className="ct7-img" displayMode={"fit"} image={{ name: "d93d2d_a0c68ec448014ef09a5327ffbc502bc6~mv2.jpg", uri: "https://static.wixstatic.com/media/d93d2d_a0c68ec448014ef09a5327ffbc502bc6~mv2.jpg", width: 1200, height: 1200, alt: "Soldadoras", type: "Builder.Image" }} />
+<WRichText id="ct7-t" className="ct7-t" richText={{ html: "<p>Soldadoras</p>", id: "dataItem-ct7-t", type: "Builder.RichText" }} />
+</InternalContainer>
+} />
+<BoxContainer id="ct8" className="ct8" children={
+<InternalContainer id="ct8-ic" className="ct8-ic" backgroundLayer={[<Background id="ct8-bg" className="ct8-bg" />]}>
+<Image id="ct8-img" className="ct8-img" displayMode={"fit"} image={{ name: "d93d2d_b09f4d293d6d4a77a7d62484420b25bb~mv2.jpg", uri: "https://static.wixstatic.com/media/d93d2d_b09f4d293d6d4a77a7d62484420b25bb~mv2.jpg", width: 1200, height: 1200, alt: "Hidrolavadoras", type: "Builder.Image" }} />
+<WRichText id="ct8-t" className="ct8-t" richText={{ html: "<p>Hidrolavadoras</p>", id: "dataItem-ct8-t", type: "Builder.RichText" }} />
 </InternalContainer>
 } />
 </InternalContainer>
 ) },
 { name: 'Categorías 2', content: (
 <InternalContainer id="cs2-ic" className="cs2-ic" backgroundLayer={[<Background id="cs2-bg" className="cs2-bg" />]}>
-<BoxContainer id="ct5" className="ct5" children={
-<InternalContainer id="ct5-ic" className="ct5-ic" backgroundLayer={[<Background id="ct5-bg" className="ct5-bg" />]}>
-<Image id="ct5-img" className="ct5-img" displayMode={"fit"} image={{ name: "d93d2d_797d066e4c6d4e899c25f0f80aeb0240~mv2.jpg", uri: "https://static.wixstatic.com/media/d93d2d_797d066e4c6d4e899c25f0f80aeb0240~mv2.jpg", width: 1200, height: 1200, alt: "Motobombas", type: "Builder.Image" }} />
-<WRichText id="ct5-t" className="ct5-t" richText={{ html: "<p><strong>Motobombas</strong></p>", id: "dataItem-ct5-t", type: "Builder.RichText" }} />
+<BoxContainer id="ct9" className="ct9" children={
+<InternalContainer id="ct9-ic" className="ct9-ic" backgroundLayer={[<Background id="ct9-bg" className="ct9-bg" />]}>
+<Image id="ct9-img" className="ct9-img" displayMode={"fit"} image={{ name: "d93d2d_4e9c580427444441be621f12e24973ec~mv2.jpg", uri: "https://static.wixstatic.com/media/d93d2d_4e9c580427444441be621f12e24973ec~mv2.jpg", width: 1200, height: 1200, alt: "Motores", type: "Builder.Image" }} />
+<WRichText id="ct9-t" className="ct9-t" richText={{ html: "<p>Motores</p>", id: "dataItem-ct9-t", type: "Builder.RichText" }} />
 </InternalContainer>
 } />
-<BoxContainer id="ct6" className="ct6" children={
-<InternalContainer id="ct6-ic" className="ct6-ic" backgroundLayer={[<Background id="ct6-bg" className="ct6-bg" />]}>
-<Image id="ct6-img" className="ct6-img" displayMode={"fit"} image={{ name: "d93d2d_a439e407037845c5afb85e907d1d2294~mv2.jpg", uri: "https://static.wixstatic.com/media/d93d2d_a439e407037845c5afb85e907d1d2294~mv2.jpg", width: 1200, height: 1200, alt: "Electrobombas", type: "Builder.Image" }} />
-<WRichText id="ct6-t" className="ct6-t" richText={{ html: "<p><strong>Electrobombas</strong></p>", id: "dataItem-ct6-t", type: "Builder.RichText" }} />
+<BoxContainer id="ct10" className="ct10" children={
+<InternalContainer id="ct10-ic" className="ct10-ic" backgroundLayer={[<Background id="ct10-bg" className="ct10-bg" />]}>
+<Image id="ct10-img" className="ct10-img" displayMode={"fit"} image={{ name: "d93d2d_3b46249077784aa28e02e7b8cc9b5653~mv2.jpg", uri: "https://static.wixstatic.com/media/d93d2d_3b46249077784aa28e02e7b8cc9b5653~mv2.jpg", width: 1200, height: 1200, alt: "Herramientas eléctricas", type: "Builder.Image" }} />
+<WRichText id="ct10-t" className="ct10-t" richText={{ html: "<p>Herramientas eléctricas</p>", id: "dataItem-ct10-t", type: "Builder.RichText" }} />
 </InternalContainer>
 } />
-<BoxContainer id="ct7" className="ct7" children={
-<InternalContainer id="ct7-ic" className="ct7-ic" backgroundLayer={[<Background id="ct7-bg" className="ct7-bg" />]}>
-<Image id="ct7-img" className="ct7-img" displayMode={"fit"} image={{ name: "d93d2d_a0c68ec448014ef09a5327ffbc502bc6~mv2.jpg", uri: "https://static.wixstatic.com/media/d93d2d_a0c68ec448014ef09a5327ffbc502bc6~mv2.jpg", width: 1200, height: 1200, alt: "Soldadoras", type: "Builder.Image" }} />
-<WRichText id="ct7-t" className="ct7-t" richText={{ html: "<p><strong>Soldadoras</strong></p>", id: "dataItem-ct7-t", type: "Builder.RichText" }} />
+<BoxContainer id="ct11" className="ct11" children={
+<InternalContainer id="ct11-ic" className="ct11-ic" backgroundLayer={[<Background id="ct11-bg" className="ct11-bg" />]}>
+<Image id="ct11-img" className="ct11-img" displayMode={"fit"} image={{ name: "d93d2d_0b82384d14f241068275d52abd600fd3~mv2.jpg", uri: "https://static.wixstatic.com/media/d93d2d_0b82384d14f241068275d52abd600fd3~mv2.jpg", width: 1200, height: 1200, alt: "Herramientas manuales", type: "Builder.Image" }} />
+<WRichText id="ct11-t" className="ct11-t" richText={{ html: "<p>Herramientas manuales</p>", id: "dataItem-ct11-t", type: "Builder.RichText" }} />
 </InternalContainer>
 } />
-<BoxContainer id="ct8" className="ct8" children={
-<InternalContainer id="ct8-ic" className="ct8-ic" backgroundLayer={[<Background id="ct8-bg" className="ct8-bg" />]}>
-<Image id="ct8-img" className="ct8-img" displayMode={"fit"} image={{ name: "d93d2d_b09f4d293d6d4a77a7d62484420b25bb~mv2.jpg", uri: "https://static.wixstatic.com/media/d93d2d_b09f4d293d6d4a77a7d62484420b25bb~mv2.jpg", width: 1200, height: 1200, alt: "Hidrolavadoras", type: "Builder.Image" }} />
-<WRichText id="ct8-t" className="ct8-t" richText={{ html: "<p><strong>Hidrolavadoras</strong></p>", id: "dataItem-ct8-t", type: "Builder.RichText" }} />
+<BoxContainer id="ct12" className="ct12" children={
+<InternalContainer id="ct12-ic" className="ct12-ic" backgroundLayer={[<Background id="ct12-bg" className="ct12-bg" />]}>
+<Image id="ct12-img" className="ct12-img" displayMode={"fit"} image={{ name: "d93d2d_7135e0892d6c4adc89b2f2ba1550a6cc~mv2.jpg", uri: "https://static.wixstatic.com/media/d93d2d_7135e0892d6c4adc89b2f2ba1550a6cc~mv2.jpg", width: 1200, height: 1200, alt: "Aparejos", type: "Builder.Image" }} />
+<WRichText id="ct12-t" className="ct12-t" richText={{ html: "<p>Aparejos</p>", id: "dataItem-ct12-t", type: "Builder.RichText" }} />
+</InternalContainer>
+} />
+<BoxContainer id="ct13" className="ct13" children={
+<InternalContainer id="ct13-ic" className="ct13-ic" backgroundLayer={[<Background id="ct13-bg" className="ct13-bg" />]}>
+<Image id="ct13-img" className="ct13-img" displayMode={"fit"} image={{ name: "d93d2d_4cad71650553439286691204f1c46ffb~mv2.jpg", uri: "https://static.wixstatic.com/media/d93d2d_4cad71650553439286691204f1c46ffb~mv2.jpg", width: 1200, height: 1200, alt: "Movimiento de carga", type: "Builder.Image" }} />
+<WRichText id="ct13-t" className="ct13-t" richText={{ html: "<p>Movimiento de carga</p>", id: "dataItem-ct13-t", type: "Builder.RichText" }} />
+</InternalContainer>
+} />
+<BoxContainer id="ct14" className="ct14" children={
+<InternalContainer id="ct14-ic" className="ct14-ic" backgroundLayer={[<Background id="ct14-bg" className="ct14-bg" />]}>
+<Image id="ct14-img" className="ct14-img" displayMode={"fit"} image={{ name: "d93d2d_d904c42ab5b549789757f8079e406ede~mv2.jpg", uri: "https://static.wixstatic.com/media/d93d2d_d904c42ab5b549789757f8079e406ede~mv2.jpg", width: 1200, height: 1200, alt: "Automotriz", type: "Builder.Image" }} />
+<WRichText id="ct14-t" className="ct14-t" richText={{ html: "<p>Automotriz</p>", id: "dataItem-ct14-t", type: "Builder.RichText" }} />
+</InternalContainer>
+} />
+<BoxContainer id="ct15" className="ct15" children={
+<InternalContainer id="ct15-ic" className="ct15-ic" backgroundLayer={[<Background id="ct15-bg" className="ct15-bg" />]}>
+<Image id="ct15-img" className="ct15-img" displayMode={"fit"} image={{ name: "d93d2d_c425dec3a0b14fd3b2abe68c67011f1d~mv2.jpg", uri: "https://static.wixstatic.com/media/d93d2d_c425dec3a0b14fd3b2abe68c67011f1d~mv2.jpg", width: 1200, height: 1200, alt: "Escaleras", type: "Builder.Image" }} />
+<WRichText id="ct15-t" className="ct15-t" richText={{ html: "<p>Escaleras</p>", id: "dataItem-ct15-t", type: "Builder.RichText" }} />
+</InternalContainer>
+} />
+<BoxContainer id="ct16" className="ct16" children={
+<InternalContainer id="ct16-ic" className="ct16-ic" backgroundLayer={[<Background id="ct16-bg" className="ct16-bg" />]}>
+<Image id="ct16-img" className="ct16-img" displayMode={"fit"} image={{ name: "d93d2d_2c9c47813cd54109ad9a33983355ede8~mv2.jpg", uri: "https://static.wixstatic.com/media/d93d2d_2c9c47813cd54109ad9a33983355ede8~mv2.jpg", width: 1200, height: 1200, alt: "Aspiradoras", type: "Builder.Image" }} />
+<WRichText id="ct16-t" className="ct16-t" richText={{ html: "<p>Aspiradoras</p>", id: "dataItem-ct16-t", type: "Builder.RichText" }} />
 </InternalContainer>
 } />
 </InternalContainer>
