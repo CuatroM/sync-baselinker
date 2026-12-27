@@ -127,8 +127,8 @@ export const Structure = () => (
 <InternalContainer id="cs2-ic" className="cs2-ic" backgroundLayer={[<Background id="cs2-bg" className="cs2-bg" />]}>
 <BoxContainer id="ct9" className="ct9" children={
 <InternalContainer id="ct9-ic" className="ct9-ic" backgroundLayer={[<Background id="ct9-bg" className="ct9-bg" />]}>
-<Image id="ct9-img" className="ct9-img" displayMode={"fit"} image={{ name: "d93d2d_4e9c580427444441be621f12e24973ec~mv2.jpg", uri: "https://static.wixstatic.com/media/d93d2d_4e9c580427444441be621f12e24973ec~mv2.jpg", width: 1200, height: 1200, alt: "Motores", type: "Builder.Image" }} />
-<WRichText id="ct9-t" className="ct9-t" richText={{ html: "<p>Motores</p>", id: "dataItem-ct9-t", type: "Builder.RichText" }} />
+<Image id="ct9-img" className="ct9-img" displayMode={"fit"} image={{ name: "d93d2d_0d3aceb17a774f249550389f1d9a3c71~mv2.jpg", uri: "https://static.wixstatic.com/media/d93d2d_0d3aceb17a774f249550389f1d9a3c71~mv2.jpg", width: 1200, height: 1200, alt: "Abrasivos", type: "Builder.Image" }} />
+<WRichText id="ct9-t" className="ct9-t" richText={{ html: "<p>Abrasivos</p>", id: "dataItem-ct9-t", type: "Builder.RichText" }} />
 </InternalContainer>
 } />
 <BoxContainer id="ct10" className="ct10" children={
@@ -163,7 +163,7 @@ export const Structure = () => (
 } />
 <BoxContainer id="ct15" className="ct15" children={
 <InternalContainer id="ct15-ic" className="ct15-ic" backgroundLayer={[<Background id="ct15-bg" className="ct15-bg" />]}>
-<Image id="ct15-img" className="ct15-img" displayMode={"fit"} image={{ name: "d93d2d_c425dec3a0b14fd3b2abe68c67011f1d~mv2.jpg", uri: "https://static.wixstatic.com/media/d93d2d_c425dec3a0b14fd3b2abe68c67011f1d~mv2.jpg", width: 1200, height: 1200, alt: "Escaleras", type: "Builder.Image" }} />
+<Image id="ct15-img" className="ct15-img" displayMode={"fit"} image={{ name: "d93d2d_8b898bcc22734eb996cae4e1bbe0bd95~mv2.jpg", uri: "https://static.wixstatic.com/media/d93d2d_8b898bcc22734eb996cae4e1bbe0bd95~mv2.jpg", width: 1200, height: 1200, alt: "Escaleras", type: "Builder.Image" }} />
 <WRichText id="ct15-t" className="ct15-t" richText={{ html: "<p>Escaleras</p>", id: "dataItem-ct15-t", type: "Builder.RichText" }} />
 </InternalContainer>
 } />

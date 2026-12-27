@@ -79,9 +79,9 @@ cats = [("Construcción", "horm7"), ("Compresores", "comp4"), ("Jardinería", "m
 tints = ["#FFF1E0", "#F3F0EB"]
 IMG_ID.update({"motores": "d93d2d_4e9c580427444441be621f12e24973ec~mv2.jpg", "hmanual": "d93d2d_0b82384d14f241068275d52abd600fd3~mv2.jpg",
                "aparejo": "d93d2d_7135e0892d6c4adc89b2f2ba1550a6cc~mv2.jpg", "carga": "d93d2d_4cad71650553439286691204f1c46ffb~mv2.jpg",
-               "auto": "d93d2d_d904c42ab5b549789757f8079e406ede~mv2.jpg", "escalera": "d93d2d_c425dec3a0b14fd3b2abe68c67011f1d~mv2.jpg",
+               "auto": "d93d2d_d904c42ab5b549789757f8079e406ede~mv2.jpg", "escalera": "d93d2d_8b898bcc22734eb996cae4e1bbe0bd95~mv2.jpg", "abras": "d93d2d_0d3aceb17a774f249550389f1d9a3c71~mv2.jpg",
                "aspir": "d93d2d_2c9c47813cd54109ad9a33983355ede8~mv2.jpg"})
-cats2 = cats + [("Motores", "motores"), ("Herramientas eléctricas", "amol"), ("Herramientas manuales", "hmanual"), ("Aparejos", "aparejo"),
+cats2 = cats + [("Abrasivos", "abras"), ("Herramientas eléctricas", "amol"), ("Herramientas manuales", "hmanual"), ("Aparejos", "aparejo"),
                 ("Movimiento de carga", "carga"), ("Automotriz", "auto"), ("Escaleras", "escalera"), ("Aspiradoras", "aspir")]
 slides = []
 for si in range(2):
@@ -89,11 +89,11 @@ for si in range(2):
     for j, (n, k) in enumerate(cats2[si*8:(si+1)*8]):
         i = si*8 + j; c = f"ct{i+1}"
         lay(f"{c}-t", leaf("100%", R(2), C1, mt=10), leaf("100%", R(2), C1, mt=6, unit="px"))
-        rule(S, f"{c}-t", ["font: normal normal 700 --spx(12)/1.3em archivo", "color: var(--wst-paragraph-3-color)", "letter-spacing: 0em", "text-decoration-line: none", "text-align: center", "text-transform: uppercase"], D)
-        rule(SM, f"{c}-t", ["font: normal normal 700 11px/1.3em archivo"], M)
+        rule(S, f"{c}-t", ["font: normal normal 700 --spx(11)/1.3em archivo", "color: var(--wst-paragraph-3-color)", "letter-spacing: 0em", "text-decoration-line: none", "text-align: center", "text-transform: uppercase"], D)
+        rule(SM, f"{c}-t", ["font: normal normal 700 10px/1.3em archivo"], M)
         inner = picture(f"{c}-img", IMG_ID[k], n, (R(1), C1), (R(1), C1), 104, 64) + "\n" + rt(f"{c}-t", f"<p>{n}</p>")
         tiles.append(gridbox(c, inner, [f"grid-row: 1 / 2", f"grid-column: {j+1} / {j+2}"], [f"grid-row: {j//3+1} / {j//3+2}", f"grid-column: {j%3+1} / {j%3+2}"],
-                             "minmax(0px, 1fr)", "minmax(0px, 1fr)", "min-content 1fr", "min-content 1fr", (14,8,14,8), (8,4,8,4), al="stretch", js="stretch", paint=tints[i % 2]))
+                             "minmax(0px, 1fr)", "minmax(0px, 1fr)", "min-content 1fr", "min-content 1fr", (14,5,14,5), (8,3,8,3), al="stretch", js="stretch", paint=tints[i % 2]))
     sc = f"cs{si+1}"
     for lst, ref, cl, rw, g, p in ((L, D, cols(8), "1fr", "--spx(14)", "--spx(2)"), (LM, M, cols(3), "auto auto auto", "8px", "2px")):
         lst.append(f".{sc}-ic {{\n    --spx-ref-width: {ref};\n    --spx-resolver-type: scale;\n    min-width: --spx(0);\n    {wrap(['display: grid', f'grid-template-columns: {cl}', f'grid-template-rows: {rw}', f'row-gap: {g}', f'column-gap: {g}', f'padding-top: {p}', f'padding-right: {p}', f'padding-bottom: {p}', f'padding-left: {p}'])}\n}}")
