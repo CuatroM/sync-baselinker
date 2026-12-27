@@ -1,0 +1,61 @@
+name: Wix - Copiar la tienda al sitio nuevo (Studio Two)
+
+on:
+  workflow_dispatch:
+    inputs:
+      simulacion:
+        description: "1 = solo cuenta y arma la vista previa, no escribe | 0 = copiar"
+        default: "1"
+      pasos:
+        description: "productos,categorias | productos | categorias"
+        default: "productos,categorias"
+      limite:
+        description: "Máximo de productos a crear en esta corrida (0 = todos)"
+        default: "0"
+      destino:
+        description: "ID del sitio nuevo"
+        default: "0b1f4c7b-a640-4c06-b936-804e58e0bfb6"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: wix-copiar
+  cancel-in-progress: false
+
+jobs:
+  copiar:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Copiar productos y categorías
+        env:
+          WIX_API_KEY: ${{ secrets.WIX_API_KEY }}
+          WIX_SITE_ID: ${{ secrets.WIX_SITE_ID }}
+          WIX_SITE_DESTINO: ${{ github.event.inputs.destino }}
+          DRY_RUN: ${{ github.event.inputs.simulacion }}
+          PASOS: ${{ github.event.inputs.pasos }}
+          LIMITE: ${{ github.event.inputs.limite }}
+        run: |
+          set -o pipefail
+          python wix_copiar_tienda.py 2>&1 | tee resultado.txt
+      - name: Guardar el reporte en la rama "wix-copia"
+        if: always()
+        run: |
+          mkdir -p /tmp/out
+          cp salida/wix_copiar_*.csv /tmp/out/ 2>/dev/null || true
+          cp resultado.txt /tmp/out/ultima-ejecucion.log 2>/dev/null || true
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git checkout -q --orphan wix-copia
+          git rm -rfq .
+          rm -rf salida __pycache__ ml/__pycache__
+          cp /tmp/out/* . 2>/dev/null || true
+          git add -A
+          git commit -qm "Wix: copia de tienda al sitio nuevo" || true
+          git push -qf origin wix-copia
