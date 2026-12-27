@@ -8,8 +8,8 @@ L.clear(); LM.clear(); S.clear(); SM.clear()
 cols_txt = [
   ("ft-brand", '<p><strong>ALEXIS NALBANDIAN</strong></p><p>Distribuidor de productos FEMA. Equipos, herramientas y repuestos con asesoramiento real.</p>'),
   ("ft-cat", "<p><strong>Categorías</strong></p><p>Construcción</p><p>Compresores</p><p>Jardinería</p><p>Generadores</p><p>Motobombas y electrobombas</p>"),
-  ("ft-serv", "<p><strong>Servicios</strong></p><p>Servicio técnico</p><p>Repuestos</p><p>Asesoramiento</p><p>Presupuestos</p>"),
-  ("ft-cont", '<p><strong>Contacto</strong></p><p>WhatsApp: <a href="https://wa.me/5493515478486" target="_blank" rel="noreferrer noopener">351 547 8486</a></p>'),
+  ("ft-serv", '<p><strong>Empresa</strong></p><p><a href="/serviciotecnico">Servicio técnico</a></p><p><a href="/acerca-de">Acerca de</a></p><p><a href="/trabaja-con-nosotros">Trabajá con nosotros</a></p><p><a href="/contacto">Contacto</a></p>'),
+  ("ft-cont", '<p><strong>Contacto</strong></p><p>WhatsApp: <a href="https://wa.me/5493515478486" target="_blank" rel="noreferrer noopener">+54 9 351 547-8486</a></p><p><a href="mailto:nalbandianalexis@gmail.com">nalbandianalexis@gmail.com</a></p><p>Córdoba Capital, Argentina</p>'),
 ]
 items = []
 for i, (c, h) in enumerate(cols_txt):

@@ -51,3 +51,24 @@ pu.components = pu.components || {}; for (const k of Object.keys(pu.components))
 Object.assign(pu.components, JSON.parse(ro('anchors.json')).components); wr('pages/(home)/unmapped.json', JSON.stringify(pu, null, 4));
 for (const f of ['structure.jsx', 'layout.css', 'style.css']) { wr('global/components/Footer_kbgakgyt/' + f, ro('footer/' + f)); wr('pages/(home)/' + f, ro('pages/(home)/' + f)); }
 console.log('applied', first);
+// NEW PAGES
+const P = A + 'pages/';
+const names = { 'serviciotecnico': 'Serviciotecnico', 'trabaja-con-nosotros': 'TrabajaConNosotros', 'contacto': 'Contacto', 'acerca-de': 'AcercaDe' };
+for (const [slug, Name] of Object.entries(names)) {
+  const d = P + slug;
+  if (!fs.existsSync(d)) {
+    execSync(`cp -R "${P}(home)" "${d}"`);
+    const g = d + '/_generated/';
+    fs.renameSync(g + 'Home.jsx', g + Name + '.jsx'); fs.renameSync(g + 'Home.css', g + Name + '.css');
+    fs.writeFileSync(g + Name + '.jsx', fs.readFileSync(g + Name + '.jsx', 'utf8').replace(/\bHome\b/g, Name));
+    fs.writeFileSync(g + 'index.jsx', fs.readFileSync(g + 'index.jsx', 'utf8').replace('./Home.jsx', './' + Name + '.jsx'));
+    fs.writeFileSync(d + '/servicesConfigs/index.ts', 'export default {}\n');
+  }
+  for (const f of ['structure.jsx', 'layout.css', 'style.css']) fs.writeFileSync(d + '/' + f, ro('pages/' + slug + '/' + f));
+  let u = {}; try { u = JSON.parse(fs.readFileSync(d + '/unmapped.json', 'utf8')); } catch (e) {}
+  u.components = {}; fs.writeFileSync(d + '/unmapped.json', JSON.stringify(u, null, 4));
+}
+const a = (label, name) => ({ label, link: { type: 'AnchorLink', anchorName: name, pageId: '#c1dmp', anchorDataId: '#anchors-' + name } });
+const pg = (label, href) => ({ label, link: { target: '_self', href } });
+wr('global/menus/CUSTOM_MAIN_MENU.json', JSON.stringify({ name: 'Custom Main Menu', items: [pg('Inicio', '/'), a('Productos', 'categorias'), pg('Servicio técnico', '/serviciotecnico'), pg('Trabajá con nosotros', '/trabaja-con-nosotros'), a('Noticias', 'noticias'), pg('Contacto', '/contacto')] }, null, 2));
+console.log('pages ok');

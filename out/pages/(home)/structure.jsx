@@ -51,7 +51,7 @@ export const Structure = () => (
 <BoxContainer className="hero-btns" children={
 <InternalContainer className="hero-btns-ic">
 <Button className="hero-b1" label="Pedir presupuesto" link={{ type: "ExternalLink", id: "dataItem-hero-b1", url: "https://wa.me/5493515478486?text=Hola%21%20Quiero%20pedir%20un%20presupuesto.", target: "_blank" }} />
-<Button className="hero-b2" label="Ver categorías" link={{ type: "ExternalLink", id: "dataItem-hero-b2", url: "https://wa.me/5493515478486", target: "_blank" }} />
+<Button className="hero-b2" label="Ver categorías" link={{ type: "AnchorLink", anchorName: "categorias", pageId: "#c1dmp", anchorDataId: "#anchors-categorias" }} />
 </InternalContainer>
 } />
 <WRichText className="hero-ben" richText={{ html: "<p>✓ Asesoramiento real&nbsp;&nbsp;&nbsp;&nbsp;✓ Servicio técnico&nbsp;&nbsp;&nbsp;&nbsp;✓ Repuestos originales</p>", id: "dataItem-hero-ben", type: "Builder.RichText" }} />
@@ -165,15 +165,15 @@ export const Structure = () => (
 <InternalContainer className="pr3-ic" backgroundLayer={[<Background className="pr3-bg" />]}>
 <BoxContainer className="pr3-l" children={
 <InternalContainer className="pr3-l-ic">
-<WRichText className="pr3-e" richText={{ html: "<p>Taller propio</p>", id: "dataItem-pr3-e", type: "Builder.RichText" }} />
+<WRichText className="pr3-e" richText={{ html: "<p>Oficial FEMA y GAMMA</p>", id: "dataItem-pr3-e", type: "Builder.RichText" }} />
 <WRichText className="pr3-t" richText={{ html: "<h4>Servicio técnico</h4>", id: "dataItem-pr3-t", type: "Builder.RichText" }} />
-<WRichText className="pr3-x" richText={{ html: "<p>Reparación y mantenimiento de equipos FEMA.</p>", id: "dataItem-pr3-x", type: "Builder.RichText" }} />
-<Button className="pr3-b" label="Pedir turno" link={{ type: "ExternalLink", id: "dataItem-pr3-b", url: "https://wa.me/5493515478486?text=Hola%21%20Quiero%20consultar%20por%20taller%20propio.", target: "_blank" }} />
+<WRichText className="pr3-x" richText={{ html: "<p>Compresores, equipos de obra e industriales y motores.</p>", id: "dataItem-pr3-x", type: "Builder.RichText" }} />
+<Button className="pr3-b" label="Ver más" link={{ target: "_self", href: "/serviciotecnico" }} />
 </InternalContainer>
 } />
 <BoxContainer className="pr3-p" children={
 <InternalContainer className="pr3-p-ic" backgroundLayer={[<Background className="pr3-p-bg" />]}>
-<Image id="pr3-img" className="pr3-img" displayMode={"fit"} image={{ name: "d93d2d_9e391d5bf3514783b0ea98b75b775dfc~mv2.jpg", uri: "https://static.wixstatic.com/media/d93d2d_9e391d5bf3514783b0ea98b75b775dfc~mv2.jpg", width: 1200, height: 1200, alt: "Taller propio", type: "Builder.Image" }} />
+<Image id="pr3-img" className="pr3-img" displayMode={"fit"} image={{ name: "d93d2d_9e391d5bf3514783b0ea98b75b775dfc~mv2.jpg", uri: "https://static.wixstatic.com/media/d93d2d_9e391d5bf3514783b0ea98b75b775dfc~mv2.jpg", width: 1200, height: 1200, alt: "Oficial FEMA y GAMMA", type: "Builder.Image" }} />
 </InternalContainer>
 } />
 </InternalContainer>
@@ -245,11 +245,11 @@ export const Structure = () => (
 <InternalContainer className="stg-ic">
 <BoxContainer className="st-left" children={
 <InternalContainer className="st-left-ic">
-<WRichText className="st-e" richText={{ html: "<p>Servicio técnico</p>", id: "dataItem-st-e", type: "Builder.RichText" }} />
+<WRichText className="st-e" richText={{ html: "<p>Servicio técnico oficial FEMA y GAMMA</p>", id: "dataItem-st-e", type: "Builder.RichText" }} />
 <WRichText className="st-t" richText={{ html: "<h2>Reparamos y mantenemos<br><span style=\"color:#FF8C00\">tus equipos FEMA</span></h2>", id: "dataItem-st-t", type: "Builder.RichText" }} />
-<WRichText className="st-x" richText={{ html: "<p>Diagnóstico claro, presupuesto antes de reparar y repuestos originales FEMA. Trabajamos con:</p>", id: "dataItem-st-x", type: "Builder.RichText" }} />
-<WRichText className="st-l" richText={{ html: "<ul><li><p>Generadores y motores</p></li><li><p>Compresores</p></li><li><p>Hidrolavadoras</p></li><li><p>Motobombas y electrobombas</p></li><li><p>Motosierras, desmalezadoras y equipos de jardín</p></li><li><p>Soldadoras y herramientas eléctricas</p></li></ul>", id: "dataItem-st-l", type: "Builder.RichText" }} />
-<Button className="st-b" label="Pedir turno por WhatsApp" link={{ type: "ExternalLink", id: "dataItem-st-b", url: "https://wa.me/5493515478486?text=Hola%21%20Necesito%20servicio%20t%C3%A9cnico%20para%20un%20equipo.", target: "_blank" }} />
+<WRichText className="st-x" richText={{ html: "<p>Más de 20 años de experiencia. Primero diagnóstico y presupuesto, y reparamos solo con tu aprobación. Recibimos equipos de todo el país. Trabajamos con:</p>", id: "dataItem-st-x", type: "Builder.RichText" }} />
+<WRichText className="st-l" richText={{ html: "<ul><li><p>Compresores</p></li><li><p>Hormigoneras, compactadoras y generadores</p></li><li><p>Equipos de construcción e industriales</p></li><li><p>Motores nafta, diésel y de combustión</p></li></ul>", id: "dataItem-st-l", type: "Builder.RichText" }} />
+<Button className="st-b" label="Ver servicio técnico" link={{ target: "_self", href: "/serviciotecnico" }} />
 </InternalContainer>
 } />
 <BoxContainer className="st-steps" children={
@@ -258,28 +258,28 @@ export const Structure = () => (
 <InternalContainer className="sp1-ic" backgroundLayer={[<Background className="sp1-bg" />]}>
 <WRichText className="sp1-n" richText={{ html: "<p>01</p>", id: "dataItem-sp1-n", type: "Builder.RichText" }} />
 <WRichText className="sp1-t" richText={{ html: "<p><strong>Contanos el problema</strong></p>", id: "dataItem-sp1-t", type: "Builder.RichText" }} />
-<WRichText className="sp1-x" richText={{ html: "<p>Escribinos por WhatsApp con el equipo, el modelo y qué le pasa.</p>", id: "dataItem-sp1-x", type: "Builder.RichText" }} />
+<WRichText className="sp1-x" richText={{ html: "<p>Escribinos por WhatsApp o email con los datos del equipo y la falla.</p>", id: "dataItem-sp1-x", type: "Builder.RichText" }} />
 </InternalContainer>
 } />
 <BoxContainer className="sp2" children={
 <InternalContainer className="sp2-ic" backgroundLayer={[<Background className="sp2-bg" />]}>
 <WRichText className="sp2-n" richText={{ html: "<p>02</p>", id: "dataItem-sp2-n", type: "Builder.RichText" }} />
-<WRichText className="sp2-t" richText={{ html: "<p><strong>Diagnóstico y presupuesto</strong></p>", id: "dataItem-sp2-t", type: "Builder.RichText" }} />
-<WRichText className="sp2-x" richText={{ html: "<p>Revisamos el equipo y te pasamos el presupuesto antes de reparar.</p>", id: "dataItem-sp2-x", type: "Builder.RichText" }} />
+<WRichText className="sp2-t" richText={{ html: "<p><strong>Traé o enviá el equipo</strong></p>", id: "dataItem-sp2-t", type: "Builder.RichText" }} />
+<WRichText className="sp2-x" richText={{ html: "<p>Recibimos equipos de todo el país.</p>", id: "dataItem-sp2-x", type: "Builder.RichText" }} />
 </InternalContainer>
 } />
 <BoxContainer className="sp3" children={
 <InternalContainer className="sp3-ic" backgroundLayer={[<Background className="sp3-bg" />]}>
 <WRichText className="sp3-n" richText={{ html: "<p>03</p>", id: "dataItem-sp3-n", type: "Builder.RichText" }} />
-<WRichText className="sp3-t" richText={{ html: "<p><strong>Reparación</strong></p>", id: "dataItem-sp3-t", type: "Builder.RichText" }} />
-<WRichText className="sp3-x" richText={{ html: "<p>Lo reparamos con repuestos originales FEMA.</p>", id: "dataItem-sp3-x", type: "Builder.RichText" }} />
+<WRichText className="sp3-t" richText={{ html: "<p><strong>Diagnóstico y presupuesto</strong></p>", id: "dataItem-sp3-t", type: "Builder.RichText" }} />
+<WRichText className="sp3-x" richText={{ html: "<p>Revisamos el equipo y te pasamos el presupuesto.</p>", id: "dataItem-sp3-x", type: "Builder.RichText" }} />
 </InternalContainer>
 } />
 <BoxContainer className="sp4" children={
 <InternalContainer className="sp4-ic" backgroundLayer={[<Background className="sp4-bg" />]}>
 <WRichText className="sp4-n" richText={{ html: "<p>04</p>", id: "dataItem-sp4-n", type: "Builder.RichText" }} />
-<WRichText className="sp4-t" richText={{ html: "<p><strong>Retirás tu equipo</strong></p>", id: "dataItem-sp4-t", type: "Builder.RichText" }} />
-<WRichText className="sp4-x" richText={{ html: "<p>Te avisamos cuando está listo y probado.</p>", id: "dataItem-sp4-x", type: "Builder.RichText" }} />
+<WRichText className="sp4-t" richText={{ html: "<p><strong>Retirá tu equipo</strong></p>", id: "dataItem-sp4-t", type: "Builder.RichText" }} />
+<WRichText className="sp4-x" richText={{ html: "<p>Con tu aprobación lo reparamos y te avisamos cuando está listo.</p>", id: "dataItem-sp4-x", type: "Builder.RichText" }} />
 </InternalContainer>
 } />
 </InternalContainer>
@@ -377,7 +377,7 @@ export const Structure = () => (
 <BoxContainer className="ctb" children={
 <InternalContainer className="ctb-ic" backgroundLayer={[<Background className="ctb-bg" />]}>
 <WRichText className="ct-t" richText={{ html: "<h4>¿Necesitás un presupuesto?</h4>", id: "dataItem-ct-t", type: "Builder.RichText" }} />
-<WRichText className="ct-x" richText={{ html: "<p>Contanos qué equipo buscás y te respondemos por WhatsApp con precio y disponibilidad.</p>", id: "dataItem-ct-x", type: "Builder.RichText" }} />
+<WRichText className="ct-x" richText={{ html: "<p>Contanos qué equipo buscás y te respondemos con precio y disponibilidad. WhatsApp +54 9 351 547-8486 · nalbandianalexis@gmail.com</p>", id: "dataItem-ct-x", type: "Builder.RichText" }} />
 <Button className="ct-b" label="Escribinos por WhatsApp" link={{ type: "ExternalLink", id: "dataItem-ct-b", url: "https://wa.me/5493515478486?text=Hola%21%20Quiero%20pedir%20un%20presupuesto.", target: "_blank" }} />
 </InternalContainer>
 } />

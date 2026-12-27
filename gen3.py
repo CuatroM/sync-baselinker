@@ -89,7 +89,7 @@ sec("categorias", 3, title_row("cat", "Comprá por categoría") + "\n" + strip, 
 # ===== PROMOS (3 banners) =====
 promos = [("Energía para tu obra", "Generadores", "Generadores nafta, diésel e inverter.", "gen24", "#FFF1E0", "primary", "Consultar"),
           ("Limpieza a presión", "Hidrolavadoras", "Para el hogar, el taller o la industria.", "hidroind", "#F3F0EB", "primary", "Consultar"),
-          ("Servicio técnico", "Taller propio", "Reparación y mantenimiento de equipos FEMA.", "moto", "#161412", "primary", "Pedir turno")]
+          ("Servicio técnico", "Oficial FEMA y GAMMA", "Compresores, equipos de obra e industriales y motores.", "moto", "#161412", "primary", "Ver más")]
 pcs = []
 for i, (t, eye, tx, k, bg, slot, lab) in enumerate(promos):
     c = f"pr{i+1}"; dark = bg == "#161412"
@@ -127,13 +127,13 @@ sec("destacados", 5, title_row("fe", "Equipos más consultados") + "\n" + grid, 
 
 # ===== SERVICIO TECNICO =====
 left = "\n".join([
-    text("st-e", "<p>Servicio técnico</p>", "paragraph-3", (R(1), C1), (R(1), C1), mb=(12, 8), color="var(--wst-accent-2-color)", extra=["text-transform: uppercase", "letter-spacing: 0.14em"]),
+    text("st-e", "<p>Servicio técnico oficial FEMA y GAMMA</p>", "paragraph-3", (R(1), C1), (R(1), C1), mb=(12, 8), color="var(--wst-accent-2-color)", extra=["text-transform: uppercase", "letter-spacing: 0.14em"]),
     text("st-t", f"<h2>Reparamos y mantenemos<br>{ORANGE.format('tus equipos FEMA')}</h2>", "heading-2", (R(2), C1), (R(2), C1), mb=(16, 12)),
-    text("st-x", "<p>Diagnóstico claro, presupuesto antes de reparar y repuestos originales FEMA. Trabajamos con:</p>", "paragraph-2", (R(3), C1), (R(3), C1), mb=(12, 10), color="var(--wst-shade-3-color)"),
-    text("st-l", "<ul><li><p>Generadores y motores</p></li><li><p>Compresores</p></li><li><p>Hidrolavadoras</p></li><li><p>Motobombas y electrobombas</p></li><li><p>Motosierras, desmalezadoras y equipos de jardín</p></li><li><p>Soldadoras y herramientas eléctricas</p></li></ul>", "paragraph-2", (R(4), C1), (R(4), C1), mb=(24, 18)),
-    button("st-b", "Pedir turno por WhatsApp", wa("Hola! Necesito servicio técnico para un equipo."), "primary", (R(5), C1), (R(5), C1), 260)])
-steps = [("Contanos el problema", "Escribinos por WhatsApp con el equipo, el modelo y qué le pasa."), ("Diagnóstico y presupuesto", "Revisamos el equipo y te pasamos el presupuesto antes de reparar."),
-         ("Reparación", "Lo reparamos con repuestos originales FEMA."), ("Retirás tu equipo", "Te avisamos cuando está listo y probado.")]
+    text("st-x", "<p>Más de 20 años de experiencia. Primero diagnóstico y presupuesto, y reparamos solo con tu aprobación. Recibimos equipos de todo el país. Trabajamos con:</p>", "paragraph-2", (R(3), C1), (R(3), C1), mb=(12, 10), color="var(--wst-shade-3-color)"),
+    text("st-l", "<ul><li><p>Compresores</p></li><li><p>Hormigoneras, compactadoras y generadores</p></li><li><p>Equipos de construcción e industriales</p></li><li><p>Motores nafta, diésel y de combustión</p></li></ul>", "paragraph-2", (R(4), C1), (R(4), C1), mb=(24, 18)),
+    button("st-b", "Ver servicio técnico", wa("Hola! Necesito servicio técnico para un equipo."), "primary", (R(5), C1), (R(5), C1), 260)])
+steps = [("Contanos el problema", "Escribinos por WhatsApp o email con los datos del equipo y la falla."), ("Traé o enviá el equipo", "Recibimos equipos de todo el país."),
+         ("Diagnóstico y presupuesto", "Revisamos el equipo y te pasamos el presupuesto."), ("Retirá tu equipo", "Con tu aprobación lo reparamos y te avisamos cuando está listo.")]
 scs = []
 for i, (t, tx) in enumerate(steps):
     c = f"sp{i+1}"
@@ -190,13 +190,21 @@ sec("noticias", 9, title_row("nwh", "Consejos y novedades") + "\n" + grid, nrows
 # ===== CONTACTO (caja tipo newsletter) =====
 inner = "\n".join([
     text("ct-t", "<h4>¿Necesitás un presupuesto?</h4>", "heading-4", (R(1), C1), (R(1), C1), mb=(6, 6), color="var(--wst-base-1-color)"),
-    text("ct-x", "<p>Contanos qué equipo buscás y te respondemos por WhatsApp con precio y disponibilidad.</p>", "paragraph-2", (R(2), C1), (R(2), C1), color="#CFC8BF"),
+    text("ct-x", "<p>Contanos qué equipo buscás y te respondemos con precio y disponibilidad. WhatsApp +54 9 351 547-8486 · nalbandianalexis@gmail.com</p>", "paragraph-2", (R(2), C1), (R(2), C1), color="#CFC8BF"),
     button("ct-b", "Escribinos por WhatsApp", wa(CONSULTA), "primary", ("1 / 3", "2 / 3"), (R(3), C1), 260, js="end", al="center", mt=(0, 18))])
 sec("contacto", 10, gridbox("ctb", inner, [f"grid-row: {R(1)}", f"grid-column: {C1}"], [f"grid-row: {R(1)}", f"grid-column: {C1}"], "minmax(0px, 1.6fr) minmax(0px, 1fr)", "minmax(0px, 1fr)",
                            "min-content 1fr", "min-content min-content 1fr", (36, 40, 36, 40), (24, 20, 24, 20), 0, 0, paint="#161412"), pads=((16, 56, 64), (8, 40, 16)))
 
 # ===== escribir =====
 jsx = open("out/pages/(home)/structure.jsx").read().split("    >\n")[0] + "    >\n" + "\n".join(sections) + "\n    </Page>\n)\n"
+open("out/pages/(home)/structure.jsx", "w").write(jsx)
+
+import re as _re
+def relink(src, cls, link):
+    return _re.sub(r'(<Button className="' + _re.escape(cls) + r'" label=[^>]*? link=)\{\{.*?\}\}( />)', lambda m: m.group(1) + link + m.group(2), src)
+jsx = relink(jsx, "st-b", '{{ target: "_self", href: "/serviciotecnico" }}')
+jsx = relink(jsx, "pr3-b", '{{ target: "_self", href: "/serviciotecnico" }}')
+jsx = relink(jsx, "hero-b2", '{{ type: "AnchorLink", anchorName: "categorias", pageId: "#c1dmp", anchorDataId: "#anchors-categorias" }}')
 open("out/pages/(home)/structure.jsx", "w").write(jsx)
 pl = open("page_layout.css").read().replace("grid-template-rows: auto auto auto auto auto auto auto auto;", "grid-template-rows: auto auto auto auto auto auto auto auto auto auto auto;").replace("grid-row: 8 / 9;", "grid-row: 11 / 12;")
 open("out/pages/(home)/layout.css", "w").write(pl + "\n" + "\n".join(L) + "\n@media (--variants-mqxfr2bo1) {\n" + "\n".join(LM) + "\n}\n")
