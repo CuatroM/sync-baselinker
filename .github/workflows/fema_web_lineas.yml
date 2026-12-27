@@ -23,7 +23,7 @@ jobs:
       - name: Retomar lo ya bajado (rama fema-web-lineas)
         run: |
           mkdir -p salida datos_wix
-          git fetch -q --depth 1 origin wix-arbol && git show origin/wix-arbol:fema_web_categorias.json > datos_wix/fema_web_categorias.json
+          git fetch -q --depth 1 origin wix-datos && git show FETCH_HEAD:fema_web_categorias.json > datos_wix/fema_web_categorias.json
           if git fetch -q --depth 1 origin fema-web-lineas 2>/dev/null; then
             git show origin/fema-web-lineas:fema_web_lineas.json > salida/fema_web_lineas.json 2>/dev/null || rm -f salida/fema_web_lineas.json
           fi
