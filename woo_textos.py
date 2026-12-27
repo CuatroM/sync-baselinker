@@ -131,6 +131,12 @@ def intro_de(d):
     return sin(m[1]) if m else ""
 
 
+def util(x, titulo):
+    """Renglón suelto que agrega algo: no repite el título ni viene con letras perdidas."""
+    a, b = set(re.findall(r"\w{3,}", plano(x))), set(re.findall(r"\w{3,}", plano(titulo)))
+    return len(x) >= 25 and len(a - b) >= 4 and len(a & b) / max(1, len(a)) < .6 and not re.search(r"[a-z]cin\b|[A-Z]CIN\b|\ufffd|\w\?\w|\b(fcil|rpido|mximo|mnimo|tcnica|elctric\w*|diseado|tamao)\b", x)
+
+
 def armar(p, fema=None):
     n, cats = re.sub(r"\s+", " ", html.unescape(p["n"])).strip(), [c[1] for c in p["c"]]
     rep = "Repuestos" in cats
@@ -140,6 +146,7 @@ def armar(p, fema=None):
         rep = False
     cod = re.sub(r"#.*$", "", p["sku"])
     web, libres = de_fema((fema or {}).get("l"))
+    libres = [x for x in (y.lstrip("?¿•·- ").strip() for y in libres) if util(x, n)]
     filas, vistos = [], set()
 
     def poner(k, v):
