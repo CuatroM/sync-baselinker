@@ -185,6 +185,21 @@ for f in filas:
     neg += gan is not None and gan < 0
     salida.append([("" if v is None else v) for v in f[:10] + [cb, iv, cci, gan, rel, f[11]]]
                   + [f"https://articulo.mercadolibre.com.ar/MLA-{f[0][3:]}", previo.get(f[0], "SI")])
+# las publicaciones que ya estaban en el reporte y hoy no están en la campaña se mantienen (con su SI/NO),
+# así nunca se pierde lo que marcaste aunque la campaña cambie o se cree de nuevo
+if _v:
+    _im = _v[0].index("MLA") if "MLA" in _v[0] else 0
+    nuevas = {r[0] for r in salida[1:]}
+    viejas = 0
+    for _r in _v[1:]:
+        if _r and _r[_im] not in nuevas:
+            _r = list(_r) + [""] * (len(enc) - len(_r))
+            if "Estado" in _v[0]:
+                _r[_v[0].index("Estado")] = "no está en la campaña"
+            salida.append(_r[:len(enc)]); viejas += 1
+    log(f"Publicaciones del reporte anterior que hoy no están en la campaña (se mantienen): {viejas}")
+if len(salida) <= 1:
+    log("La campaña no tiene publicaciones y no hay reporte anterior: no se escribe nada"); raise SystemExit(0)
 h.asegurar(TAB, len(salida) + 10, len(enc))
 h.escribir(TAB, salida)
 log(f"Reporte escrito en la pestaña «{TAB}» de la planilla de promociones: {len(filas)} publicaciones | "
