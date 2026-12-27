@@ -8,6 +8,7 @@ import { WRichText } from '@origami-wrappers/wixEditorElements/wrichtext'
 import { BoxContainer } from '@origami-wrappers/wixEditorElements/boxcontainer'
 import { Button } from '@origami-wrappers/wixEditorElements/button'
 import { Image } from '@origami-wrappers/wixEditorElements/image'
+import { Slideshow } from '@origami-wrappers/wixEditorElements/slideshow'
 
 export const Structure = () => (
     <Page
@@ -69,58 +70,64 @@ export const Structure = () => (
 <Section id="categorias" className="categorias">
 <InternalContainer className="categorias-ic" backgroundLayer={[<Background className="categorias-bg" />]}>
 <WRichText className="cat-tt" richText={{ html: "<h3>Comprá por categoría</h3>", id: "dataItem-cat-tt", type: "Builder.RichText" }} />
-<BoxContainer className="ctg" children={
-<InternalContainer className="ctg-ic">
-<BoxContainer className="ct1" children={
-<InternalContainer className="ct1-ic" backgroundLayer={[<Background className="ct1-bg" />]}>
+<Slideshow id="ctg" className="ctg" autoplay={true} loop={true} autoplayDelay={3.5} transitionType={"slide"} transitionDirection={"rtl"} transitionDuration={1} pauseOnHover={true} pauseButtonVisibility={"never"} slides={[
+{ name: 'Categorías 1', content: (
+<InternalContainer id="cs1-ic" className="cs1-ic" backgroundLayer={[<Background id="cs1-bg" className="cs1-bg" />]}>
+<BoxContainer id="ct1" className="ct1" children={
+<InternalContainer id="ct1-ic" className="ct1-ic" backgroundLayer={[<Background id="ct1-bg" className="ct1-bg" />]}>
 <Image id="ct1-img" className="ct1-img" displayMode={"fit"} image={{ name: "d93d2d_eb2107675feb444891ffa62276cf310a~mv2.jpg", uri: "https://static.wixstatic.com/media/d93d2d_eb2107675feb444891ffa62276cf310a~mv2.jpg", width: 1200, height: 1200, alt: "Construcción", type: "Builder.Image" }} />
-<WRichText className="ct1-t" richText={{ html: "<p><strong>Construcción</strong></p>", id: "dataItem-ct1-t", type: "Builder.RichText" }} />
+<WRichText id="ct1-t" className="ct1-t" richText={{ html: "<p><strong>Construcción</strong></p>", id: "dataItem-ct1-t", type: "Builder.RichText" }} />
 </InternalContainer>
 } />
-<BoxContainer className="ct2" children={
-<InternalContainer className="ct2-ic" backgroundLayer={[<Background className="ct2-bg" />]}>
+<BoxContainer id="ct2" className="ct2" children={
+<InternalContainer id="ct2-ic" className="ct2-ic" backgroundLayer={[<Background id="ct2-bg" className="ct2-bg" />]}>
 <Image id="ct2-img" className="ct2-img" displayMode={"fit"} image={{ name: "d93d2d_248e2f801cb14920a352355fae8ea620~mv2.jpg", uri: "https://static.wixstatic.com/media/d93d2d_248e2f801cb14920a352355fae8ea620~mv2.jpg", width: 1200, height: 1200, alt: "Compresores", type: "Builder.Image" }} />
-<WRichText className="ct2-t" richText={{ html: "<p><strong>Compresores</strong></p>", id: "dataItem-ct2-t", type: "Builder.RichText" }} />
+<WRichText id="ct2-t" className="ct2-t" richText={{ html: "<p><strong>Compresores</strong></p>", id: "dataItem-ct2-t", type: "Builder.RichText" }} />
 </InternalContainer>
 } />
-<BoxContainer className="ct3" children={
-<InternalContainer className="ct3-ic" backgroundLayer={[<Background className="ct3-bg" />]}>
+<BoxContainer id="ct3" className="ct3" children={
+<InternalContainer id="ct3-ic" className="ct3-ic" backgroundLayer={[<Background id="ct3-bg" className="ct3-bg" />]}>
 <Image id="ct3-img" className="ct3-img" displayMode={"fit"} image={{ name: "d93d2d_9e391d5bf3514783b0ea98b75b775dfc~mv2.jpg", uri: "https://static.wixstatic.com/media/d93d2d_9e391d5bf3514783b0ea98b75b775dfc~mv2.jpg", width: 1200, height: 1200, alt: "Jardinería", type: "Builder.Image" }} />
-<WRichText className="ct3-t" richText={{ html: "<p><strong>Jardinería</strong></p>", id: "dataItem-ct3-t", type: "Builder.RichText" }} />
+<WRichText id="ct3-t" className="ct3-t" richText={{ html: "<p><strong>Jardinería</strong></p>", id: "dataItem-ct3-t", type: "Builder.RichText" }} />
 </InternalContainer>
 } />
-<BoxContainer className="ct4" children={
-<InternalContainer className="ct4-ic" backgroundLayer={[<Background className="ct4-bg" />]}>
+<BoxContainer id="ct4" className="ct4" children={
+<InternalContainer id="ct4-ic" className="ct4-ic" backgroundLayer={[<Background id="ct4-bg" className="ct4-bg" />]}>
 <Image id="ct4-img" className="ct4-img" displayMode={"fit"} image={{ name: "d93d2d_241c9cdf83a44df8ad780e704ddc63de~mv2.jpg", uri: "https://static.wixstatic.com/media/d93d2d_241c9cdf83a44df8ad780e704ddc63de~mv2.jpg", width: 1200, height: 1200, alt: "Generadores", type: "Builder.Image" }} />
-<WRichText className="ct4-t" richText={{ html: "<p><strong>Generadores</strong></p>", id: "dataItem-ct4-t", type: "Builder.RichText" }} />
+<WRichText id="ct4-t" className="ct4-t" richText={{ html: "<p><strong>Generadores</strong></p>", id: "dataItem-ct4-t", type: "Builder.RichText" }} />
 </InternalContainer>
 } />
-<BoxContainer className="ct5" children={
-<InternalContainer className="ct5-ic" backgroundLayer={[<Background className="ct5-bg" />]}>
+</InternalContainer>
+) },
+{ name: 'Categorías 2', content: (
+<InternalContainer id="cs2-ic" className="cs2-ic" backgroundLayer={[<Background id="cs2-bg" className="cs2-bg" />]}>
+<BoxContainer id="ct5" className="ct5" children={
+<InternalContainer id="ct5-ic" className="ct5-ic" backgroundLayer={[<Background id="ct5-bg" className="ct5-bg" />]}>
 <Image id="ct5-img" className="ct5-img" displayMode={"fit"} image={{ name: "d93d2d_797d066e4c6d4e899c25f0f80aeb0240~mv2.jpg", uri: "https://static.wixstatic.com/media/d93d2d_797d066e4c6d4e899c25f0f80aeb0240~mv2.jpg", width: 1200, height: 1200, alt: "Motobombas", type: "Builder.Image" }} />
-<WRichText className="ct5-t" richText={{ html: "<p><strong>Motobombas</strong></p>", id: "dataItem-ct5-t", type: "Builder.RichText" }} />
+<WRichText id="ct5-t" className="ct5-t" richText={{ html: "<p><strong>Motobombas</strong></p>", id: "dataItem-ct5-t", type: "Builder.RichText" }} />
 </InternalContainer>
 } />
-<BoxContainer className="ct6" children={
-<InternalContainer className="ct6-ic" backgroundLayer={[<Background className="ct6-bg" />]}>
+<BoxContainer id="ct6" className="ct6" children={
+<InternalContainer id="ct6-ic" className="ct6-ic" backgroundLayer={[<Background id="ct6-bg" className="ct6-bg" />]}>
 <Image id="ct6-img" className="ct6-img" displayMode={"fit"} image={{ name: "d93d2d_a439e407037845c5afb85e907d1d2294~mv2.jpg", uri: "https://static.wixstatic.com/media/d93d2d_a439e407037845c5afb85e907d1d2294~mv2.jpg", width: 1200, height: 1200, alt: "Electrobombas", type: "Builder.Image" }} />
-<WRichText className="ct6-t" richText={{ html: "<p><strong>Electrobombas</strong></p>", id: "dataItem-ct6-t", type: "Builder.RichText" }} />
+<WRichText id="ct6-t" className="ct6-t" richText={{ html: "<p><strong>Electrobombas</strong></p>", id: "dataItem-ct6-t", type: "Builder.RichText" }} />
 </InternalContainer>
 } />
-<BoxContainer className="ct7" children={
-<InternalContainer className="ct7-ic" backgroundLayer={[<Background className="ct7-bg" />]}>
+<BoxContainer id="ct7" className="ct7" children={
+<InternalContainer id="ct7-ic" className="ct7-ic" backgroundLayer={[<Background id="ct7-bg" className="ct7-bg" />]}>
 <Image id="ct7-img" className="ct7-img" displayMode={"fit"} image={{ name: "d93d2d_a0c68ec448014ef09a5327ffbc502bc6~mv2.jpg", uri: "https://static.wixstatic.com/media/d93d2d_a0c68ec448014ef09a5327ffbc502bc6~mv2.jpg", width: 1200, height: 1200, alt: "Soldadoras", type: "Builder.Image" }} />
-<WRichText className="ct7-t" richText={{ html: "<p><strong>Soldadoras</strong></p>", id: "dataItem-ct7-t", type: "Builder.RichText" }} />
+<WRichText id="ct7-t" className="ct7-t" richText={{ html: "<p><strong>Soldadoras</strong></p>", id: "dataItem-ct7-t", type: "Builder.RichText" }} />
 </InternalContainer>
 } />
-<BoxContainer className="ct8" children={
-<InternalContainer className="ct8-ic" backgroundLayer={[<Background className="ct8-bg" />]}>
+<BoxContainer id="ct8" className="ct8" children={
+<InternalContainer id="ct8-ic" className="ct8-ic" backgroundLayer={[<Background id="ct8-bg" className="ct8-bg" />]}>
 <Image id="ct8-img" className="ct8-img" displayMode={"fit"} image={{ name: "d93d2d_b09f4d293d6d4a77a7d62484420b25bb~mv2.jpg", uri: "https://static.wixstatic.com/media/d93d2d_b09f4d293d6d4a77a7d62484420b25bb~mv2.jpg", width: 1200, height: 1200, alt: "Hidrolavadoras", type: "Builder.Image" }} />
-<WRichText className="ct8-t" richText={{ html: "<p><strong>Hidrolavadoras</strong></p>", id: "dataItem-ct8-t", type: "Builder.RichText" }} />
+<WRichText id="ct8-t" className="ct8-t" richText={{ html: "<p><strong>Hidrolavadoras</strong></p>", id: "dataItem-ct8-t", type: "Builder.RichText" }} />
 </InternalContainer>
 } />
 </InternalContainer>
-} />
+) }
+]} />
 </InternalContainer>
 </Section>
 <Section id="promos" className="promos">

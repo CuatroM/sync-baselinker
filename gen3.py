@@ -77,13 +77,27 @@ sec("hero", 2, hero, pads=((24, 16, 64), (16, 8, 12)))
 cats = [("Construcción", "horm7"), ("Compresores", "comp4"), ("Jardinería", "moto"), ("Generadores", "gen8000"),
         ("Motobombas", "mbomba33"), ("Electrobombas", "bombasum"), ("Soldadoras", "sold"), ("Hidrolavadoras", "hidro160")]
 tints = ["#FFF1E0", "#F3F0EB"]
-tiles = []
-for i, (n, k) in enumerate(cats):
-    c = f"ct{i+1}"
-    inner = picture(f"{c}-img", IMG_ID[k], n, (R(1), C1), (R(1), C1), 104, 80) + "\n" + text(f"{c}-t", f"<p><strong>{n}</strong></p>", "paragraph-3", (R(2), C1), (R(2), C1), mt=(10, 6), extra=["text-align: center", "text-transform: uppercase"])
-    tiles.append(gridbox(c, inner, [f"grid-row: 1 / 2", f"grid-column: {i+1} / {i+2}"], [f"grid-row: {i//2+1} / {i//2+2}", f"grid-column: {i%2+1} / {i%2+2}"],
-                         "minmax(0px, 1fr)", "minmax(0px, 1fr)", "min-content 1fr", "min-content 1fr", (14,10,14,10), (8,4,8,4), al="stretch", js="stretch", paint=tints[i % 2]))
-strip = gridbox("ctg", "\n".join(tiles), [f"grid-row: {R(2)}", f"grid-column: {C1}"], [f"grid-row: {R(2)}", f"grid-column: {C1}"], cols(8), cols(2), "auto", "auto auto auto auto", gap_d=14, gap_m=8, mt_d=20, mt_m=14)
+slides = []
+for si in range(2):
+    tiles = []
+    for j, (n, k) in enumerate(cats[si*4:(si+1)*4]):
+        i = si*4 + j; c = f"ct{i+1}"
+        inner = picture(f"{c}-img", IMG_ID[k], n, (R(1), C1), (R(1), C1), 130, 78) + "\n" + text(f"{c}-t", f"<p><strong>{n}</strong></p>", "paragraph-3", (R(2), C1), (R(2), C1), mt=(12, 6), extra=["text-align: center", "text-transform: uppercase", "letter-spacing: 0.02em"])
+        tiles.append(gridbox(c, inner, [f"grid-row: 1 / 2", f"grid-column: {j+1} / {j+2}"], [f"grid-row: {j//2+1} / {j//2+2}", f"grid-column: {j%2+1} / {j%2+2}"],
+                             "minmax(0px, 1fr)", "minmax(0px, 1fr)", "min-content 1fr", "min-content 1fr", (16,14,16,14), (8,6,8,6), al="stretch", js="stretch", paint=tints[i % 2]))
+    sc = f"cs{si+1}"
+    for lst, ref, cl, rw, g, p in ((L, D, cols(4), "1fr", "--spx(18)", "--spx(4)"), (LM, M, cols(2), "1fr 1fr", "10px", "2px")):
+        lst.append(f".{sc}-ic {{\n    --spx-ref-width: {ref};\n    --spx-resolver-type: scale;\n    min-width: --spx(0);\n    {wrap(['display: grid', f'grid-template-columns: {cl}', f'grid-template-rows: {rw}', f'row-gap: {g}', f'column-gap: {g}', f'padding-top: {p}', f'padding-right: {p}', f'padding-bottom: {p}', f'padding-left: {p}'])}\n}}")
+    bg_layout(f"{sc}-bg"); sty(f"{sc}-bg", ["--backgroundColor: transparent", "--backgroundImage: none", "--backgroundColorOpacity: 1"])
+    slides.append(f"{{ name: 'Categorías {si+1}', content: (\n<InternalContainer className=\"{sc}-ic\" backgroundLayer={{[<Background className=\"{sc}-bg\" />]}}>\n" + "\n".join(tiles) + "\n</InternalContainer>\n) }")
+lay("ctg", ["width: 100%", "height: --spx(268)", "min-width: 0px", f"grid-row: {R(2)}", f"grid-column: {C1}", "align-self: start", "justify-self: start", "margin-top: --spx(20)", "margin-bottom: --spx(0)", "margin-left: --spx(0)", "margin-right: --spx(0)", "position: relative"],
+           ["width: 100%", "height: 300px", "min-width: 0px", f"grid-row: {R(2)}", f"grid-column: {C1}", "align-self: start", "justify-self: start", "margin-top: 14px", "margin-bottom: 0px", "margin-left: 0px", "margin-right: 0px", "position: relative"])
+S.append(".ctg {\n    --preset: base;\n}")
+S.append(".ctg .slideshow-pagination {\n    --spx-ref-width: 1280;\n    --spx-resolver-type: scale;\n    --dot-bg-color: #E6E0D8;\n    --dot-width: 8px;\n    --dot-height: 8px;\n}")
+import re as _re
+_ss = '<Slideshow className="ctg" autoplay={true} loop={true} autoplayDelay={3.5} transitionType={"slide"} transitionDirection={"rtl"} transitionDuration={1} pauseOnHover={true} pauseButtonVisibility={"never"} slides={[\n' + ",\n".join(slides) + "\n]} />"
+_ss = _re.sub(r'<(\w+) className="([^"]+)"', lambda m: f'<{m.group(1)} id="{m.group(2)}" className="{m.group(2)}"' if m.group(1) not in ("Image",) else m.group(0), _ss)
+strip = _ss
 sec("categorias", 3, title_row("cat", "Comprá por categoría") + "\n" + strip, nrows=2)
 
 # ===== PROMOS (3 banners) =====
@@ -202,6 +216,8 @@ open("out/pages/(home)/structure.jsx", "w").write(jsx)
 import re as _re
 def relink(src, cls, link):
     return _re.sub(r'(<Button className="' + _re.escape(cls) + r'" label=[^>]*? link=)\{\{.*?\}\}( />)', lambda m: m.group(1) + link + m.group(2), src)
+if "wixEditorElements/slideshow" not in jsx:
+    jsx = jsx.replace("import { Image } from '@origami-wrappers/wixEditorElements/image'", "import { Image } from '@origami-wrappers/wixEditorElements/image'\nimport { Slideshow } from '@origami-wrappers/wixEditorElements/slideshow'", 1)
 jsx = relink(jsx, "st-b", '{{ target: "_self", href: "/serviciotecnico" }}')
 jsx = relink(jsx, "pr3-b", '{{ target: "_self", href: "/serviciotecnico" }}')
 jsx = relink(jsx, "hero-b2", '{{ type: "AnchorLink", anchorName: "categorias", pageId: "#c1dmp", anchorDataId: "#anchors-categorias" }}')

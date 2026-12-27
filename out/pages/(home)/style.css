@@ -127,6 +127,7 @@
     text-decoration-line: var(--wst-paragraph-3-text-decoration);
     text-align: center;
     text-transform: uppercase;
+    letter-spacing: 0.02em;
 }
 .ct1-ic {
     --spx-ref-width: 1280;
@@ -166,6 +167,7 @@
     text-decoration-line: var(--wst-paragraph-3-text-decoration);
     text-align: center;
     text-transform: uppercase;
+    letter-spacing: 0.02em;
 }
 .ct2-ic {
     --spx-ref-width: 1280;
@@ -205,6 +207,7 @@
     text-decoration-line: var(--wst-paragraph-3-text-decoration);
     text-align: center;
     text-transform: uppercase;
+    letter-spacing: 0.02em;
 }
 .ct3-ic {
     --spx-ref-width: 1280;
@@ -244,6 +247,7 @@
     text-decoration-line: var(--wst-paragraph-3-text-decoration);
     text-align: center;
     text-transform: uppercase;
+    letter-spacing: 0.02em;
 }
 .ct4-ic {
     --spx-ref-width: 1280;
@@ -274,6 +278,13 @@
     --backgroundImage: none;
     --backgroundColorOpacity: 1;
 }
+.cs1-bg {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    --backgroundColor: transparent;
+    --backgroundImage: none;
+    --backgroundColorOpacity: 1;
+}
 .ct5-t {
     --spx-ref-width: 1280;
     --spx-resolver-type: scale;
@@ -283,6 +294,7 @@
     text-decoration-line: var(--wst-paragraph-3-text-decoration);
     text-align: center;
     text-transform: uppercase;
+    letter-spacing: 0.02em;
 }
 .ct5-ic {
     --spx-ref-width: 1280;
@@ -322,6 +334,7 @@
     text-decoration-line: var(--wst-paragraph-3-text-decoration);
     text-align: center;
     text-transform: uppercase;
+    letter-spacing: 0.02em;
 }
 .ct6-ic {
     --spx-ref-width: 1280;
@@ -361,6 +374,7 @@
     text-decoration-line: var(--wst-paragraph-3-text-decoration);
     text-align: center;
     text-transform: uppercase;
+    letter-spacing: 0.02em;
 }
 .ct7-ic {
     --spx-ref-width: 1280;
@@ -400,6 +414,7 @@
     text-decoration-line: var(--wst-paragraph-3-text-decoration);
     text-align: center;
     text-transform: uppercase;
+    letter-spacing: 0.02em;
 }
 .ct8-ic {
     --spx-ref-width: 1280;
@@ -429,6 +444,23 @@
     --backgroundColor: #F3F0EB;
     --backgroundImage: none;
     --backgroundColorOpacity: 1;
+}
+.cs2-bg {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    --backgroundColor: transparent;
+    --backgroundImage: none;
+    --backgroundColorOpacity: 1;
+}
+.ctg {
+    --preset: base;
+}
+.ctg .slideshow-pagination {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    --dot-bg-color: #E6E0D8;
+    --dot-width: 8px;
+    --dot-height: 8px;
 }
 .cat-tt {
     --spx-ref-width: 1280;
