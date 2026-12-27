@@ -1,0 +1,9 @@
+.hdr-logo {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    font: var(--wst-heading-5-font);
+    color: var(--wst-heading-5-color);
+    letter-spacing: var(--wst-heading-5-letter-spacing);
+    text-decoration-line: var(--wst-heading-5-text-decoration);
+    text-transform: uppercase;
+}

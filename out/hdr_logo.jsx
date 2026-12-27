@@ -1,0 +1,1 @@
+<WRichText className="hdr-logo" richText={{ html: "<p>Alexis Nalbandian</p>", id: "dataItem-hdr-logo", type: "Builder.RichText" }} />
