@@ -18,7 +18,8 @@ from ml.cliente import ML, log
 from promos_sheet import Hoja, T_DEC
 
 DRY = os.environ.get("DRY_RUN", "1").strip() != "0"
-TODAS = os.environ.get("TODAS", "0").strip() == "1"   # 1 = todas las publicaciones activas, no solo las marcadas SI
+TODAS = os.environ.get("TODAS", "0").strip() == "1"
+QUITAR_NO = os.environ.get("QUITAR_NO", "0").strip() == "1"   # 1 = sacar de la campaña las marcadas NO en «Reporte DSTO»   # 1 = todas las publicaciones activas, no solo las marcadas SI
 NOMBRE = (os.environ.get("NOMBRE") or "DSTO 10% OFF").strip()
 PCT = float(os.environ.get("PORCENTAJE") or 10)
 hoy = dt.date.today()
@@ -33,6 +34,34 @@ if (HASTA - DESDE).days + 1 > 14:
 cfg = yaml.safe_load(open("config.yaml", encoding="utf-8"))
 h = Hoja(cfg["planilla_ml"]["sheet_id"])
 ml = ML(os.environ.get("ML_CODIGO"))
+
+# ---------------- sacar de la campaña las marcadas NO en «Reporte DSTO»
+if QUITAR_NO:
+    v = h.leer("'Reporte DSTO'")
+    if not v or "PARTICIPA (SI/NO)" not in v[0]:
+        log("No encontré la columna PARTICIPA (SI/NO) en «Reporte DSTO»"); raise SystemExit(1)
+    ip, im = v[0].index("PARTICIPA (SI/NO)"), v[0].index("MLA")
+    no = [r[im] for r in v[1:] if len(r) > ip and str(r[ip]).strip().upper() == "NO"]
+    pr = ml.pedir("GET", f"/seller-promotions/users/{ml.user_id}", reintentos=2, params={"app_version": "v2"}).json().get("results") or []
+    camp = next((p for p in pr if p.get("type") == "SELLER_CAMPAIGN" and p.get("name") == NOMBRE), None)
+    if not camp:
+        log(f"No encontré la campaña «{NOMBRE}»"); raise SystemExit(1)
+    log(f"Marcadas NO en «Reporte DSTO»: {len(no)} | {'PRUEBA' if DRY else 'REAL'}")
+    ok, err, mot = 0, 0, {}
+    for mla in no:
+        if DRY:
+            ok += 1; continue
+        r = ml.pedir("DELETE", f"/seller-promotions/items/{mla}", reintentos=2,
+                     params={"promotion_type": "SELLER_CAMPAIGN", "promotion_id": camp["id"], "app_version": "v2"})
+        if r.status_code in (200, 204):
+            ok += 1
+        else:
+            err += 1; m = r.text[:140]; mot[m] = mot.get(m, 0) + 1
+        time.sleep(0.2)
+    log(f"Resultado: {'se sacarían' if DRY else 'sacadas'} {ok} | errores {err}")
+    for m, c in sorted(mot.items(), key=lambda x: -x[1])[:8]:
+        log(f"   {c} × {m}")
+    raise SystemExit(0)
 
 # ---------------- publicaciones marcadas SI
 val = h.leer(f"'{T_DEC}'")

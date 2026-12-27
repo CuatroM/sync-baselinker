@@ -12,6 +12,9 @@ on:
       todas:
         description: "1 = todas las publicaciones activas que no estén en otra promoción · 0 = solo las marcadas SI"
         default: "1"
+      quitar_no:
+        description: "1 = solo sacar de la campaña las marcadas NO en la pestaña «Reporte DSTO» (no suma nada)"
+        default: "0"
       hasta:
         description: "Fecha de fin (AAAA-MM-DD). ML permite como máximo 14 días"
         default: "2027-01-10"
@@ -41,6 +44,7 @@ jobs:
           ML_CODIGO: ${{ github.event.inputs.codigo }}
           DRY_RUN: ${{ github.event.inputs.dry_run }}
           TODAS: ${{ github.event.inputs.todas }}
+          QUITAR_NO: ${{ github.event.inputs.quitar_no }}
           HASTA: ${{ github.event.inputs.hasta }}
           DESDE: ${{ github.event.inputs.desde }}
           GOOGLE_SA_JSON: ${{ secrets.GOOGLE_SA_JSON }}

@@ -4,6 +4,8 @@ precio de venta, % de descuento, precio con descuento, comisión de ML, envío g
 cuánto queda después de ML, y el costo de BaseLinker (con su IVA) para ver la ganancia.
 Solo lee: no cambia nada en ML ni en BaseLinker. Salida: pestaña «Reporte DSTO» de la planilla de promociones
 (Google, acceso restringido). Los datos de costos no se guardan en el repositorio, que es público.
+Columna PARTICIPA (SI/NO): la completás vos (por defecto SI); se conserva al volver a armar el reporte.
+Las marcadas NO se sacan de la campaña con ml_dsto.py y QUITAR_NO=1.
 Costo: FEMA en BaseLinker ya incluye IVA; el resto está sin IVA y se le suma el IVA del producto.
 """
 import json
@@ -159,7 +161,16 @@ with ThreadPoolExecutor(4) as ex:
 iva_de([f[1] for f in filas if f[1]])
 
 enc = ["MLA", "SKU", "Título", "Envío", "Precio de venta", "% descuento", "Precio con descuento", "Comisión ML",
-       "Envío que pagás", "Te queda (después de ML)", "Costo BASE", "IVA %", "Costo con IVA", "Ganancia", "Ganancia / costo", "Estado", "Link"]
+       "Envío que pagás", "Te queda (después de ML)", "Costo BASE", "IVA %", "Costo con IVA", "Ganancia", "Ganancia / costo", "Estado", "Link", "PARTICIPA (SI/NO)"]
+h = Hoja(cfg["planilla_ml"]["sheet_id"])
+TAB = "Reporte DSTO"
+previo = {}   # lo que ya marcaste en una corrida anterior se conserva
+_v = h.leer(f"'{TAB}'")
+if _v and "PARTICIPA (SI/NO)" in _v[0]:
+    _ip, _im = _v[0].index("PARTICIPA (SI/NO)"), _v[0].index("MLA")
+    for _r in _v[1:]:
+        if len(_r) > _ip and str(_r[_ip]).strip():
+            previo[_r[_im]] = str(_r[_ip]).strip().upper()
 salida, sin, neg = [enc], 0, 0
 for f in filas:
     sku = f[1]
@@ -173,10 +184,8 @@ for f in filas:
     sin += cb is None
     neg += gan is not None and gan < 0
     salida.append([("" if v is None else v) for v in f[:10] + [cb, iv, cci, gan, rel, f[11]]]
-                  + [f"https://articulo.mercadolibre.com.ar/MLA-{f[0][3:]}"])
-h = Hoja(cfg["planilla_ml"]["sheet_id"])
-TAB = "Reporte DSTO"
+                  + [f"https://articulo.mercadolibre.com.ar/MLA-{f[0][3:]}", previo.get(f[0], "SI")])
 h.asegurar(TAB, len(salida) + 10, len(enc))
 h.escribir(TAB, salida)
 log(f"Reporte escrito en la pestaña «{TAB}» de la planilla de promociones: {len(filas)} publicaciones | "
-    f"sin costo en BaseLinker {sin} | con ganancia negativa {neg}")
+    f"sin costo en BaseLinker {sin} | con ganancia negativa {neg} | marcadas NO {sum(1 for r in salida[1:] if r[-1] == 'NO')}")
