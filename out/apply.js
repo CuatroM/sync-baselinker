@@ -26,7 +26,7 @@ hs = hs.replace(/<SiteLogo[\s\S]*?link=\{\{ target: '_self', href: '\/' \}\}\s*\
 hs = hs.replace("import { SiteLogo } from '@origami-wrappers/wixEditorElements/sitelogo'", "import { WRichText } from '@origami-wrappers/wixEditorElements/wrichtext'");
 if (hs.includes('SiteLogo')) throw new Error('SiteLogo not replaced');
 wr(H + 'structure.jsx', hs);
-const drop = s => s.replace(/\n\s*\.comp-mvjn9k3a \{[^}]*\}/g, '');
+const drop = s => s.replace(/(^|\n)\s*\.comp-mvjn9k3a \{[^}]*\}\n?/g, '$1');
 let hl = drop(rd(H + 'layout.css')).replace('width: --spx(280);', 'width: --spx(780);');
 hl = hl.replace(/\n@media \(--variants-mqxfr2bo1\) \{/, '\n' + fs.readFileSync(O + 'hdr_layout_add.css', 'utf8').split('\n@media')[0] + '\n@media (--variants-mqxfr2bo1) {' + fs.readFileSync(O + 'hdr_layout_add.css', 'utf8').split('@media (--variants-mqxfr2bo1) {')[1].replace(/\n\}\n?$/, ''));
 wr(H + 'layout.css', hl);
