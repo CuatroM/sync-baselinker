@@ -71,6 +71,8 @@ hero = gridbox("hero-box", gridbox("hero-txt", txt, ["grid-row: 1 / 2", "grid-co
                                     "min-content min-content min-content min-content 1fr", "min-content min-content min-content min-content 1fr", al="center") + "\n" + pic,
                [f"grid-row: {R(1)}", f"grid-column: {C1}"], [f"grid-row: {R(1)}", f"grid-column: {C1}"], "minmax(0px, 1fr) minmax(0px, 1fr)", "minmax(0px, 1fr)", "1fr", "min-content 1fr",
                (56, 56, 56, 56), (28, 20, 20, 20), 48, 24, paint="#FFF1E0")
+for _lst in (L, LM, S, SM):
+    _lst[:] = [b for b in _lst if not b.startswith('.hero-')]
 # franja servicio técnico oficial FEMA / GAMMA
 LOGO_FEMA, LOGO_GAMMA = "7a9638_347257d64a234d59aa0cb6be1625a210~mv2.png", "7a9638_557d4a06e18a47e28381819813177a4a~mv2.png"
 stl = "\n".join([
