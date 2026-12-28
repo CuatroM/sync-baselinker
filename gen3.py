@@ -58,7 +58,7 @@ CONSULTA = "Hola! Quiero pedir un presupuesto."
 
 # ===== HERO (banner redondeado) =====
 txt = "\n".join([
-  text("hero-chip", "<p>Distribuidor de productos FEMA</p>", "paragraph-3", (R(1), C1), (R(1), C1), w_d="max-content", w_m="max-content", mb=(18, 12), color="var(--wst-accent-2-color)", extra=["text-transform: uppercase", "letter-spacing: 0.14em"]),
+  text("hero-chip", "<p>Distribuidor y service oficial FEMA · GAMMA</p>", "paragraph-3", (R(1), C1), (R(1), C1), w_d="max-content", w_m="max-content", mb=(18, 12), color="var(--wst-accent-2-color)", extra=["text-transform: uppercase", "letter-spacing: 0.14em"]),
   text("hero-tt", f"<h1>Que el trabajo<br>{ORANGE.format('no se detenga.')}</h1>", "heading-1", (R(2), C1), (R(2), C1), mb=(18, 12)),
   text("hero-tx", "<p>Generadores, compresores, hidrolavadoras, bombas, herramientas y repuestos FEMA. Te asesoramos para que elijas el equipo justo.</p>", "paragraph-1", (R(3), C1), (R(3), C1), w_d="90%", mb=(28, 20), color="var(--wst-shade-3-color)"),
   gridbox("hero-btns", button("hero-b1", "Pedir presupuesto", wa(CONSULTA), "primary", None, None, 210, stack=(1, 12, 10)) + "\n" + button("hero-b2", "Ver categorías", WA, "secondary", None, None, 180, stack=(2, 0, 0)),
@@ -71,7 +71,24 @@ hero = gridbox("hero-box", gridbox("hero-txt", txt, ["grid-row: 1 / 2", "grid-co
                                     "min-content min-content min-content min-content 1fr", "min-content min-content min-content min-content 1fr", al="center") + "\n" + pic,
                [f"grid-row: {R(1)}", f"grid-column: {C1}"], [f"grid-row: {R(1)}", f"grid-column: {C1}"], "minmax(0px, 1fr) minmax(0px, 1fr)", "minmax(0px, 1fr)", "1fr", "min-content 1fr",
                (56, 56, 56, 56), (28, 20, 20, 20), 48, 24, paint="#FFF1E0")
-sec("hero", 2, hero, pads=((24, 16, 64), (16, 8, 12)))
+# franja servicio técnico oficial FEMA / GAMMA
+LOGO_FEMA, LOGO_GAMMA = "7a9638_347257d64a234d59aa0cb6be1625a210~mv2.png", "7a9638_557d4a06e18a47e28381819813177a4a~mv2.png"
+stl = "\n".join([
+  text("stof-e", "<p>Servicio técnico oficial</p>", "paragraph-3", (R(1), C1), (R(1), C1), mb=(8, 6), color="#FF8C00", extra=["text-transform: uppercase", "letter-spacing: 0.14em"]),
+  text("stof-t", f"<h3>Somos servicio técnico oficial de {ORANGE.format('FEMA y GAMMA')}</h3>", "heading-3", (R(2), C1), (R(2), C1), mb=(10, 8), color="#FFFFFF"),
+  text("stof-x", "<p>Reparación y mantenimiento de tus equipos con repuestos originales y garantía de 6 meses.</p>", "paragraph-2", (R(3), C1), (R(3), C1), mb=(18, 14), color="#FFF1E0"),
+  button("stof-b", "Ver servicio técnico", "https://x", "primary", (R(4), C1), (R(4), C1), 240, w_m="100%")])
+stleft = gridbox("stof-l", stl, ["grid-row: 1 / 2", "grid-column: 1 / 2"], ["grid-row: 1 / 2", "grid-column: 1 / 2"], "minmax(0px, 1fr)", "minmax(0px, 1fr)",
+                 "min-content min-content min-content 1fr", "min-content min-content min-content 1fr", al="center")
+lg = []
+for k, (c, iid, alt, bg) in enumerate((("stof-f", LOGO_FEMA, "FEMA Alta Calidad", "#FFFFFF"), ("stof-g", LOGO_GAMMA, "GAMMA Máquinas", "#1B5AA6"))):
+    lg.append(gridbox(c, picture(c + "-img", iid, alt, (R(1), C1), (R(1), C1), 70, 52), [f"grid-row: 1 / 2", f"grid-column: {k+1} / {k+2}"], [f"grid-row: 1 / 2", f"grid-column: {k+1} / {k+2}"],
+                      "minmax(0px, 1fr)", "minmax(0px, 1fr)", "1fr", "1fr", (14, 16, 14, 16), (10, 10, 10, 10), al="stretch", js="stretch", paint=bg))
+stright = gridbox("stof-r", "\n".join(lg), ["grid-row: 1 / 2", "grid-column: 2 / 3"], ["grid-row: 2 / 3", "grid-column: 1 / 2"], "minmax(0px, 1fr) minmax(0px, 1fr)", "minmax(0px, 1fr) minmax(0px, 1fr)",
+                  "auto", "auto", gap_d=16, gap_m=10, al="center")
+stof = gridbox("stof", stleft + "\n" + stright, [f"grid-row: {R(2)}", f"grid-column: {C1}"], [f"grid-row: {R(2)}", f"grid-column: {C1}"], "minmax(0px, 1.3fr) minmax(0px, 1fr)", "minmax(0px, 1fr)",
+               "1fr", "min-content min-content", (32, 40, 32, 40), (22, 18, 22, 18), 40, 18, mt_d=16, mt_m=10, paint="#161412")
+sec("hero", 2, hero + "\n" + stof, nrows=2, pads=((24, 16, 64), (16, 8, 12)))
 
 # ===== CATEGORIAS (tira de 8) =====
 cats = [("Construcción", "horm7"), ("Compresores", "comp4"), ("Jardinería", "moto"), ("Generadores", "gen8000"),
@@ -292,6 +309,7 @@ def relink(src, cls, link):
     return _re.sub(r'(<Button className="' + _re.escape(cls) + r'" label=[^>]*? link=)\{\{.*?\}\}( />)', lambda m: m.group(1) + link + m.group(2), src)
 if "wixEditorElements/slideshow" not in jsx:
     jsx = jsx.replace("import { Image } from '@origami-wrappers/wixEditorElements/image'", "import { Image } from '@origami-wrappers/wixEditorElements/image'\nimport { Slideshow } from '@origami-wrappers/wixEditorElements/slideshow'", 1)
+jsx = relink(jsx, "stof-b", '{{ target: "_self", href: "/serviciotecnico" }}')
 jsx = relink(jsx, "st-b", '{{ target: "_self", href: "/serviciotecnico" }}')
 jsx = relink(jsx, "pr3-b", '{{ target: "_self", href: "/serviciotecnico" }}')
 jsx = relink(jsx, "hero-b2", '{{ type: "AnchorLink", anchorName: "categorias", pageId: "#c1dmp", anchorDataId: "#anchors-categorias" }}')

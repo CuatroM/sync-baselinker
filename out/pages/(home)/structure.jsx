@@ -55,7 +55,7 @@ export const Structure = () => (
 <InternalContainer className="hero-box-ic" backgroundLayer={[<Background className="hero-box-bg" />]}>
 <BoxContainer className="hero-txt" children={
 <InternalContainer className="hero-txt-ic">
-<WRichText className="hero-chip" richText={{ html: "<p>Distribuidor de productos FEMA</p>", id: "dataItem-hero-chip", type: "Builder.RichText" }} />
+<WRichText className="hero-chip" richText={{ html: "<p>Distribuidor y service oficial FEMA · GAMMA</p>", id: "dataItem-hero-chip", type: "Builder.RichText" }} />
 <WRichText className="hero-tt" richText={{ html: "<h1>Que el trabajo<br><span style=\"color:#FF8C00\">no se detenga.</span></h1>", id: "dataItem-hero-tt", type: "Builder.RichText" }} />
 <WRichText className="hero-tx" richText={{ html: "<p>Generadores, compresores, hidrolavadoras, bombas, herramientas y repuestos FEMA. Te asesoramos para que elijas el equipo justo.</p>", id: "dataItem-hero-tx", type: "Builder.RichText" }} />
 <BoxContainer className="hero-btns" children={
@@ -70,6 +70,32 @@ export const Structure = () => (
 <BoxContainer className="hero-pic" children={
 <InternalContainer className="hero-pic-ic" backgroundLayer={[<Background className="hero-pic-bg" />]}>
 <Image id="hero-img" className="hero-img" displayMode={"fit"} image={{ name: "d93d2d_001d1bd37e4f4db682c7bb02cebedc13~mv2.jpg", uri: "https://static.wixstatic.com/media/d93d2d_001d1bd37e4f4db682c7bb02cebedc13~mv2.jpg", width: 1200, height: 1200, alt: "Generador diésel insonorizado FEMA", type: "Builder.Image" }} />
+</InternalContainer>
+} />
+</InternalContainer>
+} />
+<BoxContainer className="stof" children={
+<InternalContainer className="stof-ic" backgroundLayer={[<Background className="stof-bg" />]}>
+<BoxContainer className="stof-l" children={
+<InternalContainer className="stof-l-ic">
+<WRichText className="stof-e" richText={{ html: "<p>Servicio técnico oficial</p>", id: "dataItem-stof-e", type: "Builder.RichText" }} />
+<WRichText className="stof-t" richText={{ html: "<h3>Somos servicio técnico oficial de <span style=\"color:#FF8C00\">FEMA y GAMMA</span></h3>", id: "dataItem-stof-t", type: "Builder.RichText" }} />
+<WRichText className="stof-x" richText={{ html: "<p>Reparación y mantenimiento de tus equipos con repuestos originales y garantía de 6 meses.</p>", id: "dataItem-stof-x", type: "Builder.RichText" }} />
+<Button className="stof-b" label="Ver servicio técnico" link={{ target: "_self", href: "/serviciotecnico" }} />
+</InternalContainer>
+} />
+<BoxContainer className="stof-r" children={
+<InternalContainer className="stof-r-ic">
+<BoxContainer className="stof-f" children={
+<InternalContainer className="stof-f-ic" backgroundLayer={[<Background className="stof-f-bg" />]}>
+<Image id="stof-f-img" className="stof-f-img" displayMode={"fit"} image={{ name: "7a9638_347257d64a234d59aa0cb6be1625a210~mv2.png", uri: "https://static.wixstatic.com/media/7a9638_347257d64a234d59aa0cb6be1625a210~mv2.png", width: 1200, height: 1200, alt: "FEMA Alta Calidad", type: "Builder.Image" }} />
+</InternalContainer>
+} />
+<BoxContainer className="stof-g" children={
+<InternalContainer className="stof-g-ic" backgroundLayer={[<Background className="stof-g-bg" />]}>
+<Image id="stof-g-img" className="stof-g-img" displayMode={"fit"} image={{ name: "7a9638_557d4a06e18a47e28381819813177a4a~mv2.png", uri: "https://static.wixstatic.com/media/7a9638_557d4a06e18a47e28381819813177a4a~mv2.png", width: 1200, height: 1200, alt: "GAMMA Máquinas", type: "Builder.Image" }} />
+</InternalContainer>
+} />
 </InternalContainer>
 } />
 </InternalContainer>
