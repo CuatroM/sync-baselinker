@@ -102,6 +102,10 @@ IMG_ID.update({"motores": "d93d2d_4e9c580427444441be621f12e24973ec~mv2.jpg", "hm
                "aspir": "d93d2d_2c9c47813cd54109ad9a33983355ede8~mv2.jpg"})
 cats2 = cats + [("Abrasivos", "abras"), ("Herramientas eléctricas", "amol"), ("Herramientas manuales", "hmanual"), ("Aparejos", "aparejo"),
                 ("Movimiento de carga", "carga"), ("Automotriz", "auto"), ("Escaleras", "escalera"), ("Aspiradoras", "aspir")]
+CAT_SLUG = {"Construcción": "construccion", "Compresores": "compresores", "Jardinería": "jardineria", "Generadores": "generadores", "Motobombas": "motobombas",
+            "Electrobombas": "electrobombas", "Soldadoras": "soldadoras-y-consumibles", "Hidrolavadoras": "hidrolavadoras", "Abrasivos": "abrasivos",
+            "Herramientas eléctricas": "herramientas-electricas", "Herramientas manuales": "herramientas-manuales", "Aparejos": "aparejos",
+            "Movimiento de carga": "movimiento-de-carga", "Automotriz": "automotriz", "Escaleras": "escaleras", "Aspiradoras": "aspiradoras"}
 slides = []
 for si in range(2):
     tiles = []
@@ -110,7 +114,8 @@ for si in range(2):
         lay(f"{c}-t", leaf("100%", R(2), C1, mt=10), leaf("100%", R(2), C1, mt=6, unit="px"))
         rule(S, f"{c}-t", ["font: normal normal 700 --spx(11)/1.3em archivo", "color: var(--wst-paragraph-3-color)", "letter-spacing: 0em", "text-decoration-line: none", "text-align: center", "text-transform: uppercase"], D)
         rule(SM, f"{c}-t", ["font: normal normal 700 10px/1.3em archivo"], M)
-        inner = picture(f"{c}-img", IMG_ID[k], n, (R(1), C1), (R(1), C1), 104, 64) + "\n" + rt(f"{c}-t", f"<p>{n}</p>")
+        href = "/category/" + CAT_SLUG[n]
+        inner = picture(f"{c}-img", IMG_ID[k], n, (R(1), C1), (R(1), C1), 104, 64).replace(" />", f' link={{{{ target: "_self", href: "{href}" }}}} />', 1) + "\n" + rt(f"{c}-t", f'<p><a href="{href}">{n}</a></p>')
         tiles.append(gridbox(c, inner, [f"grid-row: 1 / 2", f"grid-column: {j+1} / {j+2}"], [f"grid-row: {j//3+1} / {j//3+2}", f"grid-column: {j%3+1} / {j%3+2}"],
                              "minmax(0px, 1fr)", "minmax(0px, 1fr)", "min-content 1fr", "min-content 1fr", (14,5,14,5), (8,3,8,3), al="stretch", js="stretch", paint=tints[i % 2]))
     sc = f"cs{si+1}"
