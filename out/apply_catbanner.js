@@ -12,7 +12,13 @@ function patch(file, add, hideImg) {
   if (c.includes('.cbn {')) { console.log(file, 'already'); return; }
   const mi = c.search(/\n@media[^{]*\{/); const mhead = c.slice(mi).match(/\n@media[^{]*\{/)[0];
   let desk = c.slice(0, mi), mob = c.slice(mi + mhead.length);
-  if (hideImg) { const k = mob.indexOf('.comp-my6aanki07cd {'); const v = mob.indexOf('visibility: visible;', k); mob = mob.slice(0, v) + 'display: none;\n        ' + mob.slice(v); }
+  if (hideImg) {
+    const k = mob.indexOf('.comp-my6aanki07cd {'), e = mob.indexOf('}', k);
+    let b = mob.slice(k, e);
+    b = b.replace('width: 100%;', 'width: 0px;').replace(/aspect-ratio:[^;]*;/, 'height: 0px;').replace('min-height: --spx(0);', 'min-height: 0px;')
+         .replace('visibility: visible;', 'visibility: hidden;').replace('margin-bottom: --spx(13.5);', 'margin-bottom: 0px;');
+    mob = mob.slice(0, k) + b + mob.slice(e);
+  }
   const last = mob.lastIndexOf('}');
   mob = mob.slice(0, last) + add.m.split('\n').map(l => '    ' + l).join('\n') + '\n' + mob.slice(last);
   fs.writeFileSync(D + file, desk + '\n' + add.d + mhead + mob);
