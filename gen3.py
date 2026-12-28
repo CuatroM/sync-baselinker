@@ -204,7 +204,7 @@ for pi, (pname, pid_, pslug, psub) in enumerate(PCATS):
         slides.append(f"{{ name: 'Productos {h+1}', content: (\n<InternalContainer className=\"{sc}-ic\" backgroundLayer={{[<Background className=\"{sc}-bg\" />]}}>\n<CategoryByIdContextProvider categoryId=\"{scid}\" productsPerPage={{5}}>\n" + prod_rep(q) + "\n</CategoryByIdContextProvider>\n</InternalContainer>\n) }")
     ss = f"{p}-ss"
     lay(ss, ["width: 100%", "height: --spx(410)", "min-width: 0px", f"grid-row: {R(2)}", f"grid-column: {C1}", "align-self: start", "justify-self: start", "margin-top: --spx(16)", "margin-bottom: --spx(0)", "margin-left: --spx(0)", "margin-right: --spx(0)", "position: relative"],
-            ["width: 100%", "height: 560px", "min-width: 0px", f"grid-row: {R(2)}", f"grid-column: {C1}", "align-self: start", "justify-self: start", "margin-top: 12px", "margin-bottom: 0px", "margin-left: 0px", "margin-right: 0px", "position: relative"])
+            ["width: 100%", "height: 700px", "min-width: 0px", f"grid-row: {R(2)}", f"grid-column: {C1}", "align-self: start", "justify-self: start", "margin-top: 12px", "margin-bottom: 0px", "margin-left: 0px", "margin-right: 0px", "position: relative"])
     S.append(f".{ss} {{\n    --preset: base;\n}}")
     S.append(f".{ss} .slideshow-pagination {{\n    --spx-ref-width: 1280;\n    --spx-resolver-type: scale;\n    --dot-bg-color: #E6E0D8;\n    --dot-width: 8px;\n    --dot-height: 8px;\n}}")
     car = f'<Slideshow className="{ss}" autoplay={{true}} loop={{true}} autoplayDelay={{4}} transitionType={{"slide"}} transitionDirection={{"rtl"}} transitionDuration={{1}} pauseOnHover={{true}} pauseButtonVisibility={{"never"}} slides={{[\n' + ",\n".join(slides) + "\n]} />"
