@@ -77,18 +77,18 @@ for _lst in (L, LM, S, SM):
 LOGO_FEMA, LOGO_GAMMA = "7a9638_347257d64a234d59aa0cb6be1625a210~mv2.png", "7a9638_557d4a06e18a47e28381819813177a4a~mv2.png"
 stl = "\n".join([
   text("stof-e", "<p>Servicio técnico oficial</p>", "paragraph-3", (R(1), C1), (R(1), C1), mb=(8, 6), color="#FF8C00", extra=["text-transform: uppercase", "letter-spacing: 0.14em"]),
-  text("stof-t", f"<h2>Somos servicio técnico oficial de<br>{ORANGE.format('FEMA y GAMMA')}</h2>", "heading-2", (R(2), C1), (R(2), C1), mb=(10, 8), color="#FFFFFF"),
+  text("stof-t", f"<h2>Somos servicio técnico oficial de<br>{ORANGE.format('FEMA y GAMMA')}</h2>", "heading-2", (R(2), C1), (R(2), C1), mb=(14, 10), color="#FFFFFF", extra=["font-size: --spx(36)"]),
   text("stof-x", "<p>Reparación y mantenimiento de tus equipos<br>con repuestos originales y garantía de 6 meses.</p>", "paragraph-2", (R(3), C1), (R(3), C1), mb=(18, 14), color="#FFF1E0"),
   button("stof-b", "Ver servicio técnico", "https://x", "primary", (R(4), C1), (R(4), C1), 240, w_m="100%")])
 stleft = gridbox("stof-l", stl, ["grid-row: 1 / 2", "grid-column: 1 / 2"], ["grid-row: 1 / 2", "grid-column: 1 / 2"], "minmax(0px, 1fr)", "minmax(0px, 1fr)",
                  "min-content min-content min-content 1fr", "min-content min-content min-content 1fr", al="center")
 lg = []
 for k, (c, iid, alt, bg) in enumerate((("stof-f", LOGO_FEMA, "FEMA Alta Calidad", "#FFFFFF"), ("stof-g", LOGO_GAMMA, "GAMMA Máquinas", "#1B5AA6"))):
-    lg.append(gridbox(c, picture(c + "-img", iid, alt, (R(1), C1), (R(1), C1), 120, 78), [f"grid-row: 1 / 2", f"grid-column: {k+1} / {k+2}"], [f"grid-row: 1 / 2", f"grid-column: {k+1} / {k+2}"],
+    lg.append(gridbox(c, picture(c + "-img", iid, alt, (R(1), C1), (R(1), C1), 110, 78), [f"grid-row: {k+1} / {k+2}", "grid-column: 1 / 2"], [f"grid-row: 1 / 2", f"grid-column: {k+1} / {k+2}"],
                       "minmax(0px, 1fr)", "minmax(0px, 1fr)", "1fr", "1fr", (20, 22, 20, 22), (12, 12, 12, 12), al="stretch", js="stretch", paint=bg))
-stright = gridbox("stof-r", "\n".join(lg), ["grid-row: 1 / 2", "grid-column: 2 / 3"], ["grid-row: 2 / 3", "grid-column: 1 / 2"], "minmax(0px, 1fr) minmax(0px, 1fr)", "minmax(0px, 1fr) minmax(0px, 1fr)",
-                  "auto", "auto", gap_d=16, gap_m=10, al="center")
-stof = gridbox("stof", stleft + "\n" + stright, [f"grid-row: {R(1)}", f"grid-column: {C1}"], [f"grid-row: {R(1)}", f"grid-column: {C1}"], "minmax(0px, 1.1fr) minmax(0px, 1fr)", "minmax(0px, 1fr)",
+stright = gridbox("stof-r", "\n".join(lg), ["grid-row: 1 / 2", "grid-column: 2 / 3"], ["grid-row: 2 / 3", "grid-column: 1 / 2"], "minmax(0px, 1fr)", "minmax(0px, 1fr) minmax(0px, 1fr)",
+                  "auto auto", "auto", gap_d=16, gap_m=10, al="center")
+stof = gridbox("stof", stleft + "\n" + stright, [f"grid-row: {R(1)}", f"grid-column: {C1}"], [f"grid-row: {R(1)}", f"grid-column: {C1}"], "minmax(0px, 1.7fr) minmax(0px, 1fr)", "minmax(0px, 1fr)",
                "1fr", "min-content min-content", (56, 56, 56, 56), (28, 20, 28, 20), 48, 22, paint="#161412")
 sec("hero", 2, stof, nrows=1, pads=((24, 16, 64), (16, 8, 12)))
 
@@ -145,7 +145,7 @@ for i, (t, eye, tx, k, bg, slot, lab) in enumerate(promos):
     pic = gridbox(f"{c}-p", picture(f"{c}-img", IMG_ID[k], eye, (R(1), C1), (R(1), C1), 150, 120), ["grid-row: 1 / 2", "grid-column: 2 / 3"], ["grid-row: 1 / 2", "grid-column: 2 / 3"],
                   "minmax(0px, 1fr)", "minmax(0px, 1fr)", "1fr", "1fr", (8,8,8,8), (6,6,6,6), al="center", paint="#FFFFFF")
     pcs.append(gridbox(c, lbox + "\n" + pic, [f"grid-row: 1 / 2", f"grid-column: {i+1} / {i+2}"], [f"grid-row: {i+1} / {i+2}", "grid-column: 1 / 2"],
-                       "minmax(0px, 1.1fr) minmax(0px, 1fr)", "minmax(0px, 1.2fr) minmax(0px, 1fr)", "1fr", "1fr", (24,20,24,24), (18,14,18,18), 14, 12, al="stretch", js="stretch", paint=bg))
+                       "minmax(0px, 1.7fr) minmax(0px, 1fr)", "minmax(0px, 1.2fr) minmax(0px, 1fr)", "1fr", "1fr", (24,20,24,24), (18,14,18,18), 14, 12, al="stretch", js="stretch", paint=bg))
 sec("promos", 8, gridbox("prg", "\n".join(pcs), [f"grid-row: {R(1)}", f"grid-column: {C1}"], [f"grid-row: {R(1)}", f"grid-column: {C1}"], cols(3), cols(1), "auto", "auto auto auto", gap_d=20, gap_m=12),
     pads=((16, 32, 64), (8, 24, 16)))
 

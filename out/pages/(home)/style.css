@@ -22,6 +22,7 @@
     color: #FFFFFF;
     letter-spacing: var(--wst-heading-2-letter-spacing);
     text-decoration-line: var(--wst-heading-2-text-decoration);
+    font-size: --spx(36);
 }
 .stof-x {
     --spx-ref-width: 1280;
