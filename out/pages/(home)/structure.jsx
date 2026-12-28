@@ -51,36 +51,13 @@ export const Structure = () => (
     >
 <Section id="hero" className="hero">
 <InternalContainer className="hero-ic" backgroundLayer={[<Background className="hero-bg" />]}>
-<BoxContainer className="hero-box" children={
-<InternalContainer className="hero-box-ic" backgroundLayer={[<Background className="hero-box-bg" />]}>
-<BoxContainer className="hero-txt" children={
-<InternalContainer className="hero-txt-ic">
-<WRichText className="hero-chip" richText={{ html: "<p>Distribuidor y service oficial FEMA · GAMMA</p>", id: "dataItem-hero-chip", type: "Builder.RichText" }} />
-<WRichText className="hero-tt" richText={{ html: "<h1>Que el trabajo<br><span style=\"color:#FF8C00\">no se detenga.</span></h1>", id: "dataItem-hero-tt", type: "Builder.RichText" }} />
-<WRichText className="hero-tx" richText={{ html: "<p>Generadores, compresores, hidrolavadoras, bombas, herramientas y repuestos FEMA. Te asesoramos para que elijas el equipo justo.</p>", id: "dataItem-hero-tx", type: "Builder.RichText" }} />
-<BoxContainer className="hero-btns" children={
-<InternalContainer className="hero-btns-ic">
-<Button className="hero-b1" label="Pedir presupuesto" link={{ type: "ExternalLink", id: "dataItem-hero-b1", url: "https://wa.me/5493515478486?text=Hola%21%20Quiero%20pedir%20un%20presupuesto.", target: "_blank" }} />
-<Button className="hero-b2" label="Ver categorías" link={{ type: "AnchorLink", anchorName: "categorias", pageId: "#c1dmp", anchorDataId: "#anchors-categorias" }} />
-</InternalContainer>
-} />
-<WRichText className="hero-ben" richText={{ html: "<p>✓ Asesoramiento real&nbsp;&nbsp;&nbsp;&nbsp;✓ Servicio técnico&nbsp;&nbsp;&nbsp;&nbsp;✓ Repuestos originales</p>", id: "dataItem-hero-ben", type: "Builder.RichText" }} />
-</InternalContainer>
-} />
-<BoxContainer className="hero-pic" children={
-<InternalContainer className="hero-pic-ic" backgroundLayer={[<Background className="hero-pic-bg" />]}>
-<Image id="hero-img" className="hero-img" displayMode={"fit"} image={{ name: "d93d2d_001d1bd37e4f4db682c7bb02cebedc13~mv2.jpg", uri: "https://static.wixstatic.com/media/d93d2d_001d1bd37e4f4db682c7bb02cebedc13~mv2.jpg", width: 1200, height: 1200, alt: "Generador diésel insonorizado FEMA", type: "Builder.Image" }} />
-</InternalContainer>
-} />
-</InternalContainer>
-} />
 <BoxContainer className="stof" children={
 <InternalContainer className="stof-ic" backgroundLayer={[<Background className="stof-bg" />]}>
 <BoxContainer className="stof-l" children={
 <InternalContainer className="stof-l-ic">
 <WRichText className="stof-e" richText={{ html: "<p>Servicio técnico oficial</p>", id: "dataItem-stof-e", type: "Builder.RichText" }} />
-<WRichText className="stof-t" richText={{ html: "<h3>Somos servicio técnico oficial de <span style=\"color:#FF8C00\">FEMA y GAMMA</span></h3>", id: "dataItem-stof-t", type: "Builder.RichText" }} />
-<WRichText className="stof-x" richText={{ html: "<p>Reparación y mantenimiento de tus equipos con repuestos originales y garantía de 6 meses.</p>", id: "dataItem-stof-x", type: "Builder.RichText" }} />
+<WRichText className="stof-t" richText={{ html: "<h2>Somos servicio técnico oficial de<br><span style=\"color:#FF8C00\">FEMA y GAMMA</span></h2>", id: "dataItem-stof-t", type: "Builder.RichText" }} />
+<WRichText className="stof-x" richText={{ html: "<p>Reparación y mantenimiento de tus equipos<br>con repuestos originales y garantía de 6 meses.</p>", id: "dataItem-stof-x", type: "Builder.RichText" }} />
 <Button className="stof-b" label="Ver servicio técnico" link={{ target: "_self", href: "/serviciotecnico" }} />
 </InternalContainer>
 } />

@@ -410,7 +410,7 @@
     --spx-ref-width: 1280;
     --spx-resolver-type: scale;
     width: 100%;
-    height: --spx(70);
+    height: --spx(120);
     min-width: 0px;
     grid-row: 1 / 2;
     grid-column: 1 / 2;
@@ -449,10 +449,10 @@
         grid-template-rows: 1fr;
         row-gap: --spx(0);
         column-gap: --spx(0);
-        padding-top: --spx(14);
-        padding-right: --spx(16);
-        padding-bottom: --spx(14);
-        padding-left: --spx(16);
+        padding-top: --spx(20);
+        padding-right: --spx(22);
+        padding-bottom: --spx(20);
+        padding-left: --spx(22);
     }
 }
 .stof-f-bg {
@@ -470,7 +470,7 @@
     --spx-ref-width: 1280;
     --spx-resolver-type: scale;
     width: 100%;
-    height: --spx(70);
+    height: --spx(120);
     min-width: 0px;
     grid-row: 1 / 2;
     grid-column: 1 / 2;
@@ -509,10 +509,10 @@
         grid-template-rows: 1fr;
         row-gap: --spx(0);
         column-gap: --spx(0);
-        padding-top: --spx(14);
-        padding-right: --spx(16);
-        padding-bottom: --spx(14);
-        padding-left: --spx(16);
+        padding-top: --spx(20);
+        padding-right: --spx(22);
+        padding-bottom: --spx(20);
+        padding-left: --spx(22);
     }
 }
 .stof-g-bg {
@@ -566,11 +566,11 @@
     height: auto;
     min-width: 0px;
     min-height: 0px;
-    grid-row: 2 / 3;
+    grid-row: 1 / 2;
     grid-column: 1 / 2;
     align-self: start;
     justify-self: start;
-    margin-top: --spx(16);
+    margin-top: --spx(0);
     margin-bottom: --spx(0);
     margin-left: --spx(0);
     margin-right: --spx(0);
@@ -582,14 +582,14 @@
     min-width: --spx(0);
     @origami-target internal-container-content-wrapper {
         display: grid;
-        grid-template-columns: minmax(0px, 1.3fr) minmax(0px, 1fr);
+        grid-template-columns: minmax(0px, 1.1fr) minmax(0px, 1fr);
         grid-template-rows: 1fr;
-        row-gap: --spx(40);
-        column-gap: --spx(40);
-        padding-top: --spx(32);
-        padding-right: --spx(40);
-        padding-bottom: --spx(32);
-        padding-left: --spx(40);
+        row-gap: --spx(48);
+        column-gap: --spx(48);
+        padding-top: --spx(56);
+        padding-right: --spx(56);
+        padding-bottom: --spx(56);
+        padding-left: --spx(56);
     }
 }
 .stof-bg {
@@ -624,7 +624,7 @@
     @origami-target internal-container-content-wrapper {
         display: grid;
         grid-template-columns: minmax(0px, 1fr);
-        grid-template-rows: min-content 1fr;
+        grid-template-rows: 1fr;
         padding-top: --spx(24);
         padding-bottom: --spx(16);
         padding-left: --spx(64);
@@ -7144,7 +7144,7 @@
     --spx-ref-width: 390;
     --spx-resolver-type: scale;
     width: 100%;
-    height: 52px;
+    height: 78px;
     min-width: 0px;
     grid-row: 1 / 2;
     grid-column: 1 / 2;
@@ -7183,10 +7183,10 @@
         grid-template-rows: 1fr;
         row-gap: 0px;
         column-gap: 0px;
-        padding-top: 10px;
-        padding-right: 10px;
-        padding-bottom: 10px;
-        padding-left: 10px;
+        padding-top: 12px;
+        padding-right: 12px;
+        padding-bottom: 12px;
+        padding-left: 12px;
     }
 }
 .stof-f-bg {
@@ -7204,7 +7204,7 @@
     --spx-ref-width: 390;
     --spx-resolver-type: scale;
     width: 100%;
-    height: 52px;
+    height: 78px;
     min-width: 0px;
     grid-row: 1 / 2;
     grid-column: 1 / 2;
@@ -7243,10 +7243,10 @@
         grid-template-rows: 1fr;
         row-gap: 0px;
         column-gap: 0px;
-        padding-top: 10px;
-        padding-right: 10px;
-        padding-bottom: 10px;
-        padding-left: 10px;
+        padding-top: 12px;
+        padding-right: 12px;
+        padding-bottom: 12px;
+        padding-left: 12px;
     }
 }
 .stof-g-bg {
@@ -7300,11 +7300,11 @@
     height: auto;
     min-width: 0px;
     min-height: 0px;
-    grid-row: 2 / 3;
+    grid-row: 1 / 2;
     grid-column: 1 / 2;
     align-self: start;
     justify-self: start;
-    margin-top: 10px;
+    margin-top: 0px;
     margin-bottom: 0px;
     margin-left: 0px;
     margin-right: 0px;
@@ -7318,12 +7318,12 @@
         display: grid;
         grid-template-columns: minmax(0px, 1fr);
         grid-template-rows: min-content min-content;
-        row-gap: 18px;
-        column-gap: 18px;
-        padding-top: 22px;
-        padding-right: 18px;
-        padding-bottom: 22px;
-        padding-left: 18px;
+        row-gap: 22px;
+        column-gap: 22px;
+        padding-top: 28px;
+        padding-right: 20px;
+        padding-bottom: 28px;
+        padding-left: 20px;
     }
 }
 .stof-bg {
@@ -7358,7 +7358,7 @@
     @origami-target internal-container-content-wrapper {
         display: grid;
         grid-template-columns: minmax(0px, 1fr);
-        grid-template-rows: min-content 1fr;
+        grid-template-rows: 1fr;
         padding-top: 16px;
         padding-bottom: 8px;
         padding-left: 12px;
