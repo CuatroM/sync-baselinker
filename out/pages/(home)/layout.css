@@ -2378,7 +2378,7 @@
     align-self: start;
     justify-self: start;
     margin-top: --spx(0);
-    margin-bottom: --spx(10);
+    margin-bottom: --spx(6);
     margin-left: --spx(0);
     margin-right: --spx(0);
     position: relative;
@@ -2394,7 +2394,7 @@
     align-self: start;
     justify-self: start;
     margin-top: --spx(0);
-    margin-bottom: --spx(12);
+    margin-bottom: --spx(6);
     margin-left: --spx(0);
     margin-right: --spx(0);
     position: relative;
@@ -2402,26 +2402,10 @@
 .pc1-s {
     --spx-ref-width: 1280;
     --spx-resolver-type: scale;
-    width: 90%;
+    width: 95%;
     height: auto;
     min-width: 0px;
     grid-row: 3 / 4;
-    grid-column: 1 / 2;
-    align-self: start;
-    justify-self: start;
-    margin-top: --spx(0);
-    margin-bottom: --spx(24);
-    margin-left: --spx(0);
-    margin-right: --spx(0);
-    position: relative;
-}
-.pc1-all {
-    --spx-ref-width: 1280;
-    --spx-resolver-type: scale;
-    width: --spx(220);
-    height: auto;
-    min-width: 0px;
-    grid-row: 4 / 5;
     grid-column: 1 / 2;
     align-self: start;
     justify-self: start;
@@ -2455,7 +2439,7 @@
     @origami-target internal-container-content-wrapper {
         display: grid;
         grid-template-columns: minmax(0px, 1fr);
-        grid-template-rows: min-content min-content min-content 1fr;
+        grid-template-rows: min-content min-content 1fr;
         row-gap: --spx(0);
         column-gap: --spx(0);
         padding-top: --spx(0);
@@ -2464,11 +2448,27 @@
         padding-left: --spx(0);
     }
 }
+.pc1-all {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    width: --spx(200);
+    height: auto;
+    min-width: 0px;
+    grid-row: 1 / 2;
+    grid-column: 2 / 3;
+    align-self: center;
+    justify-self: end;
+    margin-top: --spx(0);
+    margin-bottom: --spx(0);
+    margin-left: --spx(0);
+    margin-right: --spx(0);
+    position: relative;
+}
 .pc1-bimg {
     --spx-ref-width: 1280;
     --spx-resolver-type: scale;
     width: 100%;
-    height: --spx(260);
+    height: --spx(96);
     min-width: 0px;
     grid-row: 1 / 2;
     grid-column: 1 / 2;
@@ -2488,7 +2488,7 @@
     min-width: 0px;
     min-height: 0px;
     grid-row: 1 / 2;
-    grid-column: 2 / 3;
+    grid-column: 3 / 4;
     align-self: center;
     justify-self: start;
     margin-top: --spx(0);
@@ -2507,10 +2507,10 @@
         grid-template-rows: 1fr;
         row-gap: --spx(0);
         column-gap: --spx(0);
-        padding-top: --spx(14);
-        padding-right: --spx(14);
-        padding-bottom: --spx(14);
-        padding-left: --spx(14);
+        padding-top: --spx(8);
+        padding-right: --spx(8);
+        padding-bottom: --spx(8);
+        padding-left: --spx(8);
     }
 }
 .pc1-bp-bg {
@@ -2547,14 +2547,14 @@
     min-width: --spx(0);
     @origami-target internal-container-content-wrapper {
         display: grid;
-        grid-template-columns: minmax(0px, 1.2fr) minmax(0px, 1fr);
+        grid-template-columns: minmax(0px, 1fr) max-content --spx(150);
         grid-template-rows: 1fr;
-        row-gap: --spx(40);
-        column-gap: --spx(40);
-        padding-top: --spx(40);
-        padding-right: --spx(48);
-        padding-bottom: --spx(40);
-        padding-left: --spx(56);
+        row-gap: --spx(28);
+        column-gap: --spx(28);
+        padding-top: --spx(20);
+        padding-right: --spx(24);
+        padding-bottom: --spx(20);
+        padding-left: --spx(36);
     }
 }
 .pc1-bn-bg {
@@ -2568,37 +2568,21 @@
     grid-column: 1 / -1;
     position: relative;
 }
-.pc1-rep {
-    --spx-ref-width: 1280;
-    --spx-resolver-type: scale;
-    width: 100%;
-    height: auto;
-    min-width: 0px;
-    grid-row: 2 / 3;
-    grid-column: 1 / 2;
-    align-self: start;
-    justify-self: start;
-    margin-top: --spx(22);
-    margin-bottom: --spx(0);
-    margin-left: --spx(0);
-    margin-right: --spx(0);
-    position: relative;
-}
-.pc1-it {
+.pc1s1-sl-ic {
     --spx-ref-width: 1280;
     --spx-resolver-type: scale;
     min-width: --spx(0);
     @origami-target internal-container-content-wrapper {
         display: grid;
         grid-template-columns: minmax(0px, 1fr);
-        grid-template-rows: min-content min-content min-content 1fr;
-        padding-top: --spx(14);
-        padding-bottom: --spx(14);
-        padding-left: --spx(14);
-        padding-right: --spx(14);
+        grid-template-rows: auto;
+        padding-top: --spx(2);
+        padding-right: --spx(2);
+        padding-bottom: --spx(2);
+        padding-left: --spx(2);
     }
 }
-.pc1-itbg {
+.pc1s1-sl-bg {
     --spx-ref-width: 1280;
     --spx-resolver-type: scale;
     width: auto;
@@ -2609,7 +2593,50 @@
     grid-column: 1 / -1;
     position: relative;
 }
-.pc1-img {
+.pc1s1-rep {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    width: 100%;
+    height: auto;
+    min-width: 0px;
+    grid-row: 1 / 2;
+    grid-column: 1 / 2;
+    align-self: start;
+    justify-self: start;
+    margin-top: --spx(0);
+    margin-bottom: --spx(0);
+    margin-left: --spx(0);
+    margin-right: --spx(0);
+    position: relative;
+}
+.pc1s1-it {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    min-width: --spx(0);
+    @origami-target internal-container-content-wrapper {
+        display: grid;
+        grid-template-columns: minmax(0px, 1fr);
+        grid-template-rows: min-content min-content min-content 1fr;
+        row-gap: --spx(0);
+        column-gap: --spx(0);
+        padding-top: --spx(12);
+        padding-bottom: --spx(12);
+        padding-left: --spx(12);
+        padding-right: --spx(12);
+    }
+}
+.pc1s1-itbg {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    width: auto;
+    height: auto;
+    align-self: stretch;
+    justify-self: stretch;
+    grid-row: 1 / -1;
+    grid-column: 1 / -1;
+    position: relative;
+}
+.pc1s1-img {
     --spx-ref-width: 1280;
     --spx-resolver-type: scale;
     width: 100%;
@@ -2620,12 +2647,12 @@
     align-self: start;
     justify-self: start;
     margin-top: --spx(0);
-    margin-bottom: --spx(12);
+    margin-bottom: --spx(10);
     margin-left: --spx(0);
     margin-right: --spx(0);
     position: relative;
 }
-.pc1-nm {
+.pc1s1-nm {
     --spx-ref-width: 1280;
     --spx-resolver-type: scale;
     width: 100%;
@@ -2636,12 +2663,12 @@
     align-self: start;
     justify-self: start;
     margin-top: --spx(0);
-    margin-bottom: --spx(6);
+    margin-bottom: --spx(4);
     margin-left: --spx(0);
     margin-right: --spx(0);
     position: relative;
 }
-.pc1-pr {
+.pc1s1-pr {
     --spx-ref-width: 1280;
     --spx-resolver-type: scale;
     width: 100%;
@@ -2652,12 +2679,12 @@
     align-self: start;
     justify-self: start;
     margin-top: --spx(0);
-    margin-bottom: --spx(12);
+    margin-bottom: --spx(10);
     margin-left: --spx(0);
     margin-right: --spx(0);
     position: relative;
 }
-.pc1-bt {
+.pc1s1-bt {
     --spx-ref-width: 1280;
     --spx-resolver-type: scale;
     width: 100%;
@@ -2673,7 +2700,7 @@
     margin-right: --spx(0);
     position: relative;
 }
-.pc1-em {
+.pc1s1-em {
     --spx-ref-width: 1280;
     --spx-resolver-type: scale;
     min-width: --spx(0);
@@ -2687,7 +2714,7 @@
         padding-right: --spx(24);
     }
 }
-.pc1-embg {
+.pc1s1-embg {
     --spx-ref-width: 1280;
     --spx-resolver-type: scale;
     width: auto;
@@ -2698,7 +2725,7 @@
     grid-column: 1 / -1;
     position: relative;
 }
-.pc1-emt {
+.pc1s1-emt {
     --spx-ref-width: 1280;
     --spx-resolver-type: scale;
     width: 100%;
@@ -2709,6 +2736,195 @@
     align-self: start;
     justify-self: center;
     margin-top: --spx(0);
+    margin-bottom: --spx(0);
+    margin-left: --spx(0);
+    margin-right: --spx(0);
+    position: relative;
+}
+.pc1s2-sl-ic {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    min-width: --spx(0);
+    @origami-target internal-container-content-wrapper {
+        display: grid;
+        grid-template-columns: minmax(0px, 1fr);
+        grid-template-rows: auto;
+        padding-top: --spx(2);
+        padding-right: --spx(2);
+        padding-bottom: --spx(2);
+        padding-left: --spx(2);
+    }
+}
+.pc1s2-sl-bg {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    width: auto;
+    height: auto;
+    align-self: stretch;
+    justify-self: stretch;
+    grid-row: 1 / -1;
+    grid-column: 1 / -1;
+    position: relative;
+}
+.pc1s2-rep {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    width: 100%;
+    height: auto;
+    min-width: 0px;
+    grid-row: 1 / 2;
+    grid-column: 1 / 2;
+    align-self: start;
+    justify-self: start;
+    margin-top: --spx(0);
+    margin-bottom: --spx(0);
+    margin-left: --spx(0);
+    margin-right: --spx(0);
+    position: relative;
+}
+.pc1s2-it {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    min-width: --spx(0);
+    @origami-target internal-container-content-wrapper {
+        display: grid;
+        grid-template-columns: minmax(0px, 1fr);
+        grid-template-rows: min-content min-content min-content 1fr;
+        row-gap: --spx(0);
+        column-gap: --spx(0);
+        padding-top: --spx(12);
+        padding-bottom: --spx(12);
+        padding-left: --spx(12);
+        padding-right: --spx(12);
+    }
+}
+.pc1s2-itbg {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    width: auto;
+    height: auto;
+    align-self: stretch;
+    justify-self: stretch;
+    grid-row: 1 / -1;
+    grid-column: 1 / -1;
+    position: relative;
+}
+.pc1s2-img {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    min-width: 0px;
+    grid-row: 1 / 2;
+    grid-column: 1 / 2;
+    align-self: start;
+    justify-self: start;
+    margin-top: --spx(0);
+    margin-bottom: --spx(10);
+    margin-left: --spx(0);
+    margin-right: --spx(0);
+    position: relative;
+}
+.pc1s2-nm {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    width: 100%;
+    height: auto;
+    min-width: 0px;
+    grid-row: 2 / 3;
+    grid-column: 1 / 2;
+    align-self: start;
+    justify-self: start;
+    margin-top: --spx(0);
+    margin-bottom: --spx(4);
+    margin-left: --spx(0);
+    margin-right: --spx(0);
+    position: relative;
+}
+.pc1s2-pr {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    width: 100%;
+    height: auto;
+    min-width: 0px;
+    grid-row: 3 / 4;
+    grid-column: 1 / 2;
+    align-self: start;
+    justify-self: start;
+    margin-top: --spx(0);
+    margin-bottom: --spx(10);
+    margin-left: --spx(0);
+    margin-right: --spx(0);
+    position: relative;
+}
+.pc1s2-bt {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    width: 100%;
+    height: auto;
+    min-width: 0px;
+    grid-row: 4 / 5;
+    grid-column: 1 / 2;
+    align-self: end;
+    justify-self: start;
+    margin-top: --spx(0);
+    margin-bottom: --spx(0);
+    margin-left: --spx(0);
+    margin-right: --spx(0);
+    position: relative;
+}
+.pc1s2-em {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    min-width: --spx(0);
+    @origami-target internal-container-content-wrapper {
+        display: grid;
+        grid-template-columns: minmax(0px, 1fr);
+        grid-template-rows: 1fr;
+        padding-top: --spx(24);
+        padding-bottom: --spx(24);
+        padding-left: --spx(24);
+        padding-right: --spx(24);
+    }
+}
+.pc1s2-embg {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    width: auto;
+    height: auto;
+    align-self: stretch;
+    justify-self: stretch;
+    grid-row: 1 / -1;
+    grid-column: 1 / -1;
+    position: relative;
+}
+.pc1s2-emt {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    width: 100%;
+    height: auto;
+    min-width: 0px;
+    grid-row: 1 / 2;
+    grid-column: 1 / 2;
+    align-self: start;
+    justify-self: center;
+    margin-top: --spx(0);
+    margin-bottom: --spx(0);
+    margin-left: --spx(0);
+    margin-right: --spx(0);
+    position: relative;
+}
+.pc1-ss {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    width: 100%;
+    height: --spx(410);
+    min-width: 0px;
+    grid-row: 2 / 3;
+    grid-column: 1 / 2;
+    align-self: start;
+    justify-self: start;
+    margin-top: --spx(16);
     margin-bottom: --spx(0);
     margin-left: --spx(0);
     margin-right: --spx(0);
@@ -2737,7 +2953,7 @@
         grid-template-columns: minmax(0px, 1fr);
         grid-template-rows: min-content 1fr;
         padding-top: --spx(48);
-        padding-bottom: --spx(32);
+        padding-bottom: --spx(24);
         padding-left: --spx(64);
         padding-right: --spx(64);
         --content-max-width: var(--contentMaxWidth, 99999999999px);
@@ -2765,7 +2981,7 @@
     align-self: start;
     justify-self: start;
     margin-top: --spx(0);
-    margin-bottom: --spx(10);
+    margin-bottom: --spx(6);
     margin-left: --spx(0);
     margin-right: --spx(0);
     position: relative;
@@ -2781,7 +2997,7 @@
     align-self: start;
     justify-self: start;
     margin-top: --spx(0);
-    margin-bottom: --spx(12);
+    margin-bottom: --spx(6);
     margin-left: --spx(0);
     margin-right: --spx(0);
     position: relative;
@@ -2789,26 +3005,10 @@
 .pc2-s {
     --spx-ref-width: 1280;
     --spx-resolver-type: scale;
-    width: 90%;
+    width: 95%;
     height: auto;
     min-width: 0px;
     grid-row: 3 / 4;
-    grid-column: 1 / 2;
-    align-self: start;
-    justify-self: start;
-    margin-top: --spx(0);
-    margin-bottom: --spx(24);
-    margin-left: --spx(0);
-    margin-right: --spx(0);
-    position: relative;
-}
-.pc2-all {
-    --spx-ref-width: 1280;
-    --spx-resolver-type: scale;
-    width: --spx(220);
-    height: auto;
-    min-width: 0px;
-    grid-row: 4 / 5;
     grid-column: 1 / 2;
     align-self: start;
     justify-self: start;
@@ -2842,7 +3042,7 @@
     @origami-target internal-container-content-wrapper {
         display: grid;
         grid-template-columns: minmax(0px, 1fr);
-        grid-template-rows: min-content min-content min-content 1fr;
+        grid-template-rows: min-content min-content 1fr;
         row-gap: --spx(0);
         column-gap: --spx(0);
         padding-top: --spx(0);
@@ -2851,11 +3051,27 @@
         padding-left: --spx(0);
     }
 }
+.pc2-all {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    width: --spx(200);
+    height: auto;
+    min-width: 0px;
+    grid-row: 1 / 2;
+    grid-column: 2 / 3;
+    align-self: center;
+    justify-self: end;
+    margin-top: --spx(0);
+    margin-bottom: --spx(0);
+    margin-left: --spx(0);
+    margin-right: --spx(0);
+    position: relative;
+}
 .pc2-bimg {
     --spx-ref-width: 1280;
     --spx-resolver-type: scale;
     width: 100%;
-    height: --spx(260);
+    height: --spx(96);
     min-width: 0px;
     grid-row: 1 / 2;
     grid-column: 1 / 2;
@@ -2875,7 +3091,7 @@
     min-width: 0px;
     min-height: 0px;
     grid-row: 1 / 2;
-    grid-column: 2 / 3;
+    grid-column: 3 / 4;
     align-self: center;
     justify-self: start;
     margin-top: --spx(0);
@@ -2894,10 +3110,10 @@
         grid-template-rows: 1fr;
         row-gap: --spx(0);
         column-gap: --spx(0);
-        padding-top: --spx(14);
-        padding-right: --spx(14);
-        padding-bottom: --spx(14);
-        padding-left: --spx(14);
+        padding-top: --spx(8);
+        padding-right: --spx(8);
+        padding-bottom: --spx(8);
+        padding-left: --spx(8);
     }
 }
 .pc2-bp-bg {
@@ -2934,14 +3150,14 @@
     min-width: --spx(0);
     @origami-target internal-container-content-wrapper {
         display: grid;
-        grid-template-columns: minmax(0px, 1.2fr) minmax(0px, 1fr);
+        grid-template-columns: minmax(0px, 1fr) max-content --spx(150);
         grid-template-rows: 1fr;
-        row-gap: --spx(40);
-        column-gap: --spx(40);
-        padding-top: --spx(40);
-        padding-right: --spx(48);
-        padding-bottom: --spx(40);
-        padding-left: --spx(56);
+        row-gap: --spx(28);
+        column-gap: --spx(28);
+        padding-top: --spx(20);
+        padding-right: --spx(24);
+        padding-bottom: --spx(20);
+        padding-left: --spx(36);
     }
 }
 .pc2-bn-bg {
@@ -2955,37 +3171,21 @@
     grid-column: 1 / -1;
     position: relative;
 }
-.pc2-rep {
-    --spx-ref-width: 1280;
-    --spx-resolver-type: scale;
-    width: 100%;
-    height: auto;
-    min-width: 0px;
-    grid-row: 2 / 3;
-    grid-column: 1 / 2;
-    align-self: start;
-    justify-self: start;
-    margin-top: --spx(22);
-    margin-bottom: --spx(0);
-    margin-left: --spx(0);
-    margin-right: --spx(0);
-    position: relative;
-}
-.pc2-it {
+.pc2s1-sl-ic {
     --spx-ref-width: 1280;
     --spx-resolver-type: scale;
     min-width: --spx(0);
     @origami-target internal-container-content-wrapper {
         display: grid;
         grid-template-columns: minmax(0px, 1fr);
-        grid-template-rows: min-content min-content min-content 1fr;
-        padding-top: --spx(14);
-        padding-bottom: --spx(14);
-        padding-left: --spx(14);
-        padding-right: --spx(14);
+        grid-template-rows: auto;
+        padding-top: --spx(2);
+        padding-right: --spx(2);
+        padding-bottom: --spx(2);
+        padding-left: --spx(2);
     }
 }
-.pc2-itbg {
+.pc2s1-sl-bg {
     --spx-ref-width: 1280;
     --spx-resolver-type: scale;
     width: auto;
@@ -2996,7 +3196,50 @@
     grid-column: 1 / -1;
     position: relative;
 }
-.pc2-img {
+.pc2s1-rep {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    width: 100%;
+    height: auto;
+    min-width: 0px;
+    grid-row: 1 / 2;
+    grid-column: 1 / 2;
+    align-self: start;
+    justify-self: start;
+    margin-top: --spx(0);
+    margin-bottom: --spx(0);
+    margin-left: --spx(0);
+    margin-right: --spx(0);
+    position: relative;
+}
+.pc2s1-it {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    min-width: --spx(0);
+    @origami-target internal-container-content-wrapper {
+        display: grid;
+        grid-template-columns: minmax(0px, 1fr);
+        grid-template-rows: min-content min-content min-content 1fr;
+        row-gap: --spx(0);
+        column-gap: --spx(0);
+        padding-top: --spx(12);
+        padding-bottom: --spx(12);
+        padding-left: --spx(12);
+        padding-right: --spx(12);
+    }
+}
+.pc2s1-itbg {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    width: auto;
+    height: auto;
+    align-self: stretch;
+    justify-self: stretch;
+    grid-row: 1 / -1;
+    grid-column: 1 / -1;
+    position: relative;
+}
+.pc2s1-img {
     --spx-ref-width: 1280;
     --spx-resolver-type: scale;
     width: 100%;
@@ -3007,12 +3250,12 @@
     align-self: start;
     justify-self: start;
     margin-top: --spx(0);
-    margin-bottom: --spx(12);
+    margin-bottom: --spx(10);
     margin-left: --spx(0);
     margin-right: --spx(0);
     position: relative;
 }
-.pc2-nm {
+.pc2s1-nm {
     --spx-ref-width: 1280;
     --spx-resolver-type: scale;
     width: 100%;
@@ -3023,12 +3266,12 @@
     align-self: start;
     justify-self: start;
     margin-top: --spx(0);
-    margin-bottom: --spx(6);
+    margin-bottom: --spx(4);
     margin-left: --spx(0);
     margin-right: --spx(0);
     position: relative;
 }
-.pc2-pr {
+.pc2s1-pr {
     --spx-ref-width: 1280;
     --spx-resolver-type: scale;
     width: 100%;
@@ -3039,12 +3282,12 @@
     align-self: start;
     justify-self: start;
     margin-top: --spx(0);
-    margin-bottom: --spx(12);
+    margin-bottom: --spx(10);
     margin-left: --spx(0);
     margin-right: --spx(0);
     position: relative;
 }
-.pc2-bt {
+.pc2s1-bt {
     --spx-ref-width: 1280;
     --spx-resolver-type: scale;
     width: 100%;
@@ -3060,7 +3303,7 @@
     margin-right: --spx(0);
     position: relative;
 }
-.pc2-em {
+.pc2s1-em {
     --spx-ref-width: 1280;
     --spx-resolver-type: scale;
     min-width: --spx(0);
@@ -3074,7 +3317,7 @@
         padding-right: --spx(24);
     }
 }
-.pc2-embg {
+.pc2s1-embg {
     --spx-ref-width: 1280;
     --spx-resolver-type: scale;
     width: auto;
@@ -3085,7 +3328,7 @@
     grid-column: 1 / -1;
     position: relative;
 }
-.pc2-emt {
+.pc2s1-emt {
     --spx-ref-width: 1280;
     --spx-resolver-type: scale;
     width: 100%;
@@ -3096,6 +3339,195 @@
     align-self: start;
     justify-self: center;
     margin-top: --spx(0);
+    margin-bottom: --spx(0);
+    margin-left: --spx(0);
+    margin-right: --spx(0);
+    position: relative;
+}
+.pc2s2-sl-ic {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    min-width: --spx(0);
+    @origami-target internal-container-content-wrapper {
+        display: grid;
+        grid-template-columns: minmax(0px, 1fr);
+        grid-template-rows: auto;
+        padding-top: --spx(2);
+        padding-right: --spx(2);
+        padding-bottom: --spx(2);
+        padding-left: --spx(2);
+    }
+}
+.pc2s2-sl-bg {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    width: auto;
+    height: auto;
+    align-self: stretch;
+    justify-self: stretch;
+    grid-row: 1 / -1;
+    grid-column: 1 / -1;
+    position: relative;
+}
+.pc2s2-rep {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    width: 100%;
+    height: auto;
+    min-width: 0px;
+    grid-row: 1 / 2;
+    grid-column: 1 / 2;
+    align-self: start;
+    justify-self: start;
+    margin-top: --spx(0);
+    margin-bottom: --spx(0);
+    margin-left: --spx(0);
+    margin-right: --spx(0);
+    position: relative;
+}
+.pc2s2-it {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    min-width: --spx(0);
+    @origami-target internal-container-content-wrapper {
+        display: grid;
+        grid-template-columns: minmax(0px, 1fr);
+        grid-template-rows: min-content min-content min-content 1fr;
+        row-gap: --spx(0);
+        column-gap: --spx(0);
+        padding-top: --spx(12);
+        padding-bottom: --spx(12);
+        padding-left: --spx(12);
+        padding-right: --spx(12);
+    }
+}
+.pc2s2-itbg {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    width: auto;
+    height: auto;
+    align-self: stretch;
+    justify-self: stretch;
+    grid-row: 1 / -1;
+    grid-column: 1 / -1;
+    position: relative;
+}
+.pc2s2-img {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    min-width: 0px;
+    grid-row: 1 / 2;
+    grid-column: 1 / 2;
+    align-self: start;
+    justify-self: start;
+    margin-top: --spx(0);
+    margin-bottom: --spx(10);
+    margin-left: --spx(0);
+    margin-right: --spx(0);
+    position: relative;
+}
+.pc2s2-nm {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    width: 100%;
+    height: auto;
+    min-width: 0px;
+    grid-row: 2 / 3;
+    grid-column: 1 / 2;
+    align-self: start;
+    justify-self: start;
+    margin-top: --spx(0);
+    margin-bottom: --spx(4);
+    margin-left: --spx(0);
+    margin-right: --spx(0);
+    position: relative;
+}
+.pc2s2-pr {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    width: 100%;
+    height: auto;
+    min-width: 0px;
+    grid-row: 3 / 4;
+    grid-column: 1 / 2;
+    align-self: start;
+    justify-self: start;
+    margin-top: --spx(0);
+    margin-bottom: --spx(10);
+    margin-left: --spx(0);
+    margin-right: --spx(0);
+    position: relative;
+}
+.pc2s2-bt {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    width: 100%;
+    height: auto;
+    min-width: 0px;
+    grid-row: 4 / 5;
+    grid-column: 1 / 2;
+    align-self: end;
+    justify-self: start;
+    margin-top: --spx(0);
+    margin-bottom: --spx(0);
+    margin-left: --spx(0);
+    margin-right: --spx(0);
+    position: relative;
+}
+.pc2s2-em {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    min-width: --spx(0);
+    @origami-target internal-container-content-wrapper {
+        display: grid;
+        grid-template-columns: minmax(0px, 1fr);
+        grid-template-rows: 1fr;
+        padding-top: --spx(24);
+        padding-bottom: --spx(24);
+        padding-left: --spx(24);
+        padding-right: --spx(24);
+    }
+}
+.pc2s2-embg {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    width: auto;
+    height: auto;
+    align-self: stretch;
+    justify-self: stretch;
+    grid-row: 1 / -1;
+    grid-column: 1 / -1;
+    position: relative;
+}
+.pc2s2-emt {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    width: 100%;
+    height: auto;
+    min-width: 0px;
+    grid-row: 1 / 2;
+    grid-column: 1 / 2;
+    align-self: start;
+    justify-self: center;
+    margin-top: --spx(0);
+    margin-bottom: --spx(0);
+    margin-left: --spx(0);
+    margin-right: --spx(0);
+    position: relative;
+}
+.pc2-ss {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    width: 100%;
+    height: --spx(410);
+    min-width: 0px;
+    grid-row: 2 / 3;
+    grid-column: 1 / 2;
+    align-self: start;
+    justify-self: start;
+    margin-top: --spx(16);
     margin-bottom: --spx(0);
     margin-left: --spx(0);
     margin-right: --spx(0);
@@ -3124,7 +3556,7 @@
         grid-template-columns: minmax(0px, 1fr);
         grid-template-rows: min-content 1fr;
         padding-top: --spx(40);
-        padding-bottom: --spx(32);
+        padding-bottom: --spx(24);
         padding-left: --spx(64);
         padding-right: --spx(64);
         --content-max-width: var(--contentMaxWidth, 99999999999px);
@@ -3152,7 +3584,7 @@
     align-self: start;
     justify-self: start;
     margin-top: --spx(0);
-    margin-bottom: --spx(10);
+    margin-bottom: --spx(6);
     margin-left: --spx(0);
     margin-right: --spx(0);
     position: relative;
@@ -3168,7 +3600,7 @@
     align-self: start;
     justify-self: start;
     margin-top: --spx(0);
-    margin-bottom: --spx(12);
+    margin-bottom: --spx(6);
     margin-left: --spx(0);
     margin-right: --spx(0);
     position: relative;
@@ -3176,26 +3608,10 @@
 .pc3-s {
     --spx-ref-width: 1280;
     --spx-resolver-type: scale;
-    width: 90%;
+    width: 95%;
     height: auto;
     min-width: 0px;
     grid-row: 3 / 4;
-    grid-column: 1 / 2;
-    align-self: start;
-    justify-self: start;
-    margin-top: --spx(0);
-    margin-bottom: --spx(24);
-    margin-left: --spx(0);
-    margin-right: --spx(0);
-    position: relative;
-}
-.pc3-all {
-    --spx-ref-width: 1280;
-    --spx-resolver-type: scale;
-    width: --spx(220);
-    height: auto;
-    min-width: 0px;
-    grid-row: 4 / 5;
     grid-column: 1 / 2;
     align-self: start;
     justify-self: start;
@@ -3229,7 +3645,7 @@
     @origami-target internal-container-content-wrapper {
         display: grid;
         grid-template-columns: minmax(0px, 1fr);
-        grid-template-rows: min-content min-content min-content 1fr;
+        grid-template-rows: min-content min-content 1fr;
         row-gap: --spx(0);
         column-gap: --spx(0);
         padding-top: --spx(0);
@@ -3238,11 +3654,27 @@
         padding-left: --spx(0);
     }
 }
+.pc3-all {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    width: --spx(200);
+    height: auto;
+    min-width: 0px;
+    grid-row: 1 / 2;
+    grid-column: 2 / 3;
+    align-self: center;
+    justify-self: end;
+    margin-top: --spx(0);
+    margin-bottom: --spx(0);
+    margin-left: --spx(0);
+    margin-right: --spx(0);
+    position: relative;
+}
 .pc3-bimg {
     --spx-ref-width: 1280;
     --spx-resolver-type: scale;
     width: 100%;
-    height: --spx(260);
+    height: --spx(96);
     min-width: 0px;
     grid-row: 1 / 2;
     grid-column: 1 / 2;
@@ -3262,7 +3694,7 @@
     min-width: 0px;
     min-height: 0px;
     grid-row: 1 / 2;
-    grid-column: 2 / 3;
+    grid-column: 3 / 4;
     align-self: center;
     justify-self: start;
     margin-top: --spx(0);
@@ -3281,10 +3713,10 @@
         grid-template-rows: 1fr;
         row-gap: --spx(0);
         column-gap: --spx(0);
-        padding-top: --spx(14);
-        padding-right: --spx(14);
-        padding-bottom: --spx(14);
-        padding-left: --spx(14);
+        padding-top: --spx(8);
+        padding-right: --spx(8);
+        padding-bottom: --spx(8);
+        padding-left: --spx(8);
     }
 }
 .pc3-bp-bg {
@@ -3321,14 +3753,14 @@
     min-width: --spx(0);
     @origami-target internal-container-content-wrapper {
         display: grid;
-        grid-template-columns: minmax(0px, 1.2fr) minmax(0px, 1fr);
+        grid-template-columns: minmax(0px, 1fr) max-content --spx(150);
         grid-template-rows: 1fr;
-        row-gap: --spx(40);
-        column-gap: --spx(40);
-        padding-top: --spx(40);
-        padding-right: --spx(48);
-        padding-bottom: --spx(40);
-        padding-left: --spx(56);
+        row-gap: --spx(28);
+        column-gap: --spx(28);
+        padding-top: --spx(20);
+        padding-right: --spx(24);
+        padding-bottom: --spx(20);
+        padding-left: --spx(36);
     }
 }
 .pc3-bn-bg {
@@ -3342,37 +3774,21 @@
     grid-column: 1 / -1;
     position: relative;
 }
-.pc3-rep {
-    --spx-ref-width: 1280;
-    --spx-resolver-type: scale;
-    width: 100%;
-    height: auto;
-    min-width: 0px;
-    grid-row: 2 / 3;
-    grid-column: 1 / 2;
-    align-self: start;
-    justify-self: start;
-    margin-top: --spx(22);
-    margin-bottom: --spx(0);
-    margin-left: --spx(0);
-    margin-right: --spx(0);
-    position: relative;
-}
-.pc3-it {
+.pc3s1-sl-ic {
     --spx-ref-width: 1280;
     --spx-resolver-type: scale;
     min-width: --spx(0);
     @origami-target internal-container-content-wrapper {
         display: grid;
         grid-template-columns: minmax(0px, 1fr);
-        grid-template-rows: min-content min-content min-content 1fr;
-        padding-top: --spx(14);
-        padding-bottom: --spx(14);
-        padding-left: --spx(14);
-        padding-right: --spx(14);
+        grid-template-rows: auto;
+        padding-top: --spx(2);
+        padding-right: --spx(2);
+        padding-bottom: --spx(2);
+        padding-left: --spx(2);
     }
 }
-.pc3-itbg {
+.pc3s1-sl-bg {
     --spx-ref-width: 1280;
     --spx-resolver-type: scale;
     width: auto;
@@ -3383,7 +3799,50 @@
     grid-column: 1 / -1;
     position: relative;
 }
-.pc3-img {
+.pc3s1-rep {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    width: 100%;
+    height: auto;
+    min-width: 0px;
+    grid-row: 1 / 2;
+    grid-column: 1 / 2;
+    align-self: start;
+    justify-self: start;
+    margin-top: --spx(0);
+    margin-bottom: --spx(0);
+    margin-left: --spx(0);
+    margin-right: --spx(0);
+    position: relative;
+}
+.pc3s1-it {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    min-width: --spx(0);
+    @origami-target internal-container-content-wrapper {
+        display: grid;
+        grid-template-columns: minmax(0px, 1fr);
+        grid-template-rows: min-content min-content min-content 1fr;
+        row-gap: --spx(0);
+        column-gap: --spx(0);
+        padding-top: --spx(12);
+        padding-bottom: --spx(12);
+        padding-left: --spx(12);
+        padding-right: --spx(12);
+    }
+}
+.pc3s1-itbg {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    width: auto;
+    height: auto;
+    align-self: stretch;
+    justify-self: stretch;
+    grid-row: 1 / -1;
+    grid-column: 1 / -1;
+    position: relative;
+}
+.pc3s1-img {
     --spx-ref-width: 1280;
     --spx-resolver-type: scale;
     width: 100%;
@@ -3394,12 +3853,12 @@
     align-self: start;
     justify-self: start;
     margin-top: --spx(0);
-    margin-bottom: --spx(12);
+    margin-bottom: --spx(10);
     margin-left: --spx(0);
     margin-right: --spx(0);
     position: relative;
 }
-.pc3-nm {
+.pc3s1-nm {
     --spx-ref-width: 1280;
     --spx-resolver-type: scale;
     width: 100%;
@@ -3410,12 +3869,12 @@
     align-self: start;
     justify-self: start;
     margin-top: --spx(0);
-    margin-bottom: --spx(6);
+    margin-bottom: --spx(4);
     margin-left: --spx(0);
     margin-right: --spx(0);
     position: relative;
 }
-.pc3-pr {
+.pc3s1-pr {
     --spx-ref-width: 1280;
     --spx-resolver-type: scale;
     width: 100%;
@@ -3426,12 +3885,12 @@
     align-self: start;
     justify-self: start;
     margin-top: --spx(0);
-    margin-bottom: --spx(12);
+    margin-bottom: --spx(10);
     margin-left: --spx(0);
     margin-right: --spx(0);
     position: relative;
 }
-.pc3-bt {
+.pc3s1-bt {
     --spx-ref-width: 1280;
     --spx-resolver-type: scale;
     width: 100%;
@@ -3447,7 +3906,7 @@
     margin-right: --spx(0);
     position: relative;
 }
-.pc3-em {
+.pc3s1-em {
     --spx-ref-width: 1280;
     --spx-resolver-type: scale;
     min-width: --spx(0);
@@ -3461,7 +3920,7 @@
         padding-right: --spx(24);
     }
 }
-.pc3-embg {
+.pc3s1-embg {
     --spx-ref-width: 1280;
     --spx-resolver-type: scale;
     width: auto;
@@ -3472,7 +3931,7 @@
     grid-column: 1 / -1;
     position: relative;
 }
-.pc3-emt {
+.pc3s1-emt {
     --spx-ref-width: 1280;
     --spx-resolver-type: scale;
     width: 100%;
@@ -3483,6 +3942,195 @@
     align-self: start;
     justify-self: center;
     margin-top: --spx(0);
+    margin-bottom: --spx(0);
+    margin-left: --spx(0);
+    margin-right: --spx(0);
+    position: relative;
+}
+.pc3s2-sl-ic {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    min-width: --spx(0);
+    @origami-target internal-container-content-wrapper {
+        display: grid;
+        grid-template-columns: minmax(0px, 1fr);
+        grid-template-rows: auto;
+        padding-top: --spx(2);
+        padding-right: --spx(2);
+        padding-bottom: --spx(2);
+        padding-left: --spx(2);
+    }
+}
+.pc3s2-sl-bg {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    width: auto;
+    height: auto;
+    align-self: stretch;
+    justify-self: stretch;
+    grid-row: 1 / -1;
+    grid-column: 1 / -1;
+    position: relative;
+}
+.pc3s2-rep {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    width: 100%;
+    height: auto;
+    min-width: 0px;
+    grid-row: 1 / 2;
+    grid-column: 1 / 2;
+    align-self: start;
+    justify-self: start;
+    margin-top: --spx(0);
+    margin-bottom: --spx(0);
+    margin-left: --spx(0);
+    margin-right: --spx(0);
+    position: relative;
+}
+.pc3s2-it {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    min-width: --spx(0);
+    @origami-target internal-container-content-wrapper {
+        display: grid;
+        grid-template-columns: minmax(0px, 1fr);
+        grid-template-rows: min-content min-content min-content 1fr;
+        row-gap: --spx(0);
+        column-gap: --spx(0);
+        padding-top: --spx(12);
+        padding-bottom: --spx(12);
+        padding-left: --spx(12);
+        padding-right: --spx(12);
+    }
+}
+.pc3s2-itbg {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    width: auto;
+    height: auto;
+    align-self: stretch;
+    justify-self: stretch;
+    grid-row: 1 / -1;
+    grid-column: 1 / -1;
+    position: relative;
+}
+.pc3s2-img {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    min-width: 0px;
+    grid-row: 1 / 2;
+    grid-column: 1 / 2;
+    align-self: start;
+    justify-self: start;
+    margin-top: --spx(0);
+    margin-bottom: --spx(10);
+    margin-left: --spx(0);
+    margin-right: --spx(0);
+    position: relative;
+}
+.pc3s2-nm {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    width: 100%;
+    height: auto;
+    min-width: 0px;
+    grid-row: 2 / 3;
+    grid-column: 1 / 2;
+    align-self: start;
+    justify-self: start;
+    margin-top: --spx(0);
+    margin-bottom: --spx(4);
+    margin-left: --spx(0);
+    margin-right: --spx(0);
+    position: relative;
+}
+.pc3s2-pr {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    width: 100%;
+    height: auto;
+    min-width: 0px;
+    grid-row: 3 / 4;
+    grid-column: 1 / 2;
+    align-self: start;
+    justify-self: start;
+    margin-top: --spx(0);
+    margin-bottom: --spx(10);
+    margin-left: --spx(0);
+    margin-right: --spx(0);
+    position: relative;
+}
+.pc3s2-bt {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    width: 100%;
+    height: auto;
+    min-width: 0px;
+    grid-row: 4 / 5;
+    grid-column: 1 / 2;
+    align-self: end;
+    justify-self: start;
+    margin-top: --spx(0);
+    margin-bottom: --spx(0);
+    margin-left: --spx(0);
+    margin-right: --spx(0);
+    position: relative;
+}
+.pc3s2-em {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    min-width: --spx(0);
+    @origami-target internal-container-content-wrapper {
+        display: grid;
+        grid-template-columns: minmax(0px, 1fr);
+        grid-template-rows: 1fr;
+        padding-top: --spx(24);
+        padding-bottom: --spx(24);
+        padding-left: --spx(24);
+        padding-right: --spx(24);
+    }
+}
+.pc3s2-embg {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    width: auto;
+    height: auto;
+    align-self: stretch;
+    justify-self: stretch;
+    grid-row: 1 / -1;
+    grid-column: 1 / -1;
+    position: relative;
+}
+.pc3s2-emt {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    width: 100%;
+    height: auto;
+    min-width: 0px;
+    grid-row: 1 / 2;
+    grid-column: 1 / 2;
+    align-self: start;
+    justify-self: center;
+    margin-top: --spx(0);
+    margin-bottom: --spx(0);
+    margin-left: --spx(0);
+    margin-right: --spx(0);
+    position: relative;
+}
+.pc3-ss {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    width: 100%;
+    height: --spx(410);
+    min-width: 0px;
+    grid-row: 2 / 3;
+    grid-column: 1 / 2;
+    align-self: start;
+    justify-self: start;
+    margin-top: --spx(16);
     margin-bottom: --spx(0);
     margin-left: --spx(0);
     margin-right: --spx(0);
@@ -3511,7 +4159,7 @@
         grid-template-columns: minmax(0px, 1fr);
         grid-template-rows: min-content 1fr;
         padding-top: --spx(40);
-        padding-bottom: --spx(32);
+        padding-bottom: --spx(24);
         padding-left: --spx(64);
         padding-right: --spx(64);
         --content-max-width: var(--contentMaxWidth, 99999999999px);
@@ -3539,7 +4187,7 @@
     align-self: start;
     justify-self: start;
     margin-top: --spx(0);
-    margin-bottom: --spx(10);
+    margin-bottom: --spx(6);
     margin-left: --spx(0);
     margin-right: --spx(0);
     position: relative;
@@ -3555,7 +4203,7 @@
     align-self: start;
     justify-self: start;
     margin-top: --spx(0);
-    margin-bottom: --spx(12);
+    margin-bottom: --spx(6);
     margin-left: --spx(0);
     margin-right: --spx(0);
     position: relative;
@@ -3563,26 +4211,10 @@
 .pc4-s {
     --spx-ref-width: 1280;
     --spx-resolver-type: scale;
-    width: 90%;
+    width: 95%;
     height: auto;
     min-width: 0px;
     grid-row: 3 / 4;
-    grid-column: 1 / 2;
-    align-self: start;
-    justify-self: start;
-    margin-top: --spx(0);
-    margin-bottom: --spx(24);
-    margin-left: --spx(0);
-    margin-right: --spx(0);
-    position: relative;
-}
-.pc4-all {
-    --spx-ref-width: 1280;
-    --spx-resolver-type: scale;
-    width: --spx(220);
-    height: auto;
-    min-width: 0px;
-    grid-row: 4 / 5;
     grid-column: 1 / 2;
     align-self: start;
     justify-self: start;
@@ -3616,7 +4248,7 @@
     @origami-target internal-container-content-wrapper {
         display: grid;
         grid-template-columns: minmax(0px, 1fr);
-        grid-template-rows: min-content min-content min-content 1fr;
+        grid-template-rows: min-content min-content 1fr;
         row-gap: --spx(0);
         column-gap: --spx(0);
         padding-top: --spx(0);
@@ -3625,11 +4257,27 @@
         padding-left: --spx(0);
     }
 }
+.pc4-all {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    width: --spx(200);
+    height: auto;
+    min-width: 0px;
+    grid-row: 1 / 2;
+    grid-column: 2 / 3;
+    align-self: center;
+    justify-self: end;
+    margin-top: --spx(0);
+    margin-bottom: --spx(0);
+    margin-left: --spx(0);
+    margin-right: --spx(0);
+    position: relative;
+}
 .pc4-bimg {
     --spx-ref-width: 1280;
     --spx-resolver-type: scale;
     width: 100%;
-    height: --spx(260);
+    height: --spx(96);
     min-width: 0px;
     grid-row: 1 / 2;
     grid-column: 1 / 2;
@@ -3649,7 +4297,7 @@
     min-width: 0px;
     min-height: 0px;
     grid-row: 1 / 2;
-    grid-column: 2 / 3;
+    grid-column: 3 / 4;
     align-self: center;
     justify-self: start;
     margin-top: --spx(0);
@@ -3668,10 +4316,10 @@
         grid-template-rows: 1fr;
         row-gap: --spx(0);
         column-gap: --spx(0);
-        padding-top: --spx(14);
-        padding-right: --spx(14);
-        padding-bottom: --spx(14);
-        padding-left: --spx(14);
+        padding-top: --spx(8);
+        padding-right: --spx(8);
+        padding-bottom: --spx(8);
+        padding-left: --spx(8);
     }
 }
 .pc4-bp-bg {
@@ -3708,14 +4356,14 @@
     min-width: --spx(0);
     @origami-target internal-container-content-wrapper {
         display: grid;
-        grid-template-columns: minmax(0px, 1.2fr) minmax(0px, 1fr);
+        grid-template-columns: minmax(0px, 1fr) max-content --spx(150);
         grid-template-rows: 1fr;
-        row-gap: --spx(40);
-        column-gap: --spx(40);
-        padding-top: --spx(40);
-        padding-right: --spx(48);
-        padding-bottom: --spx(40);
-        padding-left: --spx(56);
+        row-gap: --spx(28);
+        column-gap: --spx(28);
+        padding-top: --spx(20);
+        padding-right: --spx(24);
+        padding-bottom: --spx(20);
+        padding-left: --spx(36);
     }
 }
 .pc4-bn-bg {
@@ -3729,37 +4377,21 @@
     grid-column: 1 / -1;
     position: relative;
 }
-.pc4-rep {
-    --spx-ref-width: 1280;
-    --spx-resolver-type: scale;
-    width: 100%;
-    height: auto;
-    min-width: 0px;
-    grid-row: 2 / 3;
-    grid-column: 1 / 2;
-    align-self: start;
-    justify-self: start;
-    margin-top: --spx(22);
-    margin-bottom: --spx(0);
-    margin-left: --spx(0);
-    margin-right: --spx(0);
-    position: relative;
-}
-.pc4-it {
+.pc4s1-sl-ic {
     --spx-ref-width: 1280;
     --spx-resolver-type: scale;
     min-width: --spx(0);
     @origami-target internal-container-content-wrapper {
         display: grid;
         grid-template-columns: minmax(0px, 1fr);
-        grid-template-rows: min-content min-content min-content 1fr;
-        padding-top: --spx(14);
-        padding-bottom: --spx(14);
-        padding-left: --spx(14);
-        padding-right: --spx(14);
+        grid-template-rows: auto;
+        padding-top: --spx(2);
+        padding-right: --spx(2);
+        padding-bottom: --spx(2);
+        padding-left: --spx(2);
     }
 }
-.pc4-itbg {
+.pc4s1-sl-bg {
     --spx-ref-width: 1280;
     --spx-resolver-type: scale;
     width: auto;
@@ -3770,7 +4402,50 @@
     grid-column: 1 / -1;
     position: relative;
 }
-.pc4-img {
+.pc4s1-rep {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    width: 100%;
+    height: auto;
+    min-width: 0px;
+    grid-row: 1 / 2;
+    grid-column: 1 / 2;
+    align-self: start;
+    justify-self: start;
+    margin-top: --spx(0);
+    margin-bottom: --spx(0);
+    margin-left: --spx(0);
+    margin-right: --spx(0);
+    position: relative;
+}
+.pc4s1-it {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    min-width: --spx(0);
+    @origami-target internal-container-content-wrapper {
+        display: grid;
+        grid-template-columns: minmax(0px, 1fr);
+        grid-template-rows: min-content min-content min-content 1fr;
+        row-gap: --spx(0);
+        column-gap: --spx(0);
+        padding-top: --spx(12);
+        padding-bottom: --spx(12);
+        padding-left: --spx(12);
+        padding-right: --spx(12);
+    }
+}
+.pc4s1-itbg {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    width: auto;
+    height: auto;
+    align-self: stretch;
+    justify-self: stretch;
+    grid-row: 1 / -1;
+    grid-column: 1 / -1;
+    position: relative;
+}
+.pc4s1-img {
     --spx-ref-width: 1280;
     --spx-resolver-type: scale;
     width: 100%;
@@ -3781,12 +4456,12 @@
     align-self: start;
     justify-self: start;
     margin-top: --spx(0);
-    margin-bottom: --spx(12);
+    margin-bottom: --spx(10);
     margin-left: --spx(0);
     margin-right: --spx(0);
     position: relative;
 }
-.pc4-nm {
+.pc4s1-nm {
     --spx-ref-width: 1280;
     --spx-resolver-type: scale;
     width: 100%;
@@ -3797,12 +4472,12 @@
     align-self: start;
     justify-self: start;
     margin-top: --spx(0);
-    margin-bottom: --spx(6);
+    margin-bottom: --spx(4);
     margin-left: --spx(0);
     margin-right: --spx(0);
     position: relative;
 }
-.pc4-pr {
+.pc4s1-pr {
     --spx-ref-width: 1280;
     --spx-resolver-type: scale;
     width: 100%;
@@ -3813,12 +4488,12 @@
     align-self: start;
     justify-self: start;
     margin-top: --spx(0);
-    margin-bottom: --spx(12);
+    margin-bottom: --spx(10);
     margin-left: --spx(0);
     margin-right: --spx(0);
     position: relative;
 }
-.pc4-bt {
+.pc4s1-bt {
     --spx-ref-width: 1280;
     --spx-resolver-type: scale;
     width: 100%;
@@ -3834,7 +4509,7 @@
     margin-right: --spx(0);
     position: relative;
 }
-.pc4-em {
+.pc4s1-em {
     --spx-ref-width: 1280;
     --spx-resolver-type: scale;
     min-width: --spx(0);
@@ -3848,7 +4523,7 @@
         padding-right: --spx(24);
     }
 }
-.pc4-embg {
+.pc4s1-embg {
     --spx-ref-width: 1280;
     --spx-resolver-type: scale;
     width: auto;
@@ -3859,7 +4534,7 @@
     grid-column: 1 / -1;
     position: relative;
 }
-.pc4-emt {
+.pc4s1-emt {
     --spx-ref-width: 1280;
     --spx-resolver-type: scale;
     width: 100%;
@@ -3870,6 +4545,195 @@
     align-self: start;
     justify-self: center;
     margin-top: --spx(0);
+    margin-bottom: --spx(0);
+    margin-left: --spx(0);
+    margin-right: --spx(0);
+    position: relative;
+}
+.pc4s2-sl-ic {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    min-width: --spx(0);
+    @origami-target internal-container-content-wrapper {
+        display: grid;
+        grid-template-columns: minmax(0px, 1fr);
+        grid-template-rows: auto;
+        padding-top: --spx(2);
+        padding-right: --spx(2);
+        padding-bottom: --spx(2);
+        padding-left: --spx(2);
+    }
+}
+.pc4s2-sl-bg {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    width: auto;
+    height: auto;
+    align-self: stretch;
+    justify-self: stretch;
+    grid-row: 1 / -1;
+    grid-column: 1 / -1;
+    position: relative;
+}
+.pc4s2-rep {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    width: 100%;
+    height: auto;
+    min-width: 0px;
+    grid-row: 1 / 2;
+    grid-column: 1 / 2;
+    align-self: start;
+    justify-self: start;
+    margin-top: --spx(0);
+    margin-bottom: --spx(0);
+    margin-left: --spx(0);
+    margin-right: --spx(0);
+    position: relative;
+}
+.pc4s2-it {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    min-width: --spx(0);
+    @origami-target internal-container-content-wrapper {
+        display: grid;
+        grid-template-columns: minmax(0px, 1fr);
+        grid-template-rows: min-content min-content min-content 1fr;
+        row-gap: --spx(0);
+        column-gap: --spx(0);
+        padding-top: --spx(12);
+        padding-bottom: --spx(12);
+        padding-left: --spx(12);
+        padding-right: --spx(12);
+    }
+}
+.pc4s2-itbg {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    width: auto;
+    height: auto;
+    align-self: stretch;
+    justify-self: stretch;
+    grid-row: 1 / -1;
+    grid-column: 1 / -1;
+    position: relative;
+}
+.pc4s2-img {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    min-width: 0px;
+    grid-row: 1 / 2;
+    grid-column: 1 / 2;
+    align-self: start;
+    justify-self: start;
+    margin-top: --spx(0);
+    margin-bottom: --spx(10);
+    margin-left: --spx(0);
+    margin-right: --spx(0);
+    position: relative;
+}
+.pc4s2-nm {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    width: 100%;
+    height: auto;
+    min-width: 0px;
+    grid-row: 2 / 3;
+    grid-column: 1 / 2;
+    align-self: start;
+    justify-self: start;
+    margin-top: --spx(0);
+    margin-bottom: --spx(4);
+    margin-left: --spx(0);
+    margin-right: --spx(0);
+    position: relative;
+}
+.pc4s2-pr {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    width: 100%;
+    height: auto;
+    min-width: 0px;
+    grid-row: 3 / 4;
+    grid-column: 1 / 2;
+    align-self: start;
+    justify-self: start;
+    margin-top: --spx(0);
+    margin-bottom: --spx(10);
+    margin-left: --spx(0);
+    margin-right: --spx(0);
+    position: relative;
+}
+.pc4s2-bt {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    width: 100%;
+    height: auto;
+    min-width: 0px;
+    grid-row: 4 / 5;
+    grid-column: 1 / 2;
+    align-self: end;
+    justify-self: start;
+    margin-top: --spx(0);
+    margin-bottom: --spx(0);
+    margin-left: --spx(0);
+    margin-right: --spx(0);
+    position: relative;
+}
+.pc4s2-em {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    min-width: --spx(0);
+    @origami-target internal-container-content-wrapper {
+        display: grid;
+        grid-template-columns: minmax(0px, 1fr);
+        grid-template-rows: 1fr;
+        padding-top: --spx(24);
+        padding-bottom: --spx(24);
+        padding-left: --spx(24);
+        padding-right: --spx(24);
+    }
+}
+.pc4s2-embg {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    width: auto;
+    height: auto;
+    align-self: stretch;
+    justify-self: stretch;
+    grid-row: 1 / -1;
+    grid-column: 1 / -1;
+    position: relative;
+}
+.pc4s2-emt {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    width: 100%;
+    height: auto;
+    min-width: 0px;
+    grid-row: 1 / 2;
+    grid-column: 1 / 2;
+    align-self: start;
+    justify-self: center;
+    margin-top: --spx(0);
+    margin-bottom: --spx(0);
+    margin-left: --spx(0);
+    margin-right: --spx(0);
+    position: relative;
+}
+.pc4-ss {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    width: 100%;
+    height: --spx(410);
+    min-width: 0px;
+    grid-row: 2 / 3;
+    grid-column: 1 / 2;
+    align-self: start;
+    justify-self: start;
+    margin-top: --spx(16);
     margin-bottom: --spx(0);
     margin-left: --spx(0);
     margin-right: --spx(0);
@@ -3898,7 +4762,7 @@
         grid-template-columns: minmax(0px, 1fr);
         grid-template-rows: min-content 1fr;
         padding-top: --spx(40);
-        padding-bottom: --spx(32);
+        padding-bottom: --spx(24);
         padding-left: --spx(64);
         padding-right: --spx(64);
         --content-max-width: var(--contentMaxWidth, 99999999999px);
@@ -7954,7 +8818,7 @@
     align-self: start;
     justify-self: start;
     margin-top: 0px;
-    margin-bottom: 6px;
+    margin-bottom: 4px;
     margin-left: 0px;
     margin-right: 0px;
     position: relative;
@@ -7970,7 +8834,7 @@
     align-self: start;
     justify-self: start;
     margin-top: 0px;
-    margin-bottom: 8px;
+    margin-bottom: 4px;
     margin-left: 0px;
     margin-right: 0px;
     position: relative;
@@ -7982,22 +8846,6 @@
     height: auto;
     min-width: 0px;
     grid-row: 3 / 4;
-    grid-column: 1 / 2;
-    align-self: start;
-    justify-self: start;
-    margin-top: 0px;
-    margin-bottom: 16px;
-    margin-left: 0px;
-    margin-right: 0px;
-    position: relative;
-}
-.pc1-all {
-    --spx-ref-width: 390;
-    --spx-resolver-type: scale;
-    width: max-content;
-    height: auto;
-    min-width: 0px;
-    grid-row: 4 / 5;
     grid-column: 1 / 2;
     align-self: start;
     justify-self: start;
@@ -8031,7 +8879,7 @@
     @origami-target internal-container-content-wrapper {
         display: grid;
         grid-template-columns: minmax(0px, 1fr);
-        grid-template-rows: min-content min-content min-content 1fr;
+        grid-template-rows: min-content min-content 1fr;
         row-gap: 0px;
         column-gap: 0px;
         padding-top: 0px;
@@ -8040,11 +8888,27 @@
         padding-left: 0px;
     }
 }
+.pc1-all {
+    --spx-ref-width: 390;
+    --spx-resolver-type: scale;
+    width: max-content;
+    height: auto;
+    min-width: 0px;
+    grid-row: 2 / 3;
+    grid-column: 1 / 2;
+    align-self: center;
+    justify-self: end;
+    margin-top: 12px;
+    margin-bottom: 0px;
+    margin-left: 0px;
+    margin-right: 0px;
+    position: relative;
+}
 .pc1-bimg {
     --spx-ref-width: 390;
     --spx-resolver-type: scale;
     width: 100%;
-    height: 190px;
+    height: 80px;
     min-width: 0px;
     grid-row: 1 / 2;
     grid-column: 1 / 2;
@@ -8063,8 +8927,8 @@
     height: auto;
     min-width: 0px;
     min-height: 0px;
-    grid-row: 2 / 3;
-    grid-column: 1 / 2;
+    grid-row: 1 / 3;
+    grid-column: 2 / 3;
     align-self: center;
     justify-self: start;
     margin-top: 0px;
@@ -8083,10 +8947,10 @@
         grid-template-rows: 1fr;
         row-gap: 0px;
         column-gap: 0px;
-        padding-top: 10px;
-        padding-right: 10px;
-        padding-bottom: 10px;
-        padding-left: 10px;
+        padding-top: 6px;
+        padding-right: 6px;
+        padding-bottom: 6px;
+        padding-left: 6px;
     }
 }
 .pc1-bp-bg {
@@ -8123,14 +8987,14 @@
     min-width: --spx(0);
     @origami-target internal-container-content-wrapper {
         display: grid;
-        grid-template-columns: minmax(0px, 1fr);
-        grid-template-rows: min-content 1fr;
-        row-gap: 20px;
-        column-gap: 20px;
-        padding-top: 24px;
-        padding-right: 20px;
-        padding-bottom: 20px;
-        padding-left: 20px;
+        grid-template-columns: minmax(0px, 1fr) 96px;
+        grid-template-rows: min-content min-content;
+        row-gap: 12px;
+        column-gap: 12px;
+        padding-top: 16px;
+        padding-right: 14px;
+        padding-bottom: 16px;
+        padding-left: 16px;
     }
 }
 .pc1-bn-bg {
@@ -8144,37 +9008,21 @@
     grid-column: 1 / -1;
     position: relative;
 }
-.pc1-rep {
-    --spx-ref-width: 390;
-    --spx-resolver-type: scale;
-    width: 100%;
-    height: auto;
-    min-width: 0px;
-    grid-row: 2 / 3;
-    grid-column: 1 / 2;
-    align-self: start;
-    justify-self: start;
-    margin-top: 16px;
-    margin-bottom: 0px;
-    margin-left: 0px;
-    margin-right: 0px;
-    position: relative;
-}
-.pc1-it {
+.pc1s1-sl-ic {
     --spx-ref-width: 390;
     --spx-resolver-type: scale;
     min-width: --spx(0);
     @origami-target internal-container-content-wrapper {
         display: grid;
         grid-template-columns: minmax(0px, 1fr);
-        grid-template-rows: min-content min-content min-content 1fr;
-        padding-top: 10px;
-        padding-bottom: 10px;
-        padding-left: 10px;
-        padding-right: 10px;
+        grid-template-rows: auto;
+        padding-top: 2px;
+        padding-right: 2px;
+        padding-bottom: 2px;
+        padding-left: 2px;
     }
 }
-.pc1-itbg {
+.pc1s1-sl-bg {
     --spx-ref-width: 390;
     --spx-resolver-type: scale;
     width: auto;
@@ -8185,62 +9033,105 @@
     grid-column: 1 / -1;
     position: relative;
 }
-.pc1-img {
+.pc1s1-rep {
     --spx-ref-width: 390;
     --spx-resolver-type: scale;
     width: 100%;
-    aspect-ratio: 1 / 1;
+    height: auto;
     min-width: 0px;
     grid-row: 1 / 2;
     grid-column: 1 / 2;
     align-self: start;
     justify-self: start;
     margin-top: 0px;
-    margin-bottom: 8px;
+    margin-bottom: 0px;
     margin-left: 0px;
     margin-right: 0px;
     position: relative;
 }
-.pc1-nm {
+.pc1s1-it {
+    --spx-ref-width: 390;
+    --spx-resolver-type: scale;
+    min-width: --spx(0);
+    @origami-target internal-container-content-wrapper {
+        display: grid;
+        grid-template-columns: 76px minmax(0px, 1fr);
+        grid-template-rows: min-content min-content 1fr;
+        row-gap: 0px;
+        column-gap: 12px;
+        padding-top: 8px;
+        padding-bottom: 8px;
+        padding-left: 8px;
+        padding-right: 8px;
+    }
+}
+.pc1s1-itbg {
+    --spx-ref-width: 390;
+    --spx-resolver-type: scale;
+    width: auto;
+    height: auto;
+    align-self: stretch;
+    justify-self: stretch;
+    grid-row: 1 / -1;
+    grid-column: 1 / -1;
+    position: relative;
+}
+.pc1s1-img {
+    --spx-ref-width: 390;
+    --spx-resolver-type: scale;
+    width: 76px;
+    aspect-ratio: 1 / 1;
+    min-width: 0px;
+    grid-row: 1 / 4;
+    grid-column: 1 / 2;
+    align-self: center;
+    justify-self: start;
+    margin-top: 0px;
+    margin-bottom: 0px;
+    margin-left: 0px;
+    margin-right: 0px;
+    position: relative;
+}
+.pc1s1-nm {
+    --spx-ref-width: 390;
+    --spx-resolver-type: scale;
+    width: 100%;
+    height: auto;
+    min-width: 0px;
+    grid-row: 1 / 2;
+    grid-column: 2 / 3;
+    align-self: start;
+    justify-self: start;
+    margin-top: 0px;
+    margin-bottom: 2px;
+    margin-left: 0px;
+    margin-right: 0px;
+    position: relative;
+}
+.pc1s1-pr {
     --spx-ref-width: 390;
     --spx-resolver-type: scale;
     width: 100%;
     height: auto;
     min-width: 0px;
     grid-row: 2 / 3;
-    grid-column: 1 / 2;
+    grid-column: 2 / 3;
     align-self: start;
     justify-self: start;
     margin-top: 0px;
-    margin-bottom: 4px;
+    margin-bottom: 6px;
     margin-left: 0px;
     margin-right: 0px;
     position: relative;
 }
-.pc1-pr {
+.pc1s1-bt {
     --spx-ref-width: 390;
     --spx-resolver-type: scale;
-    width: 100%;
+    width: max-content;
     height: auto;
     min-width: 0px;
     grid-row: 3 / 4;
-    grid-column: 1 / 2;
-    align-self: start;
-    justify-self: start;
-    margin-top: 0px;
-    margin-bottom: 8px;
-    margin-left: 0px;
-    margin-right: 0px;
-    position: relative;
-}
-.pc1-bt {
-    --spx-ref-width: 390;
-    --spx-resolver-type: scale;
-    width: 100%;
-    height: auto;
-    min-width: 0px;
-    grid-row: 4 / 5;
-    grid-column: 1 / 2;
+    grid-column: 2 / 3;
     align-self: end;
     justify-self: start;
     margin-top: 0px;
@@ -8249,7 +9140,7 @@
     margin-right: 0px;
     position: relative;
 }
-.pc1-em {
+.pc1s1-em {
     --spx-ref-width: 390;
     --spx-resolver-type: scale;
     min-width: --spx(0);
@@ -8263,7 +9154,7 @@
         padding-right: 16px;
     }
 }
-.pc1-embg {
+.pc1s1-embg {
     --spx-ref-width: 390;
     --spx-resolver-type: scale;
     width: auto;
@@ -8274,7 +9165,7 @@
     grid-column: 1 / -1;
     position: relative;
 }
-.pc1-emt {
+.pc1s1-emt {
     --spx-ref-width: 390;
     --spx-resolver-type: scale;
     width: 100%;
@@ -8285,6 +9176,195 @@
     align-self: start;
     justify-self: center;
     margin-top: 0px;
+    margin-bottom: 0px;
+    margin-left: 0px;
+    margin-right: 0px;
+    position: relative;
+}
+.pc1s2-sl-ic {
+    --spx-ref-width: 390;
+    --spx-resolver-type: scale;
+    min-width: --spx(0);
+    @origami-target internal-container-content-wrapper {
+        display: grid;
+        grid-template-columns: minmax(0px, 1fr);
+        grid-template-rows: auto;
+        padding-top: 2px;
+        padding-right: 2px;
+        padding-bottom: 2px;
+        padding-left: 2px;
+    }
+}
+.pc1s2-sl-bg {
+    --spx-ref-width: 390;
+    --spx-resolver-type: scale;
+    width: auto;
+    height: auto;
+    align-self: stretch;
+    justify-self: stretch;
+    grid-row: 1 / -1;
+    grid-column: 1 / -1;
+    position: relative;
+}
+.pc1s2-rep {
+    --spx-ref-width: 390;
+    --spx-resolver-type: scale;
+    width: 100%;
+    height: auto;
+    min-width: 0px;
+    grid-row: 1 / 2;
+    grid-column: 1 / 2;
+    align-self: start;
+    justify-self: start;
+    margin-top: 0px;
+    margin-bottom: 0px;
+    margin-left: 0px;
+    margin-right: 0px;
+    position: relative;
+}
+.pc1s2-it {
+    --spx-ref-width: 390;
+    --spx-resolver-type: scale;
+    min-width: --spx(0);
+    @origami-target internal-container-content-wrapper {
+        display: grid;
+        grid-template-columns: 76px minmax(0px, 1fr);
+        grid-template-rows: min-content min-content 1fr;
+        row-gap: 0px;
+        column-gap: 12px;
+        padding-top: 8px;
+        padding-bottom: 8px;
+        padding-left: 8px;
+        padding-right: 8px;
+    }
+}
+.pc1s2-itbg {
+    --spx-ref-width: 390;
+    --spx-resolver-type: scale;
+    width: auto;
+    height: auto;
+    align-self: stretch;
+    justify-self: stretch;
+    grid-row: 1 / -1;
+    grid-column: 1 / -1;
+    position: relative;
+}
+.pc1s2-img {
+    --spx-ref-width: 390;
+    --spx-resolver-type: scale;
+    width: 76px;
+    aspect-ratio: 1 / 1;
+    min-width: 0px;
+    grid-row: 1 / 4;
+    grid-column: 1 / 2;
+    align-self: center;
+    justify-self: start;
+    margin-top: 0px;
+    margin-bottom: 0px;
+    margin-left: 0px;
+    margin-right: 0px;
+    position: relative;
+}
+.pc1s2-nm {
+    --spx-ref-width: 390;
+    --spx-resolver-type: scale;
+    width: 100%;
+    height: auto;
+    min-width: 0px;
+    grid-row: 1 / 2;
+    grid-column: 2 / 3;
+    align-self: start;
+    justify-self: start;
+    margin-top: 0px;
+    margin-bottom: 2px;
+    margin-left: 0px;
+    margin-right: 0px;
+    position: relative;
+}
+.pc1s2-pr {
+    --spx-ref-width: 390;
+    --spx-resolver-type: scale;
+    width: 100%;
+    height: auto;
+    min-width: 0px;
+    grid-row: 2 / 3;
+    grid-column: 2 / 3;
+    align-self: start;
+    justify-self: start;
+    margin-top: 0px;
+    margin-bottom: 6px;
+    margin-left: 0px;
+    margin-right: 0px;
+    position: relative;
+}
+.pc1s2-bt {
+    --spx-ref-width: 390;
+    --spx-resolver-type: scale;
+    width: max-content;
+    height: auto;
+    min-width: 0px;
+    grid-row: 3 / 4;
+    grid-column: 2 / 3;
+    align-self: end;
+    justify-self: start;
+    margin-top: 0px;
+    margin-bottom: 0px;
+    margin-left: 0px;
+    margin-right: 0px;
+    position: relative;
+}
+.pc1s2-em {
+    --spx-ref-width: 390;
+    --spx-resolver-type: scale;
+    min-width: --spx(0);
+    @origami-target internal-container-content-wrapper {
+        display: grid;
+        grid-template-columns: minmax(0px, 1fr);
+        grid-template-rows: 1fr;
+        padding-top: 16px;
+        padding-bottom: 16px;
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+}
+.pc1s2-embg {
+    --spx-ref-width: 390;
+    --spx-resolver-type: scale;
+    width: auto;
+    height: auto;
+    align-self: stretch;
+    justify-self: stretch;
+    grid-row: 1 / -1;
+    grid-column: 1 / -1;
+    position: relative;
+}
+.pc1s2-emt {
+    --spx-ref-width: 390;
+    --spx-resolver-type: scale;
+    width: 100%;
+    height: auto;
+    min-width: 0px;
+    grid-row: 1 / 2;
+    grid-column: 1 / 2;
+    align-self: start;
+    justify-self: center;
+    margin-top: 0px;
+    margin-bottom: 0px;
+    margin-left: 0px;
+    margin-right: 0px;
+    position: relative;
+}
+.pc1-ss {
+    --spx-ref-width: 390;
+    --spx-resolver-type: scale;
+    width: 100%;
+    height: 560px;
+    min-width: 0px;
+    grid-row: 2 / 3;
+    grid-column: 1 / 2;
+    align-self: start;
+    justify-self: start;
+    margin-top: 12px;
     margin-bottom: 0px;
     margin-left: 0px;
     margin-right: 0px;
@@ -8313,7 +9393,7 @@
         grid-template-columns: minmax(0px, 1fr);
         grid-template-rows: min-content 1fr;
         padding-top: 24px;
-        padding-bottom: 20px;
+        padding-bottom: 16px;
         padding-left: 16px;
         padding-right: 16px;
         --content-max-width: var(--contentMaxWidth, 99999999999px);
@@ -8341,7 +9421,7 @@
     align-self: start;
     justify-self: start;
     margin-top: 0px;
-    margin-bottom: 6px;
+    margin-bottom: 4px;
     margin-left: 0px;
     margin-right: 0px;
     position: relative;
@@ -8357,7 +9437,7 @@
     align-self: start;
     justify-self: start;
     margin-top: 0px;
-    margin-bottom: 8px;
+    margin-bottom: 4px;
     margin-left: 0px;
     margin-right: 0px;
     position: relative;
@@ -8369,22 +9449,6 @@
     height: auto;
     min-width: 0px;
     grid-row: 3 / 4;
-    grid-column: 1 / 2;
-    align-self: start;
-    justify-self: start;
-    margin-top: 0px;
-    margin-bottom: 16px;
-    margin-left: 0px;
-    margin-right: 0px;
-    position: relative;
-}
-.pc2-all {
-    --spx-ref-width: 390;
-    --spx-resolver-type: scale;
-    width: max-content;
-    height: auto;
-    min-width: 0px;
-    grid-row: 4 / 5;
     grid-column: 1 / 2;
     align-self: start;
     justify-self: start;
@@ -8418,7 +9482,7 @@
     @origami-target internal-container-content-wrapper {
         display: grid;
         grid-template-columns: minmax(0px, 1fr);
-        grid-template-rows: min-content min-content min-content 1fr;
+        grid-template-rows: min-content min-content 1fr;
         row-gap: 0px;
         column-gap: 0px;
         padding-top: 0px;
@@ -8427,11 +9491,27 @@
         padding-left: 0px;
     }
 }
+.pc2-all {
+    --spx-ref-width: 390;
+    --spx-resolver-type: scale;
+    width: max-content;
+    height: auto;
+    min-width: 0px;
+    grid-row: 2 / 3;
+    grid-column: 1 / 2;
+    align-self: center;
+    justify-self: end;
+    margin-top: 12px;
+    margin-bottom: 0px;
+    margin-left: 0px;
+    margin-right: 0px;
+    position: relative;
+}
 .pc2-bimg {
     --spx-ref-width: 390;
     --spx-resolver-type: scale;
     width: 100%;
-    height: 190px;
+    height: 80px;
     min-width: 0px;
     grid-row: 1 / 2;
     grid-column: 1 / 2;
@@ -8450,8 +9530,8 @@
     height: auto;
     min-width: 0px;
     min-height: 0px;
-    grid-row: 2 / 3;
-    grid-column: 1 / 2;
+    grid-row: 1 / 3;
+    grid-column: 2 / 3;
     align-self: center;
     justify-self: start;
     margin-top: 0px;
@@ -8470,10 +9550,10 @@
         grid-template-rows: 1fr;
         row-gap: 0px;
         column-gap: 0px;
-        padding-top: 10px;
-        padding-right: 10px;
-        padding-bottom: 10px;
-        padding-left: 10px;
+        padding-top: 6px;
+        padding-right: 6px;
+        padding-bottom: 6px;
+        padding-left: 6px;
     }
 }
 .pc2-bp-bg {
@@ -8510,14 +9590,14 @@
     min-width: --spx(0);
     @origami-target internal-container-content-wrapper {
         display: grid;
-        grid-template-columns: minmax(0px, 1fr);
-        grid-template-rows: min-content 1fr;
-        row-gap: 20px;
-        column-gap: 20px;
-        padding-top: 24px;
-        padding-right: 20px;
-        padding-bottom: 20px;
-        padding-left: 20px;
+        grid-template-columns: minmax(0px, 1fr) 96px;
+        grid-template-rows: min-content min-content;
+        row-gap: 12px;
+        column-gap: 12px;
+        padding-top: 16px;
+        padding-right: 14px;
+        padding-bottom: 16px;
+        padding-left: 16px;
     }
 }
 .pc2-bn-bg {
@@ -8531,37 +9611,21 @@
     grid-column: 1 / -1;
     position: relative;
 }
-.pc2-rep {
-    --spx-ref-width: 390;
-    --spx-resolver-type: scale;
-    width: 100%;
-    height: auto;
-    min-width: 0px;
-    grid-row: 2 / 3;
-    grid-column: 1 / 2;
-    align-self: start;
-    justify-self: start;
-    margin-top: 16px;
-    margin-bottom: 0px;
-    margin-left: 0px;
-    margin-right: 0px;
-    position: relative;
-}
-.pc2-it {
+.pc2s1-sl-ic {
     --spx-ref-width: 390;
     --spx-resolver-type: scale;
     min-width: --spx(0);
     @origami-target internal-container-content-wrapper {
         display: grid;
         grid-template-columns: minmax(0px, 1fr);
-        grid-template-rows: min-content min-content min-content 1fr;
-        padding-top: 10px;
-        padding-bottom: 10px;
-        padding-left: 10px;
-        padding-right: 10px;
+        grid-template-rows: auto;
+        padding-top: 2px;
+        padding-right: 2px;
+        padding-bottom: 2px;
+        padding-left: 2px;
     }
 }
-.pc2-itbg {
+.pc2s1-sl-bg {
     --spx-ref-width: 390;
     --spx-resolver-type: scale;
     width: auto;
@@ -8572,62 +9636,105 @@
     grid-column: 1 / -1;
     position: relative;
 }
-.pc2-img {
+.pc2s1-rep {
     --spx-ref-width: 390;
     --spx-resolver-type: scale;
     width: 100%;
-    aspect-ratio: 1 / 1;
+    height: auto;
     min-width: 0px;
     grid-row: 1 / 2;
     grid-column: 1 / 2;
     align-self: start;
     justify-self: start;
     margin-top: 0px;
-    margin-bottom: 8px;
+    margin-bottom: 0px;
     margin-left: 0px;
     margin-right: 0px;
     position: relative;
 }
-.pc2-nm {
+.pc2s1-it {
+    --spx-ref-width: 390;
+    --spx-resolver-type: scale;
+    min-width: --spx(0);
+    @origami-target internal-container-content-wrapper {
+        display: grid;
+        grid-template-columns: 76px minmax(0px, 1fr);
+        grid-template-rows: min-content min-content 1fr;
+        row-gap: 0px;
+        column-gap: 12px;
+        padding-top: 8px;
+        padding-bottom: 8px;
+        padding-left: 8px;
+        padding-right: 8px;
+    }
+}
+.pc2s1-itbg {
+    --spx-ref-width: 390;
+    --spx-resolver-type: scale;
+    width: auto;
+    height: auto;
+    align-self: stretch;
+    justify-self: stretch;
+    grid-row: 1 / -1;
+    grid-column: 1 / -1;
+    position: relative;
+}
+.pc2s1-img {
+    --spx-ref-width: 390;
+    --spx-resolver-type: scale;
+    width: 76px;
+    aspect-ratio: 1 / 1;
+    min-width: 0px;
+    grid-row: 1 / 4;
+    grid-column: 1 / 2;
+    align-self: center;
+    justify-self: start;
+    margin-top: 0px;
+    margin-bottom: 0px;
+    margin-left: 0px;
+    margin-right: 0px;
+    position: relative;
+}
+.pc2s1-nm {
+    --spx-ref-width: 390;
+    --spx-resolver-type: scale;
+    width: 100%;
+    height: auto;
+    min-width: 0px;
+    grid-row: 1 / 2;
+    grid-column: 2 / 3;
+    align-self: start;
+    justify-self: start;
+    margin-top: 0px;
+    margin-bottom: 2px;
+    margin-left: 0px;
+    margin-right: 0px;
+    position: relative;
+}
+.pc2s1-pr {
     --spx-ref-width: 390;
     --spx-resolver-type: scale;
     width: 100%;
     height: auto;
     min-width: 0px;
     grid-row: 2 / 3;
-    grid-column: 1 / 2;
+    grid-column: 2 / 3;
     align-self: start;
     justify-self: start;
     margin-top: 0px;
-    margin-bottom: 4px;
+    margin-bottom: 6px;
     margin-left: 0px;
     margin-right: 0px;
     position: relative;
 }
-.pc2-pr {
+.pc2s1-bt {
     --spx-ref-width: 390;
     --spx-resolver-type: scale;
-    width: 100%;
+    width: max-content;
     height: auto;
     min-width: 0px;
     grid-row: 3 / 4;
-    grid-column: 1 / 2;
-    align-self: start;
-    justify-self: start;
-    margin-top: 0px;
-    margin-bottom: 8px;
-    margin-left: 0px;
-    margin-right: 0px;
-    position: relative;
-}
-.pc2-bt {
-    --spx-ref-width: 390;
-    --spx-resolver-type: scale;
-    width: 100%;
-    height: auto;
-    min-width: 0px;
-    grid-row: 4 / 5;
-    grid-column: 1 / 2;
+    grid-column: 2 / 3;
     align-self: end;
     justify-self: start;
     margin-top: 0px;
@@ -8636,7 +9743,7 @@
     margin-right: 0px;
     position: relative;
 }
-.pc2-em {
+.pc2s1-em {
     --spx-ref-width: 390;
     --spx-resolver-type: scale;
     min-width: --spx(0);
@@ -8650,7 +9757,7 @@
         padding-right: 16px;
     }
 }
-.pc2-embg {
+.pc2s1-embg {
     --spx-ref-width: 390;
     --spx-resolver-type: scale;
     width: auto;
@@ -8661,7 +9768,7 @@
     grid-column: 1 / -1;
     position: relative;
 }
-.pc2-emt {
+.pc2s1-emt {
     --spx-ref-width: 390;
     --spx-resolver-type: scale;
     width: 100%;
@@ -8672,6 +9779,195 @@
     align-self: start;
     justify-self: center;
     margin-top: 0px;
+    margin-bottom: 0px;
+    margin-left: 0px;
+    margin-right: 0px;
+    position: relative;
+}
+.pc2s2-sl-ic {
+    --spx-ref-width: 390;
+    --spx-resolver-type: scale;
+    min-width: --spx(0);
+    @origami-target internal-container-content-wrapper {
+        display: grid;
+        grid-template-columns: minmax(0px, 1fr);
+        grid-template-rows: auto;
+        padding-top: 2px;
+        padding-right: 2px;
+        padding-bottom: 2px;
+        padding-left: 2px;
+    }
+}
+.pc2s2-sl-bg {
+    --spx-ref-width: 390;
+    --spx-resolver-type: scale;
+    width: auto;
+    height: auto;
+    align-self: stretch;
+    justify-self: stretch;
+    grid-row: 1 / -1;
+    grid-column: 1 / -1;
+    position: relative;
+}
+.pc2s2-rep {
+    --spx-ref-width: 390;
+    --spx-resolver-type: scale;
+    width: 100%;
+    height: auto;
+    min-width: 0px;
+    grid-row: 1 / 2;
+    grid-column: 1 / 2;
+    align-self: start;
+    justify-self: start;
+    margin-top: 0px;
+    margin-bottom: 0px;
+    margin-left: 0px;
+    margin-right: 0px;
+    position: relative;
+}
+.pc2s2-it {
+    --spx-ref-width: 390;
+    --spx-resolver-type: scale;
+    min-width: --spx(0);
+    @origami-target internal-container-content-wrapper {
+        display: grid;
+        grid-template-columns: 76px minmax(0px, 1fr);
+        grid-template-rows: min-content min-content 1fr;
+        row-gap: 0px;
+        column-gap: 12px;
+        padding-top: 8px;
+        padding-bottom: 8px;
+        padding-left: 8px;
+        padding-right: 8px;
+    }
+}
+.pc2s2-itbg {
+    --spx-ref-width: 390;
+    --spx-resolver-type: scale;
+    width: auto;
+    height: auto;
+    align-self: stretch;
+    justify-self: stretch;
+    grid-row: 1 / -1;
+    grid-column: 1 / -1;
+    position: relative;
+}
+.pc2s2-img {
+    --spx-ref-width: 390;
+    --spx-resolver-type: scale;
+    width: 76px;
+    aspect-ratio: 1 / 1;
+    min-width: 0px;
+    grid-row: 1 / 4;
+    grid-column: 1 / 2;
+    align-self: center;
+    justify-self: start;
+    margin-top: 0px;
+    margin-bottom: 0px;
+    margin-left: 0px;
+    margin-right: 0px;
+    position: relative;
+}
+.pc2s2-nm {
+    --spx-ref-width: 390;
+    --spx-resolver-type: scale;
+    width: 100%;
+    height: auto;
+    min-width: 0px;
+    grid-row: 1 / 2;
+    grid-column: 2 / 3;
+    align-self: start;
+    justify-self: start;
+    margin-top: 0px;
+    margin-bottom: 2px;
+    margin-left: 0px;
+    margin-right: 0px;
+    position: relative;
+}
+.pc2s2-pr {
+    --spx-ref-width: 390;
+    --spx-resolver-type: scale;
+    width: 100%;
+    height: auto;
+    min-width: 0px;
+    grid-row: 2 / 3;
+    grid-column: 2 / 3;
+    align-self: start;
+    justify-self: start;
+    margin-top: 0px;
+    margin-bottom: 6px;
+    margin-left: 0px;
+    margin-right: 0px;
+    position: relative;
+}
+.pc2s2-bt {
+    --spx-ref-width: 390;
+    --spx-resolver-type: scale;
+    width: max-content;
+    height: auto;
+    min-width: 0px;
+    grid-row: 3 / 4;
+    grid-column: 2 / 3;
+    align-self: end;
+    justify-self: start;
+    margin-top: 0px;
+    margin-bottom: 0px;
+    margin-left: 0px;
+    margin-right: 0px;
+    position: relative;
+}
+.pc2s2-em {
+    --spx-ref-width: 390;
+    --spx-resolver-type: scale;
+    min-width: --spx(0);
+    @origami-target internal-container-content-wrapper {
+        display: grid;
+        grid-template-columns: minmax(0px, 1fr);
+        grid-template-rows: 1fr;
+        padding-top: 16px;
+        padding-bottom: 16px;
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+}
+.pc2s2-embg {
+    --spx-ref-width: 390;
+    --spx-resolver-type: scale;
+    width: auto;
+    height: auto;
+    align-self: stretch;
+    justify-self: stretch;
+    grid-row: 1 / -1;
+    grid-column: 1 / -1;
+    position: relative;
+}
+.pc2s2-emt {
+    --spx-ref-width: 390;
+    --spx-resolver-type: scale;
+    width: 100%;
+    height: auto;
+    min-width: 0px;
+    grid-row: 1 / 2;
+    grid-column: 1 / 2;
+    align-self: start;
+    justify-self: center;
+    margin-top: 0px;
+    margin-bottom: 0px;
+    margin-left: 0px;
+    margin-right: 0px;
+    position: relative;
+}
+.pc2-ss {
+    --spx-ref-width: 390;
+    --spx-resolver-type: scale;
+    width: 100%;
+    height: 560px;
+    min-width: 0px;
+    grid-row: 2 / 3;
+    grid-column: 1 / 2;
+    align-self: start;
+    justify-self: start;
+    margin-top: 12px;
     margin-bottom: 0px;
     margin-left: 0px;
     margin-right: 0px;
@@ -8700,7 +9996,7 @@
         grid-template-columns: minmax(0px, 1fr);
         grid-template-rows: min-content 1fr;
         padding-top: 24px;
-        padding-bottom: 20px;
+        padding-bottom: 16px;
         padding-left: 16px;
         padding-right: 16px;
         --content-max-width: var(--contentMaxWidth, 99999999999px);
@@ -8728,7 +10024,7 @@
     align-self: start;
     justify-self: start;
     margin-top: 0px;
-    margin-bottom: 6px;
+    margin-bottom: 4px;
     margin-left: 0px;
     margin-right: 0px;
     position: relative;
@@ -8744,7 +10040,7 @@
     align-self: start;
     justify-self: start;
     margin-top: 0px;
-    margin-bottom: 8px;
+    margin-bottom: 4px;
     margin-left: 0px;
     margin-right: 0px;
     position: relative;
@@ -8756,22 +10052,6 @@
     height: auto;
     min-width: 0px;
     grid-row: 3 / 4;
-    grid-column: 1 / 2;
-    align-self: start;
-    justify-self: start;
-    margin-top: 0px;
-    margin-bottom: 16px;
-    margin-left: 0px;
-    margin-right: 0px;
-    position: relative;
-}
-.pc3-all {
-    --spx-ref-width: 390;
-    --spx-resolver-type: scale;
-    width: max-content;
-    height: auto;
-    min-width: 0px;
-    grid-row: 4 / 5;
     grid-column: 1 / 2;
     align-self: start;
     justify-self: start;
@@ -8805,7 +10085,7 @@
     @origami-target internal-container-content-wrapper {
         display: grid;
         grid-template-columns: minmax(0px, 1fr);
-        grid-template-rows: min-content min-content min-content 1fr;
+        grid-template-rows: min-content min-content 1fr;
         row-gap: 0px;
         column-gap: 0px;
         padding-top: 0px;
@@ -8814,11 +10094,27 @@
         padding-left: 0px;
     }
 }
+.pc3-all {
+    --spx-ref-width: 390;
+    --spx-resolver-type: scale;
+    width: max-content;
+    height: auto;
+    min-width: 0px;
+    grid-row: 2 / 3;
+    grid-column: 1 / 2;
+    align-self: center;
+    justify-self: end;
+    margin-top: 12px;
+    margin-bottom: 0px;
+    margin-left: 0px;
+    margin-right: 0px;
+    position: relative;
+}
 .pc3-bimg {
     --spx-ref-width: 390;
     --spx-resolver-type: scale;
     width: 100%;
-    height: 190px;
+    height: 80px;
     min-width: 0px;
     grid-row: 1 / 2;
     grid-column: 1 / 2;
@@ -8837,8 +10133,8 @@
     height: auto;
     min-width: 0px;
     min-height: 0px;
-    grid-row: 2 / 3;
-    grid-column: 1 / 2;
+    grid-row: 1 / 3;
+    grid-column: 2 / 3;
     align-self: center;
     justify-self: start;
     margin-top: 0px;
@@ -8857,10 +10153,10 @@
         grid-template-rows: 1fr;
         row-gap: 0px;
         column-gap: 0px;
-        padding-top: 10px;
-        padding-right: 10px;
-        padding-bottom: 10px;
-        padding-left: 10px;
+        padding-top: 6px;
+        padding-right: 6px;
+        padding-bottom: 6px;
+        padding-left: 6px;
     }
 }
 .pc3-bp-bg {
@@ -8897,14 +10193,14 @@
     min-width: --spx(0);
     @origami-target internal-container-content-wrapper {
         display: grid;
-        grid-template-columns: minmax(0px, 1fr);
-        grid-template-rows: min-content 1fr;
-        row-gap: 20px;
-        column-gap: 20px;
-        padding-top: 24px;
-        padding-right: 20px;
-        padding-bottom: 20px;
-        padding-left: 20px;
+        grid-template-columns: minmax(0px, 1fr) 96px;
+        grid-template-rows: min-content min-content;
+        row-gap: 12px;
+        column-gap: 12px;
+        padding-top: 16px;
+        padding-right: 14px;
+        padding-bottom: 16px;
+        padding-left: 16px;
     }
 }
 .pc3-bn-bg {
@@ -8918,37 +10214,21 @@
     grid-column: 1 / -1;
     position: relative;
 }
-.pc3-rep {
-    --spx-ref-width: 390;
-    --spx-resolver-type: scale;
-    width: 100%;
-    height: auto;
-    min-width: 0px;
-    grid-row: 2 / 3;
-    grid-column: 1 / 2;
-    align-self: start;
-    justify-self: start;
-    margin-top: 16px;
-    margin-bottom: 0px;
-    margin-left: 0px;
-    margin-right: 0px;
-    position: relative;
-}
-.pc3-it {
+.pc3s1-sl-ic {
     --spx-ref-width: 390;
     --spx-resolver-type: scale;
     min-width: --spx(0);
     @origami-target internal-container-content-wrapper {
         display: grid;
         grid-template-columns: minmax(0px, 1fr);
-        grid-template-rows: min-content min-content min-content 1fr;
-        padding-top: 10px;
-        padding-bottom: 10px;
-        padding-left: 10px;
-        padding-right: 10px;
+        grid-template-rows: auto;
+        padding-top: 2px;
+        padding-right: 2px;
+        padding-bottom: 2px;
+        padding-left: 2px;
     }
 }
-.pc3-itbg {
+.pc3s1-sl-bg {
     --spx-ref-width: 390;
     --spx-resolver-type: scale;
     width: auto;
@@ -8959,62 +10239,105 @@
     grid-column: 1 / -1;
     position: relative;
 }
-.pc3-img {
+.pc3s1-rep {
     --spx-ref-width: 390;
     --spx-resolver-type: scale;
     width: 100%;
-    aspect-ratio: 1 / 1;
+    height: auto;
     min-width: 0px;
     grid-row: 1 / 2;
     grid-column: 1 / 2;
     align-self: start;
     justify-self: start;
     margin-top: 0px;
-    margin-bottom: 8px;
+    margin-bottom: 0px;
     margin-left: 0px;
     margin-right: 0px;
     position: relative;
 }
-.pc3-nm {
+.pc3s1-it {
+    --spx-ref-width: 390;
+    --spx-resolver-type: scale;
+    min-width: --spx(0);
+    @origami-target internal-container-content-wrapper {
+        display: grid;
+        grid-template-columns: 76px minmax(0px, 1fr);
+        grid-template-rows: min-content min-content 1fr;
+        row-gap: 0px;
+        column-gap: 12px;
+        padding-top: 8px;
+        padding-bottom: 8px;
+        padding-left: 8px;
+        padding-right: 8px;
+    }
+}
+.pc3s1-itbg {
+    --spx-ref-width: 390;
+    --spx-resolver-type: scale;
+    width: auto;
+    height: auto;
+    align-self: stretch;
+    justify-self: stretch;
+    grid-row: 1 / -1;
+    grid-column: 1 / -1;
+    position: relative;
+}
+.pc3s1-img {
+    --spx-ref-width: 390;
+    --spx-resolver-type: scale;
+    width: 76px;
+    aspect-ratio: 1 / 1;
+    min-width: 0px;
+    grid-row: 1 / 4;
+    grid-column: 1 / 2;
+    align-self: center;
+    justify-self: start;
+    margin-top: 0px;
+    margin-bottom: 0px;
+    margin-left: 0px;
+    margin-right: 0px;
+    position: relative;
+}
+.pc3s1-nm {
+    --spx-ref-width: 390;
+    --spx-resolver-type: scale;
+    width: 100%;
+    height: auto;
+    min-width: 0px;
+    grid-row: 1 / 2;
+    grid-column: 2 / 3;
+    align-self: start;
+    justify-self: start;
+    margin-top: 0px;
+    margin-bottom: 2px;
+    margin-left: 0px;
+    margin-right: 0px;
+    position: relative;
+}
+.pc3s1-pr {
     --spx-ref-width: 390;
     --spx-resolver-type: scale;
     width: 100%;
     height: auto;
     min-width: 0px;
     grid-row: 2 / 3;
-    grid-column: 1 / 2;
+    grid-column: 2 / 3;
     align-self: start;
     justify-self: start;
     margin-top: 0px;
-    margin-bottom: 4px;
+    margin-bottom: 6px;
     margin-left: 0px;
     margin-right: 0px;
     position: relative;
 }
-.pc3-pr {
+.pc3s1-bt {
     --spx-ref-width: 390;
     --spx-resolver-type: scale;
-    width: 100%;
+    width: max-content;
     height: auto;
     min-width: 0px;
     grid-row: 3 / 4;
-    grid-column: 1 / 2;
-    align-self: start;
-    justify-self: start;
-    margin-top: 0px;
-    margin-bottom: 8px;
-    margin-left: 0px;
-    margin-right: 0px;
-    position: relative;
-}
-.pc3-bt {
-    --spx-ref-width: 390;
-    --spx-resolver-type: scale;
-    width: 100%;
-    height: auto;
-    min-width: 0px;
-    grid-row: 4 / 5;
-    grid-column: 1 / 2;
+    grid-column: 2 / 3;
     align-self: end;
     justify-self: start;
     margin-top: 0px;
@@ -9023,7 +10346,7 @@
     margin-right: 0px;
     position: relative;
 }
-.pc3-em {
+.pc3s1-em {
     --spx-ref-width: 390;
     --spx-resolver-type: scale;
     min-width: --spx(0);
@@ -9037,7 +10360,7 @@
         padding-right: 16px;
     }
 }
-.pc3-embg {
+.pc3s1-embg {
     --spx-ref-width: 390;
     --spx-resolver-type: scale;
     width: auto;
@@ -9048,7 +10371,7 @@
     grid-column: 1 / -1;
     position: relative;
 }
-.pc3-emt {
+.pc3s1-emt {
     --spx-ref-width: 390;
     --spx-resolver-type: scale;
     width: 100%;
@@ -9059,6 +10382,195 @@
     align-self: start;
     justify-self: center;
     margin-top: 0px;
+    margin-bottom: 0px;
+    margin-left: 0px;
+    margin-right: 0px;
+    position: relative;
+}
+.pc3s2-sl-ic {
+    --spx-ref-width: 390;
+    --spx-resolver-type: scale;
+    min-width: --spx(0);
+    @origami-target internal-container-content-wrapper {
+        display: grid;
+        grid-template-columns: minmax(0px, 1fr);
+        grid-template-rows: auto;
+        padding-top: 2px;
+        padding-right: 2px;
+        padding-bottom: 2px;
+        padding-left: 2px;
+    }
+}
+.pc3s2-sl-bg {
+    --spx-ref-width: 390;
+    --spx-resolver-type: scale;
+    width: auto;
+    height: auto;
+    align-self: stretch;
+    justify-self: stretch;
+    grid-row: 1 / -1;
+    grid-column: 1 / -1;
+    position: relative;
+}
+.pc3s2-rep {
+    --spx-ref-width: 390;
+    --spx-resolver-type: scale;
+    width: 100%;
+    height: auto;
+    min-width: 0px;
+    grid-row: 1 / 2;
+    grid-column: 1 / 2;
+    align-self: start;
+    justify-self: start;
+    margin-top: 0px;
+    margin-bottom: 0px;
+    margin-left: 0px;
+    margin-right: 0px;
+    position: relative;
+}
+.pc3s2-it {
+    --spx-ref-width: 390;
+    --spx-resolver-type: scale;
+    min-width: --spx(0);
+    @origami-target internal-container-content-wrapper {
+        display: grid;
+        grid-template-columns: 76px minmax(0px, 1fr);
+        grid-template-rows: min-content min-content 1fr;
+        row-gap: 0px;
+        column-gap: 12px;
+        padding-top: 8px;
+        padding-bottom: 8px;
+        padding-left: 8px;
+        padding-right: 8px;
+    }
+}
+.pc3s2-itbg {
+    --spx-ref-width: 390;
+    --spx-resolver-type: scale;
+    width: auto;
+    height: auto;
+    align-self: stretch;
+    justify-self: stretch;
+    grid-row: 1 / -1;
+    grid-column: 1 / -1;
+    position: relative;
+}
+.pc3s2-img {
+    --spx-ref-width: 390;
+    --spx-resolver-type: scale;
+    width: 76px;
+    aspect-ratio: 1 / 1;
+    min-width: 0px;
+    grid-row: 1 / 4;
+    grid-column: 1 / 2;
+    align-self: center;
+    justify-self: start;
+    margin-top: 0px;
+    margin-bottom: 0px;
+    margin-left: 0px;
+    margin-right: 0px;
+    position: relative;
+}
+.pc3s2-nm {
+    --spx-ref-width: 390;
+    --spx-resolver-type: scale;
+    width: 100%;
+    height: auto;
+    min-width: 0px;
+    grid-row: 1 / 2;
+    grid-column: 2 / 3;
+    align-self: start;
+    justify-self: start;
+    margin-top: 0px;
+    margin-bottom: 2px;
+    margin-left: 0px;
+    margin-right: 0px;
+    position: relative;
+}
+.pc3s2-pr {
+    --spx-ref-width: 390;
+    --spx-resolver-type: scale;
+    width: 100%;
+    height: auto;
+    min-width: 0px;
+    grid-row: 2 / 3;
+    grid-column: 2 / 3;
+    align-self: start;
+    justify-self: start;
+    margin-top: 0px;
+    margin-bottom: 6px;
+    margin-left: 0px;
+    margin-right: 0px;
+    position: relative;
+}
+.pc3s2-bt {
+    --spx-ref-width: 390;
+    --spx-resolver-type: scale;
+    width: max-content;
+    height: auto;
+    min-width: 0px;
+    grid-row: 3 / 4;
+    grid-column: 2 / 3;
+    align-self: end;
+    justify-self: start;
+    margin-top: 0px;
+    margin-bottom: 0px;
+    margin-left: 0px;
+    margin-right: 0px;
+    position: relative;
+}
+.pc3s2-em {
+    --spx-ref-width: 390;
+    --spx-resolver-type: scale;
+    min-width: --spx(0);
+    @origami-target internal-container-content-wrapper {
+        display: grid;
+        grid-template-columns: minmax(0px, 1fr);
+        grid-template-rows: 1fr;
+        padding-top: 16px;
+        padding-bottom: 16px;
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+}
+.pc3s2-embg {
+    --spx-ref-width: 390;
+    --spx-resolver-type: scale;
+    width: auto;
+    height: auto;
+    align-self: stretch;
+    justify-self: stretch;
+    grid-row: 1 / -1;
+    grid-column: 1 / -1;
+    position: relative;
+}
+.pc3s2-emt {
+    --spx-ref-width: 390;
+    --spx-resolver-type: scale;
+    width: 100%;
+    height: auto;
+    min-width: 0px;
+    grid-row: 1 / 2;
+    grid-column: 1 / 2;
+    align-self: start;
+    justify-self: center;
+    margin-top: 0px;
+    margin-bottom: 0px;
+    margin-left: 0px;
+    margin-right: 0px;
+    position: relative;
+}
+.pc3-ss {
+    --spx-ref-width: 390;
+    --spx-resolver-type: scale;
+    width: 100%;
+    height: 560px;
+    min-width: 0px;
+    grid-row: 2 / 3;
+    grid-column: 1 / 2;
+    align-self: start;
+    justify-self: start;
+    margin-top: 12px;
     margin-bottom: 0px;
     margin-left: 0px;
     margin-right: 0px;
@@ -9087,7 +10599,7 @@
         grid-template-columns: minmax(0px, 1fr);
         grid-template-rows: min-content 1fr;
         padding-top: 24px;
-        padding-bottom: 20px;
+        padding-bottom: 16px;
         padding-left: 16px;
         padding-right: 16px;
         --content-max-width: var(--contentMaxWidth, 99999999999px);
@@ -9115,7 +10627,7 @@
     align-self: start;
     justify-self: start;
     margin-top: 0px;
-    margin-bottom: 6px;
+    margin-bottom: 4px;
     margin-left: 0px;
     margin-right: 0px;
     position: relative;
@@ -9131,7 +10643,7 @@
     align-self: start;
     justify-self: start;
     margin-top: 0px;
-    margin-bottom: 8px;
+    margin-bottom: 4px;
     margin-left: 0px;
     margin-right: 0px;
     position: relative;
@@ -9143,22 +10655,6 @@
     height: auto;
     min-width: 0px;
     grid-row: 3 / 4;
-    grid-column: 1 / 2;
-    align-self: start;
-    justify-self: start;
-    margin-top: 0px;
-    margin-bottom: 16px;
-    margin-left: 0px;
-    margin-right: 0px;
-    position: relative;
-}
-.pc4-all {
-    --spx-ref-width: 390;
-    --spx-resolver-type: scale;
-    width: max-content;
-    height: auto;
-    min-width: 0px;
-    grid-row: 4 / 5;
     grid-column: 1 / 2;
     align-self: start;
     justify-self: start;
@@ -9192,7 +10688,7 @@
     @origami-target internal-container-content-wrapper {
         display: grid;
         grid-template-columns: minmax(0px, 1fr);
-        grid-template-rows: min-content min-content min-content 1fr;
+        grid-template-rows: min-content min-content 1fr;
         row-gap: 0px;
         column-gap: 0px;
         padding-top: 0px;
@@ -9201,11 +10697,27 @@
         padding-left: 0px;
     }
 }
+.pc4-all {
+    --spx-ref-width: 390;
+    --spx-resolver-type: scale;
+    width: max-content;
+    height: auto;
+    min-width: 0px;
+    grid-row: 2 / 3;
+    grid-column: 1 / 2;
+    align-self: center;
+    justify-self: end;
+    margin-top: 12px;
+    margin-bottom: 0px;
+    margin-left: 0px;
+    margin-right: 0px;
+    position: relative;
+}
 .pc4-bimg {
     --spx-ref-width: 390;
     --spx-resolver-type: scale;
     width: 100%;
-    height: 190px;
+    height: 80px;
     min-width: 0px;
     grid-row: 1 / 2;
     grid-column: 1 / 2;
@@ -9224,8 +10736,8 @@
     height: auto;
     min-width: 0px;
     min-height: 0px;
-    grid-row: 2 / 3;
-    grid-column: 1 / 2;
+    grid-row: 1 / 3;
+    grid-column: 2 / 3;
     align-self: center;
     justify-self: start;
     margin-top: 0px;
@@ -9244,10 +10756,10 @@
         grid-template-rows: 1fr;
         row-gap: 0px;
         column-gap: 0px;
-        padding-top: 10px;
-        padding-right: 10px;
-        padding-bottom: 10px;
-        padding-left: 10px;
+        padding-top: 6px;
+        padding-right: 6px;
+        padding-bottom: 6px;
+        padding-left: 6px;
     }
 }
 .pc4-bp-bg {
@@ -9284,14 +10796,14 @@
     min-width: --spx(0);
     @origami-target internal-container-content-wrapper {
         display: grid;
-        grid-template-columns: minmax(0px, 1fr);
-        grid-template-rows: min-content 1fr;
-        row-gap: 20px;
-        column-gap: 20px;
-        padding-top: 24px;
-        padding-right: 20px;
-        padding-bottom: 20px;
-        padding-left: 20px;
+        grid-template-columns: minmax(0px, 1fr) 96px;
+        grid-template-rows: min-content min-content;
+        row-gap: 12px;
+        column-gap: 12px;
+        padding-top: 16px;
+        padding-right: 14px;
+        padding-bottom: 16px;
+        padding-left: 16px;
     }
 }
 .pc4-bn-bg {
@@ -9305,37 +10817,21 @@
     grid-column: 1 / -1;
     position: relative;
 }
-.pc4-rep {
-    --spx-ref-width: 390;
-    --spx-resolver-type: scale;
-    width: 100%;
-    height: auto;
-    min-width: 0px;
-    grid-row: 2 / 3;
-    grid-column: 1 / 2;
-    align-self: start;
-    justify-self: start;
-    margin-top: 16px;
-    margin-bottom: 0px;
-    margin-left: 0px;
-    margin-right: 0px;
-    position: relative;
-}
-.pc4-it {
+.pc4s1-sl-ic {
     --spx-ref-width: 390;
     --spx-resolver-type: scale;
     min-width: --spx(0);
     @origami-target internal-container-content-wrapper {
         display: grid;
         grid-template-columns: minmax(0px, 1fr);
-        grid-template-rows: min-content min-content min-content 1fr;
-        padding-top: 10px;
-        padding-bottom: 10px;
-        padding-left: 10px;
-        padding-right: 10px;
+        grid-template-rows: auto;
+        padding-top: 2px;
+        padding-right: 2px;
+        padding-bottom: 2px;
+        padding-left: 2px;
     }
 }
-.pc4-itbg {
+.pc4s1-sl-bg {
     --spx-ref-width: 390;
     --spx-resolver-type: scale;
     width: auto;
@@ -9346,62 +10842,105 @@
     grid-column: 1 / -1;
     position: relative;
 }
-.pc4-img {
+.pc4s1-rep {
     --spx-ref-width: 390;
     --spx-resolver-type: scale;
     width: 100%;
-    aspect-ratio: 1 / 1;
+    height: auto;
     min-width: 0px;
     grid-row: 1 / 2;
     grid-column: 1 / 2;
     align-self: start;
     justify-self: start;
     margin-top: 0px;
-    margin-bottom: 8px;
+    margin-bottom: 0px;
     margin-left: 0px;
     margin-right: 0px;
     position: relative;
 }
-.pc4-nm {
+.pc4s1-it {
+    --spx-ref-width: 390;
+    --spx-resolver-type: scale;
+    min-width: --spx(0);
+    @origami-target internal-container-content-wrapper {
+        display: grid;
+        grid-template-columns: 76px minmax(0px, 1fr);
+        grid-template-rows: min-content min-content 1fr;
+        row-gap: 0px;
+        column-gap: 12px;
+        padding-top: 8px;
+        padding-bottom: 8px;
+        padding-left: 8px;
+        padding-right: 8px;
+    }
+}
+.pc4s1-itbg {
+    --spx-ref-width: 390;
+    --spx-resolver-type: scale;
+    width: auto;
+    height: auto;
+    align-self: stretch;
+    justify-self: stretch;
+    grid-row: 1 / -1;
+    grid-column: 1 / -1;
+    position: relative;
+}
+.pc4s1-img {
+    --spx-ref-width: 390;
+    --spx-resolver-type: scale;
+    width: 76px;
+    aspect-ratio: 1 / 1;
+    min-width: 0px;
+    grid-row: 1 / 4;
+    grid-column: 1 / 2;
+    align-self: center;
+    justify-self: start;
+    margin-top: 0px;
+    margin-bottom: 0px;
+    margin-left: 0px;
+    margin-right: 0px;
+    position: relative;
+}
+.pc4s1-nm {
+    --spx-ref-width: 390;
+    --spx-resolver-type: scale;
+    width: 100%;
+    height: auto;
+    min-width: 0px;
+    grid-row: 1 / 2;
+    grid-column: 2 / 3;
+    align-self: start;
+    justify-self: start;
+    margin-top: 0px;
+    margin-bottom: 2px;
+    margin-left: 0px;
+    margin-right: 0px;
+    position: relative;
+}
+.pc4s1-pr {
     --spx-ref-width: 390;
     --spx-resolver-type: scale;
     width: 100%;
     height: auto;
     min-width: 0px;
     grid-row: 2 / 3;
-    grid-column: 1 / 2;
+    grid-column: 2 / 3;
     align-self: start;
     justify-self: start;
     margin-top: 0px;
-    margin-bottom: 4px;
+    margin-bottom: 6px;
     margin-left: 0px;
     margin-right: 0px;
     position: relative;
 }
-.pc4-pr {
+.pc4s1-bt {
     --spx-ref-width: 390;
     --spx-resolver-type: scale;
-    width: 100%;
+    width: max-content;
     height: auto;
     min-width: 0px;
     grid-row: 3 / 4;
-    grid-column: 1 / 2;
-    align-self: start;
-    justify-self: start;
-    margin-top: 0px;
-    margin-bottom: 8px;
-    margin-left: 0px;
-    margin-right: 0px;
-    position: relative;
-}
-.pc4-bt {
-    --spx-ref-width: 390;
-    --spx-resolver-type: scale;
-    width: 100%;
-    height: auto;
-    min-width: 0px;
-    grid-row: 4 / 5;
-    grid-column: 1 / 2;
+    grid-column: 2 / 3;
     align-self: end;
     justify-self: start;
     margin-top: 0px;
@@ -9410,7 +10949,7 @@
     margin-right: 0px;
     position: relative;
 }
-.pc4-em {
+.pc4s1-em {
     --spx-ref-width: 390;
     --spx-resolver-type: scale;
     min-width: --spx(0);
@@ -9424,7 +10963,7 @@
         padding-right: 16px;
     }
 }
-.pc4-embg {
+.pc4s1-embg {
     --spx-ref-width: 390;
     --spx-resolver-type: scale;
     width: auto;
@@ -9435,7 +10974,7 @@
     grid-column: 1 / -1;
     position: relative;
 }
-.pc4-emt {
+.pc4s1-emt {
     --spx-ref-width: 390;
     --spx-resolver-type: scale;
     width: 100%;
@@ -9446,6 +10985,195 @@
     align-self: start;
     justify-self: center;
     margin-top: 0px;
+    margin-bottom: 0px;
+    margin-left: 0px;
+    margin-right: 0px;
+    position: relative;
+}
+.pc4s2-sl-ic {
+    --spx-ref-width: 390;
+    --spx-resolver-type: scale;
+    min-width: --spx(0);
+    @origami-target internal-container-content-wrapper {
+        display: grid;
+        grid-template-columns: minmax(0px, 1fr);
+        grid-template-rows: auto;
+        padding-top: 2px;
+        padding-right: 2px;
+        padding-bottom: 2px;
+        padding-left: 2px;
+    }
+}
+.pc4s2-sl-bg {
+    --spx-ref-width: 390;
+    --spx-resolver-type: scale;
+    width: auto;
+    height: auto;
+    align-self: stretch;
+    justify-self: stretch;
+    grid-row: 1 / -1;
+    grid-column: 1 / -1;
+    position: relative;
+}
+.pc4s2-rep {
+    --spx-ref-width: 390;
+    --spx-resolver-type: scale;
+    width: 100%;
+    height: auto;
+    min-width: 0px;
+    grid-row: 1 / 2;
+    grid-column: 1 / 2;
+    align-self: start;
+    justify-self: start;
+    margin-top: 0px;
+    margin-bottom: 0px;
+    margin-left: 0px;
+    margin-right: 0px;
+    position: relative;
+}
+.pc4s2-it {
+    --spx-ref-width: 390;
+    --spx-resolver-type: scale;
+    min-width: --spx(0);
+    @origami-target internal-container-content-wrapper {
+        display: grid;
+        grid-template-columns: 76px minmax(0px, 1fr);
+        grid-template-rows: min-content min-content 1fr;
+        row-gap: 0px;
+        column-gap: 12px;
+        padding-top: 8px;
+        padding-bottom: 8px;
+        padding-left: 8px;
+        padding-right: 8px;
+    }
+}
+.pc4s2-itbg {
+    --spx-ref-width: 390;
+    --spx-resolver-type: scale;
+    width: auto;
+    height: auto;
+    align-self: stretch;
+    justify-self: stretch;
+    grid-row: 1 / -1;
+    grid-column: 1 / -1;
+    position: relative;
+}
+.pc4s2-img {
+    --spx-ref-width: 390;
+    --spx-resolver-type: scale;
+    width: 76px;
+    aspect-ratio: 1 / 1;
+    min-width: 0px;
+    grid-row: 1 / 4;
+    grid-column: 1 / 2;
+    align-self: center;
+    justify-self: start;
+    margin-top: 0px;
+    margin-bottom: 0px;
+    margin-left: 0px;
+    margin-right: 0px;
+    position: relative;
+}
+.pc4s2-nm {
+    --spx-ref-width: 390;
+    --spx-resolver-type: scale;
+    width: 100%;
+    height: auto;
+    min-width: 0px;
+    grid-row: 1 / 2;
+    grid-column: 2 / 3;
+    align-self: start;
+    justify-self: start;
+    margin-top: 0px;
+    margin-bottom: 2px;
+    margin-left: 0px;
+    margin-right: 0px;
+    position: relative;
+}
+.pc4s2-pr {
+    --spx-ref-width: 390;
+    --spx-resolver-type: scale;
+    width: 100%;
+    height: auto;
+    min-width: 0px;
+    grid-row: 2 / 3;
+    grid-column: 2 / 3;
+    align-self: start;
+    justify-self: start;
+    margin-top: 0px;
+    margin-bottom: 6px;
+    margin-left: 0px;
+    margin-right: 0px;
+    position: relative;
+}
+.pc4s2-bt {
+    --spx-ref-width: 390;
+    --spx-resolver-type: scale;
+    width: max-content;
+    height: auto;
+    min-width: 0px;
+    grid-row: 3 / 4;
+    grid-column: 2 / 3;
+    align-self: end;
+    justify-self: start;
+    margin-top: 0px;
+    margin-bottom: 0px;
+    margin-left: 0px;
+    margin-right: 0px;
+    position: relative;
+}
+.pc4s2-em {
+    --spx-ref-width: 390;
+    --spx-resolver-type: scale;
+    min-width: --spx(0);
+    @origami-target internal-container-content-wrapper {
+        display: grid;
+        grid-template-columns: minmax(0px, 1fr);
+        grid-template-rows: 1fr;
+        padding-top: 16px;
+        padding-bottom: 16px;
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+}
+.pc4s2-embg {
+    --spx-ref-width: 390;
+    --spx-resolver-type: scale;
+    width: auto;
+    height: auto;
+    align-self: stretch;
+    justify-self: stretch;
+    grid-row: 1 / -1;
+    grid-column: 1 / -1;
+    position: relative;
+}
+.pc4s2-emt {
+    --spx-ref-width: 390;
+    --spx-resolver-type: scale;
+    width: 100%;
+    height: auto;
+    min-width: 0px;
+    grid-row: 1 / 2;
+    grid-column: 1 / 2;
+    align-self: start;
+    justify-self: center;
+    margin-top: 0px;
+    margin-bottom: 0px;
+    margin-left: 0px;
+    margin-right: 0px;
+    position: relative;
+}
+.pc4-ss {
+    --spx-ref-width: 390;
+    --spx-resolver-type: scale;
+    width: 100%;
+    height: 560px;
+    min-width: 0px;
+    grid-row: 2 / 3;
+    grid-column: 1 / 2;
+    align-self: start;
+    justify-self: start;
+    margin-top: 12px;
     margin-bottom: 0px;
     margin-left: 0px;
     margin-right: 0px;
@@ -9474,7 +11202,7 @@
         grid-template-columns: minmax(0px, 1fr);
         grid-template-rows: min-content 1fr;
         padding-top: 24px;
-        padding-bottom: 20px;
+        padding-bottom: 16px;
         padding-left: 16px;
         padding-right: 16px;
         --content-max-width: var(--contentMaxWidth, 99999999999px);

@@ -1074,18 +1074,18 @@
 .pc1-t {
     --spx-ref-width: 1280;
     --spx-resolver-type: scale;
-    font: var(--wst-heading-2-font);
-    color: var(--wst-heading-2-color);
-    letter-spacing: var(--wst-heading-2-letter-spacing);
-    text-decoration-line: var(--wst-heading-2-text-decoration);
+    font: var(--wst-heading-3-font);
+    color: var(--wst-heading-3-color);
+    letter-spacing: var(--wst-heading-3-letter-spacing);
+    text-decoration-line: var(--wst-heading-3-text-decoration);
 }
 .pc1-s {
     --spx-ref-width: 1280;
     --spx-resolver-type: scale;
-    font: var(--wst-paragraph-2-font);
+    font: var(--wst-paragraph-3-font);
     color: var(--wst-shade-3-color);
-    letter-spacing: var(--wst-paragraph-2-letter-spacing);
-    text-decoration-line: var(--wst-paragraph-2-text-decoration);
+    letter-spacing: var(--wst-paragraph-3-letter-spacing);
+    text-decoration-line: var(--wst-paragraph-3-text-decoration);
 }
 .pc1-all {
     @apply --button-primary;
@@ -1152,21 +1152,28 @@
     --backgroundImage: none;
     --backgroundColorOpacity: 1;
 }
-.pc1-rep {
+.pc1s1-sl-bg {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    --backgroundColor: transparent;
+    --backgroundImage: none;
+    --backgroundColorOpacity: 1;
+}
+.pc1s1-rep {
     --spx-ref-width: 1280;
     --spx-resolver-type: scale;
     padding-top: --spx(0);
     padding-bottom: --spx(0);
     padding-inline-end: --spx(0);
     padding-inline-start: --spx(0);
-    --row-gap: --spx(20);
-    --column-gap: --spx(20);
-    --column-count: 4;
+    --row-gap: --spx(16);
+    --column-gap: --spx(16);
+    --column-count: 5;
 }
-.pc1-rep {
+.pc1s1-rep {
     --preset: cards;
 }
-.pc1-it {
+.pc1s1-it {
     --spx-ref-width: 1280;
     --spx-resolver-type: scale;
     --borderBottomStyle: var(--wst-box-secondary-border-bottom-style);
@@ -1188,48 +1195,48 @@
     --borderTopColor: var(--wst-box-secondary-border-top-color);
     --borderEndEndRadius: var(--wst-box-secondary-border-bottom-right-radius);
 }
-.pc1-itbg {
+.pc1s1-itbg {
     --spx-ref-width: 1280;
     --spx-resolver-type: scale;
     --backgroundColor: var(--wst-box-secondary-background-color);
     --backgroundImage: var(--wst-box-secondary-background-image);
     --backgroundColorOpacity: var(--wst-box-secondary-background-color-opacity);
 }
-.pc1-nm {
+.pc1s1-nm {
     --spx-ref-width: 1280;
     --spx-resolver-type: scale;
-    font: var(--wst-paragraph-2-font);
-    color: var(--wst-paragraph-2-color);
-    letter-spacing: var(--wst-paragraph-2-letter-spacing);
-    text-decoration-line: var(--wst-paragraph-2-text-decoration);
+    font: var(--wst-paragraph-3-font);
+    color: var(--wst-paragraph-3-color);
+    letter-spacing: var(--wst-paragraph-3-letter-spacing);
+    text-decoration-line: var(--wst-paragraph-3-text-decoration);
 }
-.pc1-pr {
+.pc1s1-pr {
     --spx-ref-width: 1280;
     --spx-resolver-type: scale;
     --row-gap: --spx(2);
     --align-items: start;
 }
-.pc1-pr .price-current-selling-price {
+.pc1s1-pr .price-current-selling-price {
     --spx-ref-width: 1280;
     --spx-resolver-type: scale;
     color: var(--wst-base-2-color);
-    font-size: --spx(18);
+    font-size: --spx(17);
 }
-.pc1-bt {
+.pc1s1-bt {
     @apply --button-primary;
     --preset: baseButton;
 }
-.pc1-bt .label {
+.pc1s1-bt .label {
     @apply --button-primary-label;
 }
-.pc1-embg {
+.pc1s1-embg {
     --spx-ref-width: 1280;
     --spx-resolver-type: scale;
     --backgroundColor: var(--wst-shade-1-color);
     --backgroundImage: none;
     --backgroundColorOpacity: 1;
 }
-.pc1-emt {
+.pc1s1-emt {
     --spx-ref-width: 1280;
     --spx-resolver-type: scale;
     font: var(--wst-paragraph-2-font);
@@ -1237,6 +1244,109 @@
     letter-spacing: var(--wst-paragraph-2-letter-spacing);
     text-decoration-line: var(--wst-paragraph-2-text-decoration);
     text-align: center;
+}
+.pc1s2-sl-bg {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    --backgroundColor: transparent;
+    --backgroundImage: none;
+    --backgroundColorOpacity: 1;
+}
+.pc1s2-rep {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    padding-top: --spx(0);
+    padding-bottom: --spx(0);
+    padding-inline-end: --spx(0);
+    padding-inline-start: --spx(0);
+    --row-gap: --spx(16);
+    --column-gap: --spx(16);
+    --column-count: 5;
+}
+.pc1s2-rep {
+    --preset: cards;
+}
+.pc1s2-it {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    --borderBottomStyle: var(--wst-box-secondary-border-bottom-style);
+    --backdropFilter: var(--wst-box-secondary-backdrop-filter);
+    --borderBottomWidth: var(--wst-box-secondary-border-bottom-width);
+    --borderBottomColor: var(--wst-box-secondary-border-bottom-color);
+    --borderStartEndRadius: var(--wst-box-secondary-border-top-right-radius);
+    --boxShadow: var(--wst-box-secondary-box-shadow);
+    --borderInlineEndWidth: var(--wst-box-secondary-border-right-width);
+    --borderTopWidth: var(--wst-box-secondary-border-top-width);
+    --borderInlineStartColor: var(--wst-box-secondary-border-left-color);
+    --borderStartStartRadius: var(--wst-box-secondary-border-top-left-radius);
+    --borderInlineStartWidth: var(--wst-box-secondary-border-left-width);
+    --borderTopStyle: var(--wst-box-secondary-border-top-style);
+    --borderEndStartRadius: var(--wst-box-secondary-border-bottom-left-radius);
+    --borderInlineStartStyle: var(--wst-box-secondary-border-left-style);
+    --borderInlineEndStyle: var(--wst-box-secondary-border-right-style);
+    --borderInlineEndColor: var(--wst-box-secondary-border-right-color);
+    --borderTopColor: var(--wst-box-secondary-border-top-color);
+    --borderEndEndRadius: var(--wst-box-secondary-border-bottom-right-radius);
+}
+.pc1s2-itbg {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    --backgroundColor: var(--wst-box-secondary-background-color);
+    --backgroundImage: var(--wst-box-secondary-background-image);
+    --backgroundColorOpacity: var(--wst-box-secondary-background-color-opacity);
+}
+.pc1s2-nm {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    font: var(--wst-paragraph-3-font);
+    color: var(--wst-paragraph-3-color);
+    letter-spacing: var(--wst-paragraph-3-letter-spacing);
+    text-decoration-line: var(--wst-paragraph-3-text-decoration);
+}
+.pc1s2-pr {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    --row-gap: --spx(2);
+    --align-items: start;
+}
+.pc1s2-pr .price-current-selling-price {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    color: var(--wst-base-2-color);
+    font-size: --spx(17);
+}
+.pc1s2-bt {
+    @apply --button-primary;
+    --preset: baseButton;
+}
+.pc1s2-bt .label {
+    @apply --button-primary-label;
+}
+.pc1s2-embg {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    --backgroundColor: var(--wst-shade-1-color);
+    --backgroundImage: none;
+    --backgroundColorOpacity: 1;
+}
+.pc1s2-emt {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    font: var(--wst-paragraph-2-font);
+    color: var(--wst-shade-3-color);
+    letter-spacing: var(--wst-paragraph-2-letter-spacing);
+    text-decoration-line: var(--wst-paragraph-2-text-decoration);
+    text-align: center;
+}
+.pc1-ss {
+    --preset: base;
+}
+.pc1-ss .slideshow-pagination {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    --dot-bg-color: #E6E0D8;
+    --dot-width: 8px;
+    --dot-height: 8px;
 }
 .prod-construccion-bg {
     --spx-ref-width: 1280;
@@ -1258,18 +1368,18 @@
 .pc2-t {
     --spx-ref-width: 1280;
     --spx-resolver-type: scale;
-    font: var(--wst-heading-2-font);
-    color: var(--wst-heading-2-color);
-    letter-spacing: var(--wst-heading-2-letter-spacing);
-    text-decoration-line: var(--wst-heading-2-text-decoration);
+    font: var(--wst-heading-3-font);
+    color: var(--wst-heading-3-color);
+    letter-spacing: var(--wst-heading-3-letter-spacing);
+    text-decoration-line: var(--wst-heading-3-text-decoration);
 }
 .pc2-s {
     --spx-ref-width: 1280;
     --spx-resolver-type: scale;
-    font: var(--wst-paragraph-2-font);
+    font: var(--wst-paragraph-3-font);
     color: var(--wst-shade-3-color);
-    letter-spacing: var(--wst-paragraph-2-letter-spacing);
-    text-decoration-line: var(--wst-paragraph-2-text-decoration);
+    letter-spacing: var(--wst-paragraph-3-letter-spacing);
+    text-decoration-line: var(--wst-paragraph-3-text-decoration);
 }
 .pc2-all {
     @apply --button-primary;
@@ -1336,21 +1446,28 @@
     --backgroundImage: none;
     --backgroundColorOpacity: 1;
 }
-.pc2-rep {
+.pc2s1-sl-bg {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    --backgroundColor: transparent;
+    --backgroundImage: none;
+    --backgroundColorOpacity: 1;
+}
+.pc2s1-rep {
     --spx-ref-width: 1280;
     --spx-resolver-type: scale;
     padding-top: --spx(0);
     padding-bottom: --spx(0);
     padding-inline-end: --spx(0);
     padding-inline-start: --spx(0);
-    --row-gap: --spx(20);
-    --column-gap: --spx(20);
-    --column-count: 4;
+    --row-gap: --spx(16);
+    --column-gap: --spx(16);
+    --column-count: 5;
 }
-.pc2-rep {
+.pc2s1-rep {
     --preset: cards;
 }
-.pc2-it {
+.pc2s1-it {
     --spx-ref-width: 1280;
     --spx-resolver-type: scale;
     --borderBottomStyle: var(--wst-box-secondary-border-bottom-style);
@@ -1372,48 +1489,48 @@
     --borderTopColor: var(--wst-box-secondary-border-top-color);
     --borderEndEndRadius: var(--wst-box-secondary-border-bottom-right-radius);
 }
-.pc2-itbg {
+.pc2s1-itbg {
     --spx-ref-width: 1280;
     --spx-resolver-type: scale;
     --backgroundColor: var(--wst-box-secondary-background-color);
     --backgroundImage: var(--wst-box-secondary-background-image);
     --backgroundColorOpacity: var(--wst-box-secondary-background-color-opacity);
 }
-.pc2-nm {
+.pc2s1-nm {
     --spx-ref-width: 1280;
     --spx-resolver-type: scale;
-    font: var(--wst-paragraph-2-font);
-    color: var(--wst-paragraph-2-color);
-    letter-spacing: var(--wst-paragraph-2-letter-spacing);
-    text-decoration-line: var(--wst-paragraph-2-text-decoration);
+    font: var(--wst-paragraph-3-font);
+    color: var(--wst-paragraph-3-color);
+    letter-spacing: var(--wst-paragraph-3-letter-spacing);
+    text-decoration-line: var(--wst-paragraph-3-text-decoration);
 }
-.pc2-pr {
+.pc2s1-pr {
     --spx-ref-width: 1280;
     --spx-resolver-type: scale;
     --row-gap: --spx(2);
     --align-items: start;
 }
-.pc2-pr .price-current-selling-price {
+.pc2s1-pr .price-current-selling-price {
     --spx-ref-width: 1280;
     --spx-resolver-type: scale;
     color: var(--wst-base-2-color);
-    font-size: --spx(18);
+    font-size: --spx(17);
 }
-.pc2-bt {
+.pc2s1-bt {
     @apply --button-primary;
     --preset: baseButton;
 }
-.pc2-bt .label {
+.pc2s1-bt .label {
     @apply --button-primary-label;
 }
-.pc2-embg {
+.pc2s1-embg {
     --spx-ref-width: 1280;
     --spx-resolver-type: scale;
     --backgroundColor: var(--wst-shade-1-color);
     --backgroundImage: none;
     --backgroundColorOpacity: 1;
 }
-.pc2-emt {
+.pc2s1-emt {
     --spx-ref-width: 1280;
     --spx-resolver-type: scale;
     font: var(--wst-paragraph-2-font);
@@ -1421,6 +1538,109 @@
     letter-spacing: var(--wst-paragraph-2-letter-spacing);
     text-decoration-line: var(--wst-paragraph-2-text-decoration);
     text-align: center;
+}
+.pc2s2-sl-bg {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    --backgroundColor: transparent;
+    --backgroundImage: none;
+    --backgroundColorOpacity: 1;
+}
+.pc2s2-rep {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    padding-top: --spx(0);
+    padding-bottom: --spx(0);
+    padding-inline-end: --spx(0);
+    padding-inline-start: --spx(0);
+    --row-gap: --spx(16);
+    --column-gap: --spx(16);
+    --column-count: 5;
+}
+.pc2s2-rep {
+    --preset: cards;
+}
+.pc2s2-it {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    --borderBottomStyle: var(--wst-box-secondary-border-bottom-style);
+    --backdropFilter: var(--wst-box-secondary-backdrop-filter);
+    --borderBottomWidth: var(--wst-box-secondary-border-bottom-width);
+    --borderBottomColor: var(--wst-box-secondary-border-bottom-color);
+    --borderStartEndRadius: var(--wst-box-secondary-border-top-right-radius);
+    --boxShadow: var(--wst-box-secondary-box-shadow);
+    --borderInlineEndWidth: var(--wst-box-secondary-border-right-width);
+    --borderTopWidth: var(--wst-box-secondary-border-top-width);
+    --borderInlineStartColor: var(--wst-box-secondary-border-left-color);
+    --borderStartStartRadius: var(--wst-box-secondary-border-top-left-radius);
+    --borderInlineStartWidth: var(--wst-box-secondary-border-left-width);
+    --borderTopStyle: var(--wst-box-secondary-border-top-style);
+    --borderEndStartRadius: var(--wst-box-secondary-border-bottom-left-radius);
+    --borderInlineStartStyle: var(--wst-box-secondary-border-left-style);
+    --borderInlineEndStyle: var(--wst-box-secondary-border-right-style);
+    --borderInlineEndColor: var(--wst-box-secondary-border-right-color);
+    --borderTopColor: var(--wst-box-secondary-border-top-color);
+    --borderEndEndRadius: var(--wst-box-secondary-border-bottom-right-radius);
+}
+.pc2s2-itbg {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    --backgroundColor: var(--wst-box-secondary-background-color);
+    --backgroundImage: var(--wst-box-secondary-background-image);
+    --backgroundColorOpacity: var(--wst-box-secondary-background-color-opacity);
+}
+.pc2s2-nm {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    font: var(--wst-paragraph-3-font);
+    color: var(--wst-paragraph-3-color);
+    letter-spacing: var(--wst-paragraph-3-letter-spacing);
+    text-decoration-line: var(--wst-paragraph-3-text-decoration);
+}
+.pc2s2-pr {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    --row-gap: --spx(2);
+    --align-items: start;
+}
+.pc2s2-pr .price-current-selling-price {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    color: var(--wst-base-2-color);
+    font-size: --spx(17);
+}
+.pc2s2-bt {
+    @apply --button-primary;
+    --preset: baseButton;
+}
+.pc2s2-bt .label {
+    @apply --button-primary-label;
+}
+.pc2s2-embg {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    --backgroundColor: var(--wst-shade-1-color);
+    --backgroundImage: none;
+    --backgroundColorOpacity: 1;
+}
+.pc2s2-emt {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    font: var(--wst-paragraph-2-font);
+    color: var(--wst-shade-3-color);
+    letter-spacing: var(--wst-paragraph-2-letter-spacing);
+    text-decoration-line: var(--wst-paragraph-2-text-decoration);
+    text-align: center;
+}
+.pc2-ss {
+    --preset: base;
+}
+.pc2-ss .slideshow-pagination {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    --dot-bg-color: #E6E0D8;
+    --dot-width: 8px;
+    --dot-height: 8px;
 }
 .prod-compresores-bg {
     --spx-ref-width: 1280;
@@ -1442,18 +1662,18 @@
 .pc3-t {
     --spx-ref-width: 1280;
     --spx-resolver-type: scale;
-    font: var(--wst-heading-2-font);
-    color: var(--wst-heading-2-color);
-    letter-spacing: var(--wst-heading-2-letter-spacing);
-    text-decoration-line: var(--wst-heading-2-text-decoration);
+    font: var(--wst-heading-3-font);
+    color: var(--wst-heading-3-color);
+    letter-spacing: var(--wst-heading-3-letter-spacing);
+    text-decoration-line: var(--wst-heading-3-text-decoration);
 }
 .pc3-s {
     --spx-ref-width: 1280;
     --spx-resolver-type: scale;
-    font: var(--wst-paragraph-2-font);
+    font: var(--wst-paragraph-3-font);
     color: var(--wst-shade-3-color);
-    letter-spacing: var(--wst-paragraph-2-letter-spacing);
-    text-decoration-line: var(--wst-paragraph-2-text-decoration);
+    letter-spacing: var(--wst-paragraph-3-letter-spacing);
+    text-decoration-line: var(--wst-paragraph-3-text-decoration);
 }
 .pc3-all {
     @apply --button-primary;
@@ -1520,21 +1740,28 @@
     --backgroundImage: none;
     --backgroundColorOpacity: 1;
 }
-.pc3-rep {
+.pc3s1-sl-bg {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    --backgroundColor: transparent;
+    --backgroundImage: none;
+    --backgroundColorOpacity: 1;
+}
+.pc3s1-rep {
     --spx-ref-width: 1280;
     --spx-resolver-type: scale;
     padding-top: --spx(0);
     padding-bottom: --spx(0);
     padding-inline-end: --spx(0);
     padding-inline-start: --spx(0);
-    --row-gap: --spx(20);
-    --column-gap: --spx(20);
-    --column-count: 4;
+    --row-gap: --spx(16);
+    --column-gap: --spx(16);
+    --column-count: 5;
 }
-.pc3-rep {
+.pc3s1-rep {
     --preset: cards;
 }
-.pc3-it {
+.pc3s1-it {
     --spx-ref-width: 1280;
     --spx-resolver-type: scale;
     --borderBottomStyle: var(--wst-box-secondary-border-bottom-style);
@@ -1556,48 +1783,48 @@
     --borderTopColor: var(--wst-box-secondary-border-top-color);
     --borderEndEndRadius: var(--wst-box-secondary-border-bottom-right-radius);
 }
-.pc3-itbg {
+.pc3s1-itbg {
     --spx-ref-width: 1280;
     --spx-resolver-type: scale;
     --backgroundColor: var(--wst-box-secondary-background-color);
     --backgroundImage: var(--wst-box-secondary-background-image);
     --backgroundColorOpacity: var(--wst-box-secondary-background-color-opacity);
 }
-.pc3-nm {
+.pc3s1-nm {
     --spx-ref-width: 1280;
     --spx-resolver-type: scale;
-    font: var(--wst-paragraph-2-font);
-    color: var(--wst-paragraph-2-color);
-    letter-spacing: var(--wst-paragraph-2-letter-spacing);
-    text-decoration-line: var(--wst-paragraph-2-text-decoration);
+    font: var(--wst-paragraph-3-font);
+    color: var(--wst-paragraph-3-color);
+    letter-spacing: var(--wst-paragraph-3-letter-spacing);
+    text-decoration-line: var(--wst-paragraph-3-text-decoration);
 }
-.pc3-pr {
+.pc3s1-pr {
     --spx-ref-width: 1280;
     --spx-resolver-type: scale;
     --row-gap: --spx(2);
     --align-items: start;
 }
-.pc3-pr .price-current-selling-price {
+.pc3s1-pr .price-current-selling-price {
     --spx-ref-width: 1280;
     --spx-resolver-type: scale;
     color: var(--wst-base-2-color);
-    font-size: --spx(18);
+    font-size: --spx(17);
 }
-.pc3-bt {
+.pc3s1-bt {
     @apply --button-primary;
     --preset: baseButton;
 }
-.pc3-bt .label {
+.pc3s1-bt .label {
     @apply --button-primary-label;
 }
-.pc3-embg {
+.pc3s1-embg {
     --spx-ref-width: 1280;
     --spx-resolver-type: scale;
     --backgroundColor: var(--wst-shade-1-color);
     --backgroundImage: none;
     --backgroundColorOpacity: 1;
 }
-.pc3-emt {
+.pc3s1-emt {
     --spx-ref-width: 1280;
     --spx-resolver-type: scale;
     font: var(--wst-paragraph-2-font);
@@ -1605,6 +1832,109 @@
     letter-spacing: var(--wst-paragraph-2-letter-spacing);
     text-decoration-line: var(--wst-paragraph-2-text-decoration);
     text-align: center;
+}
+.pc3s2-sl-bg {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    --backgroundColor: transparent;
+    --backgroundImage: none;
+    --backgroundColorOpacity: 1;
+}
+.pc3s2-rep {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    padding-top: --spx(0);
+    padding-bottom: --spx(0);
+    padding-inline-end: --spx(0);
+    padding-inline-start: --spx(0);
+    --row-gap: --spx(16);
+    --column-gap: --spx(16);
+    --column-count: 5;
+}
+.pc3s2-rep {
+    --preset: cards;
+}
+.pc3s2-it {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    --borderBottomStyle: var(--wst-box-secondary-border-bottom-style);
+    --backdropFilter: var(--wst-box-secondary-backdrop-filter);
+    --borderBottomWidth: var(--wst-box-secondary-border-bottom-width);
+    --borderBottomColor: var(--wst-box-secondary-border-bottom-color);
+    --borderStartEndRadius: var(--wst-box-secondary-border-top-right-radius);
+    --boxShadow: var(--wst-box-secondary-box-shadow);
+    --borderInlineEndWidth: var(--wst-box-secondary-border-right-width);
+    --borderTopWidth: var(--wst-box-secondary-border-top-width);
+    --borderInlineStartColor: var(--wst-box-secondary-border-left-color);
+    --borderStartStartRadius: var(--wst-box-secondary-border-top-left-radius);
+    --borderInlineStartWidth: var(--wst-box-secondary-border-left-width);
+    --borderTopStyle: var(--wst-box-secondary-border-top-style);
+    --borderEndStartRadius: var(--wst-box-secondary-border-bottom-left-radius);
+    --borderInlineStartStyle: var(--wst-box-secondary-border-left-style);
+    --borderInlineEndStyle: var(--wst-box-secondary-border-right-style);
+    --borderInlineEndColor: var(--wst-box-secondary-border-right-color);
+    --borderTopColor: var(--wst-box-secondary-border-top-color);
+    --borderEndEndRadius: var(--wst-box-secondary-border-bottom-right-radius);
+}
+.pc3s2-itbg {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    --backgroundColor: var(--wst-box-secondary-background-color);
+    --backgroundImage: var(--wst-box-secondary-background-image);
+    --backgroundColorOpacity: var(--wst-box-secondary-background-color-opacity);
+}
+.pc3s2-nm {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    font: var(--wst-paragraph-3-font);
+    color: var(--wst-paragraph-3-color);
+    letter-spacing: var(--wst-paragraph-3-letter-spacing);
+    text-decoration-line: var(--wst-paragraph-3-text-decoration);
+}
+.pc3s2-pr {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    --row-gap: --spx(2);
+    --align-items: start;
+}
+.pc3s2-pr .price-current-selling-price {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    color: var(--wst-base-2-color);
+    font-size: --spx(17);
+}
+.pc3s2-bt {
+    @apply --button-primary;
+    --preset: baseButton;
+}
+.pc3s2-bt .label {
+    @apply --button-primary-label;
+}
+.pc3s2-embg {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    --backgroundColor: var(--wst-shade-1-color);
+    --backgroundImage: none;
+    --backgroundColorOpacity: 1;
+}
+.pc3s2-emt {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    font: var(--wst-paragraph-2-font);
+    color: var(--wst-shade-3-color);
+    letter-spacing: var(--wst-paragraph-2-letter-spacing);
+    text-decoration-line: var(--wst-paragraph-2-text-decoration);
+    text-align: center;
+}
+.pc3-ss {
+    --preset: base;
+}
+.pc3-ss .slideshow-pagination {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    --dot-bg-color: #E6E0D8;
+    --dot-width: 8px;
+    --dot-height: 8px;
 }
 .prod-jardineria-bg {
     --spx-ref-width: 1280;
@@ -1626,18 +1956,18 @@
 .pc4-t {
     --spx-ref-width: 1280;
     --spx-resolver-type: scale;
-    font: var(--wst-heading-2-font);
-    color: var(--wst-heading-2-color);
-    letter-spacing: var(--wst-heading-2-letter-spacing);
-    text-decoration-line: var(--wst-heading-2-text-decoration);
+    font: var(--wst-heading-3-font);
+    color: var(--wst-heading-3-color);
+    letter-spacing: var(--wst-heading-3-letter-spacing);
+    text-decoration-line: var(--wst-heading-3-text-decoration);
 }
 .pc4-s {
     --spx-ref-width: 1280;
     --spx-resolver-type: scale;
-    font: var(--wst-paragraph-2-font);
+    font: var(--wst-paragraph-3-font);
     color: var(--wst-shade-3-color);
-    letter-spacing: var(--wst-paragraph-2-letter-spacing);
-    text-decoration-line: var(--wst-paragraph-2-text-decoration);
+    letter-spacing: var(--wst-paragraph-3-letter-spacing);
+    text-decoration-line: var(--wst-paragraph-3-text-decoration);
 }
 .pc4-all {
     @apply --button-primary;
@@ -1704,21 +2034,28 @@
     --backgroundImage: none;
     --backgroundColorOpacity: 1;
 }
-.pc4-rep {
+.pc4s1-sl-bg {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    --backgroundColor: transparent;
+    --backgroundImage: none;
+    --backgroundColorOpacity: 1;
+}
+.pc4s1-rep {
     --spx-ref-width: 1280;
     --spx-resolver-type: scale;
     padding-top: --spx(0);
     padding-bottom: --spx(0);
     padding-inline-end: --spx(0);
     padding-inline-start: --spx(0);
-    --row-gap: --spx(20);
-    --column-gap: --spx(20);
-    --column-count: 4;
+    --row-gap: --spx(16);
+    --column-gap: --spx(16);
+    --column-count: 5;
 }
-.pc4-rep {
+.pc4s1-rep {
     --preset: cards;
 }
-.pc4-it {
+.pc4s1-it {
     --spx-ref-width: 1280;
     --spx-resolver-type: scale;
     --borderBottomStyle: var(--wst-box-secondary-border-bottom-style);
@@ -1740,48 +2077,48 @@
     --borderTopColor: var(--wst-box-secondary-border-top-color);
     --borderEndEndRadius: var(--wst-box-secondary-border-bottom-right-radius);
 }
-.pc4-itbg {
+.pc4s1-itbg {
     --spx-ref-width: 1280;
     --spx-resolver-type: scale;
     --backgroundColor: var(--wst-box-secondary-background-color);
     --backgroundImage: var(--wst-box-secondary-background-image);
     --backgroundColorOpacity: var(--wst-box-secondary-background-color-opacity);
 }
-.pc4-nm {
+.pc4s1-nm {
     --spx-ref-width: 1280;
     --spx-resolver-type: scale;
-    font: var(--wst-paragraph-2-font);
-    color: var(--wst-paragraph-2-color);
-    letter-spacing: var(--wst-paragraph-2-letter-spacing);
-    text-decoration-line: var(--wst-paragraph-2-text-decoration);
+    font: var(--wst-paragraph-3-font);
+    color: var(--wst-paragraph-3-color);
+    letter-spacing: var(--wst-paragraph-3-letter-spacing);
+    text-decoration-line: var(--wst-paragraph-3-text-decoration);
 }
-.pc4-pr {
+.pc4s1-pr {
     --spx-ref-width: 1280;
     --spx-resolver-type: scale;
     --row-gap: --spx(2);
     --align-items: start;
 }
-.pc4-pr .price-current-selling-price {
+.pc4s1-pr .price-current-selling-price {
     --spx-ref-width: 1280;
     --spx-resolver-type: scale;
     color: var(--wst-base-2-color);
-    font-size: --spx(18);
+    font-size: --spx(17);
 }
-.pc4-bt {
+.pc4s1-bt {
     @apply --button-primary;
     --preset: baseButton;
 }
-.pc4-bt .label {
+.pc4s1-bt .label {
     @apply --button-primary-label;
 }
-.pc4-embg {
+.pc4s1-embg {
     --spx-ref-width: 1280;
     --spx-resolver-type: scale;
     --backgroundColor: var(--wst-shade-1-color);
     --backgroundImage: none;
     --backgroundColorOpacity: 1;
 }
-.pc4-emt {
+.pc4s1-emt {
     --spx-ref-width: 1280;
     --spx-resolver-type: scale;
     font: var(--wst-paragraph-2-font);
@@ -1789,6 +2126,109 @@
     letter-spacing: var(--wst-paragraph-2-letter-spacing);
     text-decoration-line: var(--wst-paragraph-2-text-decoration);
     text-align: center;
+}
+.pc4s2-sl-bg {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    --backgroundColor: transparent;
+    --backgroundImage: none;
+    --backgroundColorOpacity: 1;
+}
+.pc4s2-rep {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    padding-top: --spx(0);
+    padding-bottom: --spx(0);
+    padding-inline-end: --spx(0);
+    padding-inline-start: --spx(0);
+    --row-gap: --spx(16);
+    --column-gap: --spx(16);
+    --column-count: 5;
+}
+.pc4s2-rep {
+    --preset: cards;
+}
+.pc4s2-it {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    --borderBottomStyle: var(--wst-box-secondary-border-bottom-style);
+    --backdropFilter: var(--wst-box-secondary-backdrop-filter);
+    --borderBottomWidth: var(--wst-box-secondary-border-bottom-width);
+    --borderBottomColor: var(--wst-box-secondary-border-bottom-color);
+    --borderStartEndRadius: var(--wst-box-secondary-border-top-right-radius);
+    --boxShadow: var(--wst-box-secondary-box-shadow);
+    --borderInlineEndWidth: var(--wst-box-secondary-border-right-width);
+    --borderTopWidth: var(--wst-box-secondary-border-top-width);
+    --borderInlineStartColor: var(--wst-box-secondary-border-left-color);
+    --borderStartStartRadius: var(--wst-box-secondary-border-top-left-radius);
+    --borderInlineStartWidth: var(--wst-box-secondary-border-left-width);
+    --borderTopStyle: var(--wst-box-secondary-border-top-style);
+    --borderEndStartRadius: var(--wst-box-secondary-border-bottom-left-radius);
+    --borderInlineStartStyle: var(--wst-box-secondary-border-left-style);
+    --borderInlineEndStyle: var(--wst-box-secondary-border-right-style);
+    --borderInlineEndColor: var(--wst-box-secondary-border-right-color);
+    --borderTopColor: var(--wst-box-secondary-border-top-color);
+    --borderEndEndRadius: var(--wst-box-secondary-border-bottom-right-radius);
+}
+.pc4s2-itbg {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    --backgroundColor: var(--wst-box-secondary-background-color);
+    --backgroundImage: var(--wst-box-secondary-background-image);
+    --backgroundColorOpacity: var(--wst-box-secondary-background-color-opacity);
+}
+.pc4s2-nm {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    font: var(--wst-paragraph-3-font);
+    color: var(--wst-paragraph-3-color);
+    letter-spacing: var(--wst-paragraph-3-letter-spacing);
+    text-decoration-line: var(--wst-paragraph-3-text-decoration);
+}
+.pc4s2-pr {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    --row-gap: --spx(2);
+    --align-items: start;
+}
+.pc4s2-pr .price-current-selling-price {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    color: var(--wst-base-2-color);
+    font-size: --spx(17);
+}
+.pc4s2-bt {
+    @apply --button-primary;
+    --preset: baseButton;
+}
+.pc4s2-bt .label {
+    @apply --button-primary-label;
+}
+.pc4s2-embg {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    --backgroundColor: var(--wst-shade-1-color);
+    --backgroundImage: none;
+    --backgroundColorOpacity: 1;
+}
+.pc4s2-emt {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    font: var(--wst-paragraph-2-font);
+    color: var(--wst-shade-3-color);
+    letter-spacing: var(--wst-paragraph-2-letter-spacing);
+    text-decoration-line: var(--wst-paragraph-2-text-decoration);
+    text-align: center;
+}
+.pc4-ss {
+    --preset: base;
+}
+.pc4-ss .slideshow-pagination {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    --dot-bg-color: #E6E0D8;
+    --dot-width: 8px;
+    --dot-height: 8px;
 }
 .prod-electrobombas-bg {
     --spx-ref-width: 1280;
@@ -2664,48 +3104,92 @@
     --spx-resolver-type: scale;
     font: normal normal 700 10px/1.3em archivo;
 }
-.pc1-rep {
+.pc1s1-rep {
     --spx-ref-width: 390;
     --spx-resolver-type: scale;
     padding-top: 0px;
     padding-bottom: 0px;
     padding-inline-end: 0px;
     padding-inline-start: 0px;
-    --row-gap: 12px;
-    --column-gap: 10px;
-    --column-count: 2;
+    --row-gap: 8px;
+    --column-gap: 8px;
+    --column-count: 1;
 }
-.pc2-rep {
+.pc1s2-rep {
     --spx-ref-width: 390;
     --spx-resolver-type: scale;
     padding-top: 0px;
     padding-bottom: 0px;
     padding-inline-end: 0px;
     padding-inline-start: 0px;
-    --row-gap: 12px;
-    --column-gap: 10px;
-    --column-count: 2;
+    --row-gap: 8px;
+    --column-gap: 8px;
+    --column-count: 1;
 }
-.pc3-rep {
+.pc2s1-rep {
     --spx-ref-width: 390;
     --spx-resolver-type: scale;
     padding-top: 0px;
     padding-bottom: 0px;
     padding-inline-end: 0px;
     padding-inline-start: 0px;
-    --row-gap: 12px;
-    --column-gap: 10px;
-    --column-count: 2;
+    --row-gap: 8px;
+    --column-gap: 8px;
+    --column-count: 1;
 }
-.pc4-rep {
+.pc2s2-rep {
     --spx-ref-width: 390;
     --spx-resolver-type: scale;
     padding-top: 0px;
     padding-bottom: 0px;
     padding-inline-end: 0px;
     padding-inline-start: 0px;
-    --row-gap: 12px;
-    --column-gap: 10px;
-    --column-count: 2;
+    --row-gap: 8px;
+    --column-gap: 8px;
+    --column-count: 1;
+}
+.pc3s1-rep {
+    --spx-ref-width: 390;
+    --spx-resolver-type: scale;
+    padding-top: 0px;
+    padding-bottom: 0px;
+    padding-inline-end: 0px;
+    padding-inline-start: 0px;
+    --row-gap: 8px;
+    --column-gap: 8px;
+    --column-count: 1;
+}
+.pc3s2-rep {
+    --spx-ref-width: 390;
+    --spx-resolver-type: scale;
+    padding-top: 0px;
+    padding-bottom: 0px;
+    padding-inline-end: 0px;
+    padding-inline-start: 0px;
+    --row-gap: 8px;
+    --column-gap: 8px;
+    --column-count: 1;
+}
+.pc4s1-rep {
+    --spx-ref-width: 390;
+    --spx-resolver-type: scale;
+    padding-top: 0px;
+    padding-bottom: 0px;
+    padding-inline-end: 0px;
+    padding-inline-start: 0px;
+    --row-gap: 8px;
+    --column-gap: 8px;
+    --column-count: 1;
+}
+.pc4s2-rep {
+    --spx-ref-width: 390;
+    --spx-resolver-type: scale;
+    padding-top: 0px;
+    padding-bottom: 0px;
+    padding-inline-end: 0px;
+    padding-inline-start: 0px;
+    --row-gap: 8px;
+    --column-gap: 8px;
+    --column-count: 1;
 }
 }

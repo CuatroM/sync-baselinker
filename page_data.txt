@@ -1,0 +1,21 @@
+{
+            type: 'Page',
+            id: 'c1dmp',
+            title: 'Home',
+            hideTitle: true,
+            icon: '',
+            descriptionSEO: 'Distribuidor de productos FEMA: generadores, compresores, hidrolavadoras, bombas, herramientas y repuestos. Pedí tu presupuesto por WhatsApp.',
+            metaKeywordsSEO: '',
+            pageTitleSEO: 'Alexis Nalbandian | Productos FEMA: equipos, herramientas y repuestos',
+            hidePage: false,
+            underConstruction: false,
+            tpaApplicationId: 0,
+            pageSecurity: { requireLogin: false },
+            pageBackgrounds: {
+                desktop: { custom: true, ref: { type: 'BackgroundMedia', color: '{color_11}', alignType: 'top', fittingType: 'fill', scrollType: 'fixed' }, isPreset: true },
+                mobile: { custom: true, ref: { type: 'BackgroundMedia', color: '{color_11}', alignType: 'top', fittingType: 'fill', scrollType: 'fixed', colorOverlay: '', colorOverlayOpacity: 0 }, isPreset: true, mediaSizing: 'viewport' },
+            },
+            translationData: { uriSEOTranslated: false },
+            ignoreBottomBottomAnchors: true,
+            ogImage: '',
+        }

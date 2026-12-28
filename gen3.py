@@ -136,63 +136,82 @@ PCATS = [("Construcción", "531d7c5d-7f5e-4ff0-8681-acfae0a09f73", "construccion
          ("Jardinería", "297698f1-a892-45bf-832f-91ed5ab27d4f", "jardineria", "Motosierras, desmalezadoras y equipos para el parque."),
          ("Electrobombas", "e83b935c-a1b3-4d45-bcad-40fb993dd2a3", "electrobombas", "Bombas de agua sumergibles, periféricas y centrífugas.")]
 PROV = {}
+SHOW = {"construccion": ["0fb3ba82-e67c-4915-b4d9-489ff51ebf49", "0fb7f0e1-b60b-4e73-ab6f-2837d2aca6d1"],
+        "compresores": ["0ff25bd7-939d-4d56-a4fc-679935a8fa9d", "9301ec61-8e8a-46d3-9108-265c22cea54b"],
+        "jardineria": ["1acf281b-8037-4e4f-be8c-b34e83d3481d", "528a1b3d-1bd8-4090-a86b-aa83ac56fd02"],
+        "electrobombas": ["9f56a2fa-7f14-4e84-8e8b-5f14c704edf7", "652d90b2-dda6-4249-8e15-74139690e51a"]}
+PH = "{ name: 'Producto', uri: 'ebd955_c345bee0236449f7b7099b641aa74049~mv2.png', width: 460, height: 460, alt: '' }"
+def prod_rep(q):
+    """Repeater de 5 productos (una diapositiva). q = prefijo de clases."""
+    lay(f"{q}-rep", ["width: 100%", "height: auto", "min-width: 0px", "grid-row: 1 / 2", "grid-column: 1 / 2", "align-self: start", "justify-self: start", "margin-top: --spx(0)", "margin-bottom: --spx(0)", "margin-left: --spx(0)", "margin-right: --spx(0)", "position: relative"],
+                    ["width: 100%", "height: auto", "min-width: 0px", "grid-row: 1 / 2", "grid-column: 1 / 2", "align-self: start", "justify-self: start", "margin-top: 0px", "margin-bottom: 0px", "margin-left: 0px", "margin-right: 0px", "position: relative"])
+    rule(S, f"{q}-rep", ["padding-top: --spx(0)", "padding-bottom: --spx(0)", "padding-inline-end: --spx(0)", "padding-inline-start: --spx(0)", "--row-gap: --spx(16)", "--column-gap: --spx(16)", "--column-count: 5"], D)
+    S.append(f".{q}-rep {{\n    --preset: cards;\n}}")
+    rule(SM, f"{q}-rep", ["padding-top: 0px", "padding-bottom: 0px", "padding-inline-end: 0px", "padding-inline-start: 0px", "--row-gap: 8px", "--column-gap: 8px", "--column-count: 1"], M)
+    ic_rule(f"{q}-it", ["display: grid", "grid-template-columns: minmax(0px, 1fr)", "grid-template-rows: min-content min-content min-content 1fr", "row-gap: --spx(0)", "column-gap: --spx(0)", "padding-top: --spx(12)", "padding-bottom: --spx(12)", "padding-left: --spx(12)", "padding-right: --spx(12)"],
+                       ["display: grid", "grid-template-columns: 76px minmax(0px, 1fr)", "grid-template-rows: min-content min-content 1fr", "row-gap: 0px", "column-gap: 12px", "padding-top: 8px", "padding-bottom: 8px", "padding-left: 8px", "padding-right: 8px"])
+    sty(f"{q}-it", BOX("secondary")); bg_layout(f"{q}-itbg"); sty(f"{q}-itbg", BOXBG("secondary"))
+    lay(f"{q}-img", ["width: 100%", "aspect-ratio: 1 / 1", "min-width: 0px", "grid-row: 1 / 2", "grid-column: 1 / 2", "align-self: start", "justify-self: start", "margin-top: --spx(0)", "margin-bottom: --spx(10)", "margin-left: --spx(0)", "margin-right: --spx(0)", "position: relative"],
+                    ["width: 76px", "aspect-ratio: 1 / 1", "min-width: 0px", "grid-row: 1 / 4", "grid-column: 1 / 2", "align-self: center", "justify-self: start", "margin-top: 0px", "margin-bottom: 0px", "margin-left: 0px", "margin-right: 0px", "position: relative"])
+    lay(f"{q}-nm", leaf("100%", R(2), C1, mb=4), leaf("100%", "1 / 2", "2 / 3", mb=2, unit="px"))
+    sty(f"{q}-nm", quartet("paragraph-3"))
+    lay(f"{q}-pr", leaf("100%", R(3), C1, mb=10), leaf("100%", "2 / 3", "2 / 3", mb=6, unit="px"))
+    rule(S, f"{q}-pr", ["--row-gap: --spx(2)", "--align-items: start"], D)
+    rule(S, f"{q}-pr .price-current-selling-price", ["color: var(--wst-base-2-color)", "font-size: --spx(17)"], D)
+    lay(f"{q}-bt", ["width: 100%", "height: auto", "min-width: 0px", f"grid-row: {R(4)}", f"grid-column: {C1}", "align-self: end", "justify-self: start", "margin-top: --spx(0)", "margin-bottom: --spx(0)", "margin-left: --spx(0)", "margin-right: --spx(0)", "position: relative"],
+                   ["width: max-content", "height: auto", "min-width: 0px", "grid-row: 3 / 4", "grid-column: 2 / 3", "align-self: end", "justify-self: start", "margin-top: 0px", "margin-bottom: 0px", "margin-left: 0px", "margin-right: 0px", "position: relative"])
+    btn_style(f"{q}-bt", "primary")
+    ic_rule(f"{q}-em", ["display: grid", "grid-template-columns: minmax(0px, 1fr)", "grid-template-rows: 1fr", "padding-top: --spx(24)", "padding-bottom: --spx(24)", "padding-left: --spx(24)", "padding-right: --spx(24)"],
+                       ["display: grid", "grid-template-columns: minmax(0px, 1fr)", "grid-template-rows: 1fr", "padding-top: 16px", "padding-bottom: 16px", "padding-left: 16px", "padding-right: 16px"])
+    bg_layout(f"{q}-embg"); sty(f"{q}-embg", fill("var(--wst-shade-1-color)"))
+    lay(f"{q}-emt", leaf("100%", R(1), C1, js="center"), leaf("100%", R(1), C1, js="center", unit="px"))
+    sty(f"{q}-emt", quartet("paragraph-2", "var(--wst-shade-3-color)", ["text-align: center"]))
+    return f"""<Repeater className="{q}-rep" items={{ctx('productItems', {{ from: useProductListContext }})}} renderItem={{item => (
+<ProductItemContextProvider productItem={{item}}>
+<InternalContainer className="{q}-it" backgroundLayer={{[<Background className="{q}-itbg" />]}}>
+<Image className="{q}-img" displayMode={{'fit'}} image={{ctx('mainMedia', {{ from: useProductContext, placeholder: {PH} }})}} link={{ctx('link', {{ from: useProductContext }})}} />
+<WRichText className="{q}-nm" richText={{fn(textToRichText, ctx('name', {{ from: useProductContext }}), textEnum('p'), {{ placeholder: {{ id: 'dataItem-{q}-nm', type: 'Builder.RichText', html: '<p>Producto</p>' }} }})}} />
+<ProductPrice className="{q}-pr" />
+<Button className="{q}-bt" label={{'Ver producto'}} link={{ctx('link', {{ from: useProductContext }})}} />
+</InternalContainer>
+</ProductItemContextProvider>
+)}} emptyStateContent={{
+<InternalContainer className="{q}-em" backgroundLayer={{[<Background className="{q}-embg" />]}}>
+<WRichText className="{q}-emt" richText={{{{ id: 'dataItem-{q}-emt', type: 'Builder.RichText', html: '<p>Estamos cargando los productos de esta categoría.</p>' }}}} />
+</InternalContainer>
+}} />"""
 for pi, (pname, pid_, pslug, psub) in enumerate(PCATS):
     p = f"pc{pi+1}"
     BIMG = {"construccion": ("horm10", "Hormigonera FEMA 400 litros"), "compresores": ("comp4", "Compresor FEMA a correa"), "jardineria": ("moto", "Motosierra FEMA"), "electrobombas": ("bombasum", "Electrobomba sumergible")}[pslug]
     BTXT = {"construccion": "Equipá tu obra", "compresores": "Aire para trabajar", "jardineria": "Tu parque al día", "electrobombas": "Agua cuando la necesitás"}[pslug]
     left = "\n".join([
-        text(f"{p}-e", f"<p>{pname}</p>", "paragraph-3", (R(1), C1), (R(1), C1), mb=(10, 6), color="var(--wst-accent-2-color)", extra=["text-transform: uppercase", "letter-spacing: 0.14em"]),
-        text(f"{p}-t", f"<h2>{BTXT}</h2>", "heading-2", (R(2), C1), (R(2), C1), mb=(12, 8)),
-        text(f"{p}-s", f"<p>{psub}</p>", "paragraph-2", (R(3), C1), (R(3), C1), w_d="90%", mb=(24, 16), color="var(--wst-shade-3-color)"),
-        button(f"{p}-all", f"Ver {pname.lower()}", "https://x", "primary", (R(4), C1), (R(4), C1), 220, w_m="max-content")])
+        text(f"{p}-e", f"<p>{pname}</p>", "paragraph-3", (R(1), C1), (R(1), C1), mb=(6, 4), color="var(--wst-accent-2-color)", extra=["text-transform: uppercase", "letter-spacing: 0.14em"]),
+        text(f"{p}-t", f"<h3>{BTXT}</h3>", "heading-3", (R(2), C1), (R(2), C1), mb=(6, 4)),
+        text(f"{p}-s", f"<p>{psub}</p>", "paragraph-3", (R(3), C1), (R(3), C1), w_d="95%", mb=(0, 0), color="var(--wst-shade-3-color)")])
     lbox = gridbox(f"{p}-bl", left, ["grid-row: 1 / 2", "grid-column: 1 / 2"], ["grid-row: 1 / 2", "grid-column: 1 / 2"], "minmax(0px, 1fr)", "minmax(0px, 1fr)",
-                   "min-content min-content min-content 1fr", "min-content min-content min-content 1fr", al="center")
-    pic = gridbox(f"{p}-bp", picture(f"{p}-bimg", IMG_ID[BIMG[0]], BIMG[1], (R(1), C1), (R(1), C1), 260, 190), ["grid-row: 1 / 2", "grid-column: 2 / 3"], ["grid-row: 2 / 3", "grid-column: 1 / 2"],
-                  "minmax(0px, 1fr)", "minmax(0px, 1fr)", "1fr", "1fr", (14,14,14,14), (10,10,10,10), al="center", paint="#FFFFFF")
-    head = gridbox(f"{p}-bn", lbox + "\n" + pic, [f"grid-row: {R(1)}", f"grid-column: {C1}"], [f"grid-row: {R(1)}", f"grid-column: {C1}"],
-                   "minmax(0px, 1.2fr) minmax(0px, 1fr)", "minmax(0px, 1fr)", "1fr", "min-content 1fr", (40, 48, 40, 56), (24, 20, 20, 20), 40, 20, paint="#F3F0EB" if pi % 2 == 0 else "#FFF1E0")
-    # repeater
-    lay(f"{p}-rep", ["width: 100%", "height: auto", "min-width: 0px", f"grid-row: {R(2)}", f"grid-column: {C1}", "align-self: start", "justify-self: start", "margin-top: --spx(22)", "margin-bottom: --spx(0)", "margin-left: --spx(0)", "margin-right: --spx(0)", "position: relative"],
-                    ["width: 100%", "height: auto", "min-width: 0px", f"grid-row: {R(2)}", f"grid-column: {C1}", "align-self: start", "justify-self: start", "margin-top: 16px", "margin-bottom: 0px", "margin-left: 0px", "margin-right: 0px", "position: relative"])
-    rule(S, f"{p}-rep", ["padding-top: --spx(0)", "padding-bottom: --spx(0)", "padding-inline-end: --spx(0)", "padding-inline-start: --spx(0)", "--row-gap: --spx(20)", "--column-gap: --spx(20)", "--column-count: 4"], D)
-    S.append(f".{p}-rep {{\n    --preset: cards;\n}}")
-    rule(SM, f"{p}-rep", ["padding-top: 0px", "padding-bottom: 0px", "padding-inline-end: 0px", "padding-inline-start: 0px", "--row-gap: 12px", "--column-gap: 10px", "--column-count: 2"], M)
-    ic_rule(f"{p}-it", ["display: grid", "grid-template-columns: minmax(0px, 1fr)", "grid-template-rows: min-content min-content min-content 1fr", "padding-top: --spx(14)", "padding-bottom: --spx(14)", "padding-left: --spx(14)", "padding-right: --spx(14)"],
-                       ["display: grid", "grid-template-columns: minmax(0px, 1fr)", "grid-template-rows: min-content min-content min-content 1fr", "padding-top: 10px", "padding-bottom: 10px", "padding-left: 10px", "padding-right: 10px"])
-    sty(f"{p}-it", BOX("secondary")); bg_layout(f"{p}-itbg"); sty(f"{p}-itbg", BOXBG("secondary"))
-    lay(f"{p}-img", ["width: 100%", "aspect-ratio: 1 / 1", "min-width: 0px", f"grid-row: {R(1)}", f"grid-column: {C1}", "align-self: start", "justify-self: start", "margin-top: --spx(0)", "margin-bottom: --spx(12)", "margin-left: --spx(0)", "margin-right: --spx(0)", "position: relative"],
-                    ["width: 100%", "aspect-ratio: 1 / 1", "min-width: 0px", f"grid-row: {R(1)}", f"grid-column: {C1}", "align-self: start", "justify-self: start", "margin-top: 0px", "margin-bottom: 8px", "margin-left: 0px", "margin-right: 0px", "position: relative"])
-    lay(f"{p}-nm", leaf("100%", R(2), C1, mb=6), leaf("100%", R(2), C1, mb=4, unit="px"))
-    sty(f"{p}-nm", quartet("paragraph-2"))
-    lay(f"{p}-pr", leaf("100%", R(3), C1, mb=12), leaf("100%", R(3), C1, mb=8, unit="px"))
-    rule(S, f"{p}-pr", ["--row-gap: --spx(2)", "--align-items: start"], D)
-    rule(S, f"{p}-pr .price-current-selling-price", ["color: var(--wst-base-2-color)", "font-size: --spx(18)"], D)
-    lay(f"{p}-bt", ["width: 100%", "height: auto", "min-width: 0px", f"grid-row: {R(4)}", f"grid-column: {C1}", "align-self: end", "justify-self: start", "margin-top: --spx(0)", "margin-bottom: --spx(0)", "margin-left: --spx(0)", "margin-right: --spx(0)", "position: relative"],
-                   ["width: 100%", "height: auto", "min-width: 0px", f"grid-row: {R(4)}", f"grid-column: {C1}", "align-self: end", "justify-self: start", "margin-top: 0px", "margin-bottom: 0px", "margin-left: 0px", "margin-right: 0px", "position: relative"])
-    btn_style(f"{p}-bt", "primary")
-    ic_rule(f"{p}-em", ["display: grid", "grid-template-columns: minmax(0px, 1fr)", "grid-template-rows: 1fr", "padding-top: --spx(24)", "padding-bottom: --spx(24)", "padding-left: --spx(24)", "padding-right: --spx(24)"],
-                       ["display: grid", "grid-template-columns: minmax(0px, 1fr)", "grid-template-rows: 1fr", "padding-top: 16px", "padding-bottom: 16px", "padding-left: 16px", "padding-right: 16px"])
-    bg_layout(f"{p}-embg"); sty(f"{p}-embg", fill("var(--wst-shade-1-color)"))
-    lay(f"{p}-emt", leaf("100%", R(1), C1, js="center"), leaf("100%", R(1), C1, js="center", unit="px"))
-    sty(f"{p}-emt", quartet("paragraph-2", "var(--wst-shade-3-color)", ["text-align: center"]))
-    rep = f"""<Repeater className="{p}-rep" items={{ctx('productItems', {{ from: useProductListContext }})}} renderItem={{item => (
-<ProductItemContextProvider productItem={{item}}>
-<InternalContainer className="{p}-it" backgroundLayer={{[<Background className="{p}-itbg" />]}}>
-<Image className="{p}-img" displayMode={{'fit'}} image={{ctx('mainMedia', {{ from: useProductContext, placeholder: {{ name: 'Producto', uri: 'ebd955_c345bee0236449f7b7099b641aa74049~mv2.png', width: 460, height: 460, alt: '' }} }})}} link={{ctx('link', {{ from: useProductContext }})}} />
-<WRichText className="{p}-nm" richText={{fn(textToRichText, ctx('name', {{ from: useProductContext }}), textEnum('p'), {{ placeholder: {{ id: 'dataItem-{p}-nm', type: 'Builder.RichText', html: '<p>Producto</p>' }} }})}} />
-<ProductPrice className="{p}-pr" />
-<Button className="{p}-bt" label={{'Ver producto'}} link={{ctx('link', {{ from: useProductContext }})}} />
-</InternalContainer>
-</ProductItemContextProvider>
-)}} emptyStateContent={{
-<InternalContainer className="{p}-em" backgroundLayer={{[<Background className="{p}-embg" />]}}>
-<WRichText className="{p}-emt" richText={{{{ id: 'dataItem-{p}-emt', type: 'Builder.RichText', html: '<p>Estamos cargando los productos de esta categoría.</p>' }}}} />
-</InternalContainer>
-}} />"""
+                   "min-content min-content 1fr", "min-content min-content 1fr", al="center")
+    allb = button(f"{p}-all", f"Ver {pname.lower()}", "https://x", "primary", ("1 / 2", "2 / 3"), (R(2), C1), 200, w_m="max-content", al="center", js="end", mt=(0, 12))
+    pic = gridbox(f"{p}-bp", picture(f"{p}-bimg", IMG_ID[BIMG[0]], BIMG[1], (R(1), C1), (R(1), C1), 96, 80), ["grid-row: 1 / 2", "grid-column: 3 / 4"], ["grid-row: 1 / 3", "grid-column: 2 / 3"],
+                  "minmax(0px, 1fr)", "minmax(0px, 1fr)", "1fr", "1fr", (8,8,8,8), (6,6,6,6), al="center", paint="#FFFFFF")
+    head = gridbox(f"{p}-bn", lbox + "\n" + allb + "\n" + pic, [f"grid-row: {R(1)}", f"grid-column: {C1}"], [f"grid-row: {R(1)}", f"grid-column: {C1}"],
+                   "minmax(0px, 1fr) max-content --spx(150)", "minmax(0px, 1fr) 96px", "1fr", "min-content min-content", (20, 24, 20, 36), (16, 14, 16, 16), 28, 12, paint="#F3F0EB" if pi % 2 == 0 else "#FFF1E0")
+    slides = []
+    for h, scid in enumerate(SHOW[pslug]):
+        q = f"{p}s{h+1}"; sc = f"{q}-sl"
+        for lst, ref, pd in ((L, D, "--spx(2)"), (LM, M, "2px")):
+            lst.append(f".{sc}-ic {{\n    --spx-ref-width: {ref};\n    --spx-resolver-type: scale;\n    min-width: --spx(0);\n    {wrap(['display: grid', 'grid-template-columns: minmax(0px, 1fr)', 'grid-template-rows: auto', f'padding-top: {pd}', f'padding-right: {pd}', f'padding-bottom: {pd}', f'padding-left: {pd}'])}\n}}")
+        bg_layout(f"{sc}-bg"); sty(f"{sc}-bg", ["--backgroundColor: transparent", "--backgroundImage: none", "--backgroundColorOpacity: 1"])
+        slides.append(f"{{ name: 'Productos {h+1}', content: (\n<InternalContainer className=\"{sc}-ic\" backgroundLayer={{[<Background className=\"{sc}-bg\" />]}}>\n<CategoryByIdContextProvider categoryId=\"{scid}\" productsPerPage={{5}}>\n" + prod_rep(q) + "\n</CategoryByIdContextProvider>\n</InternalContainer>\n) }")
+    ss = f"{p}-ss"
+    lay(ss, ["width: 100%", "height: --spx(410)", "min-width: 0px", f"grid-row: {R(2)}", f"grid-column: {C1}", "align-self: start", "justify-self: start", "margin-top: --spx(16)", "margin-bottom: --spx(0)", "margin-left: --spx(0)", "margin-right: --spx(0)", "position: relative"],
+            ["width: 100%", "height: 560px", "min-width: 0px", f"grid-row: {R(2)}", f"grid-column: {C1}", "align-self: start", "justify-self: start", "margin-top: 12px", "margin-bottom: 0px", "margin-left: 0px", "margin-right: 0px", "position: relative"])
+    S.append(f".{ss} {{\n    --preset: base;\n}}")
+    S.append(f".{ss} .slideshow-pagination {{\n    --spx-ref-width: 1280;\n    --spx-resolver-type: scale;\n    --dot-bg-color: #E6E0D8;\n    --dot-width: 8px;\n    --dot-height: 8px;\n}}")
+    car = f'<Slideshow className="{ss}" autoplay={{true}} loop={{true}} autoplayDelay={{4}} transitionType={{"slide"}} transitionDirection={{"rtl"}} transitionDuration={{1}} pauseOnHover={{true}} pauseButtonVisibility={{"never"}} slides={{[\n' + ",\n".join(slides) + "\n]} />"
+    car = _re.sub(r'<(\w+) className="([^"]+)"', lambda m: f'<{m.group(1)} id="{m.group(2)}" className="{m.group(2)}"', car)
     sid = f"prod-{pslug}"
-    sec(sid, 4 + pi, head + "\n" + rep, nrows=2, pads=((40 if pi else 48, 32, 64), (24, 20, 16)), bg="var(--wst-base-1-color)")
+    sec(sid, 4 + pi, head + "\n" + car, nrows=2, pads=((40 if pi else 48, 24, 64), (24, 16, 16)), bg="var(--wst-base-1-color)")
     PROV[sid] = (pid_, pslug)
-    sections[-1] = f'<CategoryByIdContextProvider categoryId="{pid_}" productsPerPage={{4}}>\n' + sections[-1] + "\n</CategoryByIdContextProvider>"
 
 # ===== SERVICIO TECNICO =====
 left = "\n".join([

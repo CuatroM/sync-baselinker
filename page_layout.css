@@ -1,0 +1,59 @@
+.c1dmp {
+    --spx-ref-width: 1265;
+    --spx-resolver-type: scale;
+    height: auto;
+    display: grid;
+    grid-template-columns: minmax(0px, 1fr);
+    grid-template-rows: auto auto auto auto auto auto auto auto;
+    overflow-x: clip;
+    overflow-y: clip;
+    --spx-stopper-max: var(--scaling_stopper_max, 9999px)
+}
+.comp-mb7ogqrp {
+    height: auto;
+    min-width: 0px;
+    min-height: --spx(0);
+    max-width: 99999px;
+    max-height: 99999px;
+    grid-row: 1 / 2;
+    grid-column: 1 / 2;
+    align-self: stretch;
+    justify-self: stretch;
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-template-rows: 1fr;
+    padding-top: --spx(0);
+    padding-bottom: --spx(0);
+    padding-left: --spx(0);
+    padding-right: --spx(0)
+}
+.comp-kbgakxmn {
+    --spx-ref-width: 1265;
+    --spx-resolver-type: scale;
+    height: auto;
+    min-width: 0px;
+    min-height: --spx(0);
+    max-width: 99999px;
+    max-height: 99999px;
+    grid-row: 8 / 9;
+    grid-column: 1 / 2;
+    align-self: stretch;
+    justify-self: stretch;
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-template-rows: 1fr;
+    padding-top: --spx(0);
+    padding-bottom: --spx(0);
+    padding-left: --spx(0);
+    padding-right: --spx(0)
+}
+.comp-muxt9fxx {
+    --spx-ref-width: 1280;
+    --spx-resolver-type: scale;
+    width: auto;
+    height: auto;
+    align-self: stretch;
+    justify-self: stretch;
+    grid-row: 1 / -1;
+    grid-column: 1 / -1
+}
