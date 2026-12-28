@@ -138,13 +138,22 @@ PCATS = [("Construcción", "531d7c5d-7f5e-4ff0-8681-acfae0a09f73", "construccion
 PROV = {}
 for pi, (pname, pid_, pslug, psub) in enumerate(PCATS):
     p = f"pc{pi+1}"
-    head = "\n".join([
-        text(f"{p}-t", f"<h3>{pname}</h3>", "heading-3", (R(1), C1), (R(1), C1), w_d="70%", w_m="60%", mb=(4, 2)),
-        text(f"{p}-s", f"<p>{psub}</p>", "paragraph-2", (R(2), C1), (R(2), C1), w_d="70%", color="var(--wst-shade-3-color)"),
-        button(f"{p}-all", "Ver todos", "https://x", "secondary", ("1 / 3", C1), (R(1), C1), 150, w_m="max-content", js="end", al="center")])
+    BIMG = {"construccion": ("horm10", "Hormigonera FEMA 400 litros"), "compresores": ("comp4", "Compresor FEMA a correa"), "jardineria": ("moto", "Motosierra FEMA"), "electrobombas": ("bombasum", "Electrobomba sumergible")}[pslug]
+    BTXT = {"construccion": "Equipá tu obra", "compresores": "Aire para trabajar", "jardineria": "Tu parque al día", "electrobombas": "Agua cuando la necesitás"}[pslug]
+    left = "\n".join([
+        text(f"{p}-e", f"<p>{pname}</p>", "paragraph-3", (R(1), C1), (R(1), C1), mb=(10, 6), color="var(--wst-accent-2-color)", extra=["text-transform: uppercase", "letter-spacing: 0.14em"]),
+        text(f"{p}-t", f"<h2>{BTXT}</h2>", "heading-2", (R(2), C1), (R(2), C1), mb=(12, 8)),
+        text(f"{p}-s", f"<p>{psub}</p>", "paragraph-2", (R(3), C1), (R(3), C1), w_d="90%", mb=(24, 16), color="var(--wst-shade-3-color)"),
+        button(f"{p}-all", f"Ver {pname.lower()}", "https://x", "primary", (R(4), C1), (R(4), C1), 220, w_m="max-content")])
+    lbox = gridbox(f"{p}-bl", left, ["grid-row: 1 / 2", "grid-column: 1 / 2"], ["grid-row: 1 / 2", "grid-column: 1 / 2"], "minmax(0px, 1fr)", "minmax(0px, 1fr)",
+                   "min-content min-content min-content 1fr", "min-content min-content min-content 1fr", al="center")
+    pic = gridbox(f"{p}-bp", picture(f"{p}-bimg", IMG_ID[BIMG[0]], BIMG[1], (R(1), C1), (R(1), C1), 260, 190), ["grid-row: 1 / 2", "grid-column: 2 / 3"], ["grid-row: 2 / 3", "grid-column: 1 / 2"],
+                  "minmax(0px, 1fr)", "minmax(0px, 1fr)", "1fr", "1fr", (14,14,14,14), (10,10,10,10), al="center", paint="#FFFFFF")
+    head = gridbox(f"{p}-bn", lbox + "\n" + pic, [f"grid-row: {R(1)}", f"grid-column: {C1}"], [f"grid-row: {R(1)}", f"grid-column: {C1}"],
+                   "minmax(0px, 1.2fr) minmax(0px, 1fr)", "minmax(0px, 1fr)", "1fr", "min-content 1fr", (40, 48, 40, 56), (24, 20, 20, 20), 40, 20, paint="#F3F0EB" if pi % 2 == 0 else "#FFF1E0")
     # repeater
-    lay(f"{p}-rep", ["width: 100%", "height: auto", "min-width: 0px", f"grid-row: {R(3)}", f"grid-column: {C1}", "align-self: start", "justify-self: start", "margin-top: --spx(22)", "margin-bottom: --spx(0)", "margin-left: --spx(0)", "margin-right: --spx(0)", "position: relative"],
-                    ["width: 100%", "height: auto", "min-width: 0px", f"grid-row: {R(3)}", f"grid-column: {C1}", "align-self: start", "justify-self: start", "margin-top: 16px", "margin-bottom: 0px", "margin-left: 0px", "margin-right: 0px", "position: relative"])
+    lay(f"{p}-rep", ["width: 100%", "height: auto", "min-width: 0px", f"grid-row: {R(2)}", f"grid-column: {C1}", "align-self: start", "justify-self: start", "margin-top: --spx(22)", "margin-bottom: --spx(0)", "margin-left: --spx(0)", "margin-right: --spx(0)", "position: relative"],
+                    ["width: 100%", "height: auto", "min-width: 0px", f"grid-row: {R(2)}", f"grid-column: {C1}", "align-self: start", "justify-self: start", "margin-top: 16px", "margin-bottom: 0px", "margin-left: 0px", "margin-right: 0px", "position: relative"])
     rule(S, f"{p}-rep", ["padding-top: --spx(0)", "padding-bottom: --spx(0)", "padding-inline-end: --spx(0)", "padding-inline-start: --spx(0)", "--row-gap: --spx(20)", "--column-gap: --spx(20)", "--column-count: 4"], D)
     S.append(f".{p}-rep {{\n    --preset: cards;\n}}")
     rule(SM, f"{p}-rep", ["padding-top: 0px", "padding-bottom: 0px", "padding-inline-end: 0px", "padding-inline-start: 0px", "--row-gap: 12px", "--column-gap: 10px", "--column-count: 2"], M)
@@ -181,7 +190,7 @@ for pi, (pname, pid_, pslug, psub) in enumerate(PCATS):
 </InternalContainer>
 }} />"""
     sid = f"prod-{pslug}"
-    sec(sid, 4 + pi, head + "\n" + rep, nrows=3, pads=((36 if pi else 48, 36, 64), (24, 24, 16)), bg="var(--wst-base-1-color)" if pi % 2 == 0 else "var(--wst-shade-1-color)")
+    sec(sid, 4 + pi, head + "\n" + rep, nrows=2, pads=((40 if pi else 48, 32, 64), (24, 20, 16)), bg="var(--wst-base-1-color)")
     PROV[sid] = (pid_, pslug)
     sections[-1] = f'<CategoryByIdContextProvider categoryId="{pid_}" productsPerPage={{4}}>\n' + sections[-1] + "\n</CategoryByIdContextProvider>"
 
