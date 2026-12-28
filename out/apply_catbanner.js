@@ -7,9 +7,18 @@ if (!s.includes('id="cbn"')) {
   if (!s.includes('wixEditorElements/boxcontainer')) s = s.replace("import { Button } from '@origami-wrappers/wixEditorElements/button'", "import { BoxContainer } from '@origami-wrappers/wixEditorElements/boxcontainer'\nimport { Button } from '@origami-wrappers/wixEditorElements/button'");
   fs.writeFileSync(D + 'structure.jsx', s);
 }
+function strip(c) {
+  let out = '', i = 0;
+  while (true) {
+    const m = c.slice(i).search(/\n[ \t]*\.cbn[\w-]* \{/); if (m < 0) { out += c.slice(i); break; }
+    const st = i + m; out += c.slice(i, st);
+    let j = c.indexOf('{', st), d = 0; for (; j < c.length; j++) { if (c[j] === '{') d++; else if (c[j] === '}') { d--; if (!d) break; } }
+    i = j + 1;
+  }
+  return out.replace(/display: none;\n\s*/g, '');
+}
 function patch(file, add, hideImg) {
-  let c = fs.readFileSync(D + file, 'utf8');
-  if (c.includes('.cbn {')) { console.log(file, 'already'); return; }
+  let c = strip(fs.readFileSync(D + file, 'utf8'));
   const mi = c.search(/\n@media[^{]*\{/); const mhead = c.slice(mi).match(/\n@media[^{]*\{/)[0];
   let desk = c.slice(0, mi), mob = c.slice(mi + mhead.length);
   if (hideImg) {
