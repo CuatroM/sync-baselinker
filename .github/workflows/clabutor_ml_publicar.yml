@@ -6,6 +6,9 @@ on:
       codigo:
         description: "Código TG-... (o la dirección completa) de una autorización recién hecha"
         required: true
+      dry_run:
+        description: "¿CREAR DE VERDAD? Poné 0 para crear (quedan pausadas). Con 1 solo simula y no crea nada"
+        default: "1"
       skus:
         description: "@clabutor_prueba (5), @clabutor_t1 … @clabutor_t9 (200 c/u), o SKU separados por coma"
         default: "@clabutor_prueba"
@@ -14,9 +17,6 @@ on:
         default: "150"
       stock:
         description: "Stock a publicar"
-        default: "1"
-      dry_run:
-        description: "1 = validar sin crear nada, 0 = crear (quedan pausadas)"
         default: "1"
       tipo:
         description: "gold_special = Clásica, gold_pro = Premium"
