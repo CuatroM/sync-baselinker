@@ -357,6 +357,9 @@ if JYA:  # J&A: marroquinería, bazar, regalería, textil, librería, juguetes
                   "Celulares y Teléfonos", "Electrónica, Audio y Video", "Salud y Equipamiento Médico"}
 RAICES_FAM = {   # familias que además pueden ir en otras categorías raíz
     "Gazebo": {"Hogar, Muebles y Jardín", "Deportes y Fitness"},
+    "Barredora Lavadora Aspiradora": {"Electrodomésticos y Aires Ac.", "Hogar, Muebles y Jardín"},
+    "Criquet para Trailer": {"Deportes y Fitness", "Hogar, Muebles y Jardín", "Autos, Motos y Otros"},
+    "Accesorios para Trailer": {"Deportes y Fitness", "Autos, Motos y Otros"},
     "Electrobombas": {"Hogar, Muebles y Jardín"},
     "Repuestos": {"Hogar, Muebles y Jardín", "Electrodomésticos y Aires Ac."},
     "Energía Solar": {"Hogar, Muebles y Jardín", "Electrodomésticos y Aires Ac."},
@@ -418,6 +421,10 @@ def categoria_por_nombre(nombres, raiz="MLA1500"):
 CAT_NOMBRE = [   # (expresión sobre el título, nombres de categoría a buscar dentro de Construcción)
     (r"^Juego 4 Paletas Alisadora", ["Equipos para la Construcción", "Equipos para Construcción", "Maquinaria", "Materiales de Construcción"]),
     (r"^(Malla|Esquinero|Perfil Esquinero|Tela de Refuerzo)", ["Materiales de Construcción", "Materiales para Construcción", "Equipos para la Construcción"]),
+    # (expresión, nombres, raíz): también se puede buscar en otra rama del árbol
+    (r"^(Barredora|Fregadora)", ["Fregadoras", "Barredoras", "Lavadoras de Pisos", "Lavadora de Pisos", "Limpieza Industrial"], "MLA1499"),   # Industrias y Oficinas
+    (r"^Criquet (Para )?Trailer|^Criquet Trimonero", ["Gatos para Trailer", "Criques", "Criquets", "Gatos"], "MLA1747"),                      # Accesorios para Vehículos
+    (r"^Criquet (Para )?Trailer|^Criquet Trimonero", ["Criques", "Criquets", "Gatos"], "MLA1500"),
 ]
 
 
@@ -579,9 +586,9 @@ def elegir_categoria(f, t):
         return categoria_repuesto(f, t)
     if CATEGORIAS.get(f["familia"]):
         return CATEGORIAS[f["familia"]]
-    for exp, nombres in ([] if DEL or TOR or ADV or CAR or JOL else CAT_NOMBRE):
+    for exp, nombres, *raiz in ([] if DEL or TOR or ADV or CAR or JOL else CAT_NOMBRE):
         if re.search(exp, t, re.I):
-            c = categoria_por_nombre(nombres)
+            c = categoria_por_nombre(nombres, *raiz)
             if c:
                 return c
     consultas = [t]
