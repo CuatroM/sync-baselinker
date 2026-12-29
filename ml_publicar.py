@@ -86,9 +86,9 @@ TITULOS = {   # títulos cuidados (máx. 60 caracteres); si no hay, se arma desd
     "69356755": "Bocha Enganche Trailer 2 Pulgadas Perno 3/4 Cromada Fema",
     "69356770": "Enganche Perno Y Bocha Triple 1 7/8 2 Y 2 5/16 Fema",
     "69356765": "Enganche Para Bocha Trailer 2 Galvanizado 1700 Kg Fema",
-    "69356827": "Criquet Para Trailer 10 Pulgadas 1000 Kg Fema",
-    "69356831": "Criquet Para Trailer Manija Superior 2500 Kg Fema",
-    "69356835": "Criquet Trailer Con Rueda Giratoria 6 Pulgadas 550 Kg Fema",
+    "69356827": "Criquet Para Trailer 10 Pulgadas 2267 Kg Fema",
+    "69356831": "Criquet Para Trailer 15 Pulgadas 2267 Kg Fema",
+    "69356835": "Criquet Trimonero Trailer Rueda Giratoria 6 453 Kg Fema",
 }
 CATEGORIAS = {   # categoría forzada por familia (si no, la sugiere Mercado Libre)
     "Aspiradora Polvo y Líquido": "MLA371973",

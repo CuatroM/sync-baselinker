@@ -2921,13 +2921,14 @@
  {
   "sku": "69356827",
   "familia": "Criquet para Trailer",
-  "nombre": "Criquet para Trailer 10\" 1000 kg",
+  "nombre": "Criquet para Trailer 10\" 2267 kg",
   "specs": {
    "Marca": "FEMA",
-   "Capacidad máxima": "1.000 kg",
-   "Altura máxima de elevación": "10\" (0,25 m)",
+   "Capacidad máxima": "2.267 kg",
+   "Altura máxima de elevación": "10\" (0,254 m)",
    "Largo extendido / recogido": "69 / 44 cm",
    "Ancho x profundidad": "18 x 14 cm",
+   "Medidas del embalaje": "47 x 18 x 16 cm",
    "Peso neto": "5 kg"
   },
   "dudas_confirmadas": [],
@@ -2937,16 +2938,17 @@
    "https://www.femacba.com.ar/mods/html/fil/Model/Product/11862/69356827-1.png.webp"
   ],
   "fuente": [
-   "PDF FEMA Nuevos Ingresos dic 2026 + web femacba.com.ar"
+   "PDF FEMA Accesorios para Trailer dic 2026 (tabla de especificaciones)"
   ]
  },
  {
   "sku": "69356831",
   "familia": "Criquet para Trailer",
-  "nombre": "Criquet para Trailer Manija Superior 2500 kg",
+  "nombre": "Criquet para Trailer 15\" 2267 kg",
   "specs": {
    "Marca": "FEMA",
-   "Capacidad máxima": "2.500 kg",
+   "Capacidad máxima": "2.267 kg",
+   "Altura máxima de elevación": "15\" (0,38 m)",
    "Largo extendido / recogido": "94 / 56 cm",
    "Ancho x profundidad": "18 x 14 cm",
    "Peso neto": "6,8 kg"
@@ -2958,20 +2960,21 @@
    "https://www.femacba.com.ar/mods/html/fil/Model/Product/24716/69356831-1.png.webp"
   ],
   "fuente": [
-   "PDF FEMA Nuevos Ingresos dic 2026 + web femacba.com.ar"
+   "PDF FEMA Accesorios para Trailer dic 2026 (tabla de especificaciones)"
   ]
  },
  {
   "sku": "69356835",
   "familia": "Criquet para Trailer",
-  "nombre": "Criquet para Trailer con Rueda Giratoria 6\" 550 kg",
+  "nombre": "Criquet Trimonero para Trailer con Rueda Giratoria 6\" 453 kg",
   "specs": {
    "Marca": "FEMA",
-   "Capacidad máxima": "550 kg",
+   "Capacidad máxima": "453 kg",
    "Altura máxima de elevación": "10\" (0,25 m)",
    "Rueda": "Giratoria de 6\"",
    "Largo extendido / recogido": "87 / 62 cm",
    "Ancho x profundidad": "20 x 15 cm",
+   "Medidas del embalaje": "64 x 17 x 17 cm",
    "Peso neto": "6 kg"
   },
   "dudas_confirmadas": [],
@@ -2981,7 +2984,7 @@
    "https://www.femacba.com.ar/mods/html/fil/Model/Product/16787/69356835-1.jpg.webp"
   ],
   "fuente": [
-   "PDF FEMA Nuevos Ingresos dic 2026 + web femacba.com.ar"
+   "PDF FEMA Accesorios para Trailer dic 2026 (tabla de especificaciones)"
   ]
  }
 ]
