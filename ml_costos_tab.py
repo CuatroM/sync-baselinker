@@ -5,7 +5,9 @@ MLA, SKU, título, costo sin IVA (BaseLinker), IVA, precio publicado, stock, cos
 Solo lee: no cambia nada en ML ni en BaseLinker. Se escribe en Google (acceso restringido), no en el repositorio.
 Costo sin IVA: FEMA en BaseLinker trae IVA (se le saca); el resto ya está sin IVA.
 """
+import json
 import os
+import time
 from concurrent.futures import ThreadPoolExecutor
 
 import yaml
