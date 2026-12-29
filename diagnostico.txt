@@ -1,0 +1,7 @@
+[2026-12-29 23:22:10] Conectado a Mercado Libre (usuario 3591706005)
+[2026-12-29 23:22:41] 9 publicaciones en la cuenta
+[2026-12-29 23:22:41]    Mercado Libre ya no permite el pedido múltiple (/items?ids=) en esta cuenta: se leen las publicaciones de a una
+[2026-12-29 23:22:42] #FEMA: 9
+[2026-12-29 23:22:45] Publicaciones revisadas: 9 | con datos para cargar: 7 | REAL
+[2026-12-29 23:22:45] Atributos: Código OEM: 4, Formato de venta: 3
+[2026-12-29 23:22:45] Resultado: Counter({'CARGADO': 7})
