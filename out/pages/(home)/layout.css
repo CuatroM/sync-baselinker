@@ -1012,7 +1012,7 @@
         column-gap: --spx(14);
         padding-top: --spx(2);
         padding-right: --spx(2);
-        padding-bottom: --spx(2);
+        padding-bottom: --spx(44);
         padding-left: --spx(2);
     }
 }
@@ -1647,7 +1647,7 @@
         column-gap: --spx(14);
         padding-top: --spx(2);
         padding-right: --spx(2);
-        padding-bottom: --spx(2);
+        padding-bottom: --spx(44);
         padding-left: --spx(2);
     }
 }
@@ -2621,7 +2621,7 @@
         grid-template-rows: auto;
         padding-top: --spx(2);
         padding-right: --spx(2);
-        padding-bottom: --spx(2);
+        padding-bottom: --spx(40);
         padding-left: --spx(2);
     }
 }
@@ -2794,7 +2794,7 @@
         grid-template-rows: auto;
         padding-top: --spx(2);
         padding-right: --spx(2);
-        padding-bottom: --spx(2);
+        padding-bottom: --spx(40);
         padding-left: --spx(2);
     }
 }
@@ -3224,7 +3224,7 @@
         grid-template-rows: auto;
         padding-top: --spx(2);
         padding-right: --spx(2);
-        padding-bottom: --spx(2);
+        padding-bottom: --spx(40);
         padding-left: --spx(2);
     }
 }
@@ -3397,7 +3397,7 @@
         grid-template-rows: auto;
         padding-top: --spx(2);
         padding-right: --spx(2);
-        padding-bottom: --spx(2);
+        padding-bottom: --spx(40);
         padding-left: --spx(2);
     }
 }
@@ -3827,7 +3827,7 @@
         grid-template-rows: auto;
         padding-top: --spx(2);
         padding-right: --spx(2);
-        padding-bottom: --spx(2);
+        padding-bottom: --spx(40);
         padding-left: --spx(2);
     }
 }
@@ -4000,7 +4000,7 @@
         grid-template-rows: auto;
         padding-top: --spx(2);
         padding-right: --spx(2);
-        padding-bottom: --spx(2);
+        padding-bottom: --spx(40);
         padding-left: --spx(2);
     }
 }
@@ -4430,7 +4430,7 @@
         grid-template-rows: auto;
         padding-top: --spx(2);
         padding-right: --spx(2);
-        padding-bottom: --spx(2);
+        padding-bottom: --spx(40);
         padding-left: --spx(2);
     }
 }
@@ -4603,7 +4603,7 @@
         grid-template-rows: auto;
         padding-top: --spx(2);
         padding-right: --spx(2);
-        padding-bottom: --spx(2);
+        padding-bottom: --spx(40);
         padding-left: --spx(2);
     }
 }
@@ -7495,7 +7495,7 @@
         column-gap: 8px;
         padding-top: 2px;
         padding-right: 2px;
-        padding-bottom: 2px;
+        padding-bottom: 40px;
         padding-left: 2px;
     }
 }
@@ -8130,7 +8130,7 @@
         column-gap: 8px;
         padding-top: 2px;
         padding-right: 2px;
-        padding-bottom: 2px;
+        padding-bottom: 40px;
         padding-left: 2px;
     }
 }
@@ -9104,7 +9104,7 @@
         grid-template-rows: auto;
         padding-top: 2px;
         padding-right: 2px;
-        padding-bottom: 2px;
+        padding-bottom: 40px;
         padding-left: 2px;
     }
 }
@@ -9277,7 +9277,7 @@
         grid-template-rows: auto;
         padding-top: 2px;
         padding-right: 2px;
-        padding-bottom: 2px;
+        padding-bottom: 40px;
         padding-left: 2px;
     }
 }
@@ -9707,7 +9707,7 @@
         grid-template-rows: auto;
         padding-top: 2px;
         padding-right: 2px;
-        padding-bottom: 2px;
+        padding-bottom: 40px;
         padding-left: 2px;
     }
 }
@@ -9880,7 +9880,7 @@
         grid-template-rows: auto;
         padding-top: 2px;
         padding-right: 2px;
-        padding-bottom: 2px;
+        padding-bottom: 40px;
         padding-left: 2px;
     }
 }
@@ -10310,7 +10310,7 @@
         grid-template-rows: auto;
         padding-top: 2px;
         padding-right: 2px;
-        padding-bottom: 2px;
+        padding-bottom: 40px;
         padding-left: 2px;
     }
 }
@@ -10483,7 +10483,7 @@
         grid-template-rows: auto;
         padding-top: 2px;
         padding-right: 2px;
-        padding-bottom: 2px;
+        padding-bottom: 40px;
         padding-left: 2px;
     }
 }
@@ -10913,7 +10913,7 @@
         grid-template-rows: auto;
         padding-top: 2px;
         padding-right: 2px;
-        padding-bottom: 2px;
+        padding-bottom: 40px;
         padding-left: 2px;
     }
 }
@@ -11086,7 +11086,7 @@
         grid-template-rows: auto;
         padding-top: 2px;
         padding-right: 2px;
-        padding-bottom: 2px;
+        padding-bottom: 40px;
         padding-left: 2px;
     }
 }

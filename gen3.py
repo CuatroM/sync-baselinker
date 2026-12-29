@@ -119,8 +119,8 @@ for si in range(2):
         tiles.append(gridbox(c, inner, [f"grid-row: 1 / 2", f"grid-column: {j+1} / {j+2}"], [f"grid-row: {j//3+1} / {j//3+2}", f"grid-column: {j%3+1} / {j%3+2}"],
                              "minmax(0px, 1fr)", "minmax(0px, 1fr)", "min-content 1fr", "min-content 1fr", (14,5,14,5), (8,3,8,3), al="stretch", js="stretch", paint=tints[i % 2]))
     sc = f"cs{si+1}"
-    for lst, ref, cl, rw, g, p in ((L, D, cols(8), "1fr", "--spx(14)", "--spx(2)"), (LM, M, cols(3), "auto auto auto", "8px", "2px")):
-        lst.append(f".{sc}-ic {{\n    --spx-ref-width: {ref};\n    --spx-resolver-type: scale;\n    min-width: --spx(0);\n    {wrap(['display: grid', f'grid-template-columns: {cl}', f'grid-template-rows: {rw}', f'row-gap: {g}', f'column-gap: {g}', f'padding-top: {p}', f'padding-right: {p}', f'padding-bottom: {p}', f'padding-left: {p}'])}\n}}")
+    for lst, ref, cl, rw, g, p, pb in ((L, D, cols(8), "1fr", "--spx(14)", "--spx(2)", "--spx(44)"), (LM, M, cols(3), "auto auto auto", "8px", "2px", "40px")):
+        lst.append(f".{sc}-ic {{\n    --spx-ref-width: {ref};\n    --spx-resolver-type: scale;\n    min-width: --spx(0);\n    {wrap(['display: grid', f'grid-template-columns: {cl}', f'grid-template-rows: {rw}', f'row-gap: {g}', f'column-gap: {g}', f'padding-top: {p}', f'padding-right: {p}', f'padding-bottom: {pb}', f'padding-left: {p}'])}\n}}")
     bg_layout(f"{sc}-bg"); sty(f"{sc}-bg", ["--backgroundColor: transparent", "--backgroundImage: none", "--backgroundColorOpacity: 1"])
     slides.append(f"{{ name: 'Categorías {si+1}', content: (\n<InternalContainer className=\"{sc}-ic\" backgroundLayer={{[<Background className=\"{sc}-bg\" />]}}>\n" + "\n".join(tiles) + "\n</InternalContainer>\n) }")
 lay("ctg", ["width: 100%", "height: --spx(250)", "min-width: 0px", f"grid-row: {R(2)}", f"grid-column: {C1}", "align-self: start", "justify-self: start", "margin-top: --spx(20)", "margin-bottom: --spx(0)", "margin-left: --spx(0)", "margin-right: --spx(0)", "position: relative"],
@@ -222,8 +222,8 @@ for pi, (pname, pid_, pslug, psub) in enumerate(PCATS):
     slides = []
     for h, scid in enumerate(SHOW[pslug]):
         q = f"{p}s{h+1}"; sc = f"{q}-sl"
-        for lst, ref, pd in ((L, D, "--spx(2)"), (LM, M, "2px")):
-            lst.append(f".{sc}-ic {{\n    --spx-ref-width: {ref};\n    --spx-resolver-type: scale;\n    min-width: --spx(0);\n    {wrap(['display: grid', 'grid-template-columns: minmax(0px, 1fr)', 'grid-template-rows: auto', f'padding-top: {pd}', f'padding-right: {pd}', f'padding-bottom: {pd}', f'padding-left: {pd}'])}\n}}")
+        for lst, ref, pd, pbb in ((L, D, "--spx(2)", "--spx(40)"), (LM, M, "2px", "40px")):
+            lst.append(f".{sc}-ic {{\n    --spx-ref-width: {ref};\n    --spx-resolver-type: scale;\n    min-width: --spx(0);\n    {wrap(['display: grid', 'grid-template-columns: minmax(0px, 1fr)', 'grid-template-rows: auto', f'padding-top: {pd}', f'padding-right: {pd}', f'padding-bottom: {pbb}', f'padding-left: {pd}'])}\n}}")
         bg_layout(f"{sc}-bg"); sty(f"{sc}-bg", ["--backgroundColor: transparent", "--backgroundImage: none", "--backgroundColorOpacity: 1"])
         slides.append(f"{{ name: 'Productos {h+1}', content: (\n<InternalContainer className=\"{sc}-ic\" backgroundLayer={{[<Background className=\"{sc}-bg\" />]}}>\n<CategoryByIdContextProvider categoryId=\"{scid}\" productsPerPage={{5}}>\n" + prod_rep(q) + "\n</CategoryByIdContextProvider>\n</InternalContainer>\n) }")
     ss = f"{p}-ss"
