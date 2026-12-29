@@ -36,6 +36,12 @@ elif PROV == "JOLDEN":   # sus publicaciones y los datos de la web de JOLDEN (fi
     FICHAS = {f["sku"]: f for f in json.load(open("datos/jolden_fichas.json", encoding="utf-8"))}
 else:
     ids = sorted(ml.ids_publicaciones(status="active") + ml.ids_publicaciones(status="paused"))
+SOLO = [x.strip() for x in (os.environ.get("SOLO") or "").split(",") if x.strip()]
+if SOLO:   # solo estas publicaciones (MLA); en FEMA además se usan los datos de las fichas del PDF/web
+    ids = SOLO
+    if PROV == "FEMA":
+        import json
+        FICHAS = {f["sku"]: f for f in json.load(open("datos/fichas_fema.json", encoding="utf-8"))}
 log(f"{len(ids)} publicaciones en la cuenta")
 
 _cats = {}
@@ -293,7 +299,7 @@ def desde_ficha_jolden(a, nombre, f, tl):
 
 
 def desde_ficha(a, nombre, f, tl):
-    if PROV == "JOLDEN":
+    if PROV == "JOLDEN" or (PROV == "FEMA" and SOLO):   # datos de las fichas (web/PDF): mismas reglas
         return desde_ficha_jolden(a, nombre, f, tl)
     n = nombre.lower()
     if re.match(r"rueda|equipo|cadena", tl, re.I) and n in ("peso máximo soportado", "con ruedas"):

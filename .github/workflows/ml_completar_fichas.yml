@@ -18,6 +18,9 @@ on:
       limite:
         description: "Procesar como máximo N (0 = todas)"
         default: "0"
+      solo:
+        description: "Opcional: solo estas publicaciones (MLA separados por coma). En FEMA usa también las fichas del PDF"
+        default: ""
 
 concurrency:
   group: mercadolibre
@@ -43,6 +46,7 @@ jobs:
           DRY_RUN: ${{ github.event.inputs.dry_run }}
           DESDE: ${{ github.event.inputs.desde }}
           LIMITE: ${{ github.event.inputs.limite }}
+          SOLO: ${{ github.event.inputs.solo }}
           ML_CLIENT_ID: ${{ secrets.ML_CLIENT_ID }}
           ML_CLIENT_SECRET: ${{ secrets.ML_CLIENT_SECRET }}
         run: |
