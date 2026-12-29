@@ -1,0 +1,45 @@
+name: Mercado Libre - Sincronizar PRECIO desde la planilla (pestaña Costos ML)
+
+on:
+  workflow_dispatch:
+    inputs:
+      codigo:
+        description: "Código TG-... (o la dirección completa) de una autorización recién hecha"
+        required: true
+      columna:
+        description: "Columna con el precio nuevo (letra, p. ej. N, o el título del encabezado)"
+        required: true
+      dry_run:
+        description: "1 = simulación (no cambia nada), 0 = cambiar precios en ML"
+        default: "1"
+      max_cambio:
+        description: "No aplicar cambios mayores a este % (frena errores de fórmula)"
+        default: "50"
+
+concurrency:
+  group: mercadolibre
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  precio:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Sincronizar precio
+        env:
+          ML_CODIGO: ${{ github.event.inputs.codigo }}
+          COLUMNA: ${{ github.event.inputs.columna }}
+          DRY_RUN: ${{ github.event.inputs.dry_run }}
+          MAX_CAMBIO: ${{ github.event.inputs.max_cambio }}
+          GOOGLE_SA_JSON: ${{ secrets.GOOGLE_SA_JSON }}
+          ML_CLIENT_ID: ${{ secrets.ML_CLIENT_ID }}
+          ML_CLIENT_SECRET: ${{ secrets.ML_CLIENT_SECRET }}
+        run: python ml_precio_sync.py

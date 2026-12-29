@@ -2,7 +2,7 @@
 Pestaña «Costos ML» de la planilla de promociones: una fila por publicación de ML (activas y pausadas) con
 MLA, SKU, título, costo sin IVA (BaseLinker), IVA, precio publicado, stock, costo de envío que paga el vendedor,
 % de comisión, % de financiación (cuotas), costo fijo y estado.
-Solo lee: no cambia nada en ML ni en BaseLinker. Se escribe en Google (acceso restringido), no en el repositorio.
+Solo lee: no cambia nada en ML ni en BaseLinker. Escribe solo las columnas A a L (las tuyas, a la derecha, se conservan), ordenadas por MLA. Se escribe en Google (acceso restringido), no en el repositorio.
 Costo sin IVA: FEMA en BaseLinker trae IVA (se le saca); el resto ya está sin IVA.
 """
 import json
@@ -137,6 +137,7 @@ iva_de([f[1] for f in filas if f[1]])
 enc = ["MLA", "SKU", "TÍTULO", "COSTO PRODUCTO S/IVA", "IVA DEL PRODUCTO", "PRECIO PUBLICADO ML", "STOCK",
        "COSTO DE ENVÍO ML", "ML % COMISIÓN", "ML % FINANCIACIÓN", "COSTO FIJO", "ESTADO"]
 salida, sin = [enc], 0
+filas.sort(key=lambda f: f[0])   # siempre en el mismo orden (por MLA): tus columnas con fórmulas quedan en su fila
 for f in filas:
     sku = f[1]
     cb = costo_de(sku) if sku else None
@@ -152,7 +153,13 @@ for f in filas:
 h = Hoja(cfg["planilla_ml"]["sheet_id"])
 TAB = "Costos ML"
 sid, _ = h.asegurar(TAB, len(salida) + 10, len(enc))
-h.escribir(TAB, salida)
+# se escriben solo las columnas A a L: lo que agregues a la derecha (fórmulas, precio nuevo) no se borra
+ult = chr(ord("A") + len(enc) - 1)
+h.gs.post(f"{h.url}/values/'{TAB}'!A:{ult}:clear").raise_for_status()
+for i in range(0, len(salida), 5000):
+    r = h.gs.put(f"{h.url}/values/'{TAB}'!A{i + 1}", params={"valueInputOption": "RAW"}, json={"values": salida[i:i + 5000]})
+    if r.status_code != 200:
+        raise RuntimeError(f"Google Sheets {r.status_code}: {r.text[:300]}")
 try:   # formato: porcentajes en IVA, comisión y financiación; números en pesos
     def fmt(c0, c1, tipo, patron):
         return {"repeatCell": {"range": {"sheetId": sid, "startRowIndex": 1, "startColumnIndex": c0, "endColumnIndex": c1},
