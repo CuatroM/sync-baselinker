@@ -673,6 +673,18 @@ else:
     MULT = float(cfg.get("reglas", {}).get("multiplicador_precio", 1) or 1)
     PRECIO_XLS = {sync.normalizar_codigo(r["SKU"]): sync.a_numero(r.get("PRECIO MAYORISTA")) for _, r in _xls.iterrows()}
 
+PRECIO_PDF = (json.load(open("datos/fema_precios_pdf.json", encoding="utf-8"))
+              if PROVEEDOR == "FEMA" and os.path.exists("datos/fema_precios_pdf.json") else {})   # lista PDF sin IVA
+
+
+def desc_de(f):
+    """CLABUTOR (DESC_CLABUTOR=1): descripción con el formato de Clabutor; si no, la de siempre."""
+    if os.environ.get("DESC_CLABUTOR") == "1":
+        from ml.desc_clabutor import descripcion_clabutor
+        return descripcion_clabutor(f)
+    return fm.descripcion(f)
+
+
 # ---------------- datos extra por SKU (por nombre de atributo de Mercado Libre)
 EXTRA = {
     "69504110": {"Tipo de grúa": "Plegable", "Requiere ensamblado": "Sí"},
@@ -1001,7 +1013,8 @@ for sku in skus:
         if not f:
             raise RuntimeError("no hay ficha cargada para este SKU")
         # regla: solo se publica lo que existe en la lista de precios de FEMA (de donde salen precio y stock)
-        if sync.normalizar_codigo(sku) not in PRECIO_XLS:
+        # (o, si es un producto nuevo que todavía no está en la lista, con el precio del PDF de FEMA: datos/fema_precios_pdf.json)
+        if sync.normalizar_codigo(sku) not in PRECIO_XLS and sku not in PRECIO_PDF:
             fila["resultado"] = f"EXCLUIDO: no figura en la lista de precios de {PROVEEDOR}"
             log(f"{sku}: {fila['resultado']}")
             res.append(fila)
@@ -1016,10 +1029,10 @@ for sku in skus:
                 if dry:
                     fila["resultado"] = f"YA EXISTE {ya[0]} — se cargaría la descripción que falta"
                 else:
-                    rd = ml.pedir("POST", f"/items/{ya[0]}/description", json={"plain_text": texto_ml(fm.descripcion(f))})
+                    rd = ml.pedir("POST", f"/items/{ya[0]}/description", json={"plain_text": texto_ml(desc_de(f))})
                     if rd.status_code not in (200, 201):
                         rd = ml.pedir("PUT", f"/items/{ya[0]}/description", params={"api_version": 2},
-                                      json={"plain_text": texto_ml(fm.descripcion(f))})
+                                      json={"plain_text": texto_ml(desc_de(f))})
                     fila["resultado"] = (f"YA EXISTE {ya[0]} — descripción cargada" if rd.status_code in (200, 201)
                                          else f"ERROR: descripción de {ya[0]}: {rd.status_code} {rd.text[:300]}")
                 fila["publicacion"] = ya[0]
@@ -1030,6 +1043,8 @@ for sku in skus:
         p = por_sku.get(sync.normalizar_codigo(sku + SUFIJO))
         base = float(((p or {}).get("prices") or {}).get(str(b.get("price_group_id"))) or 0)
         origen = "BaseLinker"
+        if base <= 0 and sku in PRECIO_PDF and sync.normalizar_codigo(sku) not in PRECIO_XLS:   # nuevo: precio PDF + IVA
+            base, origen = round(PRECIO_PDF[sku] * (1 + float(str(IVA.get(sync.normalizar_codigo(sku)) or 21).strip(" %") or 21) / 100), 2), "PDF FEMA + IVA"
         if base <= 0:   # no está en BaseLinker: mismo cálculo desde el Excel de FEMA (mayorista × 1,25)
             m = PRECIO_XLS.get(sync.normalizar_codigo(sku))
             base, origen = (round(m * MULT, 2), "Lista PDF" if DEL or ADV or CAR else "Lista L1" if JOL else "Web −30 %" if TOR else "Excel FEMA") if m else (0, "")
@@ -1247,7 +1262,7 @@ for sku in skus:
             nuevo = r.json()
             iid = nuevo["id"]
             ml.put(f"/items/{iid}", {"status": "paused"})
-            rd = ml.pedir("POST", f"/items/{iid}/description", json={"plain_text": texto_ml(fm.descripcion(f))})
+            rd = ml.pedir("POST", f"/items/{iid}/description", json={"plain_text": texto_ml(desc_de(f))})
             fila.update({"publicacion": iid, "link": nuevo.get("permalink"),
                          "resultado": "CREADA (pausada)" + ("" if rd.status_code in (200, 201) else
                                                             f" — descripción falló {rd.status_code}: {rd.text[:200]}")})
