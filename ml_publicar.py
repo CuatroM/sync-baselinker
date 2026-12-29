@@ -96,6 +96,8 @@ CATEGORIAS = {   # categoría forzada por familia (si no, la sugiere Mercado Lib
 }
 # reglas por tipo de producto (sobre el título): (expresión, categoría fija o None, búsqueda para Mercado Libre)
 REGLAS_CAT = [
+    (r"^(Barredora|Fregadora)", "MLA371973", None),                                              # Aspiradoras industriales (como las de polvo y líquido)
+    (r"^Criquet (Para )?Trailer|^Criquet Trimonero", "MLA432229", None),                         # Gatos manuales (validó con el trimonero)
     (r"^Cortacerco", None, "cortacerco a nafta"),
     (r"^Pico de Despacho", None, "pico surtidor combustible gasoil"),
     (r"^Llave de Impacto Neum", None, "llave de impacto neumatica"),
@@ -421,10 +423,6 @@ def categoria_por_nombre(nombres, raiz="MLA1500"):
 CAT_NOMBRE = [   # (expresión sobre el título, nombres de categoría a buscar dentro de Construcción)
     (r"^Juego 4 Paletas Alisadora", ["Equipos para la Construcción", "Equipos para Construcción", "Maquinaria", "Materiales de Construcción"]),
     (r"^(Malla|Esquinero|Perfil Esquinero|Tela de Refuerzo)", ["Materiales de Construcción", "Materiales para Construcción", "Equipos para la Construcción"]),
-    # (expresión, nombres, raíz): también se puede buscar en otra rama del árbol
-    (r"^(Barredora|Fregadora)", ["Fregadoras", "Barredoras", "Lavadoras de Pisos", "Lavadora de Pisos", "Limpieza Industrial"], "MLA1499"),   # Industrias y Oficinas
-    (r"^Criquet (Para )?Trailer|^Criquet Trimonero", ["Gatos para Trailer", "Criques", "Criquets", "Gatos"], "MLA1747"),                      # Accesorios para Vehículos
-    (r"^Criquet (Para )?Trailer|^Criquet Trimonero", ["Criques", "Criquets", "Gatos"], "MLA1500"),
 ]
 
 
