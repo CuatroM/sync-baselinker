@@ -1,0 +1,34 @@
+name: Mercado Libre - Pestaña Costos ML (costo, IVA, precio, stock, envío, comisión) - solo lectura
+
+on:
+  workflow_dispatch:
+    inputs:
+      codigo:
+        description: "Código TG-... (o la dirección completa) de una autorización recién hecha"
+        required: true
+
+concurrency:
+  group: mercadolibre
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  costos:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Armar pestaña (se escribe en la planilla de promociones, no en el repositorio)
+        env:
+          ML_CODIGO: ${{ github.event.inputs.codigo }}
+          BL_TOKEN: ${{ secrets.BL_TOKEN }}
+          GOOGLE_SA_JSON: ${{ secrets.GOOGLE_SA_JSON }}
+          ML_CLIENT_ID: ${{ secrets.ML_CLIENT_ID }}
+          ML_CLIENT_SECRET: ${{ secrets.ML_CLIENT_SECRET }}
+        run: python ml_costos_tab.py
