@@ -14,5 +14,17 @@
  "69500642": {
   "STEPS_NUMBER": "16",
   "IS_FOLDABLE": "Sí"
+ },
+ "69356827": {
+  "WEIGHT_CAPACITY": "1000 kg",
+  "MAX_LOAD": "1000 kg"
+ },
+ "69356831": {
+  "WEIGHT_CAPACITY": "2500 kg",
+  "MAX_LOAD": "2500 kg"
+ },
+ "69356835": {
+  "WEIGHT_CAPACITY": "550 kg",
+  "MAX_LOAD": "550 kg"
  }
 }
