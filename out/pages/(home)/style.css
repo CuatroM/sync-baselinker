@@ -773,13 +773,17 @@
 }
 .ctg {
     --preset: base;
+    --slide-indicators-position-horizontal: bottom;
+    --controls-padding: 6px;
 }
 .ctg .slideshow-pagination {
     --spx-ref-width: 1280;
     --spx-resolver-type: scale;
-    --dot-bg-color: #E6E0D8;
-    --dot-width: 8px;
-    --dot-height: 8px;
+    --dot-bg-color: #D9D2C7;
+    --dot-width: 11px;
+    --dot-height: 11px;
+    --dot-gap: 16px;
+    --dot-border-radius: 50%;
 }
 .cat-tt {
     --spx-ref-width: 1280;
@@ -1355,13 +1359,17 @@
 }
 .pc1-ss {
     --preset: base;
+    --slide-indicators-position-horizontal: bottom;
+    --controls-padding: 6px;
 }
 .pc1-ss .slideshow-pagination {
     --spx-ref-width: 1280;
     --spx-resolver-type: scale;
-    --dot-bg-color: #E6E0D8;
-    --dot-width: 8px;
-    --dot-height: 8px;
+    --dot-bg-color: #D9D2C7;
+    --dot-width: 11px;
+    --dot-height: 11px;
+    --dot-gap: 16px;
+    --dot-border-radius: 50%;
 }
 .prod-construccion-bg {
     --spx-ref-width: 1280;
@@ -1649,13 +1657,17 @@
 }
 .pc2-ss {
     --preset: base;
+    --slide-indicators-position-horizontal: bottom;
+    --controls-padding: 6px;
 }
 .pc2-ss .slideshow-pagination {
     --spx-ref-width: 1280;
     --spx-resolver-type: scale;
-    --dot-bg-color: #E6E0D8;
-    --dot-width: 8px;
-    --dot-height: 8px;
+    --dot-bg-color: #D9D2C7;
+    --dot-width: 11px;
+    --dot-height: 11px;
+    --dot-gap: 16px;
+    --dot-border-radius: 50%;
 }
 .prod-compresores-bg {
     --spx-ref-width: 1280;
@@ -1943,13 +1955,17 @@
 }
 .pc3-ss {
     --preset: base;
+    --slide-indicators-position-horizontal: bottom;
+    --controls-padding: 6px;
 }
 .pc3-ss .slideshow-pagination {
     --spx-ref-width: 1280;
     --spx-resolver-type: scale;
-    --dot-bg-color: #E6E0D8;
-    --dot-width: 8px;
-    --dot-height: 8px;
+    --dot-bg-color: #D9D2C7;
+    --dot-width: 11px;
+    --dot-height: 11px;
+    --dot-gap: 16px;
+    --dot-border-radius: 50%;
 }
 .prod-jardineria-bg {
     --spx-ref-width: 1280;
@@ -2237,13 +2253,17 @@
 }
 .pc4-ss {
     --preset: base;
+    --slide-indicators-position-horizontal: bottom;
+    --controls-padding: 6px;
 }
 .pc4-ss .slideshow-pagination {
     --spx-ref-width: 1280;
     --spx-resolver-type: scale;
-    --dot-bg-color: #E6E0D8;
-    --dot-width: 8px;
-    --dot-height: 8px;
+    --dot-bg-color: #D9D2C7;
+    --dot-width: 11px;
+    --dot-height: 11px;
+    --dot-gap: 16px;
+    --dot-border-radius: 50%;
 }
 .prod-electrobombas-bg {
     --spx-ref-width: 1280;

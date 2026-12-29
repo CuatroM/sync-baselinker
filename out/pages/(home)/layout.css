@@ -1666,7 +1666,7 @@
     --spx-ref-width: 1280;
     --spx-resolver-type: scale;
     width: 100%;
-    height: --spx(210);
+    height: --spx(250);
     min-width: 0px;
     grid-row: 2 / 3;
     grid-column: 1 / 2;
@@ -2961,7 +2961,7 @@
     --spx-ref-width: 1280;
     --spx-resolver-type: scale;
     width: 100%;
-    height: --spx(410);
+    height: --spx(445);
     min-width: 0px;
     grid-row: 2 / 3;
     grid-column: 1 / 2;
@@ -3564,7 +3564,7 @@
     --spx-ref-width: 1280;
     --spx-resolver-type: scale;
     width: 100%;
-    height: --spx(410);
+    height: --spx(445);
     min-width: 0px;
     grid-row: 2 / 3;
     grid-column: 1 / 2;
@@ -4167,7 +4167,7 @@
     --spx-ref-width: 1280;
     --spx-resolver-type: scale;
     width: 100%;
-    height: --spx(410);
+    height: --spx(445);
     min-width: 0px;
     grid-row: 2 / 3;
     grid-column: 1 / 2;
@@ -4770,7 +4770,7 @@
     --spx-ref-width: 1280;
     --spx-resolver-type: scale;
     width: 100%;
-    height: --spx(410);
+    height: --spx(445);
     min-width: 0px;
     grid-row: 2 / 3;
     grid-column: 1 / 2;
@@ -8149,7 +8149,7 @@
     --spx-ref-width: 390;
     --spx-resolver-type: scale;
     width: 100%;
-    height: 370px;
+    height: 400px;
     min-width: 0px;
     grid-row: 2 / 3;
     grid-column: 1 / 2;
@@ -9444,7 +9444,7 @@
     --spx-ref-width: 390;
     --spx-resolver-type: scale;
     width: 100%;
-    height: 700px;
+    height: 730px;
     min-width: 0px;
     grid-row: 2 / 3;
     grid-column: 1 / 2;
@@ -10047,7 +10047,7 @@
     --spx-ref-width: 390;
     --spx-resolver-type: scale;
     width: 100%;
-    height: 700px;
+    height: 730px;
     min-width: 0px;
     grid-row: 2 / 3;
     grid-column: 1 / 2;
@@ -10650,7 +10650,7 @@
     --spx-ref-width: 390;
     --spx-resolver-type: scale;
     width: 100%;
-    height: 700px;
+    height: 730px;
     min-width: 0px;
     grid-row: 2 / 3;
     grid-column: 1 / 2;
@@ -11253,7 +11253,7 @@
     --spx-ref-width: 390;
     --spx-resolver-type: scale;
     width: 100%;
-    height: 700px;
+    height: 730px;
     min-width: 0px;
     grid-row: 2 / 3;
     grid-column: 1 / 2;

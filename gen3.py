@@ -123,10 +123,10 @@ for si in range(2):
         lst.append(f".{sc}-ic {{\n    --spx-ref-width: {ref};\n    --spx-resolver-type: scale;\n    min-width: --spx(0);\n    {wrap(['display: grid', f'grid-template-columns: {cl}', f'grid-template-rows: {rw}', f'row-gap: {g}', f'column-gap: {g}', f'padding-top: {p}', f'padding-right: {p}', f'padding-bottom: {p}', f'padding-left: {p}'])}\n}}")
     bg_layout(f"{sc}-bg"); sty(f"{sc}-bg", ["--backgroundColor: transparent", "--backgroundImage: none", "--backgroundColorOpacity: 1"])
     slides.append(f"{{ name: 'Categorías {si+1}', content: (\n<InternalContainer className=\"{sc}-ic\" backgroundLayer={{[<Background className=\"{sc}-bg\" />]}}>\n" + "\n".join(tiles) + "\n</InternalContainer>\n) }")
-lay("ctg", ["width: 100%", "height: --spx(210)", "min-width: 0px", f"grid-row: {R(2)}", f"grid-column: {C1}", "align-self: start", "justify-self: start", "margin-top: --spx(20)", "margin-bottom: --spx(0)", "margin-left: --spx(0)", "margin-right: --spx(0)", "position: relative"],
-           ["width: 100%", "height: 370px", "min-width: 0px", f"grid-row: {R(2)}", f"grid-column: {C1}", "align-self: start", "justify-self: start", "margin-top: 14px", "margin-bottom: 0px", "margin-left: 0px", "margin-right: 0px", "position: relative"])
-S.append(".ctg {\n    --preset: base;\n}")
-S.append(".ctg .slideshow-pagination {\n    --spx-ref-width: 1280;\n    --spx-resolver-type: scale;\n    --dot-bg-color: #E6E0D8;\n    --dot-width: 8px;\n    --dot-height: 8px;\n}")
+lay("ctg", ["width: 100%", "height: --spx(250)", "min-width: 0px", f"grid-row: {R(2)}", f"grid-column: {C1}", "align-self: start", "justify-self: start", "margin-top: --spx(20)", "margin-bottom: --spx(0)", "margin-left: --spx(0)", "margin-right: --spx(0)", "position: relative"],
+           ["width: 100%", "height: 400px", "min-width: 0px", f"grid-row: {R(2)}", f"grid-column: {C1}", "align-self: start", "justify-self: start", "margin-top: 14px", "margin-bottom: 0px", "margin-left: 0px", "margin-right: 0px", "position: relative"])
+S.append(".ctg {\n    --preset: base;\n    --slide-indicators-position-horizontal: bottom;\n    --controls-padding: 6px;\n}")
+S.append(".ctg .slideshow-pagination {\n    --spx-ref-width: 1280;\n    --spx-resolver-type: scale;\n    --dot-bg-color: #D9D2C7;\n    --dot-width: 11px;\n    --dot-height: 11px;\n    --dot-gap: 16px;\n    --dot-border-radius: 50%;\n}")
 import re as _re
 _ss = '<Slideshow className="ctg" autoplay={true} loop={true} autoplayDelay={3} transitionType={"slide"} transitionDirection={"rtl"} transitionDuration={1} pauseOnHover={true} pauseButtonVisibility={"never"} slides={[\n' + ",\n".join(slides) + "\n]} />"
 _ss = _re.sub(r'<(\w+) className="([^"]+)"', lambda m: f'<{m.group(1)} id="{m.group(2)}" className="{m.group(2)}"' if m.group(1) not in ("Image",) else m.group(0), _ss)
@@ -227,10 +227,10 @@ for pi, (pname, pid_, pslug, psub) in enumerate(PCATS):
         bg_layout(f"{sc}-bg"); sty(f"{sc}-bg", ["--backgroundColor: transparent", "--backgroundImage: none", "--backgroundColorOpacity: 1"])
         slides.append(f"{{ name: 'Productos {h+1}', content: (\n<InternalContainer className=\"{sc}-ic\" backgroundLayer={{[<Background className=\"{sc}-bg\" />]}}>\n<CategoryByIdContextProvider categoryId=\"{scid}\" productsPerPage={{5}}>\n" + prod_rep(q) + "\n</CategoryByIdContextProvider>\n</InternalContainer>\n) }")
     ss = f"{p}-ss"
-    lay(ss, ["width: 100%", "height: --spx(410)", "min-width: 0px", f"grid-row: {R(2)}", f"grid-column: {C1}", "align-self: start", "justify-self: start", "margin-top: --spx(16)", "margin-bottom: --spx(0)", "margin-left: --spx(0)", "margin-right: --spx(0)", "position: relative"],
-            ["width: 100%", "height: 700px", "min-width: 0px", f"grid-row: {R(2)}", f"grid-column: {C1}", "align-self: start", "justify-self: start", "margin-top: 12px", "margin-bottom: 0px", "margin-left: 0px", "margin-right: 0px", "position: relative"])
-    S.append(f".{ss} {{\n    --preset: base;\n}}")
-    S.append(f".{ss} .slideshow-pagination {{\n    --spx-ref-width: 1280;\n    --spx-resolver-type: scale;\n    --dot-bg-color: #E6E0D8;\n    --dot-width: 8px;\n    --dot-height: 8px;\n}}")
+    lay(ss, ["width: 100%", "height: --spx(445)", "min-width: 0px", f"grid-row: {R(2)}", f"grid-column: {C1}", "align-self: start", "justify-self: start", "margin-top: --spx(16)", "margin-bottom: --spx(0)", "margin-left: --spx(0)", "margin-right: --spx(0)", "position: relative"],
+            ["width: 100%", "height: 730px", "min-width: 0px", f"grid-row: {R(2)}", f"grid-column: {C1}", "align-self: start", "justify-self: start", "margin-top: 12px", "margin-bottom: 0px", "margin-left: 0px", "margin-right: 0px", "position: relative"])
+    S.append(f".{ss} {{\n    --preset: base;\n    --slide-indicators-position-horizontal: bottom;\n    --controls-padding: 6px;\n}}")
+    S.append(f".{ss} .slideshow-pagination {{\n    --spx-ref-width: 1280;\n    --spx-resolver-type: scale;\n    --dot-bg-color: #D9D2C7;\n    --dot-width: 11px;\n    --dot-height: 11px;\n    --dot-gap: 16px;\n    --dot-border-radius: 50%;\n}}")
     car = f'<Slideshow className="{ss}" autoplay={{true}} loop={{true}} autoplayDelay={{4}} transitionType={{"slide"}} transitionDirection={{"rtl"}} transitionDuration={{1}} pauseOnHover={{true}} pauseButtonVisibility={{"never"}} slides={{[\n' + ",\n".join(slides) + "\n]} />"
     car = _re.sub(r'<(\w+) className="([^"]+)"', lambda m: f'<{m.group(1)} id="{m.group(2)}" className="{m.group(2)}"', car)
     sid = f"prod-{pslug}"
