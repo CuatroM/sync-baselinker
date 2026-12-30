@@ -4,11 +4,12 @@ on:
   workflow_dispatch:
     inputs:
       codigo:
-        description: "Código TG-... (o la dirección completa) de una autorización recién hecha"
-        required: true
+        description: "Vacío = usa la llave guardada (conexión automática). O un código TG-... recién hecho"
+        required: false
+        default: ""
       columna:
-        description: "Columna con el precio nuevo (letra, p. ej. N, o el título del encabezado)"
-        required: true
+        description: "Columna con el precio nuevo (letra o título del encabezado)"
+        default: "G"
       dry_run:
         description: "1 = simulación (no cambia nada), 0 = cambiar precios en ML"
         default: "1"
@@ -33,9 +34,25 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install -r requirements.txt
+      - name: Conectar con la llave guardada y guardar la nueva (si no se pasó código)
+        if: ${{ github.event.inputs.codigo == '' }}
+        env:
+          ML_CLIENT_ID: ${{ secrets.ML_CLIENT_ID }}
+          ML_CLIENT_SECRET: ${{ secrets.ML_CLIENT_SECRET }}
+          ML_TOKEN_FILE: ${{ github.workspace }}/../ml_token.json
+          ML_REFRESH_TOKEN: ${{ secrets.ML_REFRESH_TOKEN }}
+          ML_USER_ESPERADO: "3591706005"
+          ML_NUEVO_REFRESH: ${{ runner.temp }}/rt
+          GH_TOKEN: ${{ secrets.GH_PAT_SECRETS }}
+        run: |
+          if [ -z "$ML_REFRESH_TOKEN" ]; then echo "Falta conectar la llave automática"; exit 1; fi
+          python -c "from ml.cliente import ML; ML('')"
+          gh secret set ML_REFRESH_TOKEN -R "$GITHUB_REPOSITORY" < "$ML_NUEVO_REFRESH"
+          rm -f "$ML_NUEVO_REFRESH"
       - name: Sincronizar precio
         env:
           ML_CODIGO: ${{ github.event.inputs.codigo }}
+          ML_TOKEN_FILE: ${{ github.workspace }}/../ml_token.json
           COLUMNA: ${{ github.event.inputs.columna }}
           DRY_RUN: ${{ github.event.inputs.dry_run }}
           MAX_CAMBIO: ${{ github.event.inputs.max_cambio }}

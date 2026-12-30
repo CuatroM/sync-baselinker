@@ -73,30 +73,43 @@ def uno(par):
     else:
         r = ml.pedir("GET", f"/items/{iid}", params={"attributes": "id,price,status,title"})
         if r.status_code != 200:
-            return "error", iid, f"no se pudo leer ({r.status_code})"
+            return "error", iid, (None, nuevo, f"no se pudo leer ({r.status_code})")
         it = r.json()
         actual = float(it.get("price") or 0)
     if abs(nuevo - actual) < 1:
-        return "igual", iid, None
+        return "igual", iid, (actual, nuevo, 0.0)
     var = (nuevo / actual - 1) * 100 if actual else 999
     if abs(var) > MAX:
-        return "frenado", iid, f"{it.get('title', '')[:40]} | ${actual:,.0f} -> ${nuevo:,.0f} ({var:+.0f} %)"
+        return "frenado", iid, (actual, nuevo, var)
     if dry:
-        return "cambia", iid, f"${actual:,.0f} -> ${nuevo:,.0f} ({var:+.1f} %)"
+        return "cambia", iid, (actual, nuevo, var)
     p = ml.put(f"/items/{iid}", {"price": nuevo})
     if p.status_code in (200, 201):
-        return "cambia", iid, f"${actual:,.0f} -> ${nuevo:,.0f} ({var:+.1f} %)"
-    return "error", iid, f"{p.status_code} {p.text[:150]}"
+        return "cambia", iid, (actual, nuevo, var)
+    return "error", iid, (actual, nuevo, f"{p.status_code} {p.text[:150]}")
 
 
+# El detalle (precios) va a una pestaña privada de la planilla, no al registro público de GitHub
+det_filas = []
 with ThreadPoolExecutor(4) as ex:
     for k, (res, iid, det) in enumerate(ex.map(uno, filas), 1):
         n[res] += 1
-        if res in ("frenado", "error") or (res == "cambia" and len(ej) < 15):
-            log(f"   {iid} {res.upper()}: {det}")
-            if res == "cambia":
-                ej.append(iid)
+        if res != "igual":
+            act, nue, var = det
+            det_filas.append([iid, {"cambia": "CAMBIARÍA" if dry else "CAMBIADO", "frenado": f"FRENADO (más de {MAX:g} %)",
+                                    "error": "ERROR"}[res], act if act is not None else "", nue,
+                              round(var, 1) if isinstance(var, float) else "", var if isinstance(var, str) else ""])
+            if res == "error":
+                log(f"   {iid} ERROR")
         if k % 1000 == 0:
             log(f"   {k}/{len(filas)} ...")
+try:
+    TABR = "Simulación precios" if dry else "Cambios de precio"
+    h.asegurar(TABR, len(det_filas) + 5, 6)
+    h.escribir(TABR, [["MLA", "Resultado", "Precio actual ML", "Precio nuevo (G)", "Cambio %", "Detalle"]]
+               + sorted(det_filas, key=lambda x: (x[1], -abs(x[4]) if isinstance(x[4], float) else 0)))
+    log(f"Detalle en la pestaña «{TABR}» de la planilla ({len(det_filas)} filas)")
+except Exception as e:
+    log(f"AVISO: no se pudo escribir el detalle en la planilla ({e})")
 log(f"Resultado: {'cambiarían' if dry else 'cambiados'} {n['cambia']} | sin cambio {n['igual']} | "
     f"frenados por superar {MAX:g} % {n['frenado']} | errores {n['error']}")
