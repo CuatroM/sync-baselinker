@@ -20,6 +20,7 @@ cfg = yaml.safe_load(open("config.yaml", encoding="utf-8"))
 ml = ML(os.environ.get("ML_CODIGO"))
 
 # ---------------- costos de BaseLinker (igual que la planilla)
+stock_bl = {}   # stock de BaseLinker por SKU (suma de depósitos)
 costo, pid_bl, iva = {}, {}, {}   # pid_bl: sku -> (inventario, product_id) para leer el IVA
 bl = None
 if os.path.exists("datos/delfabro_fichas.json"):
@@ -41,6 +42,8 @@ try:
                 costo[sync.normalizar_codigo(p.get("sku"))] = v
             if p.get("sku"):
                 pid_bl[sync.normalizar_codigo(p["sku"])] = (int(b["inventory_id"]), int(k))
+                st = p.get("stock") or {}
+                stock_bl[sync.normalizar_codigo(p["sku"])] = int(sum(float(x or 0) for x in st.values())) if isinstance(st, dict) else int(float(st or 0))
 except Exception as e:  # sin costos igual se arma el Excel
     log(f"AVISO: no se pudieron leer los costos de BaseLinker ({e})")
 log(f"Costos cargados: {len(costo)}")
@@ -168,9 +171,18 @@ log("Columnas: " + ", ".join(f"{c}={chr(65 + j)} «{enc[j] if j < len(enc) else 
 falta = [c for c, _ in CAMPOS if c not in pos]
 if falta:
     log(f"No encontré en A:M los encabezados de: {', '.join(falta)} (esas columnas no se actualizan)")
+# El MLA (A) y el SKU (B) de las filas que ya están en la planilla NO se tocan: el SKU de la planilla es el que
+# se usa para buscar en BaseLinker el costo, el IVA y el stock. Solo las publicaciones nuevas llevan el SKU de ML.
+_im0 = pos.get("mla", 0)
+_is0 = pos.get("sku", 1)
+sku_hoja = {}
+for _r in actual[1:]:
+    if len(_r) > _im0 and str(_r[_im0]).startswith("MLA"):
+        sku_hoja[_r[_im0]] = str(_r[_is0]).strip() if len(_r) > _is0 else ""
+iva_de([v for v in sku_hoja.values() if v])
 datos = {}
 for f in filas:
-    sku = f[1]
+    sku = sku_hoja.get(f[0], f[1])
     cb = costo_de(sku) if sku else None
     iv = iva_sku(sku) if sku else None
     _k = _clave(sku, costo) if sku else None
@@ -182,7 +194,7 @@ for f in filas:
     datos[f[0]] = {"mla": f[0], "sku": sku, "titulo": f[2], "costo": cb if cb is not None else 0,
                    "costo_civa": round(cciva, 2) if cciva is not None else 0,
                    "tipo": {"gold_special": "Clásica", "gold_pro": "Premium", "free": "Gratuita"}.get(f[12], f[12] or ""),
-                   "iva": (iv / 100) if iv is not None else 0, "stock": f[6] if f[6] is not None else 0,
+                   "iva": (iv / 100) if iv is not None else 0, "stock": stock_bl.get(_clave(sku, stock_bl), 0) if sku else 0,
                    "envio": env if isinstance(env, (int, float)) else 0,
                    "comision": (f[8] / 100) if isinstance(f[8], (int, float)) else 0,
                    "financiacion": (f[9] / 100) if isinstance(f[9], (int, float)) else 0,
@@ -197,10 +209,13 @@ nuevas = sorted(m for m in datos if m not in existentes)
 total = len(filas_hoja) + len(nuevas)
 cols = {c: [] for c in pos}
 no_esta = 0
-for m in filas_hoja + nuevas:
+for idx, m in enumerate(filas_hoja + nuevas):
     d = datos.get(m)
+    es_nueva = idx >= len(filas_hoja)
     for c in pos:
-        if d:
+        if c in ("mla", "sku") and not es_nueva:
+            cols[c].append(None)   # MLA y SKU de filas existentes: no se tocan
+        elif d:
             cols[c].append(d[c])
         elif c == "estado" and m:
             cols[c].append("no está en ML (finalizada)"); no_esta += 1 if c == "estado" else 0
