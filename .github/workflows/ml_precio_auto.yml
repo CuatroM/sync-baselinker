@@ -1,0 +1,56 @@
+name: Mercado Libre - Precio automático cada hora (Costos ML columna G)
+
+# Cada hora: actualiza la pestaña «Costos ML» (A:M, sin tocar F, G ni N en adelante) y sincroniza el precio
+# de ML desde la columna G (freno: no aplica cambios de más del 50 %). Usa la llave guardada en Secrets y la
+# renueva en cada corrida. Solo precios: no toca stock, títulos ni promociones.
+on:
+  schedule:
+    - cron: "0 * * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "1 = simulación (no cambia precios), 0 = cambiar"
+        default: "0"
+
+concurrency:
+  group: mercadolibre
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  precio:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    env:
+      ML_CLIENT_ID: ${{ secrets.ML_CLIENT_ID }}
+      ML_CLIENT_SECRET: ${{ secrets.ML_CLIENT_SECRET }}
+      ML_TOKEN_FILE: ${{ github.workspace }}/../ml_token.json
+      GOOGLE_SA_JSON: ${{ secrets.GOOGLE_SA_JSON }}
+      BL_TOKEN: ${{ secrets.BL_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Conectar con la llave guardada y guardar la nueva
+        env:
+          ML_REFRESH_TOKEN: ${{ secrets.ML_REFRESH_TOKEN }}
+          ML_USER_ESPERADO: "3591706005"
+          ML_NUEVO_REFRESH: ${{ runner.temp }}/rt
+          GH_TOKEN: ${{ secrets.GH_PAT_SECRETS }}
+        run: |
+          if [ -z "$ML_REFRESH_TOKEN" ]; then echo "Falta conectar: corré «Conectar sincronización automática de precios»"; exit 1; fi
+          python -c "from ml.cliente import ML; ML('')"
+          gh secret set ML_REFRESH_TOKEN -R "$GITHUB_REPOSITORY" < "$ML_NUEVO_REFRESH"
+          rm -f "$ML_NUEVO_REFRESH"
+      - name: Actualizar pestaña Costos ML
+        run: python ml_costos_tab.py
+      - name: Sincronizar precio desde la columna G
+        env:
+          COLUMNA: "G"
+          MAX_CAMBIO: "50"
+          DRY_RUN: ${{ github.event.inputs.dry_run || '0' }}
+        run: python ml_precio_sync.py

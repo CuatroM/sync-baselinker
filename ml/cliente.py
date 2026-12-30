@@ -20,6 +20,16 @@ def log(msg):
     print(f"[{datetime.now():%Y-%m-%d %H:%M:%S}] {msg}", flush=True)
 
 
+def _guardar_refresh(t):
+    """Si el proceso lo pide (ML_NUEVO_REFRESH), deja la llave nueva en un archivo privado para guardarla en
+    GitHub Secrets. Nunca se imprime."""
+    destino = os.environ.get("ML_NUEVO_REFRESH")
+    if destino and t.get("refresh_token"):
+        with open(destino, "w") as f:
+            f.write(t["refresh_token"])
+        os.chmod(destino, 0o600)
+
+
 def access_token(codigo):
     # ML_TOKEN_FILE: para que varios pasos de un mismo workflow usen una sola autorización (el código es de un solo uso)
     archivo = os.environ.get("ML_TOKEN_FILE")
@@ -29,6 +39,22 @@ def access_token(codigo):
         log(f"Conectado a Mercado Libre (usuario {t['user_id']}, autorización del paso anterior)")
         return t["access_token"], t["user_id"]
     codigo = (codigo or "").strip()
+    refresh = (os.environ.get("ML_REFRESH_TOKEN") or "").strip()
+    if not codigo and refresh:   # modo automático: renueva el acceso con la llave guardada en GitHub Secrets
+        r = requests.post(f"{API}/oauth/token", timeout=30, headers={"accept": "application/json"},
+                          data={"grant_type": "refresh_token", "client_id": os.environ["ML_CLIENT_ID"],
+                                "client_secret": os.environ["ML_CLIENT_SECRET"], "refresh_token": refresh})
+        if r.status_code != 200:
+            raise SystemExit(f"Mercado Libre rechazó la llave guardada ({r.status_code}). Hay que conectar de nuevo "
+                             "con el proceso «Conectar sincronización automática».")
+        t = r.json()
+        _guardar_refresh(t)
+        log(f"Conectado a Mercado Libre (usuario {t.get('user_id')}, automático)")
+        if archivo:
+            import json
+            json.dump({"access_token": t["access_token"], "user_id": t["user_id"]}, open(archivo, "w"))
+            os.chmod(archivo, 0o600)
+        return t["access_token"], t["user_id"]
     if "code=" in codigo:                      # por si pegan la dirección completa
         codigo = codigo.split("code=", 1)[1].split("&", 1)[0]
     if not codigo.startswith("TG-"):
@@ -54,6 +80,7 @@ def access_token(codigo):
                          f"proceso es para el usuario {esperado}. No se tocó nada. Autorizá de "
                          "nuevo iniciando sesión con la cuenta correcta (ventana de incógnito).")
     log(f"Conectado a Mercado Libre (usuario {t.get('user_id')})")
+    _guardar_refresh(t)
     if archivo:
         import json
         json.dump({"access_token": t["access_token"], "user_id": t["user_id"]}, open(archivo, "w"))

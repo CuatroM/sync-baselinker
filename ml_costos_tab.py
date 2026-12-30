@@ -162,6 +162,14 @@ for clave, txt in CAMPOS:
     for j, e in enumerate(enc[:13]):   # solo A a M
         if txt in _n(e) and j not in pos.values() and not (clave == "costo" and "FIJO" in _n(e)) and not (clave == "iva" and "COSTO" in _n(e)):
             pos[clave] = j; break
+# si un título no coincide, se usa la posición de tu planilla: A MLA, B SKU, C título, D costo, E IVA, F renta,
+# G precio (fórmula), H stock, I envío, J comisión, K financiación, L costo fijo, M estado
+POS_FIJA = {"mla": 0, "sku": 1, "titulo": 2, "costo": 3, "iva": 4, "stock": 7, "envio": 8, "comision": 9,
+            "financiacion": 10, "fijo": 11, "estado": 12}
+for c, j in POS_FIJA.items():
+    if c not in pos and j not in pos.values() and j not in (5, 6):
+        pos[c] = j
+log("Columnas: " + ", ".join(f"{c}={chr(65 + j)} «{enc[j] if j < len(enc) else ''}»" for c, j in sorted(pos.items(), key=lambda x: x[1])))
 falta = [c for c, _ in CAMPOS if c not in pos]
 if falta:
     log(f"No encontré en A:M los encabezados de: {', '.join(falta)} (esas columnas no se actualizan)")
