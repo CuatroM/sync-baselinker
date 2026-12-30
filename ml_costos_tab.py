@@ -134,10 +134,38 @@ with ThreadPoolExecutor(5) as ex:
         if k % 1000 == 0:
             log(f"   {k}/{len(ids)} ...")
 iva_de([f[1] for f in filas if f[1]])
-enc = ["MLA", "SKU", "TÍTULO", "COSTO PRODUCTO S/IVA", "IVA DEL PRODUCTO", "PRECIO PUBLICADO ML", "STOCK",
-       "COSTO DE ENVÍO ML", "ML % COMISIÓN", "ML % FINANCIACIÓN", "COSTO FIJO", "ESTADO"]
-salida, sin = [enc], 0
-filas.sort(key=lambda f: f[0])   # siempre en el mismo orden (por MLA): tus columnas con fórmulas quedan en su fila
+# ---------------- escritura respetando tu planilla
+# Columnas que escribe el proceso (se ubican por el título del encabezado). NO se tocan: tu % de renta (F),
+# el precio a publicar con fórmula (G) ni tus columnas N en adelante. Faltantes van en 0.
+import unicodedata
+
+
+def _n(t):
+    return "".join(c for c in unicodedata.normalize("NFD", str(t).upper()) if unicodedata.category(c) != "Mn")
+
+
+CAMPOS = [  # (clave, texto que debe tener el encabezado, sin acentos)
+    ("mla", "MLA"), ("sku", "SKU"), ("titulo", "TITULO"), ("costo", "COSTO PRODUCTO"), ("iva", "IVA"),
+    ("stock", "STOCK"), ("envio", "ENVIO"), ("comision", "COMISION"), ("financiacion", "FINANCIACION"),
+    ("fijo", "COSTO FIJO"), ("estado", "ESTADO")]
+ENC_NUEVA = ["MLA", "SKU", "TÍTULO", "COSTO PRODUCTO S/IVA", "IVA DEL PRODUCTO", "MI RENTA %", "PRECIO A PUBLICAR ML",
+             "STOCK", "COSTO DE ENVÍO ML", "ML % COMISIÓN", "ML % FINANCIACIÓN", "COSTO FIJO", "ESTADO"]
+h = Hoja(cfg["planilla_ml"]["sheet_id"])
+TAB = "Costos ML"
+actual = h.leer(f"'{TAB}'")
+if not actual:
+    actual = [ENC_NUEVA]
+    h.asegurar(TAB, len(filas) + 10, len(ENC_NUEVA))
+enc = actual[0]
+pos = {}
+for clave, txt in CAMPOS:
+    for j, e in enumerate(enc[:13]):   # solo A a M
+        if txt in _n(e) and j not in pos.values() and not (clave == "costo" and "FIJO" in _n(e)) and not (clave == "iva" and "COSTO" in _n(e)):
+            pos[clave] = j; break
+falta = [c for c, _ in CAMPOS if c not in pos]
+if falta:
+    log(f"No encontré en A:M los encabezados de: {', '.join(falta)} (esas columnas no se actualizan)")
+datos = {}
 for f in filas:
     sku = f[1]
     cb = costo_de(sku) if sku else None
@@ -145,30 +173,69 @@ for f in filas:
     _k = _clave(sku, costo) if sku else None
     if cb is not None and _k and _k.endswith("#FEMA"):   # FEMA: el costo de BaseLinker incluye IVA
         cb = round(cb / (1 + (iv if iv is not None else 21) / 100), 2)
-    sin += cb is None
-    f[3], f[4] = cb, (iv / 100 if iv is not None else None)
-    f[8] = f[8] / 100 if isinstance(f[8], (int, float)) else f[8]
-    f[9] = f[9] / 100 if isinstance(f[9], (int, float)) else f[9]
-    salida.append(["" if v is None else v for v in f])
-h = Hoja(cfg["planilla_ml"]["sheet_id"])
-TAB = "Costos ML"
-sid, _ = h.asegurar(TAB, len(salida) + 10, len(enc))
-# se escriben solo las columnas A a L: lo que agregues a la derecha (fórmulas, precio nuevo) no se borra
-ult = chr(ord("A") + len(enc) - 1)
-h.gs.post(f"{h.url}/values/'{TAB}'!A:{ult}:clear").raise_for_status()
-for i in range(0, len(salida), 5000):
-    r = h.gs.put(f"{h.url}/values/'{TAB}'!A{i + 1}", params={"valueInputOption": "RAW"}, json={"values": salida[i:i + 5000]})
+    env = f[7]
+    datos[f[0]] = {"mla": f[0], "sku": sku, "titulo": f[2], "costo": cb if cb is not None else 0,
+                   "iva": (iv / 100) if iv is not None else 0, "stock": f[6] if f[6] is not None else 0,
+                   "envio": env if isinstance(env, (int, float)) else 0,
+                   "comision": (f[8] / 100) if isinstance(f[8], (int, float)) else 0,
+                   "financiacion": (f[9] / 100) if isinstance(f[9], (int, float)) else 0,
+                   "fijo": f[10] if isinstance(f[10], (int, float)) else 0,
+                   "estado": {"active": "activa", "paused": "pausada"}.get(f[11], f[11] or "")}
+im = pos.get("mla", 0)
+filas_hoja = [r[im] if len(r) > im else "" for r in actual[1:]]
+existentes = {m: k for k, m in enumerate(filas_hoja) if m}
+nuevas = sorted(m for m in datos if m not in existentes)
+total = len(filas_hoja) + len(nuevas)
+cols = {c: [] for c in pos}
+no_esta = 0
+for m in filas_hoja + nuevas:
+    d = datos.get(m)
+    for c in pos:
+        if d:
+            cols[c].append(d[c])
+        elif c == "estado" and m:
+            cols[c].append("no está en ML (finalizada)"); no_esta += 1 if c == "estado" else 0
+        else:
+            cols[c].append(None)   # fila sin MLA o finalizada: se deja como está
+sid, _ = h.asegurar(TAB, total + 10, max(len(enc), 13))
+if len(actual) == 1 and actual[0] is ENC_NUEVA:
+    h.gs.put(f"{h.url}/values/'{TAB}'!A1", params={"valueInputOption": "RAW"}, json={"values": [ENC_NUEVA]}).raise_for_status()
+
+
+def letra(j):
+    s_ = ""
+    j += 1
+    while j:
+        j, r_ = divmod(j - 1, 26)
+        s_ = chr(65 + r_) + s_
+    return s_
+
+
+data = []
+for c, j in pos.items():
+    vals = cols[c]
+    # se escribe por tramos contiguos para no pisar celdas que deben quedar como están (None)
+    k = 0
+    while k < len(vals):
+        if vals[k] is None:
+            k += 1; continue
+        ini = k
+        while k < len(vals) and vals[k] is not None:
+            k += 1
+        data.append({"range": f"'{TAB}'!{letra(j)}{ini + 2}:{letra(j)}{k + 1}", "values": [[x] for x in vals[ini:k]]})
+for b in range(0, len(data), 200):
+    r = h.gs.post(f"{h.url}/values:batchUpdate", json={"valueInputOption": "RAW", "data": data[b:b + 200]})
     if r.status_code != 200:
         raise RuntimeError(f"Google Sheets {r.status_code}: {r.text[:300]}")
-try:   # formato: porcentajes en IVA, comisión y financiación; números en pesos
-    def fmt(c0, c1, tipo, patron):
-        return {"repeatCell": {"range": {"sheetId": sid, "startRowIndex": 1, "startColumnIndex": c0, "endColumnIndex": c1},
-                               "cell": {"userEnteredFormat": {"numberFormat": {"type": tipo, "pattern": patron}}},
-                               "fields": "userEnteredFormat.numberFormat"}}
-    h.lote([fmt(3, 4, "NUMBER", "#,##0.00"), fmt(4, 5, "PERCENT", "0.0%"), fmt(5, 6, "NUMBER", "#,##0.00"),
-            fmt(7, 8, "NUMBER", "#,##0.00"), fmt(8, 10, "PERCENT", "0.00%"), fmt(10, 11, "NUMBER", "#,##0.00"),
-            {"updateSheetProperties": {"properties": {"sheetId": sid, "gridProperties": {"frozenRowCount": 1}},
-                                       "fields": "gridProperties.frozenRowCount"}}])
-except Exception as e:
-    log(f"(no pude dar formato a la pestaña: {e})")
-log(f"Pestaña «{TAB}» escrita: {len(filas)} publicaciones | sin costo en BaseLinker {sin}")
+# publicaciones nuevas: al final, con la fórmula de G (y el formato de A:M) copiados de la última fila existente
+if nuevas and len(filas_hoja) >= 1:
+    ult_fila = len(filas_hoja)   # índice 0-based de la última fila con datos (fila 1 = encabezado)
+    h.lote([{"copyPaste": {"source": {"sheetId": sid, "startRowIndex": ult_fila, "endRowIndex": ult_fila + 1, "startColumnIndex": 0, "endColumnIndex": 13},
+                           "destination": {"sheetId": sid, "startRowIndex": ult_fila + 1, "endRowIndex": ult_fila + 1 + len(nuevas), "startColumnIndex": 0, "endColumnIndex": 13},
+                           "pasteType": "PASTE_FORMAT"}},
+            {"copyPaste": {"source": {"sheetId": sid, "startRowIndex": ult_fila, "endRowIndex": ult_fila + 1, "startColumnIndex": 6, "endColumnIndex": 7},
+                           "destination": {"sheetId": sid, "startRowIndex": ult_fila + 1, "endRowIndex": ult_fila + 1 + len(nuevas), "startColumnIndex": 6, "endColumnIndex": 7},
+                           "pasteType": "PASTE_FORMULA"}}])
+sin = sum(1 for m in datos if datos[m]["costo"] == 0)
+log(f"Pestaña «{TAB}»: {len(existentes)} filas actualizadas | {len(nuevas)} publicaciones nuevas agregadas al final | "
+    f"{no_esta} ya no están en ML | sin costo en BaseLinker (van en $0) {sin}")

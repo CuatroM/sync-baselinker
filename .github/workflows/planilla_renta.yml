@@ -1,0 +1,38 @@
+name: Planilla - Calcular % de renta (F) para utilidad objetivo (AS) en Costos ML
+
+on:
+  workflow_dispatch:
+    inputs:
+      objetivo:
+        description: "Utilidad buscada en % (columna AS)"
+        default: "1"
+      tolerancia:
+        description: "Margen aceptado en % (± alrededor del objetivo)"
+        default: "0.5"
+      dry_run:
+        description: "1 = simulación (al final deja F como estaba), 0 = dejar el % calculado en F"
+        default: "1"
+
+concurrency:
+  group: planilla-costos
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  renta:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - env:
+          OBJETIVO: ${{ github.event.inputs.objetivo }}
+          TOLERANCIA: ${{ github.event.inputs.tolerancia }}
+          DRY_RUN: ${{ github.event.inputs.dry_run }}
+          GOOGLE_SA_JSON: ${{ secrets.GOOGLE_SA_JSON }}
+        run: python planilla_renta.py
