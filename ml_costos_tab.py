@@ -189,8 +189,8 @@ for f in filas:
     if cb is not None and _k and _k.endswith("#FEMA"):   # FEMA: el costo de BaseLinker incluye IVA
         cb = round(cb / (1 + (iv if iv is not None else 21) / 100), 2)
     env = f[7]
-    fema = bool(_k and _k.endswith("#FEMA"))
-    cciva = (costo_de(sku) if fema else (cb * (1 + (iv or 0) / 100) if cb is not None else None)) if sku else None
+    # E = costo de BaseLinker (sin IVA, en todos los proveedores) + IVA del producto
+    cciva = cb * (1 + (iv or 0) / 100) if (sku and cb is not None) else None
     datos[f[0]] = {"mla": f[0], "sku": sku, "titulo": f[2], "costo": cb if cb is not None else 0,
                    "costo_civa": round(cciva, 2) if cciva is not None else 0,
                    "tipo": {"gold_special": "Clásica", "gold_pro": "Premium", "free": "Gratuita"}.get(f[12], f[12] or ""),
