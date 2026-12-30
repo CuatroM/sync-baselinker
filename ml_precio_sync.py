@@ -57,16 +57,25 @@ for r in v[1:]:
             filas.append((r[0], round(p, 2)))
 log(f"Filas con precio nuevo: {len(filas)}")
 n = {"cambia": 0, "igual": 0, "frenado": 0, "error": 0}
+PRECIOS = {}
+if os.environ.get("PRECIOS_FILE") and os.path.exists(os.environ["PRECIOS_FILE"]):   # precios leídos recién en el paso anterior
+    import json
+    PRECIOS = json.load(open(os.environ["PRECIOS_FILE"]))
+    log(f"Precios actuales tomados del paso anterior: {len(PRECIOS)}")
 ej = []
 
 
 def uno(par):
     iid, nuevo = par
-    r = ml.pedir("GET", f"/items/{iid}", params={"attributes": "id,price,status,title"})
-    if r.status_code != 200:
-        return "error", iid, f"no se pudo leer ({r.status_code})"
-    it = r.json()
-    actual = float(it.get("price") or 0)
+    if iid in PRECIOS:   # sin volver a leer la publicación (ya se leyó hace minutos)
+        it = {"title": ""}
+        actual = float(PRECIOS[iid] or 0)
+    else:
+        r = ml.pedir("GET", f"/items/{iid}", params={"attributes": "id,price,status,title"})
+        if r.status_code != 200:
+            return "error", iid, f"no se pudo leer ({r.status_code})"
+        it = r.json()
+        actual = float(it.get("price") or 0)
     if abs(nuevo - actual) < 1:
         return "igual", iid, None
     var = (nuevo / actual - 1) * 100 if actual else 999

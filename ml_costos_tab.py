@@ -189,6 +189,8 @@ for f in filas:
                    "financiacion": (f[9] / 100) if isinstance(f[9], (int, float)) else 0,
                    "fijo": f[10] if isinstance(f[10], (int, float)) else 0,
                    "estado": {"active": "activa", "paused": "pausada"}.get(f[11], f[11] or "")}
+if os.environ.get("PRECIOS_FILE"):   # deja el precio actual de cada publicación para el paso de sincronizar precio
+    json.dump({f[0]: f[5] for f in filas if isinstance(f[5], (int, float))}, open(os.environ["PRECIOS_FILE"], "w"))
 im = pos.get("mla", 0)
 filas_hoja = [r[im] if len(r) > im else "" for r in actual[1:]]
 existentes = {m: k for k, m in enumerate(filas_hoja) if m}

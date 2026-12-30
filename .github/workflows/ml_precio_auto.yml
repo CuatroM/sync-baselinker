@@ -29,6 +29,7 @@ jobs:
       ML_TOKEN_FILE: ${{ github.workspace }}/../ml_token.json
       GOOGLE_SA_JSON: ${{ secrets.GOOGLE_SA_JSON }}
       BL_TOKEN: ${{ secrets.BL_TOKEN }}
+      PRECIOS_FILE: ${{ github.workspace }}/../precios_ml.json
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
