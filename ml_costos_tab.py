@@ -6,6 +6,7 @@ Solo lee: no cambia nada en ML ni en BaseLinker. Escribe solo las columnas A a L
 Costo sin IVA: FEMA en BaseLinker trae IVA (se le saca); el resto ya está sin IVA.
 """
 import json
+import sys
 import os
 import time
 from concurrent.futures import ThreadPoolExecutor
@@ -162,15 +163,12 @@ if not actual:
     actual = [ENC_NUEVA]
     h.asegurar(TAB, len(filas) + 10, len(ENC_NUEVA))
 enc = actual[0]
-pos = {}
-for clave, txt in CAMPOS:
-    for j, e in enumerate(enc[:13]):   # solo A a M
-        if txt in _n(e).replace("\n", " ").replace("  ", " ") and j not in pos.values():
-            pos[clave] = j; break
-log("Columnas: " + ", ".join(f"{c}={chr(65 + j)} «{enc[j] if j < len(enc) else ''}»" for c, j in sorted(pos.items(), key=lambda x: x[1])))
-falta = [c for c, _ in CAMPOS if c not in pos]
-if falta:
-    log(f"No encontré en A:M los encabezados de: {', '.join(falta)} (esas columnas no se actualizan)")
+# Columnas FIJAS según tu planilla (A a M). F (renta), G (precio, fórmula) y de la N en adelante no se tocan.
+pos = {"mla": 0, "sku": 1, "titulo": 2, "tipo": 3, "costo_civa": 4, "stock": 7, "envio": 8,
+       "comision": 9, "financiacion": 10, "fijo": 11, "estado": 12}
+# control de seguridad: si A no es el MLA o B no es el SKU, la planilla cambió de orden y no se escribe nada
+if "MLA" not in _n(enc[0] if enc else "") or "SKU" not in _n(enc[1] if len(enc) > 1 else ""):
+    sys.exit("La pestaña cambió de orden (A debe ser MLA y B SKU): no se escribió nada")
 # El MLA (A) y el SKU (B) de las filas que ya están en la planilla NO se tocan: el SKU de la planilla es el que
 # se usa para buscar en BaseLinker el costo, el IVA y el stock. Solo las publicaciones nuevas llevan el SKU de ML.
 _im0 = pos.get("mla", 0)
