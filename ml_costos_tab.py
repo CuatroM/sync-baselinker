@@ -101,7 +101,7 @@ ATR = "id,title,status,price,available_quantity,seller_custom_field,attributes,c
 def fila(iid):
     r = ml.pedir("GET", f"/items/{iid}", params={"attributes": ATR})
     if r.status_code != 200:
-        return [iid, "", "", None, None, None, None, None, None, None, None, "no se pudo leer"]
+        return [iid, "", "", None, None, None, None, None, None, None, None, "no se pudo leer", None]
     it = r.json()
     precio = float(it.get("price") or 0)
     com = fin = fijo = None
@@ -124,7 +124,7 @@ def fila(iid):
             env = None
     elif sh.get("mode") != "me2":
         env = "A acordar"
-    return [iid, sku_de(it) or "", it.get("title"), None, None, precio, it.get("available_quantity"), env, com, fin, fijo, it.get("status")]
+    return [iid, sku_de(it) or "", it.get("title"), None, None, precio, it.get("available_quantity"), env, com, fin, fijo, it.get("status"), it.get("listing_type_id")]
 
 
 with ThreadPoolExecutor(5) as ex:
@@ -144,8 +144,10 @@ def _n(t):
     return "".join(c for c in unicodedata.normalize("NFD", str(t).upper()) if unicodedata.category(c) != "Mn")
 
 
-CAMPOS = [  # (clave, texto que debe tener el encabezado, sin acentos)
-    ("mla", "MLA"), ("sku", "SKU"), ("titulo", "TITULO"), ("costo", "COSTO PRODUCTO"), ("iva", "IVA"),
+CAMPOS = [  # (clave, texto que debe tener el encabezado, sin acentos). Solo se escriben columnas cuyo título coincide:
+    # si un título no coincide con ninguno, esa columna NO se toca (nunca se adivina por posición).
+    ("mla", "MLA"), ("sku", "SKU"), ("titulo", "TITULO"), ("tipo", "TIPO PUBLICACION"),
+    ("costo_civa", "COSTO PRODUCTO C/IVA"), ("costo", "COSTO PRODUCTO S/IVA"), ("iva", "IVA DEL PRODUCTO"),
     ("stock", "STOCK"), ("envio", "ENVIO"), ("comision", "COMISION"), ("financiacion", "FINANCIACION"),
     ("fijo", "COSTO FIJO"), ("estado", "ESTADO")]
 ENC_NUEVA = ["MLA", "SKU", "TÍTULO", "COSTO PRODUCTO S/IVA", "IVA DEL PRODUCTO", "MI RENTA %", "PRECIO A PUBLICAR ML",
@@ -160,15 +162,8 @@ enc = actual[0]
 pos = {}
 for clave, txt in CAMPOS:
     for j, e in enumerate(enc[:13]):   # solo A a M
-        if txt in _n(e) and j not in pos.values() and not (clave == "costo" and "FIJO" in _n(e)) and not (clave == "iva" and "COSTO" in _n(e)):
+        if txt in _n(e).replace("\n", " ").replace("  ", " ") and j not in pos.values():
             pos[clave] = j; break
-# si un título no coincide, se usa la posición de tu planilla: A MLA, B SKU, C título, D costo, E IVA, F renta,
-# G precio (fórmula), H stock, I envío, J comisión, K financiación, L costo fijo, M estado
-POS_FIJA = {"mla": 0, "sku": 1, "titulo": 2, "costo": 3, "iva": 4, "stock": 7, "envio": 8, "comision": 9,
-            "financiacion": 10, "fijo": 11, "estado": 12}
-for c, j in POS_FIJA.items():
-    if c not in pos and j not in pos.values() and j not in (5, 6):
-        pos[c] = j
 log("Columnas: " + ", ".join(f"{c}={chr(65 + j)} «{enc[j] if j < len(enc) else ''}»" for c, j in sorted(pos.items(), key=lambda x: x[1])))
 falta = [c for c, _ in CAMPOS if c not in pos]
 if falta:
@@ -182,7 +177,11 @@ for f in filas:
     if cb is not None and _k and _k.endswith("#FEMA"):   # FEMA: el costo de BaseLinker incluye IVA
         cb = round(cb / (1 + (iv if iv is not None else 21) / 100), 2)
     env = f[7]
+    fema = bool(_k and _k.endswith("#FEMA"))
+    cciva = (costo_de(sku) if fema else (cb * (1 + (iv or 0) / 100) if cb is not None else None)) if sku else None
     datos[f[0]] = {"mla": f[0], "sku": sku, "titulo": f[2], "costo": cb if cb is not None else 0,
+                   "costo_civa": round(cciva, 2) if cciva is not None else 0,
+                   "tipo": {"gold_special": "Clásica", "gold_pro": "Premium", "free": "Gratuita"}.get(f[12], f[12] or ""),
                    "iva": (iv / 100) if iv is not None else 0, "stock": f[6] if f[6] is not None else 0,
                    "envio": env if isinstance(env, (int, float)) else 0,
                    "comision": (f[8] / 100) if isinstance(f[8], (int, float)) else 0,
