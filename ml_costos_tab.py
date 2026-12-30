@@ -164,7 +164,10 @@ if not actual:
     h.asegurar(TAB, len(filas) + 10, len(ENC_NUEVA))
 enc = actual[0]
 # Columnas FIJAS según tu planilla (A a M). F (renta), G (precio, fórmula) y de la N en adelante no se tocan.
-pos = {"mla": 0, "sku": 1, "titulo": 2, "tipo": 3, "costo_civa": 4, "stock": 7, "envio": 8,
+# A MLA ID | B SKU | C TITULO | D COSTO PRODUCTO S/IVA | E IVA PRODUCTO | F MI % RENTA (no se toca) |
+# G PRECIO A PUBLICAR ML (fórmula, no se toca) | H STOCK | I $ ENVIO ML | J % COMISION ML | K % FINANCIACION |
+# L costo fijo | M ESTADO
+pos = {"mla": 0, "sku": 1, "titulo": 2, "costo": 3, "iva": 4, "stock": 7, "envio": 8,
        "comision": 9, "financiacion": 10, "fijo": 11, "estado": 12}
 # control de seguridad: si A no es el MLA o B no es el SKU, la planilla cambió de orden y no se escribe nada
 if "MLA" not in _n(enc[0] if enc else "") or "SKU" not in _n(enc[1] if len(enc) > 1 else ""):
