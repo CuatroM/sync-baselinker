@@ -33,7 +33,7 @@ def leer(col, formula=False):
 
 
 def escribir_f(vals):
-    r = h.gs.put(f"{h.url}/values/'{TAB}'!{COL_F}2", params={"valueInputOption": "RAW"}, json={"values": [[v] for v in vals]})
+    r = h.gs.put(f"{h.url}/values/'{TAB}'!{COL_F}2", params={"valueInputOption": "USER_ENTERED"}, json={"values": [[("" if v is None else v)] for v in vals]})
     if r.status_code != 200:
         raise RuntimeError(f"Google Sheets {r.status_code}: {r.text[:200]}")
 
