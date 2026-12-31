@@ -1,45 +1,38 @@
-"""Diagnóstico: ¿ML informa qué plan de cuotas tiene cada publicación? Solo lectura."""
-import json
+"""Diagnóstico: busca en las publicaciones alguna marca del plan de cuotas (tags, sale_terms, atributos). Solo lectura."""
+import collections
 import os
 import sys
+from concurrent.futures import ThreadPoolExecutor
 sys.path.insert(0, os.getcwd())
 from ml.cliente import ML
 
 ml = ML("")
-uid = ml.user_id
+ids = ml.ids_publicaciones(status="active")
+print("activas", len(ids))
+ids = ids[::max(1, len(ids) // 4000)][:4000]
+tags, st, lt, at = collections.Counter(), collections.Counter(), collections.Counter(), collections.Counter()
+ej = {}
 
 
-def show(nombre, r, n=1200):
-    try:
-        t = json.dumps(r.json(), ensure_ascii=False)
-    except Exception:
-        t = r.text
-    print(f"\n### {nombre} -> {r.status_code}\n{t[:n]}")
+def uno(i):
+    r = ml.pedir("GET", f"/items/{i}", params={"attributes": "id,listing_type_id,tags,sale_terms,attributes"})
+    return r.json() if r.status_code == 200 else None
 
 
-ids = ml.ids_publicaciones(status="active")[:400]
-prem = None
-for i in ids:
-    it = ml.pedir("GET", f"/items/{i}", params={"attributes": "id,listing_type_id"}).json()
-    if it.get("listing_type_id") == "gold_pro":
-        prem = i; break
-cla = ids[0]
-for iid in [x for x in (prem, cla) if x]:
-    r = ml.pedir("GET", f"/items/{iid}", params={"include_attributes": "all"})
-    j = r.json()
-    print(f"\n======== {iid} {j.get('listing_type_id')} claves: {sorted(j.keys())}")
-    for k in ("installments", "sale_terms", "tags", "differential_pricing", "deal_ids", "channels", "catalog_listing"):
-        print(f"  {k}: {json.dumps(j.get(k), ensure_ascii=False)[:400]}")
-    for path in (f"/items/{iid}/installments", f"/items/{iid}/payment_methods", f"/items/{iid}/financing",
-                 f"/items/{iid}/sale_price", f"/items/{iid}/sale_price?context=channel_marketplace"):
-        show(path, ml.pedir("GET", path), 700)
-    show("search por item", ml.pedir("GET", "/sites/MLA/search", params={"seller_id": uid, "q": iid}), 900)
-r = ml.pedir("GET", "/sites/MLA/search", params={"seller_id": uid, "limit": 3})
-show("search seller", r, 300)
-try:
-    for x in r.json().get("results", [])[:3]:
-        print("  ", x.get("id"), x.get("listing_type_id"), "installments:", x.get("installments"))
-except Exception as e:
-    print(e)
-show("users/{uid}/installments_campaigns", ml.pedir("GET", f"/users/{uid}/installments_campaigns"), 500)
-show("seller-promotions candidates pcj", ml.pedir("GET", f"/seller-promotions/users/{uid}", params={"app_version": "v2", "promotion_type": "PRE_NEGOTIATED"}), 500)
+with ThreadPoolExecutor(6) as ex:
+    for it in ex.map(uno, ids):
+        if not it:
+            continue
+        lt[it.get("listing_type_id")] += 1
+        for t in it.get("tags") or []:
+            tags[(it.get("listing_type_id"), t)] += 1; ej.setdefault(t, it["id"])
+        for s in it.get("sale_terms") or []:
+            k = s.get("id") if s.get("id") in ("INVOICE", "WARRANTY_TYPE", "WARRANTY_TIME") else f"{s.get('id')}={s.get('value_name')}"
+            st[k] += 1; ej.setdefault(k, it["id"])
+        for a in it.get("attributes") or []:
+            if any(w in (a.get("id") or "").upper() for w in ("INSTALL", "CUOTA", "FINANC", "PCJ")):
+                at[f"{a.get('id')}={a.get('value_name')}"] += 1
+print("tipos", dict(lt))
+print("TAGS"); [print("  ", k, v, ej.get(k[1])) for k, v in tags.most_common()]
+print("SALE_TERMS"); [print("  ", k, v, ej.get(k)) for k, v in st.most_common()]
+print("ATRIBUTOS cuotas", dict(at))
