@@ -1,0 +1,38 @@
+name: Mercado Libre - Diagnóstico costo de cuotas (solo lectura)
+
+on:
+  workflow_dispatch:
+
+concurrency:
+  group: mercadolibre
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  diag:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      ML_CLIENT_ID: ${{ secrets.ML_CLIENT_ID }}
+      ML_CLIENT_SECRET: ${{ secrets.ML_CLIENT_SECRET }}
+      ML_TOKEN_FILE: ${{ github.workspace }}/../ml_token.json
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Conectar con la llave guardada y guardar la nueva
+        env:
+          ML_REFRESH_TOKEN: ${{ secrets.ML_REFRESH_TOKEN }}
+          ML_USER_ESPERADO: "3591706005"
+          ML_NUEVO_REFRESH: ${{ runner.temp }}/rt
+          GH_TOKEN: ${{ secrets.GH_PAT_SECRETS }}
+        run: |
+          python -c "from ml.cliente import ML; ML('')"
+          gh secret set ML_REFRESH_TOKEN -R "$GITHUB_REPOSITORY" < "$ML_NUEVO_REFRESH"
+          rm -f "$ML_NUEVO_REFRESH"
+      - name: Diagnóstico
+        run: python -I diag/ml_cuotas_diag.py
