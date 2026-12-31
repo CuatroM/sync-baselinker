@@ -1,6 +1,8 @@
-[2026-12-31 07:07:43] 142 productos CARISIO | REAL
-[2026-12-31 07:09:04] Web: 106 páginas leídas, 0 con error
-[2026-12-31 07:09:04] Catálogo BaseLinker: 142 productos
-[2026-12-31 07:09:04] 142 productos en BaseLinker | depósito: bl_75994
-[2026-12-31 07:09:04] Web: {'con stock': 126, 'en 0': 16} | cambios de stock: 0 | no están en BaseLinker: 0
-[2026-12-31 07:09:04] Listo.
+[2026-12-31 16:40:10] 142 productos CARISIO | REAL
+[2026-12-31 16:41:31] Web: 106 páginas leídas, 0 con error
+[2026-12-31 16:41:32] Catálogo BaseLinker: 142 productos
+[2026-12-31 16:41:32] 142 productos en BaseLinker | depósito: bl_75994
+[2026-12-31 16:41:32] Web: {'con stock': 126, 'en 0': 16} | cambios de stock: 1 | no están en BaseLinker: 0
+[2026-12-31 16:41:32]   DCA5-BR#CARISIO stock: 2 -> 1 (web 3 − 2)
+[2026-12-31 16:41:32] updateInventoryProductsStock: 1 actualizados
+[2026-12-31 16:41:32] Listo.
