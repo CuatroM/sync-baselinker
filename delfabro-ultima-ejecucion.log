@@ -1,15 +1,11 @@
-[2026-12-31 00:55:34] 225 productos DELFABRO con página en la web | REAL
-[2026-12-31 00:56:22]   50/225 páginas leídas
-[2026-12-31 00:57:11]   100/225 páginas leídas
-[2026-12-31 00:57:54]   150/225 páginas leídas
-[2026-12-31 00:58:36]   200/225 páginas leídas
-[2026-12-31 00:58:57] Web: {'disponible': 160, 'sin existencias': 65}
-[2026-12-31 00:58:57] Inventario: 66518 'INVENTARIO COMPLETO DELFABRO 2026 MATIAS' | depósito por defecto: bl_75994
-[2026-12-31 00:58:58] Catálogo BaseLinker: 225 productos
-[2026-12-31 00:58:58] 225 productos en BaseLinker | depósito de stock: bl_75994 (encontrados: {'bl_75994': 225})
-[2026-12-31 00:58:58] Cambios de stock: 3 (a 0: 0, a 1: 3) | no están en BaseLinker: 0
-[2026-12-31 00:58:58]   T61004#DELFABRO: 0 -> 1 (volvió a estar disponible en la web)
-[2026-12-31 00:58:58]   COMPRE200#DELFABRO: 0 -> 1 (volvió a estar disponible en la web)
-[2026-12-31 00:58:58]   TS106#DELFABRO: 0 -> 1 (volvió a estar disponible en la web)
-[2026-12-31 00:58:59] updateInventoryProductsStock: 3 actualizados
-[2026-12-31 00:58:59] Listo.
+[2026-12-31 11:47:35] 225 productos DELFABRO con página en la web | REAL
+[2026-12-31 11:48:17]   50/225 páginas leídas
+[2026-12-31 11:49:00]   100/225 páginas leídas
+[2026-12-31 11:49:42]   150/225 páginas leídas
+[2026-12-31 11:50:24]   200/225 páginas leídas
+[2026-12-31 11:50:45] Web: {'disponible': 160, 'sin existencias': 65}
+[2026-12-31 11:50:45] Inventario: 66518 'INVENTARIO COMPLETO DELFABRO 2026 MATIAS' | depósito por defecto: bl_75994
+[2026-12-31 11:50:46] Catálogo BaseLinker: 225 productos
+[2026-12-31 11:50:46] 225 productos en BaseLinker | depósito de stock: bl_75994 (encontrados: {'bl_75994': 225})
+[2026-12-31 11:50:46] Cambios de stock: 0 (a 0: 0, a 1: 0) | no están en BaseLinker: 0
+[2026-12-31 11:50:46] Listo.
