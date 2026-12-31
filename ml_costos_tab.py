@@ -99,7 +99,25 @@ ids = []
 for est in ("active", "paused"):
     ids += ml.ids_publicaciones(status=est)
 log(f"Publicaciones activas y pausadas: {len(ids)}")
-ATR = "id,title,status,price,available_quantity,seller_custom_field,attributes,category_id,listing_type_id,shipping"
+ATR = "id,title,status,price,available_quantity,seller_custom_field,attributes,category_id,listing_type_id,shipping,sale_terms,tags"
+# % que cobra ML por plan de cuotas sin interés (panel de ML). Premium sin plan elegido = 6 cuotas; Clásica sin plan = 0.
+TASAS_CUOTAS = {int(k): float(v) for k, v in ((cfg.get("planilla_ml") or {}).get("cuotas") or
+                {3: 8.5, 6: 12.9, 9: 17.3, 12: 20.8}).items()}
+
+
+def plan_cuotas(it):
+    """Cantidad de cuotas del plan activado en la publicación (INSTALLMENTS_CAMPAIGN = 3x_campaign, 12x_campaign...)."""
+    import re
+    for s in it.get("sale_terms") or []:
+        if s.get("id") == "INSTALLMENTS_CAMPAIGN":
+            m = re.match(r"(\d+)x", str(s.get("value_name") or s.get("value_id") or ""))
+            if m:
+                return int(m.group(1))
+    for t in it.get("tags") or []:
+        m = re.match(r"(\d+)x_campaign$", t)
+        if m:
+            return int(m.group(1))
+    return None
 
 
 def fila(iid):
@@ -118,6 +136,11 @@ def fila(iid):
         com = det.get("meli_percentage_fee", det.get("percentage_fee"))
         fin = det.get("financing_add_on_fee") or 0
         fijo = det.get("fixed_fee") or 0
+    n_cuotas = plan_cuotas(it)
+    if n_cuotas in TASAS_CUOTAS:
+        fin = TASAS_CUOTAS[n_cuotas]
+    elif it.get("listing_type_id") == "gold_pro" and fin is not None:
+        fin = fin or TASAS_CUOTAS.get(6, fin)
     sh = it.get("shipping") or {}
     env = 0
     if sh.get("free_shipping"):

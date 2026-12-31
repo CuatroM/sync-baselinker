@@ -74,6 +74,12 @@ jya:
 # Planilla de Google "Mayorista y envíos ML" (ml_planilla.py). Compartida solo con la cuenta de servicio (GOOGLE_SA_JSON).
 planilla_ml:
   sheet_id: "19Qc9nhi-xiiCskU8th9Iwe7jqW2hYbyH6-C34aWV-QI"
+  # % que cobra Mercado Libre por cuotas sin interés (según el panel de ML, 31/12/2026). Se usa en la columna K.
+  cuotas:
+    3: 8.5
+    6: 12.9
+    9: 17.3
+    12: 20.8
 
 # Planilla de Google "Proveedores y egresos MP" (Reportes VENTAS): identifica a quién fue cada egreso.
 # Crear una planilla vacía, compartirla como Editor con la cuenta de servicio y pegar acá su ID.
