@@ -19,7 +19,7 @@ OBJ = float(os.environ.get("OBJETIVO") or 1) / 100
 TOL = float(os.environ.get("TOLERANCIA") or 0.5) / 100
 COL_F = os.environ.get("COL_RENTA") or "F"
 COL_U = os.environ.get("COL_UTILIDAD") or "AS"
-VUELTAS = int(os.environ.get("VUELTAS") or 8)
+VUELTAS = int(os.environ.get("VUELTAS") or 15)
 TAB = "Costos ML"
 cfg = yaml.safe_load(open("config.yaml", encoding="utf-8"))
 h = Hoja(cfg["planilla_ml"]["sheet_id"])
@@ -42,6 +42,8 @@ def num(x):
     return float(x) if isinstance(x, (int, float)) else None
 
 
+# tope de la renta: 50 = 5000 % (productos baratos donde el costo fijo y el envío de ML pesan mucho)
+MAX_RENTA = float(os.environ.get("MAX_RENTA") or 50)
 mla = leer("A")
 costo = leer("D")
 estado = leer("M")
@@ -73,7 +75,7 @@ for v in range(VUELTAS):
         else:
             nuevo = F[i] - (u - OBJ) * 1.5   # primer paso: aproximación (la utilidad sube un poco menos que la renta)
         prev[i] = (F[i], u)
-        F[i] = round(max(-0.5, min(10.0, nuevo)), 5)
+        F[i] = round(max(-0.5, min(MAX_RENTA, nuevo)), 5)
     log(f"   vuelta {v + 1}: dentro del objetivo {len(ok)} | a corregir {pend}")
     if not pend:
         break
