@@ -1,5 +1,5 @@
-[2027-01-01 18:49:58] Login en el sitio del proveedor OK
-[2027-01-01 18:49:58] Descargando lista: http://admineco.tatl0idwxj-ez94d7m1z4mr.p.temp-site.link/utilidades_info_sellers.php
-[2027-01-01 18:49:58] Recibido: 6,473 bytes | application/vnd.ms-excel | attachment; filename="lista-precios-fema-010127.xlsx"
-[2027-01-01 18:49:59] Lista del proveedor: 0 productos con datos válidos
+[2027-01-02 00:38:45] Login en el sitio del proveedor OK
+[2027-01-02 00:38:45] Descargando lista: http://admineco.tatl0idwxj-ez94d7m1z4mr.p.temp-site.link/utilidades_info_sellers.php
+[2027-01-02 00:38:45] Recibido: 6,472 bytes | application/vnd.ms-excel | attachment; filename="lista-precios-fema-010127.xlsx"
+[2027-01-02 00:38:45] Lista del proveedor: 0 productos con datos válidos
 La lista del proveedor vino vacía o incompleta: no se actualiza nada para no poner stock en cero por error.
